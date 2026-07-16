@@ -1,0 +1,470 @@
+<style>
+  /* ============================================================
+     BidOcean (OneBid US) — Low-fi Wireframes
+     Derived from BidOcean/sitemap.html (tier-separated).
+     Grayscale wireframe kit; annotations in muted ink.
+     ============================================================ */
+  :root{
+    color-scheme:light dark;
+    --bg:#eceef1; --frame:#ffffff; --edge:#c7cbd2; --edge-soft:#dfe2e7;
+    --ink:#3a3d45; --muted:#7c818c; --faint:#a6abb4;
+    --fill:#e4e7ec; --fill-2:#eef0f3; --fill-3:#d7dbe1;
+    --active:#3a3d45; --accent:#215d95; --accent-soft:#e6eef6;
+    --tall:#7b1fa2; --grande:#215d95; --gate:#b07400;
+    --radius:10px; --radius-sm:6px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,monospace;
+    --shadow:0 1px 2px rgba(30,32,38,.05),0 6px 20px rgba(30,32,38,.07);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#141519;--frame:#1e2026;--edge:#3a3d46;--edge-soft:#2b2e35;
+      --ink:#d8dae0;--muted:#9a9ea8;--faint:#6c7079;
+      --fill:#2b2e35;--fill-2:#24262c;--fill-3:#34373f;
+      --active:#d8dae0;--accent:#6fb0ec;--accent-soft:#17293b;
+      --tall:#c98fe0;--grande:#6fb0ec;--gate:#e0b25c;
+      --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 22px rgba(0,0,0,.4);}
+  }
+  :root[data-theme="light"]{color-scheme:light;--bg:#eceef1;--frame:#fff;--edge:#c7cbd2;--edge-soft:#dfe2e7;--ink:#3a3d45;--muted:#7c818c;--faint:#a6abb4;--fill:#e4e7ec;--fill-2:#eef0f3;--fill-3:#d7dbe1;--active:#3a3d45;--accent:#215d95;--accent-soft:#e6eef6;--tall:#7b1fa2;--grande:#215d95;--gate:#b07400;--shadow:0 1px 2px rgba(30,32,38,.05),0 6px 20px rgba(30,32,38,.07);}
+  :root[data-theme="dark"]{color-scheme:dark;--bg:#141519;--frame:#1e2026;--edge:#3a3d46;--edge-soft:#2b2e35;--ink:#d8dae0;--muted:#9a9ea8;--faint:#6c7079;--fill:#2b2e35;--fill-2:#24262c;--fill-3:#34373f;--active:#d8dae0;--accent:#6fb0ec;--accent-soft:#17293b;--tall:#c98fe0;--grande:#6fb0ec;--gate:#e0b25c;--shadow:0 1px 2px rgba(0,0,0,.5),0 6px 22px rgba(0,0,0,.4);}
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px;margin:0 auto;padding:36px 22px 80px;}
+
+  header.top{border-bottom:1px solid var(--edge);padding-bottom:18px;margin-bottom:8px;}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 5px;}
+  h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;}
+  header.top p{margin:8px 0 0;color:var(--muted);font-size:13px;max-width:80ch;}
+  header.top code{font-family:var(--mono);font-size:12px;background:var(--frame);border:1px solid var(--edge-soft);padding:1px 6px;border-radius:5px;}
+
+  .sec{display:flex;align-items:center;gap:12px;margin:40px 0 18px;}
+  .sec .t{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;}
+  .sec.grande .t{color:var(--grande);} .sec.tall .t{color:var(--tall);} .sec.auth .t{color:var(--gate);}
+  .sec .rule{flex:1;height:1px;background:var(--edge);}
+  .sec .note{font-size:12px;color:var(--muted);}
+
+  .gallery{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));}
+  .gallery.two{grid-template-columns:repeat(auto-fill,minmax(420px,1fr));}
+  .screen{background:transparent;}
+  .screen.span{grid-column:1 / -1;}
+  .scr-hd{display:flex;align-items:baseline;gap:10px;margin:0 2px 8px;flex-wrap:wrap;}
+  .scr-hd .nm{font-weight:700;font-size:14px;}
+  .scr-hd .rt{font-family:var(--mono);font-size:11px;color:var(--muted);}
+  .scr-hd .pin{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;}
+  .pin.g{color:var(--grande);background:var(--accent-soft);} .pin.t{color:var(--tall);background:color-mix(in srgb,var(--tall) 14%,transparent);} .pin.gate{color:var(--gate);background:color-mix(in srgb,var(--gate) 15%,transparent);}
+
+  /* device canvas */
+  .device{background:var(--frame);border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .browser{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--edge-soft);background:var(--fill-2);}
+  .browser .dot{width:8px;height:8px;border-radius:50%;background:var(--fill-3);}
+  .browser .url{margin-left:8px;flex:1;height:16px;border-radius:8px;background:var(--frame);border:1px solid var(--edge-soft);display:flex;align-items:center;padding:0 8px;font-family:var(--mono);font-size:9.5px;color:var(--faint);}
+
+  /* app shell */
+  .shell{display:flex;min-height:300px;}
+  .rail{width:46px;flex:none;background:var(--fill-2);border-right:1px solid var(--edge-soft);display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;}
+  .rail .logo{width:24px;height:24px;border-radius:6px;background:var(--fill-3);}
+  .rail .nd{width:24px;height:24px;border-radius:6px;background:var(--fill);}
+  .rail .nd.on{background:var(--active);}
+  .rail .sp{flex:1;}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .tbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--edge-soft);}
+  .tbar .pt{height:12px;width:120px;border-radius:3px;background:var(--fill-3);}
+  .tbar .rgt{margin-left:auto;display:flex;gap:8px;}
+  .tbar .ic{width:18px;height:18px;border-radius:5px;background:var(--fill);}
+  .tbar .ic.round{border-radius:50%;}
+  .body{padding:14px;display:flex;flex-direction:column;gap:12px;}
+
+  /* primitives */
+  .row{display:flex;gap:10px;}
+  .col{display:flex;flex-direction:column;gap:10px;}
+  .grow{flex:1;min-width:0;}
+  .ph{background:var(--fill);border-radius:3px;}
+  .ph.t{height:9px;} .ph.t.lg{height:13px;} .ph.t.sm{height:7px;}
+  .title-ph{height:16px;width:45%;background:var(--fill-3);border-radius:4px;}
+  .box{border:1px solid var(--edge-soft);border-radius:var(--radius-sm);background:var(--frame);padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .box.fill{background:var(--fill-2);}
+  .btn{height:26px;border-radius:6px;background:var(--active);color:var(--frame);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;padding:0 14px;}
+  .btn.ghost{background:transparent;border:1px solid var(--edge);color:var(--muted);}
+  .input{height:26px;border:1px solid var(--edge);border-radius:6px;background:var(--frame);display:flex;align-items:center;padding:0 10px;font-size:10.5px;color:var(--faint);}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--edge-soft);padding-bottom:0;flex-wrap:wrap;}
+  .tab{font-size:10.5px;color:var(--muted);padding:7px 10px;border-bottom:2px solid transparent;white-space:nowrap;}
+  .tab.on{color:var(--ink);font-weight:700;border-bottom-color:var(--active);}
+  .chip{font-size:10px;color:var(--muted);border:1px solid var(--edge-soft);background:var(--fill-2);border-radius:999px;padding:3px 8px;white-space:nowrap;}
+  .table{border:1px solid var(--edge-soft);border-radius:var(--radius-sm);overflow:hidden;}
+  .trow{display:flex;gap:10px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--edge-soft);}
+  .trow:last-child{border-bottom:none;}
+  .trow.hd{background:var(--fill-2);}
+  .card-list{display:flex;flex-direction:column;gap:8px;}
+  .mini{border:1px solid var(--edge-soft);border-radius:var(--radius-sm);padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--frame);}
+
+  /* centered auth card */
+  .auth-canvas{min-height:280px;display:flex;align-items:center;justify-content:center;padding:26px;background:var(--fill-2);}
+  .auth-card{width:280px;background:var(--frame);border:1px solid var(--edge-soft);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);}
+  .auth-card .logo{width:34px;height:34px;border-radius:8px;background:var(--fill-3);margin:0 auto 4px;}
+  .center{text-align:center;}
+  .modal-scrim{min-height:230px;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--ink) 14%,var(--fill-2));}
+  .modal{width:300px;background:var(--frame);border:1px solid var(--edge);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);}
+
+  .kanban{display:flex;gap:10px;overflow-x:auto;}
+  .kcol{flex:1;min-width:120px;background:var(--fill-2);border:1px solid var(--edge-soft);border-radius:var(--radius-sm);padding:8px;display:flex;flex-direction:column;gap:8px;}
+
+  .anno{margin:8px 4px 0;font-size:11.5px;color:var(--muted);}
+  .anno b{color:var(--ink);font-weight:600;}
+  .anno ul{margin:4px 0 0;padding-left:16px;} .anno li{margin:1px 0;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 0;font-size:12px;color:var(--muted);}
+  .legend .k{display:inline-flex;align-items:center;gap:7px;}
+  .sw{width:26px;height:12px;border-radius:3px;border:1px solid var(--edge-soft);}
+  .sw.fill{background:var(--fill);} .sw.strong{background:var(--fill-3);} .sw.active{background:var(--active);}
+
+  footer.note{margin-top:44px;padding-top:18px;border-top:1px solid var(--edge);font-size:12px;color:var(--muted);max-width:82ch;}
+  footer.note code{font-family:var(--mono);font-size:11px;}
+
+  @media (max-width:520px){.wrap{padding:24px 14px 60px;}.gallery,.gallery.two{grid-template-columns:1fr;}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Bid Ocean · OneBid US · A Hubexo Product</p>
+    <h1>Portal Wireframes — Low-fidelity</h1>
+    <p>Structural wireframes for every screen and state in the sitemap, grouped by <b>Auth &amp; Gates</b>, <b>Grande tier</b>, and <b>Tall tier</b>. Grayscale by intent — these define layout and hierarchy, not visual design. Route + tier labeled on each frame. Source: <code>BidOcean/sitemap.html</code>.</p>
+    <div class="legend">
+      <span class="k"><span class="sw fill"></span> placeholder text / control</span>
+      <span class="k"><span class="sw strong"></span> emphasis (titles, headers)</span>
+      <span class="k"><span class="sw active"></span> active / primary action</span>
+    </div>
+  </header>
+
+  <!-- ============ AUTH & GATES ============ -->
+  <div class="sec auth"><span class="t">Auth &amp; Gates</span><span class="rule"></span><span class="note">public + interstitial states</span></div>
+  <div class="gallery two">
+
+    <!-- Login -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Login</span><span class="rt">/login</span><span class="pin gate">Public</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">portal.bidocean.com/login</span></div>
+        <div class="auth-canvas"><div class="auth-card">
+          <div class="logo"></div>
+          <div class="title-ph center" style="width:60%;margin:0 auto;"></div>
+          <div class="ph t sm" style="width:80%;margin:0 auto;"></div>
+          <div class="input">email</div>
+          <div class="input">password</div>
+          <div class="btn" style="width:100%;">Sign in</div>
+          <div class="ph t sm" style="width:50%;margin:2px auto 0;"></div>
+        </div></div>
+      </div>
+      <div class="anno"><b>Notes:</b> dev-only form. Production auto-redirects to Hubexo IdP (SSO/OIDC) — no visible login. Link → forgot password.</div>
+    </div>
+
+    <!-- Forgot password -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Forgot Password</span><span class="rt">/account/forgot-password</span><span class="pin gate">Public</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/account/forgot-password</span></div>
+        <div class="auth-canvas"><div class="auth-card">
+          <div class="logo"></div>
+          <div class="title-ph" style="width:70%;margin:0 auto;"></div>
+          <div class="ph t sm" style="width:90%;margin:0 auto;"></div>
+          <div class="input">email address</div>
+          <div class="btn" style="width:100%;">Send reset link</div>
+          <div class="ph t sm" style="width:40%;margin:0 auto;"></div>
+        </div></div>
+      </div>
+      <div class="anno"><b>Notes:</b> submits → confirmation state ("check your email"). Back-to-login link.</div>
+    </div>
+
+    <!-- New password -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">New Password</span><span class="rt">/account/new-password</span><span class="pin gate">Public</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/account/new-password?token=…</span></div>
+        <div class="auth-canvas"><div class="auth-card">
+          <div class="logo"></div>
+          <div class="title-ph" style="width:65%;margin:0 auto;"></div>
+          <div class="input">new password</div>
+          <div class="input">confirm password</div>
+          <div class="ph t sm" style="width:100%;"></div>
+          <div class="btn" style="width:100%;">Set password</div>
+        </div></div>
+      </div>
+      <div class="anno"><b>Notes:</b> reached via reset link. Password-rule hints below fields; success → login.</div>
+    </div>
+
+    <!-- Setup password (temp gate) -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Set Up Password</span><span class="rt">/account/setup-password</span><span class="pin gate">Gate</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/account/setup-password</span></div>
+        <div class="auth-canvas"><div class="auth-card">
+          <div class="logo"></div>
+          <div class="title-ph" style="width:80%;margin:0 auto;"></div>
+          <div class="ph t sm" style="width:95%;margin:0 auto;"></div>
+          <div class="input">new permanent password</div>
+          <div class="input">confirm</div>
+          <div class="btn" style="width:100%;">Continue</div>
+        </div></div>
+      </div>
+      <div class="anno"><b>Gate:</b> forced when <b>isTempPassword</b> is true — every authenticated route redirects here until set. Self-exempt so no loop.</div>
+    </div>
+
+    <!-- Subscription not ready -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Subscription Not Ready</span><span class="rt">/account/subscription-not-ready</span><span class="pin gate">Gate</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/account/subscription-not-ready</span></div>
+        <div class="auth-canvas"><div class="auth-card center" style="width:320px;">
+          <div class="logo"></div>
+          <div class="title-ph" style="width:70%;margin:0 auto;"></div>
+          <div class="ph t sm" style="width:90%;margin:0 auto;"></div>
+          <div class="ph t sm" style="width:75%;margin:0 auto;"></div>
+          <div class="row" style="justify-content:center;margin-top:4px;"><div class="btn ghost">Contact support</div><div class="btn">Refresh</div></div>
+        </div></div>
+      </div>
+      <div class="anno"><b>Gate:</b> shown when <b>subscriptionFlag ≠ 1</b>. Blocks <code>/main/*</code>; active users bounce back to dashboard.</div>
+    </div>
+
+    <!-- Forced logout dialog (idle / token) -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Session Ended (dialog)</span><span class="rt">idle timeout · token expired</span><span class="pin gate">State</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/… (overlay)</span></div>
+        <div class="modal-scrim"><div class="modal center">
+          <div class="ph t" style="width:40%;height:14px;margin:0 auto;background:var(--fill-3);"></div>
+          <div class="ph t sm" style="width:90%;margin:0 auto;"></div>
+          <div class="ph t sm" style="width:70%;margin:0 auto;"></div>
+          <div class="btn" style="margin:4px auto 0;">Log in again</div>
+        </div></div>
+      </div>
+      <div class="anno"><b>State overlay:</b> 10-min inactivity poll → "logged out (inactive)"; expired token via ErrorBoundary → "session expired". Both force re-auth.</div>
+    </div>
+
+  </div>
+
+  <!-- ============ GRANDE TIER ============ -->
+  <div class="sec grande"><span class="t">Grande Tier — Full</span><span class="rule"></span><span class="note">sidebar: Dashboard · Search · Tracker</span></div>
+  <div class="gallery">
+
+    <!-- Dashboard (Grande) -->
+    <div class="screen span">
+      <div class="scr-hd"><span class="nm">Dashboard</span><span class="rt">/main/dashboard</span><span class="pin g">Grande</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">portal.bidocean.com/main/dashboard</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd on"></div><div class="nd"></div><div class="nd"></div><div class="sp"></div><div class="nd"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt"></div><div class="rgt"><div class="ic round"></div><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="box fill"><div class="title-ph" style="width:30%;"></div><div class="ph t" style="width:80%;"></div><div class="row"><div class="input grow">saved search ▾</div><div class="input" style="width:90px;">keyword</div><div class="input" style="width:90px;">location</div><div class="btn">Apply</div></div></div>
+              <div class="ph t lg" style="width:22%;background:var(--fill-3);"></div>
+              <div class="row">
+                <div class="mini grow"><div class="ph t" style="width:70%;"></div><div class="ph t sm" style="width:90%;"></div><div class="ph t sm" style="width:50%;"></div><div class="chip" style="align-self:flex-start;">Suggested Bid</div></div>
+                <div class="mini grow"><div class="ph t" style="width:70%;"></div><div class="ph t sm" style="width:90%;"></div><div class="ph t sm" style="width:50%;"></div><div class="chip" style="align-self:flex-start;">Suggested Bid</div></div>
+                <div class="mini grow"><div class="ph t" style="width:70%;"></div><div class="ph t sm" style="width:90%;"></div><div class="ph t sm" style="width:50%;"></div><div class="chip" style="align-self:flex-start;">Suggested Bid</div></div>
+              </div>
+              <div class="ph t lg" style="width:26%;background:var(--fill-3);"></div>
+              <div class="row">
+                <div class="mini grow"><div class="ph t" style="width:80%;"></div><div class="ph t sm" style="width:60%;"></div><div class="chip" style="align-self:flex-start;">Follow up</div></div>
+                <div class="mini grow"><div class="ph t" style="width:80%;"></div><div class="ph t sm" style="width:60%;"></div><div class="chip" style="align-self:flex-start;">Follow up</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Sections:</b> Stay Informed (intro) → Suggested Bids (slider) → Time to Follow Up? → Tracker &amp; Saved-Search updates. <b>Inline:</b> saved-search nav, keyword/location/value/date/posting-type filters.</div>
+    </div>
+
+    <!-- Project Search -->
+    <div class="screen span">
+      <div class="scr-hd"><span class="nm">Project Search</span><span class="rt">/main/search</span><span class="pin g">Grande</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/search</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd"></div><div class="nd on"></div><div class="nd"></div><div class="sp"></div><div class="nd"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt"></div><div class="rgt"><div class="ic round"></div><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="row">
+                <!-- Filter panel -->
+                <div class="box" style="width:190px;flex:none;">
+                  <div class="ph t" style="width:60%;background:var(--fill-3);"></div>
+                  <div class="input">Keywords</div><div class="input">Location</div><div class="input">Value</div>
+                  <div class="input">Bid date</div><div class="input">Posting type</div><div class="input">Request type</div>
+                  <div class="input">Sector / trades</div><div class="input">Has bid results</div>
+                  <div class="btn" style="width:100%;">Search</div>
+                </div>
+                <!-- Results -->
+                <div class="grow col">
+                  <div class="row"><div class="ph t" style="width:120px;height:12px;"></div><div class="chip" style="margin-left:auto;">My Saved Search ▾</div><div class="chip">Save search</div></div>
+                  <div class="table">
+                    <div class="trow hd"><div class="ph t sm grow"></div><div class="ph t sm" style="width:70px;"></div><div class="ph t sm" style="width:50px;"></div></div>
+                    <div class="trow"><div class="ph t grow"></div><div class="ph t sm" style="width:70px;"></div><div class="chip">bids</div></div>
+                    <div class="trow"><div class="ph t grow"></div><div class="ph t sm" style="width:70px;"></div><div class="chip">bids</div></div>
+                    <div class="trow"><div class="ph t grow"></div><div class="ph t sm" style="width:70px;"></div><div class="chip">bids</div></div>
+                    <div class="trow"><div class="ph t grow" style="width:60%;"></div><div class="ph t sm" style="width:70px;"></div><div class="chip">bids</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Layout:</b> left filter panel (12 facets) · results table (row → Project Details). <b>States:</b> empty list, loading rows, bid-results indicator. Saved-search add / list / delete.</div>
+    </div>
+
+    <!-- Project Details -->
+    <div class="screen span">
+      <div class="scr-hd"><span class="nm">Project Details</span><span class="rt">/main/project/:projectId</span><span class="pin g">Grande</span><span class="pin t">Tall</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/project/12345</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd"></div><div class="nd"></div><div class="nd"></div><div class="sp"></div><div class="nd"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt" style="width:180px;"></div><div class="rgt"><div class="ic"></div><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="box"><div class="row"><div class="col grow"><div class="ph t lg" style="width:60%;background:var(--fill-3);"></div><div class="ph t sm" style="width:40%;"></div></div><div class="btn ghost">Track</div><div class="btn">Add to folder</div></div></div>
+              <div class="row">
+                <!-- main column with tabs -->
+                <div class="grow col">
+                  <div class="tabs"><span class="tab on">Overview</span><span class="tab">Details</span><span class="tab">Description</span><span class="tab">Notices</span><span class="tab">Pre-Bid</span><span class="tab">Bid Results</span><span class="tab">Contacts</span><span class="tab">Plan Holders</span></div>
+                  <div class="box"><div class="ph t" style="width:90%;"></div><div class="ph t" style="width:80%;"></div><div class="ph t" style="width:85%;"></div><div class="ph t" style="width:60%;"></div></div>
+                </div>
+                <!-- side rails -->
+                <div class="col" style="width:150px;flex:none;">
+                  <div class="mini"><div class="ph t sm" style="width:50%;background:var(--fill-3);"></div><div class="ph t sm" style="width:90%;"></div><div class="ph t sm" style="width:70%;"></div><div class="chip" style="align-self:flex-start;">Contacts</div></div>
+                  <div class="mini"><div class="ph t sm" style="width:40%;background:var(--fill-3);"></div><div class="ph t sm" style="width:80%;"></div><div class="chip" style="align-self:flex-start;">Files</div></div>
+                  <div class="mini"><div class="ph t sm" style="width:60%;background:var(--fill-3);"></div><div class="ph t sm" style="width:70%;"></div><div class="chip" style="align-self:flex-start;">Plan Holders</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>8 tabs:</b> Overview · Details · Description · Notices · Pre-Bid · Bid Results · Contacts · Plan Holders. <b>Side rails:</b> Contacts · Files · Plan Holders (collapsible). <b>State:</b> Outside-subscription lock when project is out of plan. Has a workspace mockup (v2).</div>
+    </div>
+
+    <!-- Project Tracker -->
+    <div class="screen span">
+      <div class="scr-hd"><span class="nm">Project Tracker</span><span class="rt">/main/project-pipeline</span><span class="pin g">Grande</span><span class="pin gate">Package</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/project-pipeline</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd"></div><div class="nd"></div><div class="nd on"></div><div class="sp"></div><div class="nd"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt"></div><div class="rgt"><div class="ic"></div><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="row"><div class="input" style="width:180px;">keyword filter</div><div class="chip" style="margin-left:auto;">Tracker actions ▾</div></div>
+              <div class="kanban">
+                <div class="kcol"><div class="ph t sm" style="width:60%;background:var(--fill-3);"></div><div class="mini"><div class="ph t sm" style="width:80%;"></div><div class="ph t sm" style="width:50%;"></div></div><div class="mini"><div class="ph t sm" style="width:70%;"></div></div></div>
+                <div class="kcol"><div class="ph t sm" style="width:50%;background:var(--fill-3);"></div><div class="mini"><div class="ph t sm" style="width:75%;"></div><div class="ph t sm" style="width:45%;"></div></div></div>
+                <div class="kcol"><div class="ph t sm" style="width:55%;background:var(--fill-3);"></div><div class="mini"><div class="ph t sm" style="width:80%;"></div></div><div class="mini"><div class="ph t sm" style="width:60%;"></div></div></div>
+                <div class="kcol"><div class="ph t sm" style="width:45%;background:var(--fill-3);"></div><div class="mini"><div class="ph t sm" style="width:70%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Kanban board:</b> stage columns, draggable cards (drag overlay), column titles. <b>Gated</b> by package <code>project_pipeline_page</code>. <b>State:</b> empty-projects.</div>
+    </div>
+
+    <!-- My Alerts -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">My Alerts</span><span class="rt">/main/notification</span><span class="pin g">Grande</span><span class="pin t">Tall</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/notification</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd"></div><div class="nd"></div><div class="nd"></div><div class="sp"></div><div class="nd"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt" style="width:90px;"></div><div class="rgt"><div class="ic round"></div><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="row"><div class="chip">All</div><div class="chip">Unread</div></div>
+              <div class="card-list">
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:70%;"></div><div class="ph t sm" style="width:40%;"></div></div></div>
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:80%;"></div><div class="ph t sm" style="width:35%;"></div></div></div>
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:60%;"></div><div class="ph t sm" style="width:45%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Notes:</b> alerts feed (all / unread). Row → Project Details. On <b>Tall</b> this is also the landing screen.</div>
+    </div>
+
+    <!-- Settings -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Settings</span><span class="rt">/main/setting</span><span class="pin g">Grande</span><span class="pin t">Tall</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/setting</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd"></div><div class="nd"></div><div class="nd"></div><div class="sp"></div><div class="nd on"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt" style="width:70px;"></div><div class="rgt"><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="tabs"><span class="tab on">General</span><span class="tab">Preferences</span><span class="tab">Change Password</span><span class="tab">Change Email</span></div>
+              <div class="box"><div class="ph t" style="width:40%;background:var(--fill-3);"></div><div class="input">field</div><div class="input">field</div><div class="input">field</div><div class="btn" style="align-self:flex-start;">Save</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Tabbed hub</b> — each tab also a standalone route: <code>/main/preference</code>, <code>/change-password</code>, <code>/change-email</code>.</div>
+    </div>
+
+  </div>
+
+  <!-- ============ TALL TIER ============ -->
+  <div class="sec tall"><span class="t">Tall Tier — Lite</span><span class="rule"></span><span class="note">sidebar: 1 item · alerts-only</span></div>
+  <div class="gallery">
+
+    <!-- Tall Dashboard = My Alerts -->
+    <div class="screen span">
+      <div class="scr-hd"><span class="nm">Dashboard → My Alerts</span><span class="rt">/main/dashboard renders NotificationsUS</span><span class="pin t">Tall</span></div>
+      <div class="device">
+        <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/main/dashboard</span></div>
+        <div class="shell">
+          <div class="rail"><div class="logo"></div><div class="nd on"></div><div class="sp"></div><div class="nd"></div></div>
+          <div class="main">
+            <div class="tbar"><div class="pt" style="width:90px;"></div><div class="rgt"><div class="ic round"></div><div class="ic round"></div></div></div>
+            <div class="body">
+              <div class="row"><div class="chip">All</div><div class="chip">Unread</div></div>
+              <div class="card-list">
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:70%;"></div><div class="ph t sm" style="width:40%;"></div></div></div>
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:80%;"></div><div class="ph t sm" style="width:35%;"></div></div></div>
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:55%;"></div><div class="ph t sm" style="width:45%;"></div></div></div>
+                <div class="trow" style="border:1px solid var(--edge-soft);border-radius:6px;"><div class="ic"></div><div class="col grow"><div class="ph t" style="width:65%;"></div><div class="ph t sm" style="width:30%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Key difference vs Grande:</b> only <b>one</b> sidebar item, and <code>/main/dashboard</code> shows the My Alerts feed (no personalized dashboard, no Search, no Tracker). Alert → Project Details still works.</div>
+    </div>
+
+    <!-- Tall available routes summary -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Also available on Tall</span><span class="rt">shared screens</span><span class="pin t">Tall</span></div>
+      <div class="device"><div class="body" style="padding:16px;">
+        <div class="mini"><div class="ph t sm" style="width:50%;background:var(--fill-3);"></div><span class="chip" style="align-self:flex-start;">Project Details · /main/project/:id</span></div>
+        <div class="mini"><div class="ph t sm" style="width:40%;background:var(--fill-3);"></div><span class="chip" style="align-self:flex-start;">My Alerts · /main/notification</span></div>
+        <div class="mini"><div class="ph t sm" style="width:55%;background:var(--fill-3);"></div><span class="chip" style="align-self:flex-start;">Settings + account routes</span></div>
+      </div></div>
+      <div class="anno"><b>Reuse:</b> these screens are identical to Grande — no separate Tall design needed.</div>
+    </div>
+
+    <!-- Not available -->
+    <div class="screen">
+      <div class="scr-hd"><span class="nm">Not available on Tall</span><span class="rt">hidden routes</span></div>
+      <div class="device"><div class="body" style="padding:16px;">
+        <div class="mini" style="opacity:.6;"><div class="row"><div class="ic" style="background:transparent;border:1px solid var(--edge);position:relative;"></div><div class="ph t sm grow" style="width:60%;"></div></div><span class="chip">Grande Dashboard</span></div>
+        <div class="mini" style="opacity:.6;"><div class="ph t sm" style="width:70%;"></div><span class="chip" style="align-self:flex-start;">Project Search · /main/search</span></div>
+        <div class="mini" style="opacity:.6;"><div class="ph t sm" style="width:65%;"></div><span class="chip" style="align-self:flex-start;">Project Tracker · /main/project-pipeline</span></div>
+      </div></div>
+      <div class="anno"><b>Excluded:</b> the route table (<code>tallRoutes</code>) simply omits these; the sidebar shows a single item.</div>
+    </div>
+
+  </div>
+
+  <footer class="note">
+    <p><b>Fidelity:</b> intentionally low — layout, hierarchy, and states only, no final visual design or copy. <b>Traceability:</b> every frame maps 1:1 to a route in <code>BidOcean/sitemap.html</code>, verified against <code>apps/onebid/src/routes/routes.us.tsx</code>. Next step is hi-fi mockups per screen (Project Details already has one: <code>Master-design/grande/project-detail/master-project detail-v2.html</code>).</p>
+  </footer>
+
+</div>
