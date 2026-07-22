@@ -1,0 +1,201 @@
+# BidOcean (OneBid US) Design System
+
+> **Single source of truth — extracted from production code.**
+> Every value below is transcribed from `hubexo/frontendweb_react_tnlm` → **`apps/onebid`**, branch **`master`** (confirmed = the deployed staging portal). Use it to build the HTML mockups in this workspace (and a Figma library) that stay 1:1 with production. When a mockup diverges from this document, this document is authoritative until the code changes.
+
+> 🎨 **Brand identity vs. UI primary — read this first.** The app is **mid-rebrand**, so "brand color" depends on where you look:
+> - **BidOcean brand identity** (from logos `bid-ocean-logo.svg` / `onebid-logo-desc.svg`): plum **`#2D1B3D`** / **`#321432`** + red-orange **`#FF2912`**. Seen on **login / auth** screens.
+> - **In-app UI primary:** legacy **`redBci #ff0000`** (MUI `primary.main`), used sparingly on controls/active states. The **in-app logo is still the LeadManager Hubexo mark** (sidebar + topbar); the BidOcean logo only appears on auth pages.
+> Both are documented; don't assume one red covers everything.
+
+**Application:** Bid Ocean / OneBid — US region of the Hubexo/TNLM platform.
+**Source repo:** `hubexo/frontendweb_react_tnlm` (Turborepo + pnpm). This app = `apps/onebid`; APAC sibling = `apps/leadmanager`.
+**Tech stack:** React 19 + TypeScript + Vite · Material UI v5 · Emotion · SCSS modules · custom `tnlm-icon` font.
+
+> ⚠️ **US ≠ APAC.** OneBid US has its **own** theme and tokens. Do not reuse `../LeadManager/design.md` values verbatim — use it only as a structural template. Notably, the **base UI font is Roboto** here (Proxima Nova is used selectively), and the US palette is a superset.
+
+### Authoritative source files (all under `apps/onebid/src/`)
+
+| File | Owns |
+|---|---|
+| `layout/theme/MainThemeMUI5.ts` | MUI palette, typography scale, breakpoints, shadow scale, all component overrides |
+| `styles/colors.ts` | Color tokens (TS exports) — the widest set |
+| `styles/_variables.scss` | SCSS vars: fonts, sidebar width (60px), radius (8px), shadow |
+| `app/index.scss` | `:root` CSS custom properties (the runtime-themable subset) + `body` base |
+| `styles/custom.scss` | Global utilities: scrollbar, `.tnlm-popover`, link styles, badges |
+| `styles/fonts.scss` | `@font-face` (Proxima Nova family) |
+| `components/` | ~55 `TNLM*` components + `section/` layout primitive |
+| `layout/main-us/` | Page shell (sidebar, topbar, content container) |
+
+---
+
+## 1. Color tokens
+
+Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest), `app/index.scss` `:root` (CSS vars, runtime subset), `styles/_variables.scss` (SCSS).
+
+### 1.1 Brand — red
+| Token | Hex | Usage |
+|---|---|---|
+| `redBci` | `#ff0000` | **Primary brand.** MUI `primary.main` **and** `error.main`. Buttons, active nav, dialog titles, required marks, pagination arrows. |
+| `redLight` | `#ffe8e8` | Light red tint / soft badges. |
+| `redLightSoft` | `#fff0f1` | Softer tint. |
+| `redBorder` | `#DA007C` | Magenta-red accent. |
+| `purpleBadge` | `#DF007E` | Badge magenta. |
+
+> ⚠️ `redBci` doubles as **primary** and **error** — there is no separate error red. Don't rely on hue alone to distinguish brand vs error.
+
+### 1.2 Greys (light → dark)
+| Token | Hex | Usage |
+|---|---|---|
+| `white` | `#fff` | Surfaces, cards, sidebar, topbar, inputs. |
+| `greyLighter` | `#f9fafc` | Lightest bg. |
+| `greyLight` | `#f7f7f7` | **App body background** (`body { background }`). |
+| `backgroundBlue` | `#F5F7FA` | **Content area background**; also `Chip` colorInfo bg. |
+| `greyTableStripped` | `#f7f8fa` | Table zebra striping. |
+| `gray94` | `#f0f0f0` | Alt border / alert bg. |
+| `greyDefault` | `#f3f3f3` | |
+| `greyRegular` | `#e0e0e0` | **Most common border** — cards, dialog dividers, tooltip border. |
+| `lightGray` | `#E8E8E8` | **Input outline border**, Section header divider. |
+| `newGray` | `#cac8c8` | Checkbox / radio unchecked. |
+| `greyTableBorder` | `#ced3d8` | Table borders. |
+| `greyMain` | `#b0b0b0` | |
+| `greyCoolBci` | `#808080` | Secondary text, placeholders. MUI `secondary.main`. |
+| `greyText` | `#6a6a73` | Muted text. |
+| `black` | `#454550` | **Primary text.** MUI `text.primary` & `text.secondary`, `info.main`, `bci-black`. |
+
+### 1.3 Semantic accents
+| Token | Hex | Role |
+|---|---|---|
+| `green` | `#0da738` | **Success** (`success.main` & `.light`). |
+| `tortoise` | `#03989e` | **Warning** (`warning.main`) — teal, not amber. |
+| `tortoiseLight` | `#d8f4f5` | Warning light / circle-icon bg. |
+| `blue` | `#215d95` | **Links** (`a` color), bid price. |
+| `blueLight` | `#ecf7ff` | |
+| `bciBlue` | `#0039ff` | `.blue-linked`, info-alert accent. |
+| `bciAqua10` / `bciAqua` | `#e4f8f9` | Version-cell bg. |
+| `magenta` | `#ff7676` | |
+| `darkPurple` | `#7b1fa2` · `lightPurple` `#f3e5f5` | Monthly-alert label / bg. |
+| `hubexoPurple` | `#4D175A` · `purpleBright` `#AE3CCA` · `deepPlum` `#321432` | Hubexo brand purples (US extras). |
+| `infoMain` | `#9593F0` | Periwinkle info accent. |
+| `backgroundOrange` | `#FF9F4333` | Orange wash (alpha). |
+| `textPrimary` | `#333333` | Secondary primary-text (US extra). |
+
+### 1.4 MUI palette mapping (`MainThemeMUI5.ts`)
+| MUI slot | Token → hex |
+|---|---|
+| `primary.main` | `redBci` `#ff0000` |
+| `secondary.main` / `.dark` / `.light` / `.contrastText` | `greyCoolBci` `#808080` / `black` `#454550` / `greyRegular` `#e0e0e0` / `greyLight` `#f7f7f7` |
+| `info.main` | `black` `#454550` |
+| `warning.main` / `.light` | `tortoise` `#03989e` / `tortoiseLight` `#d8f4f5` |
+| `success.main` / `.light` | `green` `#0da738` |
+| `bci-black.main` (custom) | `black` `#454550` |
+| `text.primary` / `text.secondary` | `black` `#454550` |
+| `error.main` | `redBci` `#ff0000` |
+
+---
+
+## 2. Typography
+
+**Base:** `html` font-size `0.875rem` (**14px root**), line-height `1.43`. `body` `1rem` (=14px). All rem values below resolve against the 14px root.
+
+- **Base UI font:** `Roboto, sans-serif` (`$font-regular`) — set on `body` and inherited by MUI.
+- **Proxima Nova family** (`@font-face` in `fonts.scss`), used selectively via SCSS: `Proxima Nova Regular` / `Semibold` / `Bold` / `Light`.
+- Common weights: **400** regular, **600** semibold, **700** bold (buttons, dialog titles, section headers — all forced `700`).
+
+### 2.1 Type scale (MUI `typography` variants)
+| Variant | rem | px | line-height px |
+|---|---|---|---|
+| `xxxxxLarge` | 3.429 | **48** | 68.6 |
+| `xxxxLarge` | 2.857 | **40** | 57.2 |
+| `xxxLarge` | 2.286 | **32** | 45.8 |
+| `xxLarge` | 1.714 | **24** | 34.3 |
+| `xLarge` | 1.571 | **22** | 31.5 |
+| `large` | 1.43 | **20** | 28.6 |
+| `subtitle1` | 1.285 | **18** | 25.7 |
+| `subtitle2` | 1.143 | **16** | 22.9 · *topbar title, section header (700)* |
+| `caption` | 1.0 | **14** | 20 |
+| `body2` | 0.929 | **13** | 18.6 |
+| `body1` | 0.857 | **12** | 17.1 · *default body* |
+| `body3` | 0.786 | **11** | 15.7 |
+| `small` | 0.714 | **10** | 14.3 |
+
+`MuiTypography` root sets `letter-spacing: 0`.
+
+---
+
+## 3. Spacing, radius, shadows, breakpoints
+
+- **Spacing unit:** MUI default **8px** (`sx` `p:2` = 16px, `gap:1.5` = 12px, etc.).
+- **Radius:** `$border-radius-regular` **8px** (cards, dialogs, chips, popovers, Section). **Buttons & inputs use MUI default 4px** (not overridden).
+- **Sidebar width:** `$width-sidebar` **60px**.
+- **Shadows** (theme `shadows[]`, custom 1–5):
+  | # | Value |
+  |---|---|
+  | 1 | `0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.10)` |
+  | 2 | `rgba(0,0,0,.08) 0 0 2px 1px` |
+  | 3 | `rgba(0,0,0,.25) 0 0 1px, rgba(0,0,0,.1) 0 1px 1px` |
+  | 4 | `0 0 1px rgba(0,0,0,.25), 0 1px 1px rgba(0,0,0,.10)` |
+  | 5 | `0 2px 5px rgba(0,0,0,.08)` · **used by `Section` (`boxShadow: 5`)** |
+  - `Card` uses a literal `2px 2px 10px rgba(0,0,0,.05)`; `$box-shadow-regular` = `2px 2px 10px rgba(0,0,0,.05)`; `.tnlm-popover` = `2px 2px 50px rgba(0,0,0,.1)`.
+- **Breakpoints:** `xs 0 · sm 600 · tablet 768 · md 900 · lg 1200 · xl 1536 · xxl 2560`. CSS var `--breakpoint-mobile: 900` (sidebar/mobile cutover at `md`).
+
+---
+
+## 4. Layout & page shell (`layout/main-us/`)
+
+```
+#main-layout  (flex)
+ ├─ Sidebar         60px fixed rail · bg white · right border · z-index 10
+ └─ .main-layout-content
+     ├─ Topbar      bg white · height 52 (xs) / 60 (md) · shadow · z-index 9
+     └─ .main-content  scrollable · bg #f5f7fa
+         └─ Container(maxWidth=false, px: md 3 / xs 0)
+```
+
+- **Sidebar:** vertical icon rail. Logo top; nav items `aspectRatio 1/1`, hover/active `rgba(0,0,0,.05)`, **active icon → `redBci`**, inactive → `black`, right-placed tooltip label. Item count is **tier-driven** (Grande 3, Tall 1) — see `sitemap.html`.
+- **Topbar:** left = page title (`subtitle2`, bold, from route config) + mobile drawer trigger; right = notifications bell + profile menu.
+- **Content:** wrap primary blocks in `Section` (titled) or `TNLMPaper` (featured card).
+
+---
+
+## 5. Component overrides (theme) — the ones mockups need most
+
+**Button** (`MuiButton`) — `fontWeight 700`, `fontSize 14px`, `padding 5px 16px`, `textTransform: none`, `minWidth 32`, no elevation, radius 4. Variant `outlined color="bci-black"` → border `#E8E8E8`, white bg.
+**OutlinedInput** — bg white, `notchedOutline` border `#E8E8E8`, `input` padding `8.145px 10px` / `14px`; disabled bg `#FBFBFB`, text stays `#454550`; error border red.
+**Checkbox / Radio** — unchecked color `newGray #cac8c8`; checkbox indeterminate `redBci`; checkbox padding `6.5`.
+**Card** — radius 8, border `#E0E0E0`, shadow `2px 2px 10px rgba(0,0,0,.05)`; `CardContent` padding 12.
+**Section** (`components/section`) — bg white, `boxShadow 5`, radius 8. Header: `border-bottom 1px #E8E8E8`, `py 16`, `mx 16`, title `subtitle2 / 700` + optional icon (`size 1.2`) + `headerRight` slot. Body: padding 16.
+**Dialog** — paper radius 8, no shadow, `paperWidthSm` max 816. Title: `color redBci`, `16px / 700`, padding `20px 22px`, `border-bottom 1px #E0E0E0`. Content padding 0. Actions padding `21px 31px`, `border-top 1px #E0E0E0`.
+**Tab** — `textTransform: none`, `disableRipple`; selected color `black` (underline via indicator).
+**Chip** — radius 8; `colorInfo` bg `#F5F7FA`, color `black`.
+**Tooltip** — bg white, border `1px #E0E0E0`, text black.
+**Table** (`TNLMTable.module.scss`) — `border-collapse: separate`, `margin-bottom 15px`. Header cell: **bold `14px`/`16px`, color `#6a6a73` (greyText)**, sortable → pointer. Body: zebra on even rows (`#f7f8fa`). Row: `border-left 3px transparent`; **active/selected row → `border-left 3px redBci` + red bar** (no hover fill). Cell divider `#ced3d8`; last row no border. Empty state: title `18px / 600 / greyText`.
+**Alert** — success bg `#FFF1E6` (peach — note it's *not* green); info bg `rgba(0,57,255,.05)` border `rgba(0,57,255,.1)`; warning bg `#FFFADF` border `#FFDF94`.
+**Pagination** — first/last buttons `redBci` bg + white arrow; disabled → white bg, `greyRegular` border, `greyText` arrow; page items white, selected border `redBci`.
+**Popover** — paper radius 8; scrim `rgba(0,0,0,.2)` (transparent for `#menu-`). `.tnlm-popover`: radius 8, white, shadow `2px 2px 50px rgba(0,0,0,.1)`, header red / body+footer black.
+
+---
+
+## 6. Global utilities (`custom.scss`)
+
+- **Links:** `a { color: #215d95 }` (blue); `.blue-linked` → `#0039ff`; visited/disabled greys `#808080`.
+- **Scrollbar:** thin; thumb `#c8c6c4` (hover `#a1a09e`), track transparent, radius 15.
+- **Body bg:** `#f7f7f7`; content/scroll surfaces `#f5f7fa`.
+- **Icon font:** `tnlm-icon` (214 glyphs) — see `styles/_tnlm-font.scss`. In mockups, substitute inline SVG or a placeholder square at the documented icon sizes (`1.2` ≈ 19px, `1.8` ≈ 29px sidebar).
+
+---
+
+## 7. Component library inventory (`components/`)
+
+`Avatar · BannerUpgradePlan · IOSSwitch · Image · SkeletonLoader · TNLMAccordion · TNLMAccordionListSelect · TNLMAutocomplete · TNLMCard · TNLMCheckbox · TNLMConditionalRender · TNLMConfirmationDialog · TNLMCopyToClipboard · TNLMDatepicker · TNLMDropdownOption · TNLMErrorField · TNLMIcon · TNLMIframe · TNLMImgIcon · TNLMInfoLabel · TNLMInputCurrency · TNLMInputPassword · TNLMListColumn · TNLMLoader · TNLMMapHeader · TNLMPagination · TNLMPaper · TNLMPopoverCard · TNLMPopupInfo · TNLMRedirect · TNLMSearchBar · TNLMSelect · TNLMSelectMultiGroup · TNLMSuccessField · TNLMTable · TNLMTabs · TNLMTooltip · TNLMVList · TNLMWarning · TNLMZendesk · badges · custom-snackbar · form-field · new-view-tooltip · osm-map · section · stacked-avatar · text`
+
+---
+
+## 8. How to build a page mockup (1:1 workflow)
+
+1. Open the page's React component: `apps/onebid/src/pages/<Page>US/` (+ its `widgets/` and `components/`).
+2. Read the JSX tree → note the shell (`Section` / `TNLMPaper`), the components used, and their props.
+3. Rebuild that structure as static HTML, using classes from **`BidOcean/styles.css`** (which encodes every token/override above).
+4. Verify visually against a production screenshot of the same page; adjust spacing/color to match.
+
+> Fonts: production uses **Roboto** + **Proxima Nova**. `styles.css` falls back to a system stack (webfont CDNs are blocked in published artifacts) — fidelity is closest when viewing the file locally with those fonts installed.
