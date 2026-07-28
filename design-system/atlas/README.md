@@ -1,7 +1,18 @@
-# TNLM / LeadManager Design System
+# Atlas — Design System LeadManager (construction)
 
-> **Single source of truth — extracted fresh from production code.**
-> Use this document to build a Figma design library (and HTML mockups in this workspace) that stay in lockstep with the shipped product. Every value, name, and pattern here is transcribed from the codebase as it exists today. When Figma or a mockup diverges from this document, this document is authoritative until the codebase is updated.
+Applies to product slug **`leadmanager`** (TNLM / LeadManager, APAC).
+
+| What | Where |
+| --- | --- |
+| Machine-readable token SSOT | [tokens.json](tokens.json) |
+| Generated for front-end | [build/](build/) — `npm run build:tokens` |
+| Live component gallery | [components/index.html](components/index.html) |
+| Adopted shared icons | [ds.json](ds.json) → `icons[]` |
+| This document | production **provenance** — why each value is what it is |
+
+> **Provenance record, not a source.** Every value, name, and pattern below is transcribed from `hubexo/frontendweb_react_tnlm` → **`apps/leadmanager`** as it exists today. It documents where each token came from in production and which token plays which role. The machine-readable source of truth is **`tokens.json`** — when this document and `tokens.json` disagree, `tokens.json` wins and this document needs re-syncing. When *production code* changes, update both.
+
+> **Known gap.** Atlas has no component CSS layer yet — Antares has `components/antares.css`, Atlas only has the gallery. The gallery's classes are gallery-scoped, so the first LeadManager page to be designed needs `components/atlas.css` extracted from it first. No LeadManager page exists in this repo yet, so nothing is blocked today.
 
 **Application:** Hubexo / TNLM LeadManager (multi-region: APAC + US)
 **Source repo:** `hubexo/frontendweb_react_tnlm` — Turborepo + pnpm monorepo (`apps/leadmanager` = APAC, `apps/onebid` = US)

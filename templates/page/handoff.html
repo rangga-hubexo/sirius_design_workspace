@@ -17,6 +17,12 @@
     - The component inventory and the CHANGED / NEW badges are DERIVED here from the
       anatomy + the newest changelog entry — never written by hand.
     - Changelog: newest entry first. To mark a node CHANGED/NEW, add it to the newest entry.
+    - variants[]: ONE page folder serves every tier and every state. Per-tier feature
+      locks, empty / error / loading / hover states and scroll behaviours are documented
+      here — never as separate files or folders. Each entry: kind (tier | state),
+      name, applies (tier values or "all"), and how it differs.
+    - deviations[]: documented, deliberate exceptions to the AGENTS.md rules, each with
+      a reason and the follow-up that closes it. An undocumented deviation is a bug.
 -->
 <script type="application/json" id="design-manifest">
 {
@@ -50,6 +56,10 @@
       }
     ]
   },
+  "variants": [
+    { "kind": "state", "name": "Empty", "applies": "all", "differs": "Describe what the page shows with no data." }
+  ],
+  "deviations": [],
   "changelog": [
     {
       "version": "0.1.0",
@@ -109,13 +119,21 @@
     <div id="inventory"></div>
   </section>
   <section>
+    <h2>Variants &amp; states <small>(one page folder serves all of them)</small></h2>
+    <div id="variants"></div>
+  </section>
+  <section>
+    <h2>Documented deviations</h2>
+    <div id="deviations"></div>
+  </section>
+  <section>
     <h2>Changelog</h2>
     <div id="changelog"></div>
   </section>
 
 <script>
   const manifest = JSON.parse(document.getElementById('design-manifest').textContent);
-  const { meta = {}, anatomy = {}, changelog = [] } = manifest;
+  const { meta = {}, anatomy = {}, variants = [], deviations = [], changelog = [] } = manifest;
   const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
   document.getElementById('hd').innerHTML =
@@ -167,6 +185,22 @@
                '<br><small>' + d.items.map(esc).join(', ') + '</small></div>';
       }).join('')
     : '<p>No components with a fully-qualified reference yet.</p>';
+
+  document.getElementById('variants').innerHTML = variants.length
+    ? variants.map(v =>
+        '<div class="invrow"><span class="chip">' + esc(v.kind) + '</span> <b>' + esc(v.name) + '</b> ' +
+        '<span class="toks">applies: ' + (Array.isArray(v.applies) ? v.applies.map(esc).join(', ') : esc(v.applies)) + '</span>' +
+        '<br><small>' + esc(v.differs) + '</small></div>'
+      ).join('')
+    : '<p>No tier or state variants documented.</p>';
+
+  document.getElementById('deviations').innerHTML = deviations.length
+    ? deviations.map(d =>
+        '<div class="invrow"><b>' + esc(d.rule) + '</b>' +
+        '<br><small>' + esc(d.detail) + '</small>' +
+        (d.followUp ? '<br><small class="toks">follow-up: ' + esc(d.followUp) + '</small>' : '') + '</div>'
+      ).join('')
+    : '<p>None — the page follows every AGENTS.md rule.</p>';
 
   document.getElementById('changelog').innerHTML = changelog.length
     ? changelog.map(e =>

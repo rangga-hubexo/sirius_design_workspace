@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Handoff — design manifest</title>
+<!--
+  TEMPLATE handoff.html — the single previewable handoff for a page.
+  The ONLY source of truth is the JSON island below (id="design-manifest").
+  Everything visible is rendered from it by the script at the bottom.
+
+  RULES (see AGENTS.md):
+    - Edit the JSON island ONLY. Never hand-edit the rendered markup or this script.
+    - Anatomy nodes: level (widget | section | component | atom), a fully-qualified
+      component ref (e.g. "antares/textfield"), classification (REUSE | EXTENSION | NET-NEW),
+      and tokens[] (names from the DS tokens.json — never raw hex).
+    - The component inventory and the CHANGED / NEW badges are DERIVED here from the
+      anatomy + the newest changelog entry — never written by hand.
+    - Changelog: newest entry first. To mark a node CHANGED/NEW, add it to the newest entry.
+    - variants[]: ONE page folder serves every tier and every state. Per-tier feature
+      locks, empty / error / loading / hover states and scroll behaviours are documented
+      here — never as separate files or folders. Each entry: kind (tier | state),
+      name, applies (tier values or "all"), and how it differs.
+    - deviations[]: documented, deliberate exceptions to the AGENTS.md rules, each with
+      a reason and the follow-up that closes it. An undocumented deviation is a bug.
+-->
+<script type="application/json" id="design-manifest">
+{
+  "meta": {
+    "product": "bidocean",
+    "platform": "design-web",
+    "page": "search",
+    "designSystem": "antares",
+    "tiers": [
+      "core"
+    ],
+    "status": "draft",
+    "version": "0.1.0",
+    "ticket": ""
+  },
+  "anatomy": {
+    "name": "search",
+    "level": "widget",
+    "children": []
+  },
+  "variants": [
+    {
+      "kind": "tier",
+      "name": "core only",
+      "applies": [
+        "core"
+      ],
+      "differs": "Absent on lite \u2014 the route is not registered and the sidebar item is not rendered."
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "A page folder holds a real design.",
+      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/search) but index.html is still the blank template, so the anatomy and component inventory are empty.",
+      "followUp": "Run the design-capture agent to write reference/bidocean/search/, then promote its clean index.html here as v1.0.0."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-07-28",
+      "ticket": "",
+      "author": "Maureen",
+      "changes": [
+        {
+          "node": "search",
+          "kind": "NEW",
+          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"core\"]."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--fg); margin: 0; padding: 24px; max-width: 980px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h2 small { color: var(--muted); font-weight: 400; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 9999px; background: #f9fafb; }
+  .status-draft { background: #f3f4f6; }
+  .status-in-review { background: #fef3c7; }
+  .status-approved { background: #dcfce7; }
+  .status-archived { background: #e5e7eb; color: var(--muted); }
+  iframe { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+  ul.tree, ul.tree ul { list-style: none; margin: 0; padding-left: 18px; }
+  ul.tree > li { padding: 3px 0; }
+  .lvl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .cls { font-size: 11px; padding: 1px 6px; border-radius: 4px; }
+  .cls.REUSE { background: #dcfce7; }
+  .cls.EXTENSION { background: #dbeafe; }
+  .cls\.NET-NEW, .cls[class~="NET-NEW"] { background: #fef3c7; }
+  .badge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+  .badge.NEW { background: #dcfce7; color: #166534; }
+  .badge.CHANGED { background: #fde68a; color: #92400e; }
+  .toks { color: var(--muted); font-size: 12px; }
+  .invrow { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .cl { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .cl ul { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+  <header id="hd"></header>
+  <section>
+    <h2>Preview</h2>
+    <iframe src="index.html" title="design preview"></iframe>
+  </section>
+  <section>
+    <h2>Anatomy</h2>
+    <div id="tree"></div>
+  </section>
+  <section>
+    <h2>Component inventory <small>(derived)</small></h2>
+    <div id="inventory"></div>
+  </section>
+  <section>
+    <h2>Variants &amp; states <small>(one page folder serves all of them)</small></h2>
+    <div id="variants"></div>
+  </section>
+  <section>
+    <h2>Documented deviations</h2>
+    <div id="deviations"></div>
+  </section>
+  <section>
+    <h2>Changelog</h2>
+    <div id="changelog"></div>
+  </section>
+
+<script>
+  const manifest = JSON.parse(document.getElementById('design-manifest').textContent);
+  const { meta = {}, anatomy = {}, variants = [], deviations = [], changelog = [] } = manifest;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  document.getElementById('hd').innerHTML =
+    '<h1>' + (esc(meta.page) || '(unnamed page)') + ' — ' + (esc(meta.product) || '(product)') + '</h1>' +
+    '<p class="tags">' +
+      '<span class="chip">' + esc(meta.designSystem) + '</span>' +
+      '<span class="chip">' + esc(meta.platform) + '</span>' +
+      '<span class="chip">tiers: ' + ((meta.tiers || []).map(esc).join(', ') || '—') + '</span>' +
+      '<span class="chip status-' + esc(meta.status) + '">' + esc(meta.status) + '</span>' +
+      '<span class="chip">v' + esc(meta.version) + '</span>' +
+      (meta.ticket ? '<span class="chip">' + esc(meta.ticket) + '</span>' : '') +
+    '</p>';
+
+  // CHANGED / NEW badges are derived from the NEWEST changelog entry
+  const newest = changelog[0] || null;
+  const badgeByPath = {};
+  if (newest) (newest.changes || []).forEach(c => { badgeByPath[c.node] = c.kind; });
+
+  const path = (node, parent) => parent ? parent + ' › ' + node.name : node.name;
+  function renderNode(node, parent) {
+    const p = path(node, parent);
+    const badge = badgeByPath[p];
+    let h = '<li><span class="lvl">' + esc(node.level) + '</span> <b>' + esc(node.name) + '</b> ';
+    if (node.component) h += '<code>' + esc(node.component) + '</code> ';
+    if (node.classification) h += '<span class="cls ' + esc(node.classification) + '">' + esc(node.classification) + '</span> ';
+    if (badge) h += '<span class="badge ' + esc(badge) + '">' + esc(badge) + '</span> ';
+    if (node.tokens && node.tokens.length) h += '<span class="toks">' + node.tokens.map(esc).join(', ') + '</span>';
+    if (node.children && node.children.length) h += '<ul>' + node.children.map(ch => renderNode(ch, p)).join('') + '</ul>';
+    return h + '</li>';
+  }
+  document.getElementById('tree').innerHTML = '<ul class="tree">' + renderNode(anatomy, '') + '</ul>';
+
+  // Inventory is derived: every node carrying a component ref, grouped by level
+  const inv = {};
+  (function walk(node) {
+    if (node.component) {
+      const lvl = node.level || 'component';
+      inv[lvl] = inv[lvl] || { REUSE: 0, EXTENSION: 0, 'NET-NEW': 0, items: [] };
+      if (node.classification) inv[lvl][node.classification] = (inv[lvl][node.classification] || 0) + 1;
+      inv[lvl].items.push(node.component + (node.classification ? ' (' + node.classification + ')' : ''));
+    }
+    (node.children || []).forEach(walk);
+  })(anatomy);
+  const invKeys = Object.keys(inv);
+  document.getElementById('inventory').innerHTML = invKeys.length
+    ? invKeys.map(lvl => {
+        const d = inv[lvl];
+        return '<div class="invrow"><b>' + esc(lvl) + '</b>: REUSE ' + d.REUSE + ' · EXTENSION ' + d.EXTENSION + ' · NET-NEW ' + d['NET-NEW'] +
+               '<br><small>' + d.items.map(esc).join(', ') + '</small></div>';
+      }).join('')
+    : '<p>No components with a fully-qualified reference yet.</p>';
+
+  document.getElementById('variants').innerHTML = variants.length
+    ? variants.map(v =>
+        '<div class="invrow"><span class="chip">' + esc(v.kind) + '</span> <b>' + esc(v.name) + '</b> ' +
+        '<span class="toks">applies: ' + (Array.isArray(v.applies) ? v.applies.map(esc).join(', ') : esc(v.applies)) + '</span>' +
+        '<br><small>' + esc(v.differs) + '</small></div>'
+      ).join('')
+    : '<p>No tier or state variants documented.</p>';
+
+  document.getElementById('deviations').innerHTML = deviations.length
+    ? deviations.map(d =>
+        '<div class="invrow"><b>' + esc(d.rule) + '</b>' +
+        '<br><small>' + esc(d.detail) + '</small>' +
+        (d.followUp ? '<br><small class="toks">follow-up: ' + esc(d.followUp) + '</small>' : '') + '</div>'
+      ).join('')
+    : '<p>None — the page follows every AGENTS.md rule.</p>';
+
+  document.getElementById('changelog').innerHTML = changelog.length
+    ? changelog.map(e =>
+        '<div class="cl"><b>v' + esc(e.version) + '</b> · ' + (esc(e.date) || '—') + ' · ' + (esc(e.ticket) || '—') + ' · ' + (esc(e.author) || '—') +
+        '<ul>' + (e.changes || []).map(c =>
+          '<li><span class="badge ' + esc(c.kind) + '">' + esc(c.kind) + '</span> <code>' + esc(c.node) + '</code> — ' + esc(c.detail) + '</li>'
+        ).join('') + '</ul></div>'
+      ).join('')
+    : '<p>No changelog entries.</p>';
+</script>
+</body>
+</html>

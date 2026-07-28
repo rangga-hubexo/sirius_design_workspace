@@ -9,6 +9,7 @@ One repository for every product's page designs, the design systems they use, an
 ```
 products/master-design/<product>/design-<platform>/<page>/   current approved design: index.html + handoff.html + meta.json + assets/
 design-system/<ds>/                                          atlas / antares packages: ds.json + tokens.json + themes/ + components/ + build/
+design-system/<ds>/components/<ds>.css                       the component layer a page links (@imports the generated tokens)
 design-system/_shared/                                       icons used by >1 product (adopted by name in each ds.json)
 reference/<product>/<page>[-<state>]/                        design-capture-agent's 1:1 production snapshots (read-only pixel truth)
 sprints/<sprint>/<TICKET>/                                   immutable per-ticket snapshots of what shipped
@@ -21,8 +22,10 @@ registry.json                                                lookup: <product>/<
 
 | Product slug | Design system | Notes |
 | --- | --- | --- |
-| `bidocean` | `antares` | Product name **OneBid** (aka BidOcean); domain `portal.bidocean.com`. Tier map: `core`↔`grande`, `lite`↔`tall` (`venti` not designed). |
-| `leadmanager` | `atlas` | Not scaffolded yet. |
+| `bidocean` | `antares` | Product name **OneBid** (aka BidOcean); domain `portal.bidocean.com`. Tier map: `core`↔`grande`, `lite`↔`tall` (`venti` not designed). 14 page folders scaffolded from the real routes; `project-detail` is the only one with a design (v1.0.0). |
+| `leadmanager` | `atlas` | Platforms `design-web` + `design-mobile`. Tier map `lite`↔`lite`, `core`↔`core` — confirm against the LeadManager app code when the product is seeded. No pages yet; Atlas has tokens + a gallery but no component-layer CSS (see `design-system/atlas/README.md`). |
+
+Both design systems carry real values extracted from `hubexo/frontendweb_react_tnlm` (`apps/onebid` → Antares, `apps/leadmanager` → Atlas). Each `design-system/<ds>/README.md` is the provenance record; `tokens.json` is the source of truth.
 
 ## Quick start
 

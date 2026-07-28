@@ -1,7 +1,17 @@
-# BidOcean (OneBid US) Design System
+# Antares — Design System OneBid (project bidding)
 
-> **Single source of truth — extracted from production code.**
-> Every value below is transcribed from `hubexo/frontendweb_react_tnlm` → **`apps/onebid`**, branch **`master`** (confirmed = the deployed staging portal). Use it to build the HTML mockups in this workspace (and a Figma library) that stay 1:1 with production. When a mockup diverges from this document, this document is authoritative until the code changes.
+Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
+
+| What | Where |
+| --- | --- |
+| Machine-readable token SSOT | [tokens.json](tokens.json) |
+| Generated for front-end | [build/](build/) — `npm run build:tokens` |
+| Component layer (CSS classes) | [components/antares.css](components/antares.css) |
+| Live component gallery | [components/index.html](components/index.html) |
+| Adopted shared icons | [ds.json](ds.json) → `icons[]` |
+| This document | production **provenance** — why each value is what it is |
+
+> **Provenance record, not a source.** Every value below is transcribed from `hubexo/frontendweb_react_tnlm` → **`apps/onebid`**, branch **`master`** (confirmed = the deployed staging portal). It documents where each token came from in production and which token plays which role. The machine-readable source of truth is **`tokens.json`** — when this document and `tokens.json` disagree, `tokens.json` wins and this document needs re-syncing. When *production code* changes, update both.
 
 > 🎨 **Brand identity vs. UI primary — read this first.** The app is **mid-rebrand**, so "brand color" depends on where you look:
 > - **BidOcean brand identity** (from logos `bid-ocean-logo.svg` / `onebid-logo-desc.svg`): plum **`#2D1B3D`** / **`#321432`** + red-orange **`#FF2912`**. Seen on **login / auth** screens.
@@ -12,7 +22,7 @@
 **Source repo:** `hubexo/frontendweb_react_tnlm` (Turborepo + pnpm). This app = `apps/onebid`; APAC sibling = `apps/leadmanager`.
 **Tech stack:** React 19 + TypeScript + Vite · Material UI v5 · Emotion · SCSS modules · custom `tnlm-icon` font.
 
-> ⚠️ **US ≠ APAC.** OneBid US has its **own** theme and tokens. Do not reuse `../LeadManager/design.md` values verbatim — use it only as a structural template. Notably, the **base UI font is Roboto** here (Proxima Nova is used selectively), and the US palette is a superset.
+> ⚠️ **US ≠ APAC.** OneBid US has its **own** theme and tokens. Do not reuse Atlas (`../atlas/`, LeadManager / APAC) values verbatim — use it only as a structural template. Notably, the **base UI font is Roboto** here (Proxima Nova is used selectively), and the US palette is a superset.
 
 ### Authoritative source files (all under `apps/onebid/src/`)
 
@@ -191,11 +201,18 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 
 ---
 
-## 8. How to build a page mockup (1:1 workflow)
+## 8. How to build a page (Model B workflow)
+
+A page lives at `products/master-design/bidocean/design-web/<page>/` with the four-file anatomy (`index.html`, `handoff.html`, `meta.json`, `assets/`). Scaffold it with `npm run new:page bidocean web <page>`, or promote it from a `reference/bidocean/<page>/` capture.
 
 1. Open the page's React component: `apps/onebid/src/pages/<Page>US/` (+ its `widgets/` and `components/`).
 2. Read the JSX tree → note the shell (`Section` / `TNLMPaper`), the components used, and their props.
-3. Rebuild that structure as static HTML, using classes from **`BidOcean/styles.css`** (which encodes every token/override above).
-4. Verify visually against a production screenshot of the same page; adjust spacing/color to match.
+3. Rebuild that structure as static HTML in `index.html`, linking **`components/antares.css`** (which encodes every token/override above and `@import`s the generated tokens):
+   ```html
+   <link rel="stylesheet" href="../../../../../design-system/antares/components/antares.css">
+   ```
+   Reference tokens through CSS vars — never write a raw hex or magic number into a page.
+4. Verify visually against the production capture in `reference/bidocean/<page>/`; adjust spacing/color to match.
+5. Document the anatomy, component inventory and changelog in the `handoff.html` JSON island, using fully-qualified component references (`antares/button`).
 
-> Fonts: production uses **Roboto** + **Proxima Nova**. `styles.css` falls back to a system stack (webfont CDNs are blocked in published artifacts) — fidelity is closest when viewing the file locally with those fonts installed.
+> Fonts: production uses **Roboto** + **Proxima Nova**. `antares.css` falls back to a system stack (webfont CDNs are blocked in published artifacts) — fidelity is closest when viewing the file locally with those fonts installed.
