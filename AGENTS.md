@@ -6,7 +6,8 @@ This is the executable rulebook every agent working in this repo follows. It is 
 
 ```
 products/master-design/<product>/design-<platform>/<page>/   index.html · handoff.html · meta.json · assets/
-design-system/<ds>/                                          ds.json · tokens.json · themes/ · components/ · assets/ · _proposed/ · build/
+design-system/<ds>/                                          README.md (provenance) · ds.json · tokens.json · themes/ · components/ · assets/ · _proposed/ · build/
+design-system/<ds>/components/                               <ds>.css (component layer a page links) · index.html (live gallery)
 design-system/_shared/                                       icons/ · assets.json · _proposed/   (assets used by >1 DS)
 reference/<product>/<page>[-<state>]/                        design-capture-agent's 1:1 production snapshots (read-only)
 sprints/<sprint>/<TICKET>/                                   immutable snapshot: ticket.json + exact page copies
@@ -33,7 +34,7 @@ registry.json                                                lookup: id -> path,
 1. **Preconditions** — the ticket names product, platform, and page (or clearly defines a new page). Breeze / Jira / repo unreachable → STOP. Required fields missing → ESCALATE, never guess.
 2. **Resolve context** — `registry.json` → `product.json` (design_system + tierMap) → `ds.json` (adopted icons) → `tokens.json` (legal token names). This bundle is the constraint pack.
 3. **Branch** — `sprint-<n>/<TICKET>` from the latest `main`. If it already exists (re-run), reuse it.
-4. **Do the work — four writes that must agree, one pass:** `index.html` (token references only) · the JSON island in `handoff.html` (anatomy nodes with level, classification, fully-qualified component refs + one new changelog entry) · `meta.json` · the page's `registry.json` entry. Never touch the handoff's rendered markup or its render script.
+4. **Do the work — four writes that must agree, one pass:** `index.html` (token references only) · the JSON island in `handoff.html` (anatomy nodes with level, classification, fully-qualified component refs + one new changelog entry; per-tier locks and empty/error/loading states go in `variants[]`; any deliberate rule exception goes in `deviations[]` with a follow-up) · `meta.json` · the page's `registry.json` entry. Never touch the handoff's rendered markup or its render script.
 5. **Assets & components** — follow the runbook below.
 6. **Write the sprint snapshot on the same branch** — `sprints/<sprint>/<TICKET>/` with `ticket.json` + exact copies of every touched page folder (paths mirror master). Immutable after merge.
 7. **Open the PR** — commit `<TICKET>: <short change>`; PR title `<TICKET> — <page>: <summary>`; body = node-path change list + classification counts + proposed items + self-check. Link the PR in Jira.

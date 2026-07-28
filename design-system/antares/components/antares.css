@@ -1,0 +1,287 @@
+/* ============================================================
+   Antares — component layer.
+   Antares = Design System OneBid (product slug `bidocean`). Encodes the
+   MUI theme overrides and layout primitives of
+   hubexo/frontendweb_react_tnlm · apps/onebid as plain CSS classes.
+   Provenance for every value: ../README.md.
+
+   TOKENS ARE NOT DEFINED IN THIS FILE. They live in ../tokens.json
+   (single source of truth) and are generated into ../build/tokens.css
+   by `npm run build:tokens`. The :root block below only ALIASES the
+   short names this stylesheet is written against onto the generated
+   token names — it declares no values, so no value is written twice.
+
+   A page links this one file (the @import pulls the tokens in):
+     <link rel="stylesheet" href="<…>/design-system/antares/components/antares.css">
+   ============================================================ */
+
+@import url("../build/tokens.css");
+
+:root {
+  /* ---- alias -> generated token · values live in ../tokens.json ---- */
+  /* brand identity (logos — auth/login & marketing) */
+  --brandPlum:var(--color-brand-plum); --brandPlumDeep:var(--color-brand-plum-deep);
+  --brandRedOrange:var(--color-brand-red-orange); --deepPlum:var(--color-brand-plum-deep);
+  --hubexoPurple:var(--color-brand-hubexo-purple); --purpleBright:var(--color-brand-purple-bright);
+  /* UI primary red (theme primary.main & error.main — controls & active states) */
+  --redBci:var(--color-red-bci); --redLight:var(--color-red-light);
+  --redLightSoft:var(--color-red-light-soft); --redBorder:var(--color-red-border);
+  --purpleBadge:var(--color-red-purple-badge);
+  /* greys */
+  --white:var(--color-grey-white); --greyLighter:var(--color-grey-lighter);
+  --greyLight:var(--color-grey-light); --backgroundBlue:var(--color-grey-background-blue);
+  --greyTableStripped:var(--color-grey-table-stripped); --gray94:var(--color-grey-gray94);
+  --greyDefault:var(--color-grey-default); --greyRegular:var(--color-grey-regular);
+  --lightGray:var(--color-grey-light-gray); --newGray:var(--color-grey-new-gray);
+  --greyTableBorder:var(--color-grey-table-border); --greyMain:var(--color-grey-main);
+  --greyCoolBci:var(--color-grey-cool-bci); --greyText:var(--color-grey-text);
+  --black:var(--color-grey-black); --textPrimary:var(--color-grey-text-primary);
+  /* semantic */
+  --green:var(--color-semantic-green); --tortoise:var(--color-semantic-tortoise);
+  --tortoiseLight:var(--color-semantic-tortoise-light); --blue:var(--color-semantic-blue);
+  --blueLight:var(--color-semantic-blue-light); --bciBlue:var(--color-semantic-bci-blue);
+  --bciAqua10:var(--color-semantic-bci-aqua-10); --magenta:var(--color-semantic-magenta);
+  --darkPurple:var(--color-semantic-dark-purple); --lightPurple:var(--color-semantic-light-purple);
+  --infoMain:var(--color-semantic-info-main);
+  /* alert fills */
+  --alertSuccessBg:var(--color-alert-success-bg); --alertInfoBg:var(--color-alert-info-bg);
+  --alertInfoBd:var(--color-alert-info-border); --alertWarnBg:var(--color-alert-warn-bg);
+  --alertWarnBd:var(--color-alert-warn-border);
+
+  /* ---- type (14px root, lh 1.43) ---- */
+  --font-base:var(--font-family-base); --font-prox:var(--font-family-proxima);
+  --font-prox-bold:var(--font-family-proxima-bold); --lh:var(--font-lineHeight-base);
+  --t-xxxxxLarge:var(--font-size-xxxxx-large); --t-xxxxLarge:var(--font-size-xxxx-large);
+  --t-xxxLarge:var(--font-size-xxx-large); --t-xxLarge:var(--font-size-xx-large);
+  --t-xLarge:var(--font-size-x-large); --t-large:var(--font-size-large);
+  --t-subtitle1:var(--font-size-subtitle1); --t-subtitle2:var(--font-size-subtitle2);
+  --t-caption:var(--font-size-caption); --t-body2:var(--font-size-body2);
+  --t-body1:var(--font-size-body1); --t-body3:var(--font-size-body3);
+  --t-small:var(--font-size-small);
+
+  /* ---- spacing (MUI 8px unit) ---- */
+  --sp-05:var(--spacing-05); --sp-1:var(--spacing-1); --sp-15:var(--spacing-15);
+  --sp-2:var(--spacing-2); --sp-3:var(--spacing-3); --sp-4:var(--spacing-4);
+
+  /* ---- radius · --radius-control needs no alias (same name generated) ---- */
+  --radius:var(--radius-base);   /* cards, dialogs, chips, popovers, Section */
+
+  /* ---- layout ---- */
+  --sidebar-w:var(--layout-sidebar-w); --topbar-h:var(--layout-topbar-h);
+  --topbar-h-xs:var(--layout-topbar-h-xs);
+
+  /* --shadow-1..5, --shadow-card and --shadow-popover are generated under
+     those exact names — no alias needed. */
+}
+
+*{box-sizing:border-box;}
+html{font-size:14px;line-height:var(--lh);}
+body{
+  margin:0;
+  font-family:var(--font-base);
+  font-size:var(--t-caption);          /* 14px */
+  line-height:var(--lh);
+  color:var(--black);
+  background:var(--greyLight);          /* #f7f7f7 */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+a{color:var(--blue);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a.blue-linked{color:var(--bciBlue);}
+
+/* ---------- Type scale utilities ---------- */
+.t-xxxxxLarge{font-size:var(--t-xxxxxLarge);line-height:1.43;}
+.t-xxxxLarge{font-size:var(--t-xxxxLarge);line-height:1.43;}
+.t-xxxLarge{font-size:var(--t-xxxLarge);line-height:1.43;}
+.t-xxLarge{font-size:var(--t-xxLarge);line-height:1.43;}
+.t-xLarge{font-size:var(--t-xLarge);line-height:1.43;}
+.t-large{font-size:var(--t-large);line-height:1.43;}
+.t-subtitle1{font-size:var(--t-subtitle1);line-height:1.43;}
+.t-subtitle2{font-size:var(--t-subtitle2);line-height:1.43;}
+.t-caption{font-size:var(--t-caption);line-height:1.43;}
+.t-body2{font-size:var(--t-body2);line-height:1.43;}
+.t-body1{font-size:var(--t-body1);line-height:1.43;}
+.t-body3{font-size:var(--t-body3);line-height:1.43;}
+.t-small{font-size:var(--t-small);line-height:1.43;}
+.fw-400{font-weight:400;} .fw-600{font-weight:600;} .fw-700{font-weight:700;}
+.c-muted{color:var(--greyCoolBci);} .c-text{color:var(--greyText);} .c-brand{color:var(--redBci);}
+
+/* ============================================================
+   APP SHELL  (layout/main-us)
+   ============================================================ */
+.app-shell{display:flex;min-height:100vh;background:var(--greyLight);}
+.sidebar{
+  width:var(--sidebar-w);flex:none;background:var(--white);
+  border-right:1px solid var(--gray94);
+  display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);
+  padding:var(--sp-1);position:sticky;top:0;height:100vh;z-index:10;
+}
+.sidebar__logo{width:40px;height:40px;border-radius:6px;background:var(--greyLight);flex:none;}
+.sidebar__spacer{flex:1;}
+.sidebar__item{
+  width:44px;height:44px;aspect-ratio:1/1;border-radius:6px;
+  display:grid;place-items:center;color:var(--black);cursor:pointer;
+}
+.sidebar__item:hover{background:rgba(0,0,0,.05);}
+.sidebar__item.is-active{color:var(--redBci);background:rgba(0,0,0,.05);}
+.sidebar__item svg{width:29px;height:29px;}   /* icon size 1.8 */
+
+.main-col{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  background:var(--white);height:var(--topbar-h);
+  display:flex;align-items:center;gap:var(--sp-2);padding:0 var(--sp-3);
+  box-shadow:0 2px 4px var(--greyRegular);position:sticky;top:0;z-index:9;
+}
+.topbar__title{font-size:var(--t-subtitle2);font-weight:700;color:var(--black);}
+.topbar__right{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);}
+.topbar__icon{width:22px;height:22px;border-radius:6px;background:var(--greyLight);display:grid;place-items:center;color:var(--black);cursor:pointer;}
+.topbar__avatar{width:30px;height:30px;border-radius:50%;background:var(--greyRegular);}
+.content{flex:1;background:var(--backgroundBlue);padding:var(--sp-3);overflow:auto;}
+@media (max-width:900px){ .topbar{height:var(--topbar-h-xs);padding:0 var(--sp-2);} .content{padding:0;} }
+
+/* ============================================================
+   SECTION  (components/section)
+   ============================================================ */
+.section{background:var(--white);box-shadow:var(--shadow-5);border-radius:var(--radius);}
+.section + .section{margin-top:var(--sp-2);}
+.section__header{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+  border-bottom:1px solid var(--lightGray);
+  padding-top:var(--sp-2);padding-bottom:var(--sp-2);margin:0 var(--sp-2);
+}
+.section__title{display:flex;align-items:center;gap:var(--sp-15);font-size:var(--t-subtitle2);font-weight:700;color:var(--black);}
+.section__body{padding:var(--sp-2);}
+
+/* ============================================================
+   CARD / PAPER
+   ============================================================ */
+.card{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-card);}
+.card__content{padding:var(--sp-15);}
+.paper{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-card);}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:32px;font-family:inherit;font-size:14px;font-weight:700;
+  padding:5px 16px;border-radius:var(--radius-control);border:1px solid transparent;
+  cursor:pointer;text-transform:none;line-height:1.43;background:transparent;color:var(--black);
+}
+.btn--primary{background:var(--redBci);color:var(--white);}
+.btn--primary:hover{background:var(--color-red-bci-hover);}
+.btn--outlined{background:var(--white);border-color:var(--lightGray);color:var(--black);}
+.btn--outlined:hover{background:var(--white);border-color:var(--greyRegular);}
+.btn--text{background:transparent;color:var(--black);padding:5px 8px;}
+.btn--text:hover{background:rgba(0,0,0,.04);}
+.btn:disabled,.btn.is-disabled{opacity:.5;cursor:not-allowed;}
+.btn--sm{padding:3px 10px;font-size:13px;}
+
+/* ============================================================
+   INPUTS / FORM
+   ============================================================ */
+.field{display:flex;flex-direction:column;gap:5px;}
+.field__label{font-size:13px;font-weight:600;color:var(--black);}
+.field__label .req{color:var(--redBci);margin-left:2px;}
+.input{
+  width:100%;background:var(--white);color:var(--black);font:inherit;font-size:14px;
+  padding:8.145px 10px;border:1px solid var(--lightGray);border-radius:var(--radius-control);
+}
+.input::placeholder{color:var(--greyCoolBci);}
+.input:focus{outline:none;border-color:var(--black);}
+.input.is-error{border-color:red;}
+.input:disabled,.input.is-disabled{background:var(--color-grey-disabled-bg);color:var(--black);}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--greyCoolBci) 50%),linear-gradient(135deg,var(--greyCoolBci) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;}
+.textarea{min-height:80px;resize:vertical;}
+.checkbox,.radio{width:18px;height:18px;accent-color:var(--redBci);}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--lightGray);border-radius:var(--radius-control);padding:6px 10px;}
+.search-bar input{border:none;outline:none;font:inherit;font-size:14px;flex:1;background:transparent;color:var(--black);}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--greyRegular);}
+.tab{
+  font-size:14px;color:var(--greyCoolBci);padding:10px 14px;cursor:pointer;
+  border-bottom:2px solid transparent;text-transform:none;white-space:nowrap;
+}
+.tab:hover{color:var(--black);}
+.tab.is-active{color:var(--black);font-weight:700;border-bottom-color:var(--redBci);}
+
+/* ============================================================
+   CHIP / BADGE / STATUS
+   ============================================================ */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:var(--radius);background:var(--backgroundBlue);color:var(--black);border:1px solid transparent;}
+.chip--outlined{background:var(--white);border-color:var(--greyRegular);}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:var(--radius);}
+.badge--success{background:color-mix(in srgb,var(--green) 14%,white);color:var(--green);}
+.badge--warning{background:var(--tortoiseLight);color:var(--tortoise);}
+.badge--brand{background:var(--redLight);color:var(--redBci);}
+.badge--muted{background:var(--gray94);color:var(--greyText);}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+/* Faithful to TNLMTable.module.scss: header = greyText/bold, zebra on even rows,
+   NO row hover fill, active row = 3px red left indicator, greyTableBorder dividers. */
+.table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--greyTableBorder);border-radius:var(--radius);overflow:hidden;font-size:14px;}
+.table th,.table td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--greyTableBorder);}
+.table thead th{position:sticky;top:0;background:var(--white);font-weight:700;font-size:14px;line-height:16px;color:var(--greyText);}
+.table thead th.sortable{cursor:pointer;}
+.table tbody tr:nth-child(even){background:var(--greyTableStripped);}
+.table tbody tr.is-active td:first-child{box-shadow:inset 3px 0 0 var(--redBci);}
+.table tbody tr:last-child td{border-bottom:none;}
+
+/* ============================================================
+   DIALOG
+   ============================================================ */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.2);display:grid;place-items:center;z-index:1300;}
+.dialog{background:var(--white);border-radius:var(--radius);max-width:816px;width:calc(100% - 32px);box-shadow:var(--shadow-2);overflow:hidden;}
+.dialog__title{padding:20px 22px;font-size:16px;font-weight:700;color:var(--redBci);border-bottom:1px solid var(--greyRegular);}
+.dialog__content{padding:var(--sp-3) 22px;}
+.dialog__actions{display:flex;justify-content:flex-end;gap:var(--sp-1);padding:21px 31px;border-top:1px solid var(--greyRegular);}
+
+/* ============================================================
+   TOOLTIP / POPOVER
+   ============================================================ */
+.tooltip{background:var(--white);border:1px solid var(--greyRegular);color:var(--black);font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);}
+.tnlm-popover{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-popover);overflow:hidden;}
+.tnlm-popover__header{color:var(--redBci);font-weight:600;padding:12px;border-bottom:1px solid var(--greyRegular);}
+.tnlm-popover__body{color:var(--black);padding:12px;}
+.tnlm-popover__footer{color:var(--black);padding:12px;border-top:1px solid var(--greyRegular);}
+
+/* ============================================================
+   ALERT
+   ============================================================ */
+.alert{display:flex;gap:10px;padding:10px 14px;border-radius:var(--radius-control);font-size:13px;color:var(--black);}
+.alert--success{background:var(--alertSuccessBg);}
+.alert--info{background:var(--alertInfoBg);border:1px solid var(--alertInfoBd);}
+.alert--warning{background:var(--alertWarnBg);border:1px solid var(--alertWarnBd);}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.pagination{display:inline-flex;align-items:center;gap:6px;}
+.pagination .pg{min-width:32px;height:32px;display:grid;place-items:center;background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius-control);cursor:pointer;font-size:13px;color:var(--black);}
+.pagination .pg.is-selected{border-color:var(--redBci);}
+.pagination .pg--edge{background:var(--redBci);color:var(--white);border-color:var(--redBci);}
+.pagination .pg--edge.is-disabled{background:var(--white);border-color:var(--greyRegular);color:var(--greyText);}
+
+/* ============================================================
+   ICON PLACEHOLDER  (substitute for tnlm-icon font)
+   ============================================================ */
+.icon{display:inline-grid;place-items:center;color:currentColor;}
+.icon svg{width:1em;height:1em;display:block;}
+.icon--12{font-size:12px;} .icon--sec{font-size:19px;} /* size 1.2 */ .icon--nav{font-size:29px;} /* size 1.8 */
+
+/* ---------- scrollbar ---------- */
+.scrollbar-style::-webkit-scrollbar{width:8px;height:8px;}
+.scrollbar-style::-webkit-scrollbar-track{background:transparent;}
+.scrollbar-style::-webkit-scrollbar-thumb{background:var(--color-scrollbar-thumb);border-radius:15px;}
+.scrollbar-style::-webkit-scrollbar-thumb:hover{background:var(--color-scrollbar-thumb-hover);}
+
+/* ---------- helpers ---------- */
+.row{display:flex;gap:var(--sp-2);} .col{display:flex;flex-direction:column;gap:var(--sp-2);}
+.between{justify-content:space-between;} .items-center{align-items:center;} .grow{flex:1;min-width:0;}
+.gap-1{gap:var(--sp-1);} .gap-15{gap:var(--sp-15);} .wrap{flex-wrap:wrap;}

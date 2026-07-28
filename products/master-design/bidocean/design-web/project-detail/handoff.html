@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Handoff — design manifest</title>
+<!--
+  TEMPLATE handoff.html — the single previewable handoff for a page.
+  The ONLY source of truth is the JSON island below (id="design-manifest").
+  Everything visible is rendered from it by the script at the bottom.
+
+  RULES (see AGENTS.md):
+    - Edit the JSON island ONLY. Never hand-edit the rendered markup or this script.
+    - Anatomy nodes: level (widget | section | component | atom), a fully-qualified
+      component ref (e.g. "antares/textfield"), classification (REUSE | EXTENSION | NET-NEW),
+      and tokens[] (names from the DS tokens.json — never raw hex).
+    - The component inventory and the CHANGED / NEW badges are DERIVED here from the
+      anatomy + the newest changelog entry — never written by hand.
+    - Changelog: newest entry first. To mark a node CHANGED/NEW, add it to the newest entry.
+    - variants[]: ONE page folder serves every tier and every state. Per-tier feature
+      locks, empty / error / loading / hover states and scroll behaviours are documented
+      here — never as separate files or folders. Each entry: kind (tier | state),
+      name, applies (tier values or "all"), and how it differs.
+    - deviations[]: documented, deliberate exceptions to the AGENTS.md rules, each with
+      a reason and the follow-up that closes it. An undocumented deviation is a bug.
+-->
+<script type="application/json" id="design-manifest">
+{
+  "meta": {
+    "product": "bidocean",
+    "platform": "design-web",
+    "page": "project-detail",
+    "designSystem": "antares",
+    "tiers": [
+      "lite",
+      "core"
+    ],
+    "status": "draft",
+    "version": "1.0.0",
+    "ticket": "NLM-347"
+  },
+  "anatomy": {
+    "name": "Project detail",
+    "level": "widget",
+    "children": [
+      {
+        "name": "App shell",
+        "level": "section",
+        "children": [
+          {
+            "name": "Left nav rail",
+            "level": "component",
+            "component": "antares/sidebar",
+            "classification": "EXTENSION",
+            "tokens": [
+              "layout.sidebar-w",
+              "color.grey.white",
+              "color.grey.light-gray",
+              "color.grey.text",
+              "radius.base"
+            ],
+            "children": []
+          },
+          {
+            "name": "Topbar",
+            "level": "component",
+            "component": "antares/topbar",
+            "classification": "EXTENSION",
+            "tokens": [
+              "layout.topbar-h",
+              "color.grey.white",
+              "shadow.card",
+              "font.size.subtitle1",
+              "font.weight.bold"
+            ],
+            "children": [
+              {
+                "name": "Notification bell",
+                "level": "atom",
+                "component": "antares/icon-button",
+                "classification": "REUSE",
+                "tokens": [
+                  "color.grey.text"
+                ],
+                "children": []
+              },
+              {
+                "name": "Bell count badge",
+                "level": "atom",
+                "component": "antares/badge",
+                "classification": "NET-NEW",
+                "tokens": [],
+                "children": []
+              },
+              {
+                "name": "Profile avatar",
+                "level": "atom",
+                "component": "antares/avatar",
+                "classification": "REUSE",
+                "tokens": [
+                  "color.red.light",
+                  "radius.control",
+                  "font.size.subtitle2"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Collapsed header bar",
+            "level": "component",
+            "component": "antares/collapsed-page-header",
+            "classification": "NET-NEW",
+            "tokens": [
+              "color.grey.white",
+              "shadow.card",
+              "color.red.light"
+            ],
+            "children": [
+              {
+                "name": "Bid close date callout",
+                "level": "atom",
+                "component": "antares/chip",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "color.red.light",
+                  "radius.base",
+                  "font.size.body1"
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Main column",
+        "level": "section",
+        "children": [
+          {
+            "name": "Header card",
+            "level": "component",
+            "component": "antares/card",
+            "classification": "REUSE",
+            "tokens": [
+              "color.grey.white",
+              "color.grey.light-gray",
+              "radius.base",
+              "shadow.card",
+              "spacing.2"
+            ],
+            "children": [
+              {
+                "name": "Attribute badges row",
+                "level": "component",
+                "component": "antares/chip",
+                "classification": "REUSE",
+                "tokens": [
+                  "color.grey.background-blue",
+                  "color.grey.black",
+                  "radius.base",
+                  "font.size.body1"
+                ],
+                "children": []
+              },
+              {
+                "name": "Project title",
+                "level": "atom",
+                "component": "antares/typography",
+                "classification": "REUSE",
+                "tokens": [
+                  "font.size.xx-large",
+                  "font.weight.bold",
+                  "color.grey.black"
+                ],
+                "children": []
+              },
+              {
+                "name": "Location row",
+                "level": "atom",
+                "component": "antares/icon",
+                "classification": "REUSE",
+                "tokens": [
+                  "color.grey.black",
+                  "font.size.caption"
+                ],
+                "children": []
+              },
+              {
+                "name": "Dates row",
+                "level": "component",
+                "component": "antares/list-column",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "font.size.body1",
+                  "color.grey.text",
+                  "color.grey.black",
+                  "spacing.3"
+                ],
+                "children": [
+                  {
+                    "name": "Bid close date callout",
+                    "level": "atom",
+                    "component": "antares/chip",
+                    "classification": "EXTENSION",
+                    "tokens": [
+                      "color.red.light",
+                      "radius.base"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Status alert bar",
+                "level": "component",
+                "component": "antares/alert",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "color.alert.info-bg",
+                  "color.alert.info-border",
+                  "color.semantic.bci-blue",
+                  "radius.base"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Tabs bar",
+            "level": "component",
+            "component": "antares/tabs",
+            "classification": "REUSE",
+            "tokens": [
+              "color.grey.white",
+              "color.red.bci",
+              "color.grey.black",
+              "font.size.caption"
+            ],
+            "children": [
+              {
+                "name": "Tab count badge",
+                "level": "atom",
+                "component": "antares/badge",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "color.grey.background-blue",
+                  "color.grey.text"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Bid Results tab panel",
+            "level": "component",
+            "component": "antares/table",
+            "classification": "REUSE",
+            "tokens": [
+              "color.grey.table-border",
+              "color.grey.table-stripped",
+              "color.grey.text",
+              "font.size.caption"
+            ],
+            "children": [
+              {
+                "name": "Tenderer row",
+                "level": "component",
+                "component": "antares/table-row",
+                "classification": "REUSE",
+                "tokens": [
+                  "color.grey.table-border",
+                  "color.semantic.blue"
+                ],
+                "children": []
+              },
+              {
+                "name": "Field rows (preview / expand)",
+                "level": "component",
+                "component": "antares/accordion",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "color.grey.text",
+                  "color.grey.black",
+                  "font.size.body2"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Overview tab panel",
+            "level": "component",
+            "component": "antares/section",
+            "classification": "REUSE",
+            "tokens": [
+              "color.grey.white",
+              "shadow.5",
+              "radius.base",
+              "spacing.2"
+            ],
+            "children": []
+          },
+          {
+            "name": "Pre-Bid tab panel",
+            "level": "component",
+            "component": "antares/section",
+            "classification": "REUSE",
+            "tokens": [
+              "color.semantic.bci-blue",
+              "color.grey.text"
+            ],
+            "children": []
+          },
+          {
+            "name": "Contacts tab panel",
+            "level": "component",
+            "component": "antares/card",
+            "classification": "EXTENSION",
+            "tokens": [
+              "color.grey.white",
+              "color.grey.light-gray",
+              "radius.base",
+              "font.size.body2"
+            ],
+            "children": [
+              {
+                "name": "Contact avatar",
+                "level": "atom",
+                "component": "antares/stacked-avatar",
+                "classification": "REUSE",
+                "tokens": [
+                  "color.red.light",
+                  "radius.full"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Description tab panel",
+            "level": "component",
+            "component": "antares/section",
+            "classification": "REUSE",
+            "tokens": [
+              "font.size.body2",
+              "color.grey.black",
+              "font.lineHeight.base"
+            ],
+            "children": []
+          },
+          {
+            "name": "Notices tab panel",
+            "level": "component",
+            "component": "antares/list-column",
+            "classification": "REUSE",
+            "tokens": [
+              "color.grey.light-gray",
+              "font.size.body2",
+              "color.grey.text"
+            ],
+            "children": []
+          },
+          {
+            "name": "Plan Holders tab panel",
+            "level": "component",
+            "component": "antares/table",
+            "classification": "REUSE",
+            "tokens": [
+              "color.grey.table-border",
+              "color.grey.table-stripped"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Right panel",
+        "level": "section",
+        "children": [
+          {
+            "name": "Project Files card",
+            "level": "component",
+            "component": "antares/card",
+            "classification": "NET-NEW",
+            "tokens": [
+              "color.grey.white",
+              "color.grey.light-gray",
+              "radius.base",
+              "shadow.card",
+              "spacing.2"
+            ],
+            "children": [
+              {
+                "name": "File count",
+                "level": "atom",
+                "component": "antares/badge",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "color.grey.background-blue",
+                  "color.grey.text"
+                ],
+                "children": []
+              },
+              {
+                "name": "File row",
+                "level": "component",
+                "component": "antares/list-column",
+                "classification": "EXTENSION",
+                "tokens": [
+                  "color.grey.light-gray",
+                  "font.size.body2",
+                  "color.grey.black"
+                ],
+                "children": [
+                  {
+                    "name": "File type icon",
+                    "level": "atom",
+                    "component": "antares/icon",
+                    "classification": "REUSE",
+                    "tokens": [
+                      "color.grey.text"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "name": "Download button",
+                    "level": "atom",
+                    "component": "antares/icon-button",
+                    "classification": "REUSE",
+                    "tokens": [
+                      "color.semantic.bci-blue"
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "kind": "tier",
+      "name": "core (app tier grande)",
+      "applies": [
+        "core"
+      ],
+      "differs": "Full sidebar \u2014 Dashboard \u00b7 Project Search \u00b7 Project Tracker. Page content is identical."
+    },
+    {
+      "kind": "tier",
+      "name": "lite (app tier tall)",
+      "applies": [
+        "lite"
+      ],
+      "differs": "Sidebar collapses to a single item (My Alerts); Project Search and Project Tracker are absent. The project-detail body itself is unchanged \u2014 this is a feature lock, not a different layout, so it stays one page folder."
+    },
+    {
+      "kind": "state",
+      "name": "Full header",
+      "applies": "all",
+      "differs": "Default on load. The header card shows badges, title, location, all four dates and the status alert. Demo toolbar button `Full header`."
+    },
+    {
+      "kind": "state",
+      "name": "Collapsed header",
+      "applies": "all",
+      "differs": "On scroll an IntersectionObserver on #header-sentinel pins a 62px bar carrying the project title and the bid-close-date callout. Demo toolbar button `Collapsed`."
+    },
+    {
+      "kind": "state",
+      "name": "Null hiding",
+      "applies": "all",
+      "differs": "Toggle #toggleNullHide. When on, date blocks and fields with no value are removed rather than rendered empty."
+    },
+    {
+      "kind": "state",
+      "name": "Description \u2014 Scope / Additional / Both / Empty",
+      "applies": "all",
+      "differs": "Four states of the Description tab, switched via #descScopeBlock / #descAdditionalBlock / #descEmptyBlock. Empty shows the br-empty title + description pair."
+    },
+    {
+      "kind": "state",
+      "name": "Bid Results \u2014 loading",
+      "applies": "all",
+      "differs": "`.br-loading` skeleton while results resolve."
+    },
+    {
+      "kind": "state",
+      "name": "Bid Results \u2014 empty",
+      "applies": "all",
+      "differs": "`.br-empty` title + description when a project has no tender results."
+    },
+    {
+      "kind": "state",
+      "name": "Project Files \u2014 legacy vs new",
+      "applies": "all",
+      "differs": "#pfBodyLegacy is the pre-NLM-347 file list; the new #pfList replaces it. Kept side by side for review only \u2014 the legacy block goes away once NLM-347 is approved."
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "No raw hex or magic numbers \u2014 every visual value references a token from the page's DS tokens.json.",
+      "detail": "index.html was authored before Model B and carries its own inline :root token block (--bci-black, --page-bg, \u2026) plus scattered literal hex in rules. Every value in it is accounted for in Antares tokens.json, but the markup still references its local names rather than the generated Antares CSS vars. It was migrated byte-for-byte so the visual result is provably unchanged.",
+      "followUp": "New ticket: swap the inline :root for design-system/antares/components/antares.css and replace the local var names, verifying against reference/bidocean/project-detail/ once the capture agent has run. Page-local values with no production equivalent are parked in design-system/antares/_proposed/tokens.project-detail.json."
+    },
+    {
+      "rule": "No raw hex or magic numbers \u2014 every visual value references a token.",
+      "detail": "The pill radius on .tab-badge and .pf-count is a literal 10px with no equivalent in the Antares production palette, so those nodes carry no radius token. Antares defines base 8px, control 4px and full 50% only.",
+      "followUp": "Either promote radius.pill (10px) from design-system/antares/_proposed/tokens.project-detail.json, or restyle the two badges onto radius.base."
+    },
+    {
+      "rule": "Component references are fully-qualified and exist in the DS.",
+      "detail": "The antares/* refs in the anatomy above name the intended Antares components. design-system/antares/components/ currently holds the shared component layer (antares.css) and the gallery, not one spec file per component, so these refs are targets rather than resolvable specs.",
+      "followUp": "Split antares.css into per-component specs, or add a components/index.json manifest the Validator can resolve refs against."
+    },
+    {
+      "rule": "index.html is self-contained (no external hosts).",
+      "detail": "The page links Google Fonts for Roboto and DM Sans. Fine locally; blocked if the page is ever published as an artifact, which falls back to the system stack.",
+      "followUp": "Self-host or accept the fallback \u2014 same trade-off already noted in design-system/antares/README.md."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-07-28",
+      "ticket": "NLM-347",
+      "author": "Maureen",
+      "changes": [
+        {
+          "node": "Project detail",
+          "kind": "NEW",
+          "detail": "First master under Model B. Promoted from the legacy tree (BidOcean/Master-design/grande/project-detail/master-project detail-v2.html) into the four-file page anatomy; markup unchanged. Tier folders grande/tall collapsed into meta.json tiers [lite, core]."
+        },
+        {
+          "node": "Project detail \u203a Right panel \u203a Project Files card",
+          "kind": "NEW",
+          "detail": "Project Files panel (NLM-347) \u2014 file list with type icon, name and per-row download. Replaces the legacy #pfBodyLegacy block, which is kept visible for review only."
+        },
+        {
+          "node": "Project detail \u203a App shell \u203a Collapsed header bar",
+          "kind": "NEW",
+          "detail": "Collapsing-header geometry from NLM-4 \u2014 62px pinned bar with title and bid-close-date callout, driven by an IntersectionObserver sentinel."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--fg); margin: 0; padding: 24px; max-width: 980px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h2 small { color: var(--muted); font-weight: 400; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 9999px; background: #f9fafb; }
+  .status-draft { background: #f3f4f6; }
+  .status-in-review { background: #fef3c7; }
+  .status-approved { background: #dcfce7; }
+  .status-archived { background: #e5e7eb; color: var(--muted); }
+  iframe { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+  ul.tree, ul.tree ul { list-style: none; margin: 0; padding-left: 18px; }
+  ul.tree > li { padding: 3px 0; }
+  .lvl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .cls { font-size: 11px; padding: 1px 6px; border-radius: 4px; }
+  .cls.REUSE { background: #dcfce7; }
+  .cls.EXTENSION { background: #dbeafe; }
+  .cls\.NET-NEW, .cls[class~="NET-NEW"] { background: #fef3c7; }
+  .badge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+  .badge.NEW { background: #dcfce7; color: #166534; }
+  .badge.CHANGED { background: #fde68a; color: #92400e; }
+  .toks { color: var(--muted); font-size: 12px; }
+  .invrow { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .cl { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .cl ul { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+  <header id="hd"></header>
+  <section>
+    <h2>Preview</h2>
+    <iframe src="index.html" title="design preview"></iframe>
+  </section>
+  <section>
+    <h2>Anatomy</h2>
+    <div id="tree"></div>
+  </section>
+  <section>
+    <h2>Component inventory <small>(derived)</small></h2>
+    <div id="inventory"></div>
+  </section>
+  <section>
+    <h2>Variants &amp; states <small>(one page folder serves all of them)</small></h2>
+    <div id="variants"></div>
+  </section>
+  <section>
+    <h2>Documented deviations</h2>
+    <div id="deviations"></div>
+  </section>
+  <section>
+    <h2>Changelog</h2>
+    <div id="changelog"></div>
+  </section>
+
+<script>
+  const manifest = JSON.parse(document.getElementById('design-manifest').textContent);
+  const { meta = {}, anatomy = {}, variants = [], deviations = [], changelog = [] } = manifest;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  document.getElementById('hd').innerHTML =
+    '<h1>' + (esc(meta.page) || '(unnamed page)') + ' — ' + (esc(meta.product) || '(product)') + '</h1>' +
+    '<p class="tags">' +
+      '<span class="chip">' + esc(meta.designSystem) + '</span>' +
+      '<span class="chip">' + esc(meta.platform) + '</span>' +
+      '<span class="chip">tiers: ' + ((meta.tiers || []).map(esc).join(', ') || '—') + '</span>' +
+      '<span class="chip status-' + esc(meta.status) + '">' + esc(meta.status) + '</span>' +
+      '<span class="chip">v' + esc(meta.version) + '</span>' +
+      (meta.ticket ? '<span class="chip">' + esc(meta.ticket) + '</span>' : '') +
+    '</p>';
+
+  // CHANGED / NEW badges are derived from the NEWEST changelog entry
+  const newest = changelog[0] || null;
+  const badgeByPath = {};
+  if (newest) (newest.changes || []).forEach(c => { badgeByPath[c.node] = c.kind; });
+
+  const path = (node, parent) => parent ? parent + ' › ' + node.name : node.name;
+  function renderNode(node, parent) {
+    const p = path(node, parent);
+    const badge = badgeByPath[p];
+    let h = '<li><span class="lvl">' + esc(node.level) + '</span> <b>' + esc(node.name) + '</b> ';
+    if (node.component) h += '<code>' + esc(node.component) + '</code> ';
+    if (node.classification) h += '<span class="cls ' + esc(node.classification) + '">' + esc(node.classification) + '</span> ';
+    if (badge) h += '<span class="badge ' + esc(badge) + '">' + esc(badge) + '</span> ';
+    if (node.tokens && node.tokens.length) h += '<span class="toks">' + node.tokens.map(esc).join(', ') + '</span>';
+    if (node.children && node.children.length) h += '<ul>' + node.children.map(ch => renderNode(ch, p)).join('') + '</ul>';
+    return h + '</li>';
+  }
+  document.getElementById('tree').innerHTML = '<ul class="tree">' + renderNode(anatomy, '') + '</ul>';
+
+  // Inventory is derived: every node carrying a component ref, grouped by level
+  const inv = {};
+  (function walk(node) {
+    if (node.component) {
+      const lvl = node.level || 'component';
+      inv[lvl] = inv[lvl] || { REUSE: 0, EXTENSION: 0, 'NET-NEW': 0, items: [] };
+      if (node.classification) inv[lvl][node.classification] = (inv[lvl][node.classification] || 0) + 1;
+      inv[lvl].items.push(node.component + (node.classification ? ' (' + node.classification + ')' : ''));
+    }
+    (node.children || []).forEach(walk);
+  })(anatomy);
+  const invKeys = Object.keys(inv);
+  document.getElementById('inventory').innerHTML = invKeys.length
+    ? invKeys.map(lvl => {
+        const d = inv[lvl];
+        return '<div class="invrow"><b>' + esc(lvl) + '</b>: REUSE ' + d.REUSE + ' · EXTENSION ' + d.EXTENSION + ' · NET-NEW ' + d['NET-NEW'] +
+               '<br><small>' + d.items.map(esc).join(', ') + '</small></div>';
+      }).join('')
+    : '<p>No components with a fully-qualified reference yet.</p>';
+
+  document.getElementById('variants').innerHTML = variants.length
+    ? variants.map(v =>
+        '<div class="invrow"><span class="chip">' + esc(v.kind) + '</span> <b>' + esc(v.name) + '</b> ' +
+        '<span class="toks">applies: ' + (Array.isArray(v.applies) ? v.applies.map(esc).join(', ') : esc(v.applies)) + '</span>' +
+        '<br><small>' + esc(v.differs) + '</small></div>'
+      ).join('')
+    : '<p>No tier or state variants documented.</p>';
+
+  document.getElementById('deviations').innerHTML = deviations.length
+    ? deviations.map(d =>
+        '<div class="invrow"><b>' + esc(d.rule) + '</b>' +
+        '<br><small>' + esc(d.detail) + '</small>' +
+        (d.followUp ? '<br><small class="toks">follow-up: ' + esc(d.followUp) + '</small>' : '') + '</div>'
+      ).join('')
+    : '<p>None — the page follows every AGENTS.md rule.</p>';
+
+  document.getElementById('changelog').innerHTML = changelog.length
+    ? changelog.map(e =>
+        '<div class="cl"><b>v' + esc(e.version) + '</b> · ' + (esc(e.date) || '—') + ' · ' + (esc(e.ticket) || '—') + ' · ' + (esc(e.author) || '—') +
+        '<ul>' + (e.changes || []).map(c =>
+          '<li><span class="badge ' + esc(c.kind) + '">' + esc(c.kind) + '</span> <code>' + esc(c.node) + '</code> — ' + esc(c.detail) + '</li>'
+        ).join('') + '</ul></div>'
+      ).join('')
+    : '<p>No changelog entries.</p>';
+</script>
+</body>
+</html>

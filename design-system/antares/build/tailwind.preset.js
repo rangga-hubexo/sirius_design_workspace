@@ -3,58 +3,115 @@ export default {
   "theme": {
     "extend": {
       "colors": {
-        "surface": {
-          "page": "#ffffff",
-          "header": "#ffffff",
-          "raised": "#ffffff"
-        },
-        "text": {
-          "primary": "#1a1a1a",
-          "secondary": "#454550",
-          "muted": "#8a8a8a"
-        },
-        "border": {
-          "default": "#e0e0e0"
-        },
         "brand": {
-          "primary": "#0057ff"
+          "plum": "#2D1B3D",
+          "plum-deep": "#321432",
+          "red-orange": "#FF2912",
+          "hubexo-purple": "#4D175A",
+          "purple-bright": "#AE3CCA"
+        },
+        "red": {
+          "bci": "#ff0000",
+          "bci-hover": "#e60000",
+          "light": "#ffe8e8",
+          "light-soft": "#fff0f1",
+          "border": "#DA007C",
+          "purple-badge": "#DF007E"
+        },
+        "grey": {
+          "white": "#ffffff",
+          "lighter": "#f9fafc",
+          "light": "#f7f7f7",
+          "background-blue": "#F5F7FA",
+          "table-stripped": "#f7f8fa",
+          "gray94": "#f0f0f0",
+          "default": "#f3f3f3",
+          "regular": "#e0e0e0",
+          "light-gray": "#E8E8E8",
+          "new-gray": "#cac8c8",
+          "table-border": "#ced3d8",
+          "main": "#b0b0b0",
+          "cool-bci": "#808080",
+          "text": "#6a6a73",
+          "black": "#454550",
+          "text-primary": "#333333",
+          "disabled-bg": "#FBFBFB"
+        },
+        "semantic": {
+          "green": "#0da738",
+          "tortoise": "#03989e",
+          "tortoise-light": "#d8f4f5",
+          "blue": "#215d95",
+          "blue-light": "#ecf7ff",
+          "bci-blue": "#0039ff",
+          "bci-aqua-10": "#e4f8f9",
+          "magenta": "#ff7676",
+          "dark-purple": "#7b1fa2",
+          "light-purple": "#f3e5f5",
+          "info-main": "#9593F0",
+          "background-orange": "#FF9F4333"
+        },
+        "alert": {
+          "success-bg": "#FFF1E6",
+          "info-bg": "rgba(0,57,255,.05)",
+          "info-border": "rgba(0,57,255,.1)",
+          "warn-bg": "#FFFADF",
+          "warn-border": "#FFDF94"
+        },
+        "scrollbar": {
+          "thumb": "#c8c6c4",
+          "thumb-hover": "#a1a09e"
         }
       },
       "spacing": {
-        "xs": "4px",
-        "sm": "8px",
-        "md": "16px",
-        "lg": "24px",
-        "xl": "32px"
+        "1": "8px",
+        "2": "16px",
+        "3": "24px",
+        "4": "32px",
+        "15": "12px",
+        "05": "4px"
       },
       "borderRadius": {
-        "sm": "4px",
-        "md": "8px",
-        "lg": "12px",
-        "full": "9999px"
+        "base": "8px",
+        "control": "4px",
+        "full": "50%"
       },
       "boxShadow": {
-        "card": "0 2px 4px #e0e0e0",
-        "raised": "0 4px 12px rgba(0,0,0,0.08)"
+        "1": "0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.10)",
+        "2": "rgba(0,0,0,.08) 0 0 2px 1px",
+        "3": "rgba(0,0,0,.25) 0 0 1px, rgba(0,0,0,.1) 0 1px 1px",
+        "4": "0 0 1px rgba(0,0,0,.25), 0 1px 1px rgba(0,0,0,.10)",
+        "5": "0 2px 5px rgba(0,0,0,.08)",
+        "card": "2px 2px 10px rgba(0,0,0,.05)",
+        "popover": "2px 2px 50px rgba(0,0,0,.1)"
       },
       "fontFamily": {
-        "base": "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+        "base": "\"Roboto\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
+        "proxima": "\"Proxima Nova Regular\", \"Roboto\", system-ui, sans-serif",
+        "proxima-bold": "\"Proxima Nova Bold\", \"Roboto\", system-ui, sans-serif"
       },
       "fontSize": {
-        "xs": "12px",
-        "sm": "14px",
-        "md": "16px",
-        "lg": "18px",
-        "xl": "24px"
+        "xxxxx-large": "48px",
+        "xxxx-large": "40px",
+        "xxx-large": "32px",
+        "xx-large": "24px",
+        "x-large": "22px",
+        "large": "20px",
+        "subtitle1": "18px",
+        "subtitle2": "16px",
+        "caption": "14px",
+        "body2": "13px",
+        "body1": "12px",
+        "body3": "11px",
+        "small": "10px"
       },
       "fontWeight": {
         "regular": 400,
-        "medium": 500,
+        "semibold": 600,
         "bold": 700
       },
       "lineHeight": {
-        "tight": 1.2,
-        "normal": 1.5
+        "base": 1.43
       }
     }
   }
