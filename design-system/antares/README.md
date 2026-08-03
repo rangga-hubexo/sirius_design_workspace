@@ -154,17 +154,36 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 ## 4. Layout & page shell (`layout/main-us/`)
 
 ```
-#main-layout  (flex)
- ├─ Sidebar         60px fixed rail · bg white · right border · z-index 10
- └─ .main-layout-content
-     ├─ Topbar      bg white · height 52 (xs) / 60 (md) · shadow · z-index 9
-     └─ .main-content  scrollable · bg #f5f7fa
-         └─ Container(maxWidth=false, px: md 3 / xs 0)
+.main-layout-wrapper            height 100vh · flex column
+ └─ #main-layout                flex row · flex:1 · height:0 · overflow:auto  ← THE SCROLL CONTAINER
+     ├─ Sidebar                 60px fixed rail · bg white · 1px #f0f0f0 on ALL FOUR sides
+     │                          sticky top:0 · z-index 10
+     └─ .main-layout-content    flex column · width: calc(100% - 60px)
+         ├─ Topbar              bg white · height 52 (xs) / 60 (md) · shadow · z-index 9
+         └─ .main-content       flex:1 · height:0 · NO background · overflow commented out
+             └─ Container(maxWidth=false, px: md 3 / xs 0)
 ```
+
+> ⚠️ **Three things this tree used to get wrong** (audit finding 3 — verified against
+> `layout/MainLayout.scss` and `layout/main-us/widgets/layout.tsx:156-180`):
+> 1. **The scroll container is `#main-layout`**, not `.main-content`. `.main-content`'s own
+>    `overflow` is commented out in the SCSS.
+> 2. **`.main-content` has no background.** Neither does `#main-layout`. The body
+>    `#F5F7FA` shows through both — see §6.
+> 3. **There is no white content card at shell level.** White starts at `Section` /
+>    `TNLMPaper` / the `MainContent` card. `MainContent`
+>    (`layout/main-us/widgets/main-content.tsx`) is a **page-level** surface — white,
+>    padding 24, radius 8, `shadows[1]`, radius 0 below `md` — used in 9 files across
+>    DashboardUS, ProjectTrackerUS, SettingUS and notifications-us. Antares ships it as
+>    `.content-card`, deliberately **not** named `main-content`: production uses that name
+>    for both the transparent shell pane and this card, and conflating them is what
+>    produced the wrong model in the first place.
 
 - **Sidebar:** vertical icon rail. Logo top; nav items `aspectRatio 1/1`, hover/active `rgba(0,0,0,.05)`, **active icon → `redBci`**, inactive → `black`, right-placed tooltip label. Item count is **tier-driven** (Grande 3, Tall 1) — see `sitemap.html`.
 - **Topbar:** left = page title (`subtitle2`, bold, from route config) + mobile drawer trigger; right = notifications bell + profile menu.
-- **Content:** wrap primary blocks in `Section` (titled) or `TNLMPaper` (featured card).
+- **Content:** wrap primary blocks in `Section` (titled), `TNLMPaper` (featured card), or
+  `.content-card` (the production `MainContent` — the plain white 24-padding card that
+  Dashboard, Project Tracker and Settings are built out of).
 
 ---
 

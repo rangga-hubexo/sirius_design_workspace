@@ -543,17 +543,21 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
       Alert / Pagination / Popover override set.
     </p>
     <p class="lede">
-      <span class="badge badge--crit">⚠ Do not trust yet</span>
-      <strong>One thing left: the app-shell model</strong> (finding 3). It is the remaining way to get
-      a structurally wrong mockup, and it is not fixed in the repo as of this page.
+      <span class="badge badge--ok">✓ Fixed 2026-08-04</span>
+      <strong>All three mockup-breakers are done.</strong> <strong>Hover red</strong> (finding 1) —
+      measured on the live portal, corrected to <code>#B20000</code>. <strong>Page background</strong>
+      (finding 2) — <code>#F5F7FA</code>, and the background moved off the shell classes entirely so the
+      body shows through as it does in production. <strong>App-shell model</strong> (finding 3) — the
+      tree, the scroll owner and the backgrounds now match <code>MainLayout.scss</code>, and the
+      page-level <code>MainContent</code> card that Antares was missing ships as
+      <code>.content-card</code>. Also fixed: the <code>xxxxxLarge</code> line-height (finding 4) and
+      every minor in finding 7.
     </p>
     <p class="lede">
-      <span class="badge badge--ok">✓ Fixed 2026-08-04</span>
-      The other two mockup-breakers are done. <strong>Hover red</strong> (finding 1) — measured on
-      production and corrected to <code>#B20000</code>. <strong>Page background</strong> (finding 2) —
-      <code>body</code> and <code>.app-shell</code> repointed to <code>#F5F7FA</code>. Also fixed:
-      the <code>xxxxxLarge</code> line-height (finding 4) and every minor in finding 7. Still open:
-      the 10 missing colours (finding 5) and the competing legacy token build (finding 6).
+      <span class="badge badge--warn">Still open</span>
+      The 10 production colours missing from the palette (finding 5) and the competing legacy token
+      build in the <code>master-design</code> repo (finding 6) — the second one cannot be fixed from
+      this repo.
     </p>
   </section>
 
@@ -593,12 +597,30 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
     </details>
 
     <details class="finding" data-sev="crit">
-      <summary><span class="num">3</span> <span class="badge badge--crit">Wrong structure</span> The app-shell model is inverted</summary>
+      <summary><span class="num">3</span> <span class="badge badge--ok">Fixed</span> The app-shell model was inverted</summary>
       <div class="fbody">
         <dl>
           <dt>Claim</dt><dd>README §4's tree shows <code>.main-content</code> as <em>scrollable · bg #f5f7fa</em>, wrapping a white rounded content card.</dd>
           <dt>Actual</dt><dd>Per <code>layout/MainLayout.scss</code> + <code>main-us/widgets/layout.tsx:165-175</code>: the scroll container is <code>#main-layout</code> (<code>overflow:auto</code>); <code>.main-content</code> has <strong>no background</strong> and its own <code>overflow</code> is commented out; <code>.main-layout-content</code> is <code>width: calc(100% - 60px)</code>.</dd>
-          <dt>Key miss</dt><dd>The white card the tree implies — <code>main-us/widgets/main-content.tsx</code> (<code>bg white</code>, radius 8, <code>shadows[1]</code>, padding 24) — is <strong>not in the shell at all</strong>. It is only used by <code>features/notifications-us/</code>. At shell level there is no white content card; white starts at <code>Section</code> / <code>TNLMPaper</code>.</dd>
+          <dt>Key miss</dt><dd>The white card the tree implies — <code>main-us/widgets/main-content.tsx</code> (<code>bg white</code>, radius 8, <code>shadows[1]</code>, padding 24) — is <strong>not in the shell at all</strong>. At shell level there is no white content card; white starts at <code>Section</code> / <code>TNLMPaper</code>.</dd>
+          <dt>Correction to this page</dt><dd>An earlier draft of this finding said the card “is only used by <code>features/notifications-us/</code>”. That is <strong>wrong</strong>: <code>&lt;MainContent&gt;</code> appears in <strong>9 files</strong> — <code>DashboardUS</code> (content-top, content-card, content-bottom), <code>ProjectTrackerUS</code> (card, card-loader), <code>SettingUS</code> (profile, detail) and <code>notifications-us</code> (template-layout, side-card). It is not a niche card, it is the standard page-level surface — and Antares had no equivalent at all (<code>.section</code> uses <code>shadow-5</code>, <code>.card</code>/<code>.paper</code> add a border).</dd>
+          <dt>Fix applied</dt><dd class="good">
+            <strong>Shell.</strong> <code>antares.css</code> now mirrors the real tree: new
+            <code>.app-shell-wrapper</code> (<code>height:100vh</code>, flex column);
+            <code>.app-shell</code> = <code>#main-layout</code> and owns the scroll
+            (<code>flex:1; height:0; overflow:auto</code>) with <strong>no background</strong>;
+            <code>.main-col</code> carries <code>width: calc(100% - var(--sidebar-w))</code>;
+            <code>.content</code> is <code>flex:1; height:0</code> with <strong>no background and no
+            overflow</strong>, padded only on the x-axis like the Container. Every class carries its
+            production counterpart in a comment.
+            <strong>Missing card.</strong> Added <code>.content-card</code> — white, padding 24,
+            radius 8 (<code>shape.borderRadius × 2</code>, and the theme sets no <code>shape</code> so
+            MUI's default 4 doubles), <code>--shadow-1</code>, radius 0 below <code>md</code> — named
+            <code>.content-card</code> on purpose, because production overloads the name
+            <em>main-content</em> for both the transparent shell pane and this card, which is what
+            produced the inverted model. README §4 rewritten with the corrected tree; the gallery demo
+            now shows both the corrected shell and the card.
+          </dd>
         </dl>
       </div>
     </details>

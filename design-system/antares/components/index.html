@@ -232,24 +232,38 @@
   <!-- APP SHELL -->
   <h2 class="ds">App shell (Grande)</h2>
   <p class="ds-note">Per <code>sidebar.tsx</code> / <code>topbar.tsx</code>: sidebar 60px, white, border <code>#f0f0f0</code>, nav radius 2.8px, hover/active bg <code>rgba(0,0,0,.05)</code>, active icon <b>red</b> (inactive <code>#454550</code>), icon size 1.8. Topbar 52/60px, shadow <code>0 2px 4px #e0e0e0</code>, title <code>subtitle2</code>/bold. <b>Note:</b> in-app the logo is the <b>LeadManager Hubexo</b> mark (sidebar) / text logo (topbar) — the BidOcean logo appears on auth pages. Icons below are placeholders for the <code>tnlm-icon</code> glyphs.</p>
+  <p class="ds-note"><b>Anatomy (corrected — audit finding 3).</b> The scroll container is
+    <code>.app-shell</code> (= <code>#main-layout</code>), <b>not</b> <code>.content</code>. Neither
+    <code>.app-shell</code> nor <code>.content</code> paints a background — the body
+    <code>#F5F7FA</code> shows through both. There is <b>no white card at shell level</b>: white
+    starts at <code>.section</code> / <code>.card</code> / <code>.content-card</code>. The demo below
+    neutralises <code>height:0</code>, <code>overflow</code> and <code>position:sticky</code> inline
+    so it can sit inside this page; a real page keeps them.</p>
   <div class="panel" style="padding:0;overflow:hidden">
-    <div class="app-shell" style="min-height:280px">
-      <div class="sidebar" style="height:auto;position:static">
-        <div class="sidebar__logo"></div>
-        <div class="sidebar__item is-active"><span class="icon icon--nav">🏠</span></div>
-        <div class="sidebar__item"><span class="icon icon--nav">🔍</span></div>
-        <div class="sidebar__item"><span class="icon icon--nav">▦</span></div>
-        <div class="sidebar__spacer"></div>
-        <div class="sidebar__item"><span class="icon icon--nav">⚙</span></div>
-      </div>
-      <div class="main-col">
-        <div class="topbar" style="position:static"><div class="topbar__title">Dashboard</div><div class="topbar__right"><div class="topbar__icon">🔔</div><div class="topbar__avatar"></div></div></div>
-        <div class="content" style="overflow:visible">
-          <div class="section">
-            <div class="section__header"><div class="section__title">Suggested Bids</div><button class="btn btn--text">View all</button></div>
-            <div class="section__body row wrap">
-              <div class="card grow"><div class="card__content"><div class="t-body2 fw-700">Highway 101 Bridge</div><div class="t-body1 c-text">Caltrans · $4.2M</div><span class="badge badge--brand" style="margin-top:8px">Closing soon</span></div></div>
-              <div class="card grow"><div class="card__content"><div class="t-body2 fw-700">Transit Center</div><div class="t-body1 c-text">Fresno · $12.8M</div><span class="badge badge--success" style="margin-top:8px">Open</span></div></div>
+    <!-- background here stands in for `body` — the shell classes deliberately paint nothing -->
+    <div class="app-shell-wrapper" style="height:auto;background:var(--backgroundBlue)">
+      <div class="app-shell" style="min-height:280px;height:auto;overflow:visible">
+        <div class="sidebar" style="height:auto;position:static">
+          <div class="sidebar__logo"></div>
+          <div class="sidebar__item is-active"><span class="icon icon--nav">🏠</span></div>
+          <div class="sidebar__item"><span class="icon icon--nav">🔍</span></div>
+          <div class="sidebar__item"><span class="icon icon--nav">▦</span></div>
+          <div class="sidebar__spacer"></div>
+          <div class="sidebar__item"><span class="icon icon--nav">⚙</span></div>
+        </div>
+        <div class="main-col">
+          <div class="topbar" style="position:static"><div class="topbar__title">Dashboard</div><div class="topbar__right"><div class="topbar__icon">🔔</div><div class="topbar__avatar"></div></div></div>
+          <div class="content" style="height:auto;flex-direction:column;gap:16px;padding-top:24px;padding-bottom:24px">
+            <div class="section">
+              <div class="section__header"><div class="section__title">Suggested Bids</div><button class="btn btn--text">View all</button></div>
+              <div class="section__body row wrap">
+                <div class="card grow"><div class="card__content"><div class="t-body2 fw-700">Highway 101 Bridge</div><div class="t-body1 c-text">Caltrans · $4.2M</div><span class="badge badge--brand" style="margin-top:8px">Closing soon</span></div></div>
+                <div class="card grow"><div class="card__content"><div class="t-body2 fw-700">Transit Center</div><div class="t-body1 c-text">Fresno · $12.8M</div><span class="badge badge--success" style="margin-top:8px">Open</span></div></div>
+              </div>
+            </div>
+            <div class="content-card">
+              <div class="t-subtitle2 fw-700">Content card</div>
+              <div class="t-body1 c-text">Production <code>MainContent</code> — white, padding 24, radius 8, <code>shadows[1]</code>, radius 0 below <code>md</code>. Page-level, never shell-level. Dashboard, Project Tracker and Settings are built out of these.</div>
             </div>
           </div>
         </div>
