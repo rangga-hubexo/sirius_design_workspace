@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid Ocean — Antares Design System (verified against source)</title>
+<style>
+/* ============================================================
+   ANTARES TOKENS — verbatim from
+   sirius_design_workspace/design-system/antares/build/tokens.css
+   (generated from tokens.json). Reproduced here so this page is
+   self-contained AND doubles as the token reference.
+   ============================================================ */
+:root{
+  --color-brand-plum:#2D1B3D;
+  --color-brand-plum-deep:#321432;
+  --color-brand-red-orange:#FF2912;
+  --color-brand-hubexo-purple:#4D175A;
+  --color-brand-purple-bright:#AE3CCA;
+  --color-red-bci:#ff0000;
+  --color-red-bci-hover:#B20000;
+  --color-red-light:#ffe8e8;
+  --color-red-light-soft:#fff0f1;
+  --color-red-border:#DA007C;
+  --color-red-purple-badge:#DF007E;
+  --color-grey-white:#ffffff;
+  --color-grey-lighter:#f9fafc;
+  --color-grey-light:#f7f7f7;
+  --color-grey-background-blue:#F5F7FA;
+  --color-grey-table-stripped:#f7f8fa;
+  --color-grey-gray94:#f0f0f0;
+  --color-grey-default:#f3f3f3;
+  --color-grey-regular:#e0e0e0;
+  --color-grey-light-gray:#E8E8E8;
+  --color-grey-new-gray:#cac8c8;
+  --color-grey-table-border:#ced3d8;
+  --color-grey-main:#b0b0b0;
+  --color-grey-cool-bci:#808080;
+  --color-grey-text:#6a6a73;
+  --color-grey-black:#454550;
+  --color-grey-text-primary:#333333;
+  --color-grey-disabled-bg:#FBFBFB;
+  --color-semantic-green:#0da738;
+  --color-semantic-tortoise:#03989e;
+  --color-semantic-tortoise-light:#d8f4f5;
+  --color-semantic-blue:#215d95;
+  --color-semantic-blue-light:#ecf7ff;
+  --color-semantic-bci-blue:#0039ff;
+  --color-semantic-bci-aqua-10:#e4f8f9;
+  --color-semantic-magenta:#ff7676;
+  --color-semantic-dark-purple:#7b1fa2;
+  --color-semantic-light-purple:#f3e5f5;
+  --color-semantic-info-main:#9593F0;
+  --color-semantic-background-orange:#FF9F4333;
+  --color-alert-success-bg:#FFF1E6;
+  --color-alert-info-bg:rgba(0,57,255,.05);
+  --color-alert-info-border:rgba(0,57,255,.1);
+  --color-alert-warn-bg:#FFFADF;
+  --color-alert-warn-border:#FFDF94;
+  --color-scrollbar-thumb:#c8c6c4;
+  --color-scrollbar-thumb-hover:#a1a09e;
+
+  --font-family-base:"Roboto",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --font-family-proxima:"Proxima Nova Regular","Roboto",system-ui,sans-serif;
+  --font-family-proxima-bold:"Proxima Nova Bold","Roboto",system-ui,sans-serif;
+  --font-size-xxxxx-large:48px;
+  --font-size-xxxx-large:40px;
+  --font-size-xxx-large:32px;
+  --font-size-xx-large:24px;
+  --font-size-x-large:22px;
+  --font-size-large:20px;
+  --font-size-subtitle1:18px;
+  --font-size-subtitle2:16px;
+  --font-size-caption:14px;
+  --font-size-body2:13px;
+  --font-size-body1:12px;
+  --font-size-body3:11px;
+  --font-size-small:10px;
+  --font-weight-regular:400;
+  --font-weight-semibold:600;
+  --font-weight-bold:700;
+  --font-lineHeight-base:1.43;
+
+  --spacing-05:4px;
+  --spacing-1:8px;
+  --spacing-15:12px;
+  --spacing-2:16px;
+  --spacing-3:24px;
+  --spacing-4:32px;
+
+  --radius-base:8px;
+  --radius-control:4px;
+  --radius-full:50%;
+
+  --shadow-1:0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:rgba(0,0,0,.08) 0 0 2px 1px;
+  --shadow-3:rgba(0,0,0,.25) 0 0 1px, rgba(0,0,0,.1) 0 1px 1px;
+  --shadow-4:0 0 1px rgba(0,0,0,.25), 0 1px 1px rgba(0,0,0,.10);
+  --shadow-5:0 2px 5px rgba(0,0,0,.08);
+  --shadow-card:2px 2px 10px rgba(0,0,0,.05);
+  --shadow-popover:2px 2px 50px rgba(0,0,0,.1);
+
+  --layout-sidebar-w:60px;
+  --layout-topbar-h:60px;
+  --layout-topbar-h-xs:52px;
+
+  --breakpoint-xs:0px;
+  --breakpoint-sm:600px;
+  --breakpoint-tablet:768px;
+  --breakpoint-md:900px;
+  --breakpoint-lg:1200px;
+  --breakpoint-xl:1536px;
+  --breakpoint-xxl:2560px;
+
+  /* ---- page chrome (this document only — NOT design tokens) ---- */
+  --doc-bg:#ffffff;
+  --doc-ink:#1c1c22;
+  --doc-muted:#6a6a73;
+  --doc-line:#e6e6ec;
+  --doc-rail:#fafafc;
+  --doc-ok:#0da738;
+  --doc-warn:#b35c00;
+  --doc-warn-bg:#fff6e8;
+  --doc-crit:#c0002a;
+  --doc-crit-bg:#fff0f2;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--font-family-base);
+  font-size:14px;
+  line-height:1.6;
+  color:var(--doc-ink);
+  background:var(--doc-bg);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--color-semantic-blue);}
+code,kbd{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;
+  background:var(--color-grey-background-blue);
+  border:1px solid var(--doc-line);
+  border-radius:var(--radius-control);
+  padding:1px 5px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:1px solid var(--doc-line);
+  padding:28px 32px 22px;
+  background:linear-gradient(180deg,#fff,var(--color-grey-lighter));
+}
+.masthead h1{
+  margin:0 0 6px;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;
+}
+.masthead .sub{margin:0;color:var(--doc-muted);font-size:14px;max-width:70ch;}
+.brandline{display:flex;gap:6px;margin-bottom:14px;}
+.brandline i{width:34px;height:6px;border-radius:3px;display:block;}
+
+.prov{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;margin-top:20px;
+}
+.prov div{
+  background:#fff;border:1px solid var(--doc-line);border-radius:var(--radius-base);
+  padding:10px 12px;
+}
+.prov dt{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--doc-muted);margin:0 0 3px;font-weight:700;}
+.prov dd{margin:0;font-size:12px;font-weight:600;word-break:break-word;}
+
+/* ---------- layout ---------- */
+.doc{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0;align-items:start;}
+.rail{
+  position:sticky;top:0;max-height:100vh;overflow:auto;
+  border-right:1px solid var(--doc-line);background:var(--doc-rail);
+  padding:22px 14px 40px;
+}
+.rail h4{
+  margin:0 0 8px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--doc-muted);font-weight:700;
+}
+.rail h4:not(:first-child){margin-top:18px;}
+.rail a{
+  display:block;padding:5px 9px;border-radius:6px;color:var(--doc-ink);
+  text-decoration:none;font-size:13px;
+}
+.rail a:hover{background:#ececed;}
+.rail a.on{background:var(--color-grey-black);color:#fff;font-weight:600;}
+main{padding:28px 32px 90px;min-width:0;max-width:1180px;}
+section{scroll-margin-top:16px;margin-bottom:44px;}
+h2{
+  font-size:20px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em;
+  padding-bottom:8px;border-bottom:2px solid var(--color-grey-black);
+}
+h2 .n{color:var(--doc-muted);font-weight:400;margin-right:8px;}
+h3{font-size:16px;margin:26px 0 10px;font-weight:700;}
+.lede{color:var(--doc-muted);margin:8px 0 18px;max-width:82ch;}
+
+/* ---------- badges ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:var(--radius-full);border:1px solid transparent;
+  white-space:nowrap;vertical-align:middle;
+}
+.badge--ok{background:#e8f7ec;color:var(--doc-ok);border-color:#bfe6c9;}
+.badge--warn{background:var(--doc-warn-bg);color:var(--doc-warn);border-color:#f0d9b0;}
+.badge--crit{background:var(--doc-crit-bg);color:var(--doc-crit);border-color:#f2c2cc;}
+.badge--info{background:var(--color-semantic-blue-light);color:var(--color-semantic-blue);border-color:#c3e2f7;}
+
+/* ---------- scorecard ---------- */
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 8px;}
+.score div{border:1px solid var(--doc-line);border-radius:var(--radius-base);padding:14px 16px;background:#fff;}
+.score b{display:block;font-size:26px;line-height:1.1;font-weight:700;}
+.score span{font-size:12px;color:var(--doc-muted);}
+.score div.ok b{color:var(--doc-ok);}
+.score div.warn b{color:var(--doc-warn);}
+.score div.crit b{color:var(--doc-crit);}
+
+/* ---------- findings ---------- */
+.finding{
+  border:1px solid var(--doc-line);border-left:4px solid var(--doc-warn);
+  border-radius:var(--radius-base);margin-bottom:12px;background:#fff;overflow:hidden;
+}
+.finding[data-sev="crit"]{border-left-color:var(--doc-crit);}
+.finding[data-sev="minor"]{border-left-color:var(--color-grey-main);}
+.finding > summary{
+  cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center;
+  font-weight:600;font-size:14px;list-style:none;
+}
+.finding > summary::-webkit-details-marker{display:none;}
+.finding > summary::after{content:"▾";margin-left:auto;color:var(--doc-muted);font-size:12px;}
+.finding[open] > summary::after{content:"▴";}
+.finding > summary:hover{background:var(--color-grey-lighter);}
+.finding .num{
+  flex:none;width:22px;height:22px;border-radius:var(--radius-full);
+  background:var(--color-grey-black);color:#fff;display:grid;place-items:center;
+  font-size:11px;font-weight:700;
+}
+.fbody{padding:0 16px 16px 48px;font-size:13px;}
+.fbody dl{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;margin:6px 0 0;}
+.fbody dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--doc-muted);font-weight:700;padding-top:2px;}
+.fbody dd{margin:0;}
+.fbody .bad{color:var(--doc-crit);text-decoration:line-through;text-decoration-thickness:1px;}
+.fbody .good{color:var(--doc-ok);font-weight:700;}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--doc-line);border-radius:var(--radius-base);}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--doc-line);vertical-align:middle;}
+thead th{
+  background:var(--color-grey-background-blue);font-weight:700;font-size:12px;
+  color:var(--color-grey-text);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:none;}
+td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;}
+
+/* ---------- swatches ---------- */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin-bottom:6px;}
+.sw{
+  border:1px solid var(--doc-line);border-radius:var(--radius-base);overflow:hidden;
+  background:#fff;cursor:pointer;text-align:left;padding:0;font:inherit;width:100%;
+  transition:box-shadow .12s,transform .12s;
+}
+.sw:hover{box-shadow:var(--shadow-5);transform:translateY(-1px);}
+.sw .chip{height:56px;display:block;border-bottom:1px solid var(--doc-line);position:relative;}
+.sw .chip.checker{
+  background-image:linear-gradient(45deg,#e9e9ef 25%,transparent 25%,transparent 75%,#e9e9ef 75%),
+                   linear-gradient(45deg,#e9e9ef 25%,transparent 25%,transparent 75%,#e9e9ef 75%);
+  background-size:10px 10px;background-position:0 0,5px 5px;
+}
+.sw .chip i{position:absolute;inset:0;display:block;}
+.sw .meta{padding:7px 10px 9px;}
+.sw .nm{display:block;font-size:12px;font-weight:600;word-break:break-all;line-height:1.35;}
+.sw .hx{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--doc-muted);margin-top:2px;text-transform:uppercase;}
+.sw .flag{position:absolute;top:6px;right:6px;}
+.grp-h{display:flex;align-items:center;gap:10px;margin:22px 0 10px;}
+.grp-h h3{margin:0;}
+.grp-h .role{font-size:12px;color:var(--doc-muted);}
+
+/* ---------- type specimen ---------- */
+.type-row{
+  display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid var(--doc-line);
+}
+.type-row:last-child{border-bottom:none;}
+.type-row .k{font-size:12px;color:var(--doc-muted);}
+.type-row .k b{display:block;color:var(--doc-ink);font-size:13px;font-family:ui-monospace,Menlo,monospace;}
+.type-row .spec{color:var(--color-grey-black);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ---------- spacing / radius / shadow ---------- */
+.bars{display:flex;flex-direction:column;gap:8px;}
+.bar{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;font-size:12px;}
+.bar b{font-family:ui-monospace,Menlo,monospace;font-weight:600;}
+.bar i{display:block;height:16px;border-radius:3px;background:var(--color-red-bci);}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
+.demo-grid .box{
+  background:#fff;border:1px solid var(--doc-line);padding:16px;text-align:center;font-size:12px;
+}
+.shadow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;padding:6px;}
+.shadow-grid .sh{
+  background:#fff;border-radius:var(--radius-base);padding:18px 14px;text-align:center;
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;
+}
+
+/* ---------- component demos ---------- */
+.demo{
+  border:1px solid var(--doc-line);border-radius:var(--radius-base);
+  margin-bottom:16px;overflow:hidden;background:#fff;
+}
+.demo > header{
+  padding:9px 14px;border-bottom:1px solid var(--doc-line);
+  background:var(--color-grey-lighter);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.demo > header b{font-size:13px;}
+.demo > header .src{
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--doc-muted);margin-left:auto;
+}
+.stage{padding:20px;background:var(--color-grey-background-blue);}
+.stage.plain{background:#fff;}
+.notes{padding:10px 14px;border-top:1px solid var(--doc-line);font-size:12px;color:var(--doc-muted);}
+.notes b{color:var(--doc-ink);}
+.cluster{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+
+/* ===== real Antares component layer (values verified against apps/onebid) ===== */
+.a-btn{
+  font-family:inherit;font-size:14px;font-weight:700;line-height:1.75;
+  padding:5px 16px;min-width:32px;border:1px solid transparent;
+  border-radius:var(--radius-control);cursor:pointer;text-transform:none;
+}
+.a-btn--primary{background:var(--color-red-bci);color:var(--color-grey-white);}
+.a-btn--outlined{background:#fff;border-color:var(--color-grey-light-gray);color:var(--color-grey-black);}
+.a-btn--text{background:transparent;color:var(--color-grey-black);}
+.a-btn:disabled{opacity:.5;cursor:not-allowed;}
+.a-field{display:flex;flex-direction:column;gap:5px;min-width:200px;}
+.a-field label{font-size:13px;font-weight:600;color:var(--color-grey-black);}
+.a-field label .req{color:var(--color-red-bci);}
+.a-input{
+  font-family:inherit;font-size:14px;color:var(--color-grey-black);background:#fff;
+  border:1px solid var(--color-grey-light-gray);border-radius:var(--radius-control);
+  padding:8.145px 10px;
+}
+.a-input::placeholder{color:var(--color-grey-cool-bci);}
+.a-input:disabled{background:var(--color-grey-disabled-bg);color:var(--color-grey-black);}
+.a-input.err{border-color:red;}
+.a-section{background:#fff;box-shadow:var(--shadow-5);border-radius:var(--radius-base);}
+.a-section__hd{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-2);
+  border-bottom:1px solid var(--color-grey-light-gray);
+  padding-top:var(--spacing-2);padding-bottom:var(--spacing-2);
+  margin-left:var(--spacing-2);margin-right:var(--spacing-2);
+}
+.a-section__ttl{
+  display:flex;align-items:center;gap:var(--spacing-15);
+  font-size:var(--font-size-subtitle2);font-weight:700;color:var(--color-grey-black);
+}
+.a-section__bd{padding:var(--spacing-2);}
+.a-card{
+  background:#fff;border:1px solid var(--color-grey-regular);
+  border-radius:var(--radius-base);box-shadow:var(--shadow-card);
+}
+.a-card__bd{padding:12px;}
+.a-tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;font-size:14px;}
+.a-tbl th,.a-tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--color-grey-table-border);}
+.a-tbl thead th{font-weight:700;font-size:14px;line-height:16px;color:var(--color-grey-text);background:#fff;}
+.a-tbl tbody tr:nth-child(even){background:var(--color-grey-table-stripped);}
+.a-tbl tbody tr td:first-child{border-left:3px solid transparent;}
+.a-tbl tbody tr.on td:first-child{border-left-color:var(--color-red-bci);}
+.a-tbl tbody tr:last-child td{border-bottom:none;}
+.a-dialog{
+  background:#fff;border-radius:var(--radius-base);max-width:816px;width:100%;
+  box-shadow:var(--shadow-2);overflow:hidden;
+}
+.a-dialog__ttl{
+  padding:20px 22px;font-size:16px;font-weight:700;color:var(--color-red-bci);
+  border-bottom:1px solid var(--color-grey-regular);
+}
+.a-dialog__bd{padding:20px 22px;font-size:14px;}
+.a-dialog__ac{
+  display:flex;justify-content:flex-end;gap:var(--spacing-1);
+  padding:21px 31px;border-top:1px solid var(--color-grey-regular);
+}
+.a-chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;
+  border-radius:var(--radius-base);background:var(--color-grey-background-blue);color:var(--color-grey-black);
+}
+.a-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 8px;border-radius:var(--radius-base);}
+.a-alert{padding:10px 14px;border-radius:var(--radius-control);font-size:13px;color:var(--color-grey-black);border:1px solid transparent;}
+.a-alert--s{background:var(--color-alert-success-bg);}
+.a-alert--i{background:var(--color-alert-info-bg);border-color:var(--color-alert-info-border);}
+.a-alert--w{background:var(--color-alert-warn-bg);border-color:var(--color-alert-warn-border);}
+.a-tabs{display:flex;gap:4px;border-bottom:1px solid var(--color-grey-regular);}
+.a-tab{
+  background:none;border:none;border-bottom:2px solid transparent;font:inherit;font-size:14px;
+  padding:8px 12px;color:var(--color-grey-cool-bci);cursor:pointer;text-transform:none;
+}
+.a-tab.on{color:var(--color-grey-black);font-weight:700;border-bottom-color:var(--color-red-bci);}
+.a-pg{display:inline-flex;align-items:center;gap:6px;}
+.a-pg b,.a-pg i{
+  min-width:32px;height:32px;display:grid;place-items:center;background:#fff;
+  border:1px solid var(--color-grey-regular);border-radius:var(--radius-control);
+  font-size:13px;font-style:normal;font-weight:400;color:var(--color-grey-black);cursor:pointer;
+}
+.a-pg b.on{border-color:var(--color-red-bci);font-weight:700;}
+.a-pg i.edge{background:var(--color-red-bci);color:#fff;border-color:var(--color-red-bci);}
+.a-pg i.dis{background:#fff;border-color:var(--color-grey-regular);color:var(--color-grey-text);}
+.a-tip{
+  background:#fff;border:1px solid var(--color-grey-regular);color:#000;
+  font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);display:inline-block;
+}
+.a-pop{
+  background:#fff;border-radius:var(--radius-base);box-shadow:var(--shadow-popover);
+  overflow:hidden;max-width:280px;
+}
+.a-pop__hd{color:var(--color-red-bci);font-weight:600;padding:12px;border-bottom:1px solid var(--color-grey-regular);}
+.a-pop__bd{padding:12px;color:var(--color-grey-black);font-size:13px;}
+
+/* shell demo */
+.shell{display:flex;border:1px solid var(--doc-line);border-radius:var(--radius-base);overflow:hidden;height:260px;}
+.shell__rail{
+  width:var(--layout-sidebar-w);flex:none;background:#fff;border:1px solid var(--color-grey-gray94);
+  display:flex;flex-direction:column;align-items:center;gap:var(--spacing-1);padding:var(--spacing-1);
+}
+.shell__logo{width:40px;height:40px;border-radius:3px;background:var(--color-grey-light);flex:none;}
+.shell__nav{width:44px;aspect-ratio:1/1;border-radius:2.8px;display:grid;place-items:center;color:var(--color-grey-black);font-size:11px;}
+.shell__nav.on{background:rgba(0,0,0,.05);color:var(--color-red-bci);font-weight:700;}
+.shell__col{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--color-grey-background-blue);}
+.shell__top{
+  height:var(--layout-topbar-h);flex:none;background:#fff;box-shadow:0 2px 4px var(--color-grey-regular);
+  display:flex;align-items:center;padding:0 var(--spacing-3);gap:var(--spacing-3);
+}
+.shell__ttl{font-size:var(--font-size-subtitle2);font-weight:700;color:var(--color-grey-black);}
+.shell__body{flex:1;overflow:auto;padding:var(--spacing-3);}
+.shell__body .ph{
+  background:#fff;border-radius:var(--radius-base);box-shadow:var(--shadow-5);
+  padding:var(--spacing-2);font-size:12px;color:var(--doc-muted);
+}
+.tag{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:1px 6px;border-radius:3px;background:var(--color-grey-default);color:var(--color-grey-text);
+}
+
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(70px);
+  background:var(--color-grey-black);color:#fff;padding:9px 16px;border-radius:var(--radius-full);
+  font-size:13px;font-weight:600;box-shadow:var(--shadow-popover);opacity:0;
+  transition:transform .22s,opacity .22s;pointer-events:none;z-index:99;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.2);display:none;place-items:center;padding:20px;z-index:90;
+}
+.modal.open{display:grid;}
+
+@media (max-width:900px){
+  .doc{grid-template-columns:1fr;}
+  .rail{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--doc-line);}
+  main{padding:22px 18px 60px;}
+  .masthead{padding:22px 18px 18px;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brandline">
+    <i style="background:var(--color-brand-plum)"></i>
+    <i style="background:var(--color-brand-plum-deep)"></i>
+    <i style="background:var(--color-brand-red-orange)"></i>
+    <i style="background:var(--color-red-bci)"></i>
+  </div>
+  <h1>Bid Ocean — Antares Design System</h1>
+  <p class="sub">
+    The design system for product slug <code>bidocean</code> (OneBid / Bid Ocean, US region),
+    codename <strong>Antares</strong> — rendered from its own tokens and audited line-by-line
+    against the production repo it claims to be extracted from.
+  </p>
+  <dl class="prov">
+    <div><dt>DS codename</dt><dd>antares</dd></div>
+    <div><dt>Product slug</dt><dd>bidocean</dd></div>
+    <div><dt>Token SSOT</dt><dd>design-system/antares/tokens.json</dd></div>
+    <div><dt>Source repo</dt><dd>frontendweb_react_tnlm · apps/onebid</dd></div>
+    <div><dt>Branch / commit</dt><dd>master · a0c60e3 (2026-07-16)</dd></div>
+    <div><dt>Verified</dt><dd>2026-08-03</dd></div>
+  </dl>
+</header>
+
+<div class="doc">
+  <nav class="rail" id="rail">
+    <h4>Audit</h4>
+    <a href="#audit">Verification result</a>
+    <a href="#findings">7 findings</a>
+    <h4>Foundations</h4>
+    <a href="#color">Color</a>
+    <a href="#missing">Missing colors</a>
+    <a href="#type">Typography</a>
+    <a href="#space">Spacing &amp; radius</a>
+    <a href="#shadow">Shadows</a>
+    <a href="#layout">Layout &amp; breakpoints</a>
+    <h4>Components</h4>
+    <a href="#shell">App shell</a>
+    <a href="#buttons">Button</a>
+    <a href="#inputs">Form controls</a>
+    <a href="#surfaces">Section / Card</a>
+    <a href="#table">Table</a>
+    <a href="#dialog">Dialog</a>
+    <a href="#feedback">Chip / Badge / Alert</a>
+    <a href="#nav">Tabs / Pagination</a>
+    <a href="#overlay">Tooltip / Popover</a>
+    <h4>Reference</h4>
+    <a href="#inventory">Component inventory</a>
+    <a href="#collision">Token collisions</a>
+  </nav>
+
+  <main>
+
+  <!-- ============================ AUDIT ============================ -->
+  <section id="audit">
+    <h2><span class="n">00</span>Verification result</h2>
+    <p class="lede">
+      Every token, override and layout value in Antares was compared against
+      <code>apps/onebid/src</code> at <code>master@a0c60e3</code>. The <code>@tnlm/*</code> alias
+      resolves to <code>./src/*</code> (<code>tsconfig.app.json:34</code>), so the documented
+      provenance paths are correct — there is no shared styles package, and
+      <code>apps/leadmanager</code> keeps its own copies.
+    </p>
+
+    <div class="score">
+      <div class="ok"><b>13/13</b><span>MUI component overrides match exactly</span></div>
+      <div class="ok"><b>12/13</b><span>Type-scale sizes correct</span></div>
+      <div class="ok"><b>1/1</b><span>Invented token — measured on production, fixed</span></div>
+      <div class="warn"><b>10</b><span>Live colors missing from palette</span></div>
+    </div>
+
+    <p class="lede" style="margin-top:16px">
+      <span class="badge badge--ok">✓ Trustworthy</span>
+      Palette mapping (all 8 MUI slots), all 7 breakpoints + <code>--breakpoint-mobile: 900</code>,
+      shadows 1–5 + card + popover, radius (8 base / 4 control), sidebar 60px, topbar 52/60,
+      z-index 10/9, 14px root + line-height 1.43, every <code>TNLMTable</code> rule, scrollbar thumbs,
+      and the whole Button / OutlinedInput / Checkbox / Card / Section / Dialog / Chip / Tooltip /
+      Alert / Pagination / Popover override set.
+    </p>
+    <p class="lede">
+      <span class="badge badge--crit">⚠ Do not trust yet</span>
+      <strong>One thing left: the app-shell model</strong> (finding 3). It is the remaining way to get
+      a structurally wrong mockup, and it is not fixed in the repo as of this page.
+    </p>
+    <p class="lede">
+      <span class="badge badge--ok">✓ Fixed 2026-08-04</span>
+      The other two mockup-breakers are done. <strong>Hover red</strong> (finding 1) — measured on
+      production and corrected to <code>#B20000</code>. <strong>Page background</strong> (finding 2) —
+      <code>body</code> and <code>.app-shell</code> repointed to <code>#F5F7FA</code>. Also fixed:
+      the <code>xxxxxLarge</code> line-height (finding 4) and every minor in finding 7. Still open:
+      the 10 missing colours (finding 5) and the competing legacy token build (finding 6).
+    </p>
+  </section>
+
+  <!-- ============================ FINDINGS ============================ -->
+  <section id="findings">
+    <h2><span class="n">01</span>Findings</h2>
+    <p class="lede">Ranked by how wrong a mockup gets if you trust the doc. Click to expand.</p>
+
+    <details class="finding" data-sev="minor" open>
+      <summary><span class="num">1</span> <span class="badge badge--ok">Fixed</span> <code>color.red.bci-hover</code> was invented — now measured on production: <code>#B20000</code></summary>
+      <div class="fbody">
+        <dl>
+          <dt>Claim</dt><dd>Antares shipped <span class="bad">#e60000</span> as the primary-button hover, consumed by <code>.btn--primary:hover</code> in <code>antares.css</code>.</dd>
+          <dt>Actual</dt><dd><code>e60000</code> has <strong>zero occurrences</strong> in <code>apps/onebid</code>. Production never declares a hover red: <code>palette.primary</code> sets only <code>main: #ff0000</code> (<code>MainThemeMUI5.ts:433-435</code>) with no <code>dark</code>, <code>tonalOffset</code> appears nowhere in the app, and <code>MuiButton.contained</code> only clears the border. MUI therefore derives the hover as <code>darken(main, tonalOffset × 1.5)</code> = <code>darken(#ff0000, 0.3)</code> — note the <strong>× 1.5</strong>, which is what <code>createPalette</code> applies to the dark shade. <code>255 × 0.7 = 178.5 → 178 = 0xB2</code>.</dd>
+          <dt>Measured</dt><dd class="good">
+            Live on <code>portal.bidocean.com</code>, 2026-08-04, via the capture agent's Chromium profile:
+            the in-app <strong>Search</strong> button (<code>MuiButton-containedPrimary</code>, emotion class
+            <code>css-1l41qao</code>) and the <strong>Login</strong> button (<code>css-1ak2k5j</code>) both read
+            <code>rgb(255,0,0)</code> at rest → <strong>rgb(178,0,0)</strong> on hover. A full stylesheet scan
+            returned <strong>zero</strong> rules containing <code>e60000</code> or <code>cc0000</code>.
+          </dd>
+          <dt>Fix applied</dt><dd class="good"><code>tokens.json</code> → <code>color.red.bci-hover: #B20000</code>, with the derivation and the measurement recorded in a <code>_note</code> on the <code>red</code> group. <code>npm run build:tokens</code> re-run. Token name kept, so <code>antares.css</code> is unchanged.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="finding" data-sev="crit">
+      <summary><span class="num">2</span> <span class="badge badge--ok">Fixed</span> Page background is <code>#F5F7FA</code>, not <code>#f7f7f7</code></summary>
+      <div class="fbody">
+        <dl>
+          <dt>Claim</dt><dd>README §1.2 and §6: <code>greyLight</code> <span class="bad">#f7f7f7</span> is the “app body background”.</dd>
+          <dt>Actual</dt><dd><code>styles/custom.scss:15-17</code> ships <code>body { background-color: #f5f7fa !important }</code>, which overrides the <code>$greyLight</code> declaration in <code>app/index.scss</code>. The <code>!important</code> wins.</dd>
+          <dt>Impact</dt><dd><code>antares.css</code> paints both <code>body</code> and <code>.app-shell</code> with <code>--greyLight</code> — the wrong grey. Only <code>.content</code> happens to land on <code>#f5f7fa</code>.</dd>
+          <dt>Fix applied</dt><dd class="good"><code>antares.css</code> — both <code>body</code> and <code>.app-shell</code> now use <code>--backgroundBlue</code> (#F5F7FA), each with the <code>custom.scss:15-17</code> provenance in a comment. README §1.2 and §6 corrected: <code>greyLight</code> is recorded as declared-but-overridden, never rendered as the body background.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="finding" data-sev="crit">
+      <summary><span class="num">3</span> <span class="badge badge--crit">Wrong structure</span> The app-shell model is inverted</summary>
+      <div class="fbody">
+        <dl>
+          <dt>Claim</dt><dd>README §4's tree shows <code>.main-content</code> as <em>scrollable · bg #f5f7fa</em>, wrapping a white rounded content card.</dd>
+          <dt>Actual</dt><dd>Per <code>layout/MainLayout.scss</code> + <code>main-us/widgets/layout.tsx:165-175</code>: the scroll container is <code>#main-layout</code> (<code>overflow:auto</code>); <code>.main-content</code> has <strong>no background</strong> and its own <code>overflow</code> is commented out; <code>.main-layout-content</code> is <code>width: calc(100% - 60px)</code>.</dd>
+          <dt>Key miss</dt><dd>The white card the tree implies — <code>main-us/widgets/main-content.tsx</code> (<code>bg white</code>, radius 8, <code>shadows[1]</code>, padding 24) — is <strong>not in the shell at all</strong>. It is only used by <code>features/notifications-us/</code>. At shell level there is no white content card; white starts at <code>Section</code> / <code>TNLMPaper</code>.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="finding" data-sev="warn">
+      <summary><span class="num">4</span> <span class="badge badge--ok">Fixed</span> <code>xxxxxLarge</code> line-height is 60px, not 68.6px</summary>
+      <div class="fbody">
+        <dl>
+          <dt>Claim</dt><dd>README §2.1 lists <span class="bad">68.6px</span> — copied from the source's own comment <code>// 48px * 1.43</code>.</dd>
+          <dt>Actual</dt><dd>The source value is <code>lineHeight: "4.286rem"</code>. <code>rem</code> resolves against the 14px root, so it renders <strong class="good">60px</strong>. The comment in <code>MainThemeMUI5.ts</code> is itself wrong and Antares transcribed the comment instead of the value.</dd>
+          <dt>Scope</dt><dd>Only this variant. The other 12 all match, because <code>lh_rem × 14 ≈ fs × 1.43</code> holds for them.</dd>
+          <dt>Fix applied</dt><dd class="good">README §2.1 now reads <strong>60</strong>, and <code>.t-xxxxxLarge</code> in <code>antares.css</code> was changed from <code>line-height:1.43</code> (which reproduced 68.6px) to <code>line-height:60px</code>, with the reason recorded inline.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="finding" data-sev="warn">
+      <summary><span class="num">5</span> <span class="badge badge--warn">Incomplete</span> 10 production-used colors missing; 2 unused ones included</summary>
+      <div class="fbody">
+        <p style="margin:4px 0 0">
+          The palette excludes 10 colors that production actively uses — on Dashboard, Search and
+          Project, i.e. exactly the pages already captured under <code>reference/bidocean/</code> —
+          while including <code>hubexo-purple</code> and <code>background-orange</code>, which have
+          zero references in the app. Thirteen genuinely dead <code>colors.ts</code> entries were
+          correctly excluded (including <code>redSoftBackground</code>, malformed as
+          <code>"FFDDDD"</code> with no <code>#</code>). Full list in
+          <a href="#missing">Missing colors</a>.
+        </p>
+      </div>
+    </details>
+
+    <details class="finding" data-sev="warn">
+      <summary><span class="num">6</span> <span class="badge badge--warn">Conflict</span> Two competing token builds for the same product</summary>
+      <div class="fbody">
+        <dl>
+          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>93</strong> vars (one <code>:root</code> block, lines 3–95; an earlier draft of this page said 96).</dd>
+          <dt>Legacy</dt><dd><code>master-design/tokens/build/tokens.bidocean.css</code> — 43 vars, different names <em>and</em> different semantics: <code>--space-2: 8px</code> there vs <code>--spacing-2: 16px</code> in Antares, plus <code>--color-brand-DEFAULT</code>, <code>--radius-sm/md/lg</code>, and a second invented hover <code>--color-brand-hover: #e00000</code>.</dd>
+          <dt>Risk</dt><dd>Reading the wrong file yields <strong>half-size spacing</strong> throughout.</dd>
+          <dt>Also</dt><dd>Inside Antares: <code>--font-lineHeight-base</code> is the lone camelCase var among kebab-case siblings, and <code>--spacing-15</code> / <code>--spacing-05</code> (12px / 4px — MUI multipliers 1.5 / 0.5) read as “15” and “05”.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="finding" data-sev="minor">
+      <summary><span class="num">7</span> <span class="badge badge--ok">Fixed</span> Brand provenance, tooltip ink, sidebar border, inventory count</summary>
+      <div class="fbody">
+        <dl>
+          <dt>Brand</dt><dd>README says the plums come from the logos. <code>#2D1B3D</code> ✓ (<code>onebid-logo-desc.svg</code>) and <code>#FF2912</code> ✓ (<code>bid-ocean-logo.svg</code>) — but <code>#321432</code> is <strong>not in either logo</strong>; the logo has <code>#321431</code> / <code>#311331</code>. <code>#321432</code> traces to <code>colors.ts deepPlum</code>. The two logos also disagree on red (<code>#FF2912</code> vs <code>#FF0000</code>), which supports the mid-rebrand note.</dd>
+          <dt>Tooltip</dt><dd>Source uses literal <code>color: "black"</code> (#000); <code>antares.css</code> uses <code>#454550</code>.</dd>
+          <dt>Sidebar</dt><dd>Source is <code>border: 1px solid gray94</code> on all four sides; Antares uses <code>border-right</code> only. Item radius is <code>0.7</code> (=2.8px) in source vs 6px; the 44px / 40px item sizes are not in source (it uses <code>aspectRatio: 1/1</code>).</dd>
+          <dt>Inventory</dt><dd>README says “~55 TNLM* components”; actual is 49 directories (35 <code>TNLM*</code>), and the list omits <code>animated-image</code>.</dd>
+          <dt>Fix applied</dt><dd class="good">
+            All four corrected. <strong>Brand</strong> — README now credits <code>#2D1B3D</code> and
+            <code>#FF2912</code> to the logos and traces <code>#321432</code> to <code>colors.ts:56 deepPlum</code>,
+            noting the logo art actually carries <code>#321431</code> / <code>#311331</code> and that the two logos
+            disagree on the red. <strong>Tooltip</strong> — <code>.tooltip</code> ink is now <code>#000</code>
+            (kept a literal: the palette has no true black; candidate for the finding-5 ticket).
+            <strong>Sidebar</strong> — border on all four sides; <code>.sidebar__item</code> is
+            <code>width:100%; aspect-ratio:1/1; border-radius:2.8px</code>, replacing the invented 44px box and
+            6px radius. Verified that the theme sets no <code>shape</code>, so the <code>sx</code> multiplier
+            <code>0.7</code> resolves against MUI's default 4px = 2.8px. <strong>Inventory</strong> — README reads
+            49 directories / 35 <code>TNLM*</code> and the list now includes <code>animated-image</code>.
+          </dd>
+        </dl>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============================ COLOR ============================ -->
+  <section id="color">
+    <h2><span class="n">02</span>Color</h2>
+    <p class="lede">
+      Click any swatch to copy its CSS variable. Values are the generated token names from
+      <code>build/tokens.css</code> — the only legal way to reference a color. Never write a raw hex
+      into a page.
+    </p>
+
+    <div class="grp-h">
+      <h3>Brand identity</h3>
+      <span class="role">logos, auth &amp; marketing surfaces — <strong>not</strong> in-app controls</span>
+    </div>
+    <div class="sw-grid" data-swatches="brand"></div>
+    <p class="notes" style="border:none;padding-left:0">
+      <b>Mid-rebrand.</b> The plum + red-orange identity appears on login/auth. In-app, the primary is
+      still legacy <code>red-bci</code>, and the in-app logo is the LeadManager Hubexo mark.
+    </p>
+
+    <div class="grp-h">
+      <h3>UI primary — red</h3>
+      <span class="role">MUI <code>primary.main</code> <em>and</em> <code>error.main</code></span>
+    </div>
+    <div class="sw-grid" data-swatches="red"></div>
+    <p class="notes" style="border:none;padding-left:0">
+      <b>One red, two meanings.</b> <code>red-bci</code> is both brand and error — hue alone never
+      distinguishes them.
+    </p>
+
+    <div class="grp-h"><h3>Greys</h3><span class="role">light → dark</span></div>
+    <div class="sw-grid" data-swatches="grey"></div>
+
+    <div class="grp-h"><h3>Semantic accents</h3><span class="role">warning is teal, not amber</span></div>
+    <div class="sw-grid" data-swatches="semantic"></div>
+
+    <div class="grp-h"><h3>Alert fills &amp; scrollbar</h3><span class="role">success fill is peach, not green</span></div>
+    <div class="sw-grid" data-swatches="alert"></div>
+
+    <h3>Role assignment (verified against <code>MainThemeMUI5.ts</code>)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>MUI slot</th><th>Token</th><th class="mono">Hex</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>primary.main</code></td><td>red-bci</td><td class="mono">#ff0000</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>error.main</code></td><td>red-bci</td><td class="mono">#ff0000</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>secondary.main / dark / light / contrastText</code></td><td>grey-cool-bci / grey-black / grey-regular / grey-light</td><td class="mono">#808080 · #454550 · #e0e0e0 · #f7f7f7</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>info.main</code></td><td>grey-black</td><td class="mono">#454550</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>warning.main / light</code></td><td>semantic-tortoise / tortoise-light</td><td class="mono">#03989e · #d8f4f5</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>success.main / light</code></td><td>semantic-green (both)</td><td class="mono">#0da738</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>bci-black.main</code> (custom)</td><td>grey-black</td><td class="mono">#454550</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td><code>text.primary / secondary</code></td><td>grey-black (both)</td><td class="mono">#454550</td><td><span class="badge badge--ok">✓</span></td></tr>
+          <tr><td>Page background</td><td>grey-background-blue</td><td class="mono">#F5F7FA</td><td><span class="badge badge--crit">finding 2</span></td></tr>
+          <tr><td>Links</td><td>semantic-blue · <code>.blue-linked</code> semantic-bci-blue</td><td class="mono">#215d95 · #0039ff</td><td><span class="badge badge--ok">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ MISSING ============================ -->
+  <section id="missing">
+    <h2><span class="n">03</span>Missing colors <span class="badge badge--warn">finding 5</span></h2>
+    <p class="lede">
+      Present in <code>apps/onebid/src/styles/colors.ts</code> and actively used in production, but
+      absent from <code>tokens.json</code>. Anyone building Dashboard, Search or Project will need
+      these and has no token to reach for.
+    </p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:52px"></th><th>Source name</th><th class="mono">Hex</th><th>Used in</th></tr></thead>
+        <tbody id="missing-rows"></tbody>
+      </table>
+    </div>
+    <p class="lede" style="margin-top:14px">
+      <strong>Included but unreferenced:</strong> <code>hubexo-purple</code> (#4D175A),
+      <code>background-orange</code> (#FF9F4333) — zero uses in the app.
+      <strong>Correctly excluded (dead):</strong> <code>greyLighter2</code>, <code>greySlate</code>,
+      <code>ghostWhite</code>, <code>pinkLavender</code>, <code>gray9A</code>, <code>grayD9</code>,
+      <code>pinkLight</code>, <code>grayF5</code>, <code>purple50</code>,
+      <code>purpleBrightLite</code>, <code>textPrimary2</code>,
+      <code>greyTableBorderLight</code>, <code>redSoftBackground</code>.
+    </p>
+  </section>
+
+  <!-- ============================ TYPE ============================ -->
+  <section id="type">
+    <h2><span class="n">04</span>Typography</h2>
+    <p class="lede">
+      Root is <code>0.875rem</code> = <strong>14px</strong>, line-height <strong>1.43</strong>.
+      Base UI font is <strong>Roboto</strong> — Proxima Nova (Regular / Semibold / Bold / Light) is
+      used selectively. Every specimen below is rendered at its real px size with its real production
+      line-height. <code>letter-spacing: 0</code> is forced on all Typography.
+    </p>
+    <div id="type-rows"></div>
+    <p class="notes" style="border:none;padding-left:0">
+      <b>Fonts unavailable offline.</b> Webfonts are not embedded here, so specimens fall back to the
+      system stack. Sizes and line-heights are exact; letterforms are not.
+      <b>Weights:</b> 400 regular · 600 semibold · 700 bold (buttons, dialog titles and section
+      headers are all forced to 700).
+    </p>
+  </section>
+
+  <!-- ============================ SPACING ============================ -->
+  <section id="space">
+    <h2><span class="n">05</span>Spacing &amp; radius</h2>
+    <p class="lede">
+      Spacing is the MUI <strong>8px</strong> unit — the token key is the <code>sx</code> multiplier,
+      so <code>sx={{p:2}}</code> → <code>--spacing-2</code> → 16px. Beware:
+      <code>--spacing-15</code> is <strong>12px</strong> (multiplier 1.5), not 15px.
+    </p>
+    <div class="bars" id="space-bars"></div>
+
+    <h3>Radius</h3>
+    <div class="demo-grid">
+      <div class="box" style="border-radius:var(--radius-base)">
+        <code>--radius-base</code><br>8px<br><span class="tag">cards · dialogs · chips · popovers · Section</span>
+      </div>
+      <div class="box" style="border-radius:var(--radius-control)">
+        <code>--radius-control</code><br>4px<br><span class="tag">buttons · inputs (MUI default, not overridden)</span>
+      </div>
+      <div class="box" style="border-radius:var(--radius-full)">
+        <code>--radius-full</code><br>50%<br><span class="tag">avatars · circle icons</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SHADOW ============================ -->
+  <section id="shadow">
+    <h2><span class="n">06</span>Shadows</h2>
+    <p class="lede">
+      1–5 are the theme's overridden shadow scale; 6–24 stay MUI defaults. <code>Section</code> uses
+      <strong>5</strong>. <code>card</code> and <code>popover</code> are literal values from
+      <code>_variables.scss</code> and <code>custom.scss</code>. All verified.
+    </p>
+    <div class="shadow-grid" style="background:var(--color-grey-background-blue);border-radius:var(--radius-base)" id="shadow-grid"></div>
+  </section>
+
+  <!-- ============================ LAYOUT ============================ -->
+  <section id="layout">
+    <h2><span class="n">07</span>Layout &amp; breakpoints</h2>
+    <h3>Real shell anatomy <span class="badge badge--crit">corrected — finding 3</span></h3>
+    <div class="tbl-wrap" style="margin-bottom:16px">
+      <table>
+        <thead><tr><th>Node</th><th>What it actually does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">.main-layout-wrapper</td><td><code>display:flex</code>, column, <code>height:100vh</code></td></tr>
+          <tr><td class="mono">#main-layout</td><td><code>display:flex</code>, <code>height:0</code>, <strong><code>overflow:auto</code> — this is the scroll container</strong></td></tr>
+          <tr><td class="mono">Sidebar</td><td>60px fixed rail · bg white · 1px <code>gray94</code> border (all sides) · z-index 10</td></tr>
+          <tr><td class="mono">.main-layout-content</td><td>column · <code>width: calc(100% - 60px)</code></td></tr>
+          <tr><td class="mono">Topbar</td><td>bg white · 52px (xs) / 60px (md) · <code>box-shadow: 0 2px 4px #e0e0e0</code> · z-index 9</td></tr>
+          <tr><td class="mono">.main-content</td><td><code>display:flex</code>, <code>height:0</code> · <strong>no background</strong> · <code>overflow</code> commented out</td></tr>
+          <tr><td class="mono">.main-content-container</td><td>MUI <code>Container maxWidth={false}</code> · <code>px: md 24 / xs 0</code> · <code>display:flex</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede">
+      The visible page grey therefore comes from <code>body</code> (#F5F7FA), not from the content
+      node. White surfaces begin at <code>Section</code> / <code>TNLMPaper</code>.
+    </p>
+
+    <h3>Breakpoints</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Token</th><th class="mono">Value</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><code>xs</code></td><td class="mono">0</td><td></td></tr>
+          <tr><td><code>sm</code></td><td class="mono">600</td><td></td></tr>
+          <tr><td><code>tablet</code></td><td class="mono">768</td><td>custom</td></tr>
+          <tr><td><code>md</code></td><td class="mono">900</td><td><strong>sidebar / mobile cutover</strong> — also <code>--breakpoint-mobile: 900</code></td></tr>
+          <tr><td><code>lg</code></td><td class="mono">1200</td><td></td></tr>
+          <tr><td><code>xl</code></td><td class="mono">1536</td><td></td></tr>
+          <tr><td><code>xxl</code></td><td class="mono">2560</td><td>custom — large screens</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ SHELL DEMO ============================ -->
+  <section id="shell">
+    <h2><span class="n">08</span>App shell</h2>
+    <div class="demo">
+      <header>
+        <b>Page shell</b>
+        <span class="badge badge--ok">✓ geometry verified</span>
+        <span class="src">layout/main-us/ + MainLayout.scss</span>
+      </header>
+      <div class="stage plain">
+        <div class="shell">
+          <div class="shell__rail">
+            <div class="shell__logo"></div>
+            <div class="shell__nav on">◤</div>
+            <div class="shell__nav">◇</div>
+            <div class="shell__nav">☰</div>
+          </div>
+          <div class="shell__col">
+            <div class="shell__top">
+              <span class="shell__ttl">Dashboard</span>
+              <span style="margin-left:auto;display:flex;gap:var(--spacing-2);align-items:center">
+                <span style="width:22px;height:22px;border-radius:6px;background:var(--color-grey-light);display:grid;place-items:center;font-size:11px">♪</span>
+                <span style="width:30px;height:30px;border-radius:var(--radius-full);background:var(--color-grey-regular)"></span>
+              </span>
+            </div>
+            <div class="shell__body">
+              <div class="ph">
+                Page background is <strong>#F5F7FA</strong> from <code>body</code>.
+                White starts here, at <code>Section</code> — there is no white shell card.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        Sidebar item count is <b>tier-driven</b> (Grande 3, Tall 1) via <code>grandeRoutes</code> /
+        <code>tallRoutes</code>. Active nav icon → <code>red-bci</code>, inactive → <code>grey-black</code>,
+        hover/active fill <code>rgba(0,0,0,.05)</code>, icon size 1.8 ≈ 29px, label as a right-placed tooltip.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BUTTONS ============================ -->
+  <section id="buttons">
+    <h2><span class="n">09</span>Button</h2>
+    <div class="demo">
+      <header><b>MuiButton</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage plain">
+        <div class="cluster">
+          <button class="a-btn a-btn--primary" id="hoverBtn">Primary</button>
+          <button class="a-btn a-btn--outlined">Outlined · bci-black</button>
+          <button class="a-btn a-btn--text">Text</button>
+          <button class="a-btn a-btn--primary" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="notes">
+        <b>700</b> weight · <b>14px</b> · padding <code>5px 16px</code> · <code>min-width:32</code> ·
+        <code>text-transform:none</code> · no elevation · radius <b>4px</b> (MUI default — not overridden).
+        <code>outlined color="bci-black"</code> → border <code>#E8E8E8</code> on white.
+        <b>Hover:</b> the primary hover red is <code>#B20000</code> = MUI's computed <code>primary.dark</code>,
+        measured on production — it replaces the invented <code>#e60000</code>. See finding 1.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ INPUTS ============================ -->
+  <section id="inputs">
+    <h2><span class="n">10</span>Form controls</h2>
+    <div class="demo">
+      <header><b>MuiOutlinedInput · Checkbox · Radio</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage plain">
+        <div class="cluster" style="align-items:flex-start;gap:20px">
+          <div class="a-field">
+            <label>Project name <span class="req">*</span></label>
+            <input class="a-input" placeholder="Placeholder text">
+          </div>
+          <div class="a-field">
+            <label>Error state</label>
+            <input class="a-input err" value="Invalid value">
+          </div>
+          <div class="a-field">
+            <label>Disabled</label>
+            <input class="a-input" value="Kept readable" disabled>
+          </div>
+          <div class="a-field" style="min-width:auto">
+            <label>Selection</label>
+            <div class="cluster" style="gap:14px;padding-top:4px">
+              <label style="font-weight:400;display:flex;gap:6px;align-items:center;font-size:13px">
+                <input type="checkbox" checked style="accent-color:var(--color-red-bci);width:18px;height:18px"> Checkbox
+              </label>
+              <label style="font-weight:400;display:flex;gap:6px;align-items:center;font-size:13px">
+                <input type="radio" name="r" checked style="accent-color:var(--color-red-bci);width:18px;height:18px"> Radio
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        Input padding <code>8.145px 10px</code>, font 14px, bg white, <code>notchedOutline</code>
+        <code>#E8E8E8</code>. Disabled → bg <code>#FBFBFB</code> with text still
+        <code>#454550</code>. Error border is literal <code>red</code>.
+        Unchecked checkbox/radio use <code>new-gray #cac8c8</code>; indeterminate is
+        <code>red-bci</code>; checkbox padding <code>6.5</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SURFACES ============================ -->
+  <section id="surfaces">
+    <h2><span class="n">11</span>Section &amp; Card</h2>
+    <div class="demo">
+      <header><b>Section</b><span class="badge badge--ok">✓ verified</span><span class="src">components/section/index.tsx</span></header>
+      <div class="stage">
+        <div class="a-section">
+          <div class="a-section__hd">
+            <span class="a-section__ttl"><span style="font-size:19px">◈</span> Section title</span>
+            <button class="a-btn a-btn--outlined">headerRight</button>
+          </div>
+          <div class="a-section__bd">
+            Body padding is 16px. This is the primary content wrapper — one per logical block.
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        bg white · <code>boxShadow: 5</code> · <code>borderRadius: 2</code> → <b>8px</b> (MUI shape 4 × 2).
+        Header: <code>border-bottom 1px #E8E8E8</code>, <code>py:2</code> (16px),
+        <code>mx:2</code> (16px), title <code>subtitle2 / 700</code>, icon <code>size 1.2</code> ≈ 19px,
+        title gap <code>1.5</code> (12px). Body <code>p:2</code> (16px).
+      </div>
+    </div>
+
+    <div class="demo">
+      <header><b>Card / TNLMPaper</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage">
+        <div class="a-card" style="max-width:340px">
+          <div class="a-card__bd">
+            <div style="font-size:var(--font-size-subtitle2);font-weight:700">Card</div>
+            <div style="color:var(--color-grey-text);font-size:var(--font-size-body1)">CardContent padding is 12px.</div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">radius 8 · border <code>1px #E0E0E0</code> · shadow <code>2px 2px 10px rgba(0,0,0,.05)</code>.</div>
+    </div>
+  </section>
+
+  <!-- ============================ TABLE ============================ -->
+  <section id="table">
+    <h2><span class="n">12</span>Table</h2>
+    <div class="demo">
+      <header><b>TNLMTable</b><span class="badge badge--ok">✓ every rule verified</span><span class="src">TNLMTable.module.scss</span></header>
+      <div class="stage plain">
+        <table class="a-tbl">
+          <thead><tr><th>Project</th><th>Stage</th><th>Bid close</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Northgate Transit Center</td><td>Bidding</td><td>12 Aug 2026</td><td style="color:var(--color-semantic-blue)">$4.2M</td></tr>
+            <tr class="on"><td>Riverside Water Treatment</td><td>Pre-bid</td><td>19 Aug 2026</td><td style="color:var(--color-semantic-blue)">$11.8M</td></tr>
+            <tr><td>Cedar Park Elementary</td><td>Bidding</td><td>26 Aug 2026</td><td style="color:var(--color-semantic-blue)">$2.6M</td></tr>
+            <tr><td>Harbor Point Redevelopment</td><td>Planning</td><td>—</td><td style="color:var(--color-semantic-blue)">$38.0M</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <code>border-collapse:separate</code> · header <b>bold 14px / 16px</b> in
+        <code>grey-text #6a6a73</code> · zebra on <b>even</b> rows (<code>#f7f8fa</code>) ·
+        <b>no hover fill</b> · active row = <code>border-left: 3px red-bci</code> (row 2 above) ·
+        cell divider <code>#ced3d8</code> · last row no border · empty state 18px / 600 / grey-text.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DIALOG ============================ -->
+  <section id="dialog">
+    <h2><span class="n">13</span>Dialog</h2>
+    <div class="demo">
+      <header><b>MuiDialog</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage">
+        <button class="a-btn a-btn--primary" id="openDlg">Open dialog</button>
+        <div style="margin-top:16px" class="a-dialog">
+          <div class="a-dialog__ttl">Dialog title is red</div>
+          <div class="a-dialog__bd">Content padding is 0 in the theme — every dialog body supplies its own.</div>
+          <div class="a-dialog__ac">
+            <button class="a-btn a-btn--outlined">Cancel</button>
+            <button class="a-btn a-btn--primary">Save</button>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        paper radius 8, <b>no shadow</b>, <code>paperWidthSm</code> max <b>816px</b>.
+        Title: <code>red-bci</code> · 16px / 700 · padding <code>20px 22px</code> ·
+        <code>border-bottom 1px #E0E0E0</code>. Actions <code>21px 31px</code> with
+        <code>border-top 1px #E0E0E0</code>. Scrim <code>rgba(0,0,0,.2)</code> (transparent for <code>#menu-</code>).
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEEDBACK ============================ -->
+  <section id="feedback">
+    <h2><span class="n">14</span>Chip · Badge · Alert</h2>
+    <div class="demo">
+      <header><b>MuiChip · badges</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts · components/badges</span></header>
+      <div class="stage plain">
+        <div class="cluster">
+          <span class="a-chip">colorInfo chip</span>
+          <span class="a-chip" style="background:#fff;border:1px solid var(--color-grey-regular)">Outlined</span>
+          <span class="a-badge" style="background:var(--color-red-light);color:var(--color-red-bci)">Brand</span>
+          <span class="a-badge" style="background:var(--color-semantic-tortoise-light);color:var(--color-semantic-tortoise)">Warning</span>
+          <span class="a-badge" style="background:var(--color-grey-gray94);color:var(--color-grey-text)">Muted</span>
+          <span class="a-badge" style="background:var(--color-semantic-light-purple);color:var(--color-semantic-dark-purple)">Monthly alert</span>
+        </div>
+      </div>
+      <div class="notes">Chip radius <b>8</b>; <code>colorInfo</code> bg <code>#F5F7FA</code>, text <code>grey-black</code>.</div>
+    </div>
+
+    <div class="demo">
+      <header><b>MuiAlert</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage plain">
+        <div class="col" style="display:flex;flex-direction:column;gap:10px">
+          <div class="a-alert a-alert--s">Success — fill is <strong>peach #FFF1E6</strong>, not green. Deliberate.</div>
+          <div class="a-alert a-alert--i">Info — <code>rgba(0,57,255,.05)</code> on <code>rgba(0,57,255,.1)</code> border.</div>
+          <div class="a-alert a-alert--w">Warning — <code>#FFFADF</code> on <code>#FFDF94</code> border.</div>
+        </div>
+      </div>
+      <div class="notes">Note the semantic warning <em>color</em> is teal (<code>tortoise #03989e</code>) while the warning <em>alert fill</em> is yellow. Both verified.</div>
+    </div>
+  </section>
+
+  <!-- ============================ NAV ============================ -->
+  <section id="nav">
+    <h2><span class="n">15</span>Tabs &amp; Pagination</h2>
+    <div class="demo">
+      <header><b>MuiTab</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage plain">
+        <div class="a-tabs" id="tabs">
+          <button class="a-tab on">Overview</button>
+          <button class="a-tab">Pre-bid</button>
+          <button class="a-tab">Plan holders</button>
+          <button class="a-tab">Files</button>
+        </div>
+        <div style="padding:14px 2px;font-size:13px;color:var(--color-grey-text)" id="tabPanel">Overview panel.</div>
+      </div>
+      <div class="notes"><code>text-transform:none</code> · <code>disableRipple</code> · selected color <code>grey-black</code>, emphasis via the red indicator.</div>
+    </div>
+
+    <div class="demo">
+      <header><b>MuiPagination</b><span class="badge badge--ok">✓ verified</span><span class="src">MainThemeMUI5.ts</span></header>
+      <div class="stage plain">
+        <div class="a-pg">
+          <i class="dis">‹‹</i><b>1</b><b class="on">2</b><b>3</b><b>4</b><i class="edge">››</i>
+        </div>
+      </div>
+      <div class="notes">First/last buttons: <code>red-bci</code> bg + white arrow; disabled → white bg, <code>grey-regular</code> border, <code>grey-text</code> arrow. Page items white; selected gets a <code>red-bci</code> border.</div>
+    </div>
+  </section>
+
+  <!-- ============================ OVERLAY ============================ -->
+  <section id="overlay">
+    <h2><span class="n">16</span>Tooltip &amp; Popover</h2>
+    <div class="demo">
+      <header><b>MuiTooltip · .tnlm-popover</b><span class="badge badge--warn">1 minor deviation</span><span class="src">MainThemeMUI5.ts · custom.scss</span></header>
+      <div class="stage">
+        <div class="cluster" style="align-items:flex-start;gap:24px">
+          <span class="a-tip">Tooltip — white, 1px #E0E0E0 border</span>
+          <div class="a-pop">
+            <div class="a-pop__hd">Popover header (red)</div>
+            <div class="a-pop__bd">Body and footer text are <code>grey-black</code>. Shadow is <code>2px 2px 50px rgba(0,0,0,.1)</code>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        Tooltip bg white, border <code>1px #E0E0E0</code>, arrow the same.
+        <b>Deviation:</b> source sets tooltip text to literal <code>black</code> (#000);
+        <code>antares.css</code> uses <code>#454550</code> — see finding 7. Popover paper radius 8.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ INVENTORY ============================ -->
+  <section id="inventory">
+    <h2><span class="n">17</span>Component inventory</h2>
+    <p class="lede">
+      <strong>49 directories</strong> in <code>apps/onebid/src/components/</code> (~35 <code>TNLM*</code>).
+      The README's “~55” is wrong, and <code>animated-image</code> is missing from its list — finding 7.
+    </p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Components</th></tr></thead>
+        <tbody>
+          <tr><td><b>Inputs</b></td><td><code>TNLMAutocomplete · TNLMCheckbox · TNLMDatepicker · TNLMInputCurrency · TNLMInputPassword · TNLMSearchBar · TNLMSelect · TNLMSelectMultiGroup · TNLMDropdownOption · IOSSwitch · form-field</code></td></tr>
+          <tr><td><b>Surfaces</b></td><td><code>TNLMCard · TNLMPaper · section · TNLMAccordion · TNLMAccordionListSelect · TNLMPopoverCard</code></td></tr>
+          <tr><td><b>Data</b></td><td><code>TNLMTable · TNLMListColumn · TNLMVList · TNLMPagination · TNLMTabs</code></td></tr>
+          <tr><td><b>Feedback</b></td><td><code>TNLMErrorField · TNLMSuccessField · TNLMWarning · TNLMLoader · SkeletonLoader · custom-snackbar · badges · TNLMInfoLabel · TNLMPopupInfo · TNLMTooltip · new-view-tooltip</code></td></tr>
+          <tr><td><b>Media / misc</b></td><td><code>Avatar · stacked-avatar · Image · animated-image · TNLMIcon · TNLMImgIcon · osm-map · TNLMMapHeader · TNLMIframe · text</code></td></tr>
+          <tr><td><b>Utility</b></td><td><code>TNLMConditionalRender · TNLMConfirmationDialog · TNLMCopyToClipboard · TNLMRedirect · TNLMZendesk · BannerUpgradePlan</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede" style="margin-top:14px">
+      Icons come from the <code>tnlm-icon</code> font (214 glyphs, <code>styles/_tnlm-font.scss</code>).
+      In mockups, substitute inline SVG at the documented sizes — <code>1.2</code> ≈ 19px (section),
+      <code>1.8</code> ≈ 29px (sidebar nav).
+    </p>
+  </section>
+
+  <!-- ============================ COLLISION ============================ -->
+  <section id="collision">
+    <h2><span class="n">18</span>Token collisions <span class="badge badge--warn">finding 6</span></h2>
+    <p class="lede">
+      Two token files describe <code>bidocean</code>. Only the Antares build is canonical. The names
+      overlap enough to look interchangeable and are not.
+    </p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Concept</th><th>Antares (canonical)</th><th>master-design (legacy)</th><th>Same?</th></tr></thead>
+        <tbody>
+          <tr><td>Spacing step 2</td><td class="mono">--spacing-2: 16px</td><td class="mono">--space-2: 8px</td><td><span class="badge badge--crit">✗ 2× off</span></td></tr>
+          <tr><td>Spacing step 3</td><td class="mono">--spacing-3: 24px</td><td class="mono">--space-3: 12px</td><td><span class="badge badge--crit">✗ 2× off</span></td></tr>
+          <tr><td>Brand red</td><td class="mono">--color-red-bci</td><td class="mono">--color-brand-DEFAULT</td><td><span class="badge badge--warn">same hex, other name</span></td></tr>
+          <tr><td>Hover red</td><td class="mono">--color-red-bci-hover: #B20000</td><td class="mono">--color-brand-hover: #e00000</td><td><span class="badge badge--warn">Antares measured · legacy still invented</span></td></tr>
+          <tr><td>Radius</td><td class="mono">--radius-base / --radius-control</td><td class="mono">--radius-sm/md/lg/xl/full</td><td><span class="badge badge--warn">different model</span></td></tr>
+          <tr><td>Line-height</td><td class="mono">--font-lineHeight-base</td><td>—</td><td><span class="badge badge--warn">lone camelCase</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede" style="margin-top:14px">
+      <strong>Rule:</strong> a <code>bidocean</code> page links exactly one stylesheet —
+      <code>design-system/antares/components/antares.css</code> — which <code>@import</code>s
+      <code>build/tokens.css</code>. Never link the <code>master-design</code> token file, and never
+      hand-kebab a token name; read <code>css_var</code> from the build.
+    </p>
+  </section>
+
+  </main>
+</div>
+
+<div class="modal" id="dlgModal">
+  <div class="a-dialog">
+    <div class="a-dialog__ttl">Confirm action</div>
+    <div class="a-dialog__bd">
+      Live dialog — scrim <code>rgba(0,0,0,.2)</code>, paper radius 8, max-width 816px, no shadow on
+      the paper itself.
+    </div>
+    <div class="a-dialog__ac">
+      <button class="a-btn a-btn--outlined" data-close>Cancel</button>
+      <button class="a-btn a-btn--primary" data-close>Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Data — every value verified against apps/onebid @ master a0c60e3
+   ============================================================ */
+const COLORS = {
+  brand:[
+    ["--color-brand-plum","#2D1B3D","onebid-logo-desc.svg"],
+    ["--color-brand-plum-deep","#321432","colors.ts deepPlum",1],
+    ["--color-brand-red-orange","#FF2912","bid-ocean-logo.svg"],
+    ["--color-brand-hubexo-purple","#4D175A","unused in app",2],
+    ["--color-brand-purple-bright","#AE3CCA","2 files"]
+  ],
+  red:[
+    ["--color-red-bci","#ff0000","primary.main + error.main"],
+    ["--color-red-bci-hover","#B20000","MUI primary.dark — derived, measured",5],
+    ["--color-red-light","#ffe8e8","soft badges"],
+    ["--color-red-light-soft","#fff0f1","softer tint"],
+    ["--color-red-border","#DA007C","magenta-red accent"],
+    ["--color-red-purple-badge","#DF007E","badge magenta"]
+  ],
+  grey:[
+    ["--color-grey-white","#ffffff","surfaces, cards, sidebar, topbar"],
+    ["--color-grey-lighter","#f9fafc","lightest bg"],
+    ["--color-grey-light","#f7f7f7","secondary.contrastText",4],
+    ["--color-grey-background-blue","#F5F7FA","page background + Chip colorInfo"],
+    ["--color-grey-table-stripped","#f7f8fa","table zebra"],
+    ["--color-grey-gray94","#f0f0f0","sidebar border, alert bg"],
+    ["--color-grey-default","#f3f3f3",""],
+    ["--color-grey-regular","#e0e0e0","most common border"],
+    ["--color-grey-light-gray","#E8E8E8","input outline, Section divider"],
+    ["--color-grey-new-gray","#cac8c8","checkbox/radio unchecked"],
+    ["--color-grey-table-border","#ced3d8","table borders"],
+    ["--color-grey-main","#b0b0b0",""],
+    ["--color-grey-cool-bci","#808080","secondary text, placeholder"],
+    ["--color-grey-text","#6a6a73","muted text, table header"],
+    ["--color-grey-black","#454550","primary text · text.primary"],
+    ["--color-grey-text-primary","#333333","3 files"],
+    ["--color-grey-disabled-bg","#FBFBFB","disabled input bg"]
+  ],
+  semantic:[
+    ["--color-semantic-green","#0da738","success.main + .light"],
+    ["--color-semantic-tortoise","#03989e","warning.main — teal"],
+    ["--color-semantic-tortoise-light","#d8f4f5","warning light"],
+    ["--color-semantic-blue","#215d95","links, bid price"],
+    ["--color-semantic-blue-light","#ecf7ff",""],
+    ["--color-semantic-bci-blue","#0039ff",".blue-linked"],
+    ["--color-semantic-bci-aqua-10","#e4f8f9","version cell"],
+    ["--color-semantic-magenta","#ff7676",""],
+    ["--color-semantic-dark-purple","#7b1fa2","monthly-alert label"],
+    ["--color-semantic-light-purple","#f3e5f5","monthly-alert bg"],
+    ["--color-semantic-info-main","#9593F0","periwinkle info"],
+    ["--color-semantic-background-orange","#FF9F4333","unused in app",2]
+  ],
+  alert:[
+    ["--color-alert-success-bg","#FFF1E6","peach — not green"],
+    ["--color-alert-info-bg","rgba(0,57,255,.05)","info fill"],
+    ["--color-alert-info-border","rgba(0,57,255,.1)","info border"],
+    ["--color-alert-warn-bg","#FFFADF","warning fill"],
+    ["--color-alert-warn-border","#FFDF94","warning border"],
+    ["--color-scrollbar-thumb","#c8c6c4","thin scrollbar"],
+    ["--color-scrollbar-thumb-hover","#a1a09e","scrollbar hover"]
+  ]
+};
+const FLAG = {
+  1:["warn","not from a logo"],
+  2:["warn","unused"],
+  3:["crit","invented"],
+  4:["warn","not the body bg"],
+  5:["ok","derived · measured"]
+};
+
+const MISSING = [
+  ["ultraDarkGray","#393939","ProjectUS — rich-text, tab-pre-bid, tab-overview (4 files)"],
+  ["black47","#474747","ProjectUS — tab-overview, sidebar-plan-holders"],
+  ["lightGray2","#E2E2E2","ProjectUS — sidebar-plan-holders, sidebar-files"],
+  ["lightMagenta","#FFEBED","SearchUS filter-posting-type · ProjectUS top-details"],
+  ["grayF6","#F6F6F6","DashboardUS ss-navigation · SearchUS saved-search-btn"],
+  ["greyBorder","#E5E5E5","DashboardUS content-card"],
+  ["lightBlueStatus","#F2F5FF","ProjectUS top-details"],
+  ["shapeSecondary","#7F7F86","ProjectUS sidebar-files"],
+  ["greySubtitle","#666666","AuthUS subscription-not-ready"],
+  ["grayD0","#D0D0D0","AuthUS subscription-not-ready"]
+];
+
+/* variant, px size, production line-height px, role, flagged */
+const TYPE = [
+  ["xxxxxLarge",48,60,"display",1],
+  ["xxxxLarge",40,57.2,""],
+  ["xxxLarge",32,45.8,""],
+  ["xxLarge",24,34.3,""],
+  ["xLarge",22,31.5,""],
+  ["large",20,28.6,""],
+  ["subtitle1",18,25.7,""],
+  ["subtitle2",16,22.9,"topbar title · section header (700)"],
+  ["caption",14,20,"body base"],
+  ["body2",13,18.6,""],
+  ["body1",12,17.1,"MUI default body"],
+  ["body3",11,15.7,""],
+  ["small",10,14.3,""]
+];
+
+const SPACE = [["--spacing-05","4px",4],["--spacing-1","8px",8],["--spacing-15","12px",12],
+               ["--spacing-2","16px",16],["--spacing-3","24px",24],["--spacing-4","32px",32]];
+
+const SHADOWS = ["--shadow-1","--shadow-2","--shadow-3","--shadow-4","--shadow-5","--shadow-card","--shadow-popover"];
+
+/* ============================ render ============================ */
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.querySelectorAll("[data-swatches]").forEach(host=>{
+  host.innerHTML = COLORS[host.dataset.swatches].map(([name,hex,role,flag])=>{
+    const alpha = /rgba|[0-9a-f]{8}$/i.test(hex);
+    const f = flag ? `<span class="flag badge badge--${FLAG[flag][0]}">${FLAG[flag][1]}</span>` : "";
+    return `<button class="sw" data-copy="${name}">
+      <span class="chip ${alpha?"checker":""}"><i style="background:var(${name})"></i>${f}</span>
+      <span class="meta">
+        <span class="nm">${name.replace("--color-","")}</span>
+        <span class="hx">${esc(hex)}</span>
+        ${role?`<span class="hx" style="text-transform:none">${esc(role)}</span>`:""}
+      </span>
+    </button>`;
+  }).join("");
+});
+
+document.getElementById("missing-rows").innerHTML = MISSING.map(([n,hex,where])=>
+  `<tr>
+     <td><span style="display:block;width:34px;height:22px;border-radius:4px;border:1px solid var(--doc-line);background:${hex}"></span></td>
+     <td><code>${n}</code></td><td class="mono">${hex}</td><td style="font-size:12px">${esc(where)}</td>
+   </tr>`).join("");
+
+document.getElementById("type-rows").innerHTML = TYPE.map(([v,px,lh,role,flag])=>
+  `<div class="type-row">
+     <span class="k"><b>${v}</b>${px}px · lh ${lh}px${flag?` <span class="badge badge--warn">finding 4</span>`:""}${role?`<br>${esc(role)}`:""}</span>
+     <span class="spec" style="font-size:${px}px;line-height:${lh}px">Bid Ocean project search</span>
+   </div>`).join("");
+
+document.getElementById("space-bars").innerHTML = SPACE.map(([n,v,px])=>
+  `<div class="bar"><b>${n} <span style="color:var(--doc-muted);font-weight:400">${v}</span></b><span><i style="width:${px*6}px"></i></span></div>`).join("");
+
+document.getElementById("shadow-grid").innerHTML = SHADOWS.map(n=>
+  `<div class="sh" style="box-shadow:var(${n})">${n.replace("--shadow-","")}</div>`).join("");
+
+/* ============================ interactions ============================ */
+const toast = document.getElementById("toast");
+let tId;
+function say(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(tId);
+  tId = setTimeout(()=>toast.classList.remove("show"),1600);
+}
+document.addEventListener("click",e=>{
+  const sw = e.target.closest("[data-copy]");
+  if(sw){
+    const v = sw.dataset.copy;
+    const txt = `var(${v})`;
+    (navigator.clipboard?.writeText(txt) ?? Promise.reject())
+      .then(()=>say(`Copied  ${txt}`))
+      .catch(()=>say(txt));
+  }
+});
+
+/* primary hover — shows the invented token in action */
+const hb = document.getElementById("hoverBtn");
+hb.addEventListener("mouseenter",()=>{hb.style.background="var(--color-red-bci-hover)";});
+hb.addEventListener("mouseleave",()=>{hb.style.background="var(--color-red-bci)";});
+
+/* tabs */
+const tabs = document.getElementById("tabs");
+const panel = document.getElementById("tabPanel");
+tabs.addEventListener("click",e=>{
+  const b = e.target.closest(".a-tab");
+  if(!b) return;
+  tabs.querySelectorAll(".a-tab").forEach(t=>t.classList.toggle("on",t===b));
+  panel.textContent = `${b.textContent} panel.`;
+});
+
+/* dialog */
+const modal = document.getElementById("dlgModal");
+document.getElementById("openDlg").addEventListener("click",()=>modal.classList.add("open"));
+modal.addEventListener("click",e=>{
+  if(e.target===modal || e.target.hasAttribute("data-close")) modal.classList.remove("open");
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") modal.classList.remove("open"); });
+
+/* rail active state */
+const links = [...document.querySelectorAll("#rail a")];
+const sections = links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const spy = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));
+  });
+},{rootMargin:"-10% 0px -80% 0px"});
+sections.forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>

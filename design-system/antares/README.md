@@ -14,7 +14,7 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 > **Provenance record, not a source.** Every value below is transcribed from `hubexo/frontendweb_react_tnlm` → **`apps/onebid`**, branch **`master`** (confirmed = the deployed staging portal). It documents where each token came from in production and which token plays which role. The machine-readable source of truth is **`tokens.json`** — when this document and `tokens.json` disagree, `tokens.json` wins and this document needs re-syncing. When *production code* changes, update both.
 
 > 🎨 **Brand identity vs. UI primary — read this first.** The app is **mid-rebrand**, so "brand color" depends on where you look:
-> - **BidOcean brand identity** (from logos `bid-ocean-logo.svg` / `onebid-logo-desc.svg`): plum **`#2D1B3D`** / **`#321432`** + red-orange **`#FF2912`**. Seen on **login / auth** screens.
+> - **BidOcean brand identity:** plum **`#2D1B3D`** + red-orange **`#FF2912`** — both verified in the logos (`onebid-logo-desc.svg` / `bid-ocean-logo.svg`). Seen on **login / auth** screens. Plum-deep **`#321432`** comes from `styles/colors.ts` → `deepPlum` (line 56), **not** from a logo: the logo art uses `#321431` and `#311331`. The two logos also disagree on the red (`#FF0000` vs `#FF2912`) — more evidence of the mid-rebrand.
 > - **In-app UI primary:** legacy **`redBci #ff0000`** (MUI `primary.main`), used sparingly on controls/active states. The **in-app logo is still the LeadManager Hubexo mark** (sidebar + topbar); the BidOcean logo only appears on auth pages.
 > Both are documented; don't assume one red covers everything.
 
@@ -34,7 +34,7 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 | `app/index.scss` | `:root` CSS custom properties (the runtime-themable subset) + `body` base |
 | `styles/custom.scss` | Global utilities: scrollbar, `.tnlm-popover`, link styles, badges |
 | `styles/fonts.scss` | `@font-face` (Proxima Nova family) |
-| `components/` | ~55 `TNLM*` components + `section/` layout primitive |
+| `components/` | 49 directories — 35 `TNLM*` components + 14 others incl. `section/` layout primitive |
 | `layout/main-us/` | Page shell (sidebar, topbar, content container) |
 
 ---
@@ -59,7 +59,7 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 |---|---|---|
 | `white` | `#fff` | Surfaces, cards, sidebar, topbar, inputs. |
 | `greyLighter` | `#f9fafc` | Lightest bg. |
-| `greyLight` | `#f7f7f7` | **App body background** (`body { background }`). |
+| `greyLight` | `#f7f7f7` | Declared as the body background in `app/index.scss`, but **overridden and never rendered** — `custom.scss:15-17` wins with `!important`. Live role: MUI `secondary.contrastText`. See §6. |
 | `backgroundBlue` | `#F5F7FA` | **Content area background**; also `Chip` colorInfo bg. |
 | `greyTableStripped` | `#f7f8fa` | Table zebra striping. |
 | `gray94` | `#f0f0f0` | Alt border / alert bg. |
@@ -115,7 +115,7 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 ### 2.1 Type scale (MUI `typography` variants)
 | Variant | rem | px | line-height px |
 |---|---|---|---|
-| `xxxxxLarge` | 3.429 | **48** | 68.6 |
+| `xxxxxLarge` | 3.429 | **48** | **60** ⚠️ |
 | `xxxxLarge` | 2.857 | **40** | 57.2 |
 | `xxxLarge` | 2.286 | **32** | 45.8 |
 | `xxLarge` | 1.714 | **24** | 34.3 |
@@ -190,14 +190,14 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 
 - **Links:** `a { color: #215d95 }` (blue); `.blue-linked` → `#0039ff`; visited/disabled greys `#808080`.
 - **Scrollbar:** thin; thumb `#c8c6c4` (hover `#a1a09e`), track transparent, radius 15.
-- **Body bg:** `#f7f7f7`; content/scroll surfaces `#f5f7fa`.
+- **Body bg:** `#f5f7fa` — `custom.scss:15-17` ships `body { background-color: #f5f7fa !important }`, which overrides the `$greyLight` `#f7f7f7` declared in `app/index.scss`. The `!important` wins, so `#f7f7f7` never paints the body. Content/scroll surfaces are the same `#f5f7fa`.
 - **Icon font:** `tnlm-icon` (214 glyphs) — see `styles/_tnlm-font.scss`. In mockups, substitute inline SVG or a placeholder square at the documented icon sizes (`1.2` ≈ 19px, `1.8` ≈ 29px sidebar).
 
 ---
 
 ## 7. Component library inventory (`components/`)
 
-`Avatar · BannerUpgradePlan · IOSSwitch · Image · SkeletonLoader · TNLMAccordion · TNLMAccordionListSelect · TNLMAutocomplete · TNLMCard · TNLMCheckbox · TNLMConditionalRender · TNLMConfirmationDialog · TNLMCopyToClipboard · TNLMDatepicker · TNLMDropdownOption · TNLMErrorField · TNLMIcon · TNLMIframe · TNLMImgIcon · TNLMInfoLabel · TNLMInputCurrency · TNLMInputPassword · TNLMListColumn · TNLMLoader · TNLMMapHeader · TNLMPagination · TNLMPaper · TNLMPopoverCard · TNLMPopupInfo · TNLMRedirect · TNLMSearchBar · TNLMSelect · TNLMSelectMultiGroup · TNLMSuccessField · TNLMTable · TNLMTabs · TNLMTooltip · TNLMVList · TNLMWarning · TNLMZendesk · badges · custom-snackbar · form-field · new-view-tooltip · osm-map · section · stacked-avatar · text`
+`animated-image · Avatar · BannerUpgradePlan · IOSSwitch · Image · SkeletonLoader · TNLMAccordion · TNLMAccordionListSelect · TNLMAutocomplete · TNLMCard · TNLMCheckbox · TNLMConditionalRender · TNLMConfirmationDialog · TNLMCopyToClipboard · TNLMDatepicker · TNLMDropdownOption · TNLMErrorField · TNLMIcon · TNLMIframe · TNLMImgIcon · TNLMInfoLabel · TNLMInputCurrency · TNLMInputPassword · TNLMListColumn · TNLMLoader · TNLMMapHeader · TNLMPagination · TNLMPaper · TNLMPopoverCard · TNLMPopupInfo · TNLMRedirect · TNLMSearchBar · TNLMSelect · TNLMSelectMultiGroup · TNLMSuccessField · TNLMTable · TNLMTabs · TNLMTooltip · TNLMVList · TNLMWarning · TNLMZendesk · badges · custom-snackbar · form-field · new-view-tooltip · osm-map · section · stacked-avatar · text`
 
 ---
 

@@ -82,7 +82,9 @@ body{
   font-size:var(--t-caption);          /* 14px */
   line-height:var(--lh);
   color:var(--black);
-  background:var(--greyLight);          /* #f7f7f7 */
+  background:var(--backgroundBlue);     /* #F5F7FA — styles/custom.scss:15-17 sets
+                                           body{background-color:#f5f7fa !important},
+                                           which beats the $greyLight in app/index.scss */
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
@@ -91,7 +93,9 @@ a:hover{text-decoration:underline;}
 a.blue-linked{color:var(--bciBlue);}
 
 /* ---------- Type scale utilities ---------- */
-.t-xxxxxLarge{font-size:var(--t-xxxxxLarge);line-height:1.43;}
+.t-xxxxxLarge{font-size:var(--t-xxxxxLarge);line-height:60px;}   /* source is 4.286rem
+   against the 14px root = 60px. NOT 48*1.43=68.6 — the `// 48px * 1.43` comment in
+   MainThemeMUI5.ts:381 is itself wrong. This is the one variant where lh_rem*14 != fs*1.43. */
 .t-xxxxLarge{font-size:var(--t-xxxxLarge);line-height:1.43;}
 .t-xxxLarge{font-size:var(--t-xxxLarge);line-height:1.43;}
 .t-xxLarge{font-size:var(--t-xxLarge);line-height:1.43;}
@@ -110,17 +114,20 @@ a.blue-linked{color:var(--bciBlue);}
 /* ============================================================
    APP SHELL  (layout/main-us)
    ============================================================ */
-.app-shell{display:flex;min-height:100vh;background:var(--greyLight);}
+.app-shell{display:flex;min-height:100vh;background:var(--backgroundBlue);}
 .sidebar{
   width:var(--sidebar-w);flex:none;background:var(--white);
-  border-right:1px solid var(--gray94);
+  border:1px solid var(--gray94);      /* all four sides — sidebar.tsx:55 */
   display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);
   padding:var(--sp-1);position:sticky;top:0;height:100vh;z-index:10;
 }
 .sidebar__logo{width:40px;height:40px;border-radius:6px;background:var(--greyLight);flex:none;}
 .sidebar__spacer{flex:1;}
 .sidebar__item{
-  width:44px;height:44px;aspect-ratio:1/1;border-radius:6px;
+  /* sidebar.tsx:96-97 sizes the item by aspect-ratio inside the 60px rail, not by a fixed
+     px box; borderRadius:0.7 is an sx multiplier and the theme sets no `shape`, so it
+     resolves against MUI's default 4px = 2.8px. */
+  width:100%;aspect-ratio:1/1;border-radius:2.8px;
   display:grid;place-items:center;color:var(--black);cursor:pointer;
 }
 .sidebar__item:hover{background:rgba(0,0,0,.05);}
@@ -245,7 +252,10 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 /* ============================================================
    TOOLTIP / POPOVER
    ============================================================ */
-.tooltip{background:var(--white);border:1px solid var(--greyRegular);color:var(--black);font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);}
+/* Tooltip ink is the literal `color:"black"` (#000) in MainThemeMUI5.ts:297 — NOT grey.black
+   #454550. There is no true-black entry in the palette, so this stays a literal until the
+   missing-colours ticket decides whether to add one. */
+.tooltip{background:var(--white);border:1px solid var(--greyRegular);color:#000;font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);}
 .tnlm-popover{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-popover);overflow:hidden;}
 .tnlm-popover__header{color:var(--redBci);font-weight:600;padding:12px;border-bottom:1px solid var(--greyRegular);}
 .tnlm-popover__body{color:var(--black);padding:12px;}

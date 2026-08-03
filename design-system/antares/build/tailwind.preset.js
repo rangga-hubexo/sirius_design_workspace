@@ -12,7 +12,7 @@ export default {
         },
         "red": {
           "bci": "#ff0000",
-          "bci-hover": "#e60000",
+          "bci-hover": "#B20000",
           "light": "#ffe8e8",
           "light-soft": "#fff0f1",
           "border": "#DA007C",
