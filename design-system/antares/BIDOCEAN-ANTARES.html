@@ -21,23 +21,32 @@
   --color-red-bci-hover:#B20000;
   --color-red-light:#ffe8e8;
   --color-red-light-soft:#fff0f1;
+  --color-red-light-magenta:#FFEBED;
   --color-red-border:#DA007C;
   --color-red-purple-badge:#DF007E;
   --color-grey-white:#ffffff;
   --color-grey-lighter:#f9fafc;
   --color-grey-light:#f7f7f7;
+  --color-grey-gray-f6:#F6F6F6;
   --color-grey-background-blue:#F5F7FA;
   --color-grey-table-stripped:#f7f8fa;
   --color-grey-gray94:#f0f0f0;
   --color-grey-default:#f3f3f3;
   --color-grey-regular:#e0e0e0;
   --color-grey-light-gray:#E8E8E8;
+  --color-grey-border:#E5E5E5;
+  --color-grey-light-gray2:#E2E2E2;
+  --color-grey-gray-d0:#D0D0D0;
   --color-grey-new-gray:#cac8c8;
   --color-grey-table-border:#ced3d8;
   --color-grey-main:#b0b0b0;
   --color-grey-cool-bci:#808080;
+  --color-grey-shape-secondary:#7F7F86;
   --color-grey-text:#6a6a73;
+  --color-grey-subtitle:#666666;
+  --color-grey-black47:#474747;
   --color-grey-black:#454550;
+  --color-grey-ultra-dark-gray:#393939;
   --color-grey-text-primary:#333333;
   --color-grey-disabled-bg:#FBFBFB;
   --color-semantic-green:#0da738;
@@ -45,13 +54,13 @@
   --color-semantic-tortoise-light:#d8f4f5;
   --color-semantic-blue:#215d95;
   --color-semantic-blue-light:#ecf7ff;
+  --color-semantic-light-blue-status:#F2F5FF;
   --color-semantic-bci-blue:#0039ff;
   --color-semantic-bci-aqua-10:#e4f8f9;
   --color-semantic-magenta:#ff7676;
   --color-semantic-dark-purple:#7b1fa2;
   --color-semantic-light-purple:#f3e5f5;
   --color-semantic-info-main:#9593F0;
-  --color-semantic-background-orange:#FF9F4333;
   --color-alert-success-bg:#FFF1E6;
   --color-alert-info-bg:rgba(0,57,255,.05);
   --color-alert-info-border:rgba(0,57,255,.1);
@@ -531,7 +540,7 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
       <div class="ok"><b>13/13</b><span>MUI component overrides match exactly</span></div>
       <div class="ok"><b>12/13</b><span>Type-scale sizes correct</span></div>
       <div class="ok"><b>1/1</b><span>Invented token — measured on production, fixed</span></div>
-      <div class="warn"><b>10</b><span>Live colors missing from palette</span></div>
+      <div class="ok"><b>10/10</b><span>Missing live colors — now in the palette</span></div>
     </div>
 
     <p class="lede" style="margin-top:16px">
@@ -555,9 +564,11 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
     </p>
     <p class="lede">
       <span class="badge badge--warn">Still open</span>
-      The 10 production colours missing from the palette (finding 5) and the competing legacy token
-      build in the <code>master-design</code> repo (finding 6) — the second one cannot be fixed from
-      this repo.
+      <strong>One finding left: 6</strong> — the competing legacy token build
+      (<code>master-design/tokens/build/tokens.bidocean.css</code>, where <code>--space-2</code> is 8px
+      against Antares' <code>--spacing-2</code> 16px, so reading the wrong file halves every gap). It
+      lives in a different repo and cannot be fixed from here. Finding 5 is done: the palette now
+      carries all 10 production colours and is down one dead entry — 102 tokens.
     </p>
   </section>
 
@@ -638,17 +649,44 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
     </details>
 
     <details class="finding" data-sev="warn">
-      <summary><span class="num">5</span> <span class="badge badge--warn">Incomplete</span> 10 production-used colors missing; 2 unused ones included</summary>
+      <summary><span class="num">5</span> <span class="badge badge--ok">Fixed</span> 10 production-used colors were missing; 2 unused ones were included</summary>
       <div class="fbody">
         <p style="margin:4px 0 0">
-          The palette excludes 10 colors that production actively uses — on Dashboard, Search and
+          The palette excluded 10 colors that production actively uses — on Dashboard, Search and
           Project, i.e. exactly the pages already captured under <code>reference/bidocean/</code> —
           while including <code>hubexo-purple</code> and <code>background-orange</code>, which have
           zero references in the app. Thirteen genuinely dead <code>colors.ts</code> entries were
           correctly excluded (including <code>redSoftBackground</code>, malformed as
-          <code>"FFDDDD"</code> with no <code>#</code>). Full list in
-          <a href="#missing">Missing colors</a>.
+          <code>"FFDDDD"</code> with no <code>#</code>).
         </p>
+        <dl>
+          <dt>Fix applied</dt><dd class="good">
+            All 10 added to <code>tokens.json</code>, verified one by one against
+            <code>styles/colors.ts</code> with their real usage counts (4, 2, 2, 2, 2, 1, 1, 1, 1, 1
+            files). <code>background-orange</code> <strong>removed</strong> — zero references in the app
+            AND zero in any page under <code>products/</code>, so it was a dead entry sitting in the
+            palette while thirteen equally dead ones were excluded; removing it makes that rule
+            consistent. <code>hubexo-purple</code> <strong>kept</strong> as a recorded exception: the
+            corporate purple on a mid-rebrand product. Palette went 93 → <strong>102</strong> tokens.
+          </dd>
+          <dt>The real risk, handled</dt><dd>
+            Eight of the ten land within a few points of an existing token —
+            <code>#F6F6F6</code> vs <code>light #f7f7f7</code>, <code>#E5E5E5</code> and
+            <code>#E2E2E2</code> vs <code>light-gray #E8E8E8</code> / <code>regular #e0e0e0</code>,
+            <code>#7F7F86</code> vs <code>cool-bci #808080</code>, <code>#666666</code> vs
+            <code>text #6a6a73</code>, <code>#474747</code> vs <code>black #454550</code>,
+            <code>#F2F5FF</code> vs <code>blue-light #ecf7ff</code>, <code>#FFEBED</code> vs
+            <code>red light/light-soft</code>. So each new entry carries a
+            <code>_note-&lt;name&gt;</code> in <code>tokens.json</code> naming its neighbour, the
+            <code>colors.ts</code> line and the production screens that use it — pick by usage, never
+            by eye. (<code>_</code>-prefixed keys are stripped by <code>build-tokens.mjs</code>, so
+            none of this reaches <code>build/</code>.)
+          </dd>
+          <dt>Follow-up</dt><dd><code>project-detail/index.html</code> hard-codes three of these
+            (<code>#393939</code>, <code>#E2E2E2</code>, <code>#F2F5FF</code>) because no token existed.
+            They now have tokens, but that page is <code>1.0.0</code> under <code>NLM-347</code>, so
+            swapping them is ticket work — not part of this DS pass.</dd>
+        </dl>
       </div>
     </details>
 
@@ -656,7 +694,7 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
       <summary><span class="num">6</span> <span class="badge badge--warn">Conflict</span> Two competing token builds for the same product</summary>
       <div class="fbody">
         <dl>
-          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>93</strong> vars (one <code>:root</code> block, lines 3–95; an earlier draft of this page said 96).</dd>
+          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>102</strong> vars in one <code>:root</code> block, after finding 5 added 10 and removed 1. It was 93 before that (an earlier draft of this page said 96).</dd>
           <dt>Legacy</dt><dd><code>master-design/tokens/build/tokens.bidocean.css</code> — 43 vars, different names <em>and</em> different semantics: <code>--space-2: 8px</code> there vs <code>--spacing-2: 16px</code> in Antares, plus <code>--color-brand-DEFAULT</code>, <code>--radius-sm/md/lg</code>, and a second invented hover <code>--color-brand-hover: #e00000</code>.</dd>
           <dt>Risk</dt><dd>Reading the wrong file yields <strong>half-size spacing</strong> throughout.</dd>
           <dt>Also</dt><dd>Inside Antares: <code>--font-lineHeight-base</code> is the lone camelCase var among kebab-case siblings, and <code>--spacing-15</code> / <code>--spacing-05</code> (12px / 4px — MUI multipliers 1.5 / 0.5) read as “15” and “05”.</dd>
@@ -749,21 +787,28 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
 
   <!-- ============================ MISSING ============================ -->
   <section id="missing">
-    <h2><span class="n">03</span>Missing colors <span class="badge badge--warn">finding 5</span></h2>
+    <h2><span class="n">03</span>Added colors <span class="badge badge--ok">finding 5 — fixed</span></h2>
     <p class="lede">
-      Present in <code>apps/onebid/src/styles/colors.ts</code> and actively used in production, but
-      absent from <code>tokens.json</code>. Anyone building Dashboard, Search or Project will need
-      these and has no token to reach for.
+      These were present in <code>apps/onebid/src/styles/colors.ts</code> and actively used in
+      production, but absent from <code>tokens.json</code> — anyone building Dashboard, Search or
+      Project had no token to reach for. <strong>All ten are now in the palette</strong> (added
+      2026-08-04); the “Token” column is the name to use. Most sit within a few points of an existing
+      grey, so each one carries a <code>_note-&lt;name&gt;</code> in <code>tokens.json</code> pointing at
+      its neighbour — pick by the usage in the last column, not by eye.
     </p>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th style="width:52px"></th><th>Source name</th><th class="mono">Hex</th><th>Used in</th></tr></thead>
+        <thead><tr><th style="width:52px"></th><th>Source name</th><th class="mono">Hex</th><th class="mono">Token</th><th>Used in</th></tr></thead>
         <tbody id="missing-rows"></tbody>
       </table>
     </div>
     <p class="lede" style="margin-top:14px">
-      <strong>Included but unreferenced:</strong> <code>hubexo-purple</code> (#4D175A),
-      <code>background-orange</code> (#FF9F4333) — zero uses in the app.
+      <strong>The two unreferenced entries, resolved:</strong> <code>background-orange</code>
+      (#FF9F4333) was <strong>removed</strong> — zero uses in the app and zero in any page, so it was a
+      dead entry that had slipped past the same rule that excluded thirteen others.
+      <code>hubexo-purple</code> (#4D175A) is <strong>kept</strong> despite zero uses: it is the
+      corporate Hubexo purple and this product is mid-rebrand. Both decisions are recorded in
+      <code>tokens.json</code> group notes rather than left implicit.
       <strong>Correctly excluded (dead):</strong> <code>greyLighter2</code>, <code>greySlate</code>,
       <code>ghostWhite</code>, <code>pinkLavender</code>, <code>gray9A</code>, <code>grayD9</code>,
       <code>pinkLight</code>, <code>grayF5</code>, <code>purple50</code>,
@@ -1224,7 +1269,7 @@ const COLORS = {
     ["--color-brand-plum","#2D1B3D","onebid-logo-desc.svg"],
     ["--color-brand-plum-deep","#321432","colors.ts deepPlum",1],
     ["--color-brand-red-orange","#FF2912","bid-ocean-logo.svg"],
-    ["--color-brand-hubexo-purple","#4D175A","unused in app",2],
+    ["--color-brand-hubexo-purple","#4D175A","0 refs — kept for the rebrand",7],
     ["--color-brand-purple-bright","#AE3CCA","2 files"]
   ],
   red:[
@@ -1232,6 +1277,7 @@ const COLORS = {
     ["--color-red-bci-hover","#B20000","MUI primary.dark — derived, measured",5],
     ["--color-red-light","#ffe8e8","soft badges"],
     ["--color-red-light-soft","#fff0f1","softer tint"],
+    ["--color-red-light-magenta","#FFEBED","search filter · project top-details",6],
     ["--color-red-border","#DA007C","magenta-red accent"],
     ["--color-red-purple-badge","#DF007E","badge magenta"]
   ],
@@ -1239,18 +1285,26 @@ const COLORS = {
     ["--color-grey-white","#ffffff","surfaces, cards, sidebar, topbar"],
     ["--color-grey-lighter","#f9fafc","lightest bg"],
     ["--color-grey-light","#f7f7f7","secondary.contrastText",4],
+    ["--color-grey-gray-f6","#F6F6F6","dashboard ss-nav · saved-search",6],
     ["--color-grey-background-blue","#F5F7FA","page background + Chip colorInfo"],
     ["--color-grey-table-stripped","#f7f8fa","table zebra"],
     ["--color-grey-gray94","#f0f0f0","sidebar border, alert bg"],
     ["--color-grey-default","#f3f3f3",""],
     ["--color-grey-regular","#e0e0e0","most common border"],
     ["--color-grey-light-gray","#E8E8E8","input outline, Section divider"],
+    ["--color-grey-border","#E5E5E5","dashboard content-card",6],
+    ["--color-grey-light-gray2","#E2E2E2","project sidebar plan-holders/files",6],
+    ["--color-grey-gray-d0","#D0D0D0","auth subscription-not-ready",6],
     ["--color-grey-new-gray","#cac8c8","checkbox/radio unchecked"],
     ["--color-grey-table-border","#ced3d8","table borders"],
     ["--color-grey-main","#b0b0b0",""],
     ["--color-grey-cool-bci","#808080","secondary text, placeholder"],
+    ["--color-grey-shape-secondary","#7F7F86","project sidebar-files",6],
     ["--color-grey-text","#6a6a73","muted text, table header"],
+    ["--color-grey-subtitle","#666666","auth subscription-not-ready",6],
+    ["--color-grey-black47","#474747","project tab-overview, plan-holders",6],
     ["--color-grey-black","#454550","primary text · text.primary"],
+    ["--color-grey-ultra-dark-gray","#393939","project rich-text, tabs (4 files)",6],
     ["--color-grey-text-primary","#333333","3 files"],
     ["--color-grey-disabled-bg","#FBFBFB","disabled input bg"]
   ],
@@ -1259,14 +1313,14 @@ const COLORS = {
     ["--color-semantic-tortoise","#03989e","warning.main — teal"],
     ["--color-semantic-tortoise-light","#d8f4f5","warning light"],
     ["--color-semantic-blue","#215d95","links, bid price"],
-    ["--color-semantic-blue-light","#ecf7ff",""],
+    ["--color-semantic-blue-light","#ecf7ff","cyan-leaning"],
+    ["--color-semantic-light-blue-status","#F2F5FF","project top-details",6],
     ["--color-semantic-bci-blue","#0039ff",".blue-linked"],
     ["--color-semantic-bci-aqua-10","#e4f8f9","version cell"],
     ["--color-semantic-magenta","#ff7676",""],
     ["--color-semantic-dark-purple","#7b1fa2","monthly-alert label"],
     ["--color-semantic-light-purple","#f3e5f5","monthly-alert bg"],
-    ["--color-semantic-info-main","#9593F0","periwinkle info"],
-    ["--color-semantic-background-orange","#FF9F4333","unused in app",2]
+    ["--color-semantic-info-main","#9593F0","periwinkle info"]
   ],
   alert:[
     ["--color-alert-success-bg","#FFF1E6","peach — not green"],
@@ -1283,20 +1337,23 @@ const FLAG = {
   2:["warn","unused"],
   3:["crit","invented"],
   4:["warn","not the body bg"],
-  5:["ok","derived · measured"]
+  5:["ok","derived · measured"],
+  6:["ok","added 2026-08-04"],
+  7:["warn","unused · kept on purpose"]
 };
 
+/* source name, hex, production usage, the token it became (added 2026-08-04) */
 const MISSING = [
-  ["ultraDarkGray","#393939","ProjectUS — rich-text, tab-pre-bid, tab-overview (4 files)"],
-  ["black47","#474747","ProjectUS — tab-overview, sidebar-plan-holders"],
-  ["lightGray2","#E2E2E2","ProjectUS — sidebar-plan-holders, sidebar-files"],
-  ["lightMagenta","#FFEBED","SearchUS filter-posting-type · ProjectUS top-details"],
-  ["grayF6","#F6F6F6","DashboardUS ss-navigation · SearchUS saved-search-btn"],
-  ["greyBorder","#E5E5E5","DashboardUS content-card"],
-  ["lightBlueStatus","#F2F5FF","ProjectUS top-details"],
-  ["shapeSecondary","#7F7F86","ProjectUS sidebar-files"],
-  ["greySubtitle","#666666","AuthUS subscription-not-ready"],
-  ["grayD0","#D0D0D0","AuthUS subscription-not-ready"]
+  ["ultraDarkGray","#393939","ProjectUS — rich-text, tab-pre-bid, tab-overview (4 files)","--color-grey-ultra-dark-gray"],
+  ["black47","#474747","ProjectUS — tab-overview, sidebar-plan-holders","--color-grey-black47"],
+  ["lightGray2","#E2E2E2","ProjectUS — sidebar-plan-holders, sidebar-files","--color-grey-light-gray2"],
+  ["lightMagenta","#FFEBED","SearchUS filter-posting-type · ProjectUS top-details","--color-red-light-magenta"],
+  ["grayF6","#F6F6F6","DashboardUS ss-navigation · SearchUS saved-search-btn","--color-grey-gray-f6"],
+  ["greyBorder","#E5E5E5","DashboardUS content-card","--color-grey-border"],
+  ["lightBlueStatus","#F2F5FF","ProjectUS top-details","--color-semantic-light-blue-status"],
+  ["shapeSecondary","#7F7F86","ProjectUS sidebar-files","--color-grey-shape-secondary"],
+  ["greySubtitle","#666666","AuthUS subscription-not-ready","--color-grey-subtitle"],
+  ["grayD0","#D0D0D0","AuthUS subscription-not-ready","--color-grey-gray-d0"]
 ];
 
 /* variant, px size, production line-height px, role, flagged */
@@ -1339,10 +1396,12 @@ document.querySelectorAll("[data-swatches]").forEach(host=>{
   }).join("");
 });
 
-document.getElementById("missing-rows").innerHTML = MISSING.map(([n,hex,where])=>
+document.getElementById("missing-rows").innerHTML = MISSING.map(([n,hex,where,token])=>
   `<tr>
      <td><span style="display:block;width:34px;height:22px;border-radius:4px;border:1px solid var(--doc-line);background:${hex}"></span></td>
-     <td><code>${n}</code></td><td class="mono">${hex}</td><td style="font-size:12px">${esc(where)}</td>
+     <td><code>${n}</code></td><td class="mono">${hex}</td>
+     <td class="mono" style="font-size:11px">${esc(token||"")}</td>
+     <td style="font-size:12px">${esc(where)}</td>
    </tr>`).join("");
 
 document.getElementById("type-rows").innerHTML = TYPE.map(([v,px,lh,role,flag])=>

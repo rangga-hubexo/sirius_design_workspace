@@ -59,6 +59,7 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 |---|---|---|
 | `white` | `#fff` | Surfaces, cards, sidebar, topbar, inputs. |
 | `greyLighter` | `#f9fafc` | Lightest bg. |
+| `grayF6` | `#F6F6F6` | DashboardUS ss-navigation, SearchUS saved-search-btn. **1 point from `greyLight`** — pick by usage, not by eye. |
 | `greyLight` | `#f7f7f7` | Declared as the body background in `app/index.scss`, but **overridden and never rendered** — `custom.scss:15-17` wins with `!important`. Live role: MUI `secondary.contrastText`. See §6. |
 | `backgroundBlue` | `#F5F7FA` | **Content area background**; also `Chip` colorInfo bg. |
 | `greyTableStripped` | `#f7f8fa` | Table zebra striping. |
@@ -66,12 +67,19 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 | `greyDefault` | `#f3f3f3` | |
 | `greyRegular` | `#e0e0e0` | **Most common border** — cards, dialog dividers, tooltip border. |
 | `lightGray` | `#E8E8E8` | **Input outline border**, Section header divider. |
+| `greyBorder` | `#E5E5E5` | DashboardUS content-card. Sits between `lightGray` and `greyRegular`. |
+| `lightGray2` | `#E2E2E2` | ProjectUS sidebar-plan-holders, sidebar-files. |
+| `grayD0` | `#D0D0D0` | AuthUS subscription-not-ready. |
 | `newGray` | `#cac8c8` | Checkbox / radio unchecked. |
 | `greyTableBorder` | `#ced3d8` | Table borders. |
 | `greyMain` | `#b0b0b0` | |
 | `greyCoolBci` | `#808080` | Secondary text, placeholders. MUI `secondary.main`. |
+| `shapeSecondary` | `#7F7F86` | ProjectUS sidebar-files. **1 point from `greyCoolBci`.** |
 | `greyText` | `#6a6a73` | Muted text. |
+| `greySubtitle` | `#666666` | AuthUS subscription-not-ready. Neutral twin of `greyText` (which leans blue). |
+| `black47` | `#474747` | ProjectUS tab-overview, sidebar-plan-holders. Neutral twin of `black` (which leans blue). |
 | `black` | `#454550` | **Primary text.** MUI `text.primary` & `text.secondary`, `info.main`, `bci-black`. |
+| `ultraDarkGray` | `#393939` | ProjectUS rich-text, tab-pre-bid, tab-overview — **4 files, the most used of the additions**. |
 
 ### 1.3 Semantic accents
 | Token | Hex | Role |
@@ -80,14 +88,15 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 | `tortoise` | `#03989e` | **Warning** (`warning.main`) — teal, not amber. |
 | `tortoiseLight` | `#d8f4f5` | Warning light / circle-icon bg. |
 | `blue` | `#215d95` | **Links** (`a` color), bid price. |
-| `blueLight` | `#ecf7ff` | |
+| `blueLight` | `#ecf7ff` | Cyan-leaning. |
+| `lightBlueStatus` | `#F2F5FF` | ProjectUS top-details. Violet-leaning twin of `blueLight`. |
 | `bciBlue` | `#0039ff` | `.blue-linked`, info-alert accent. |
 | `bciAqua10` / `bciAqua` | `#e4f8f9` | Version-cell bg. |
 | `magenta` | `#ff7676` | |
+| `lightMagenta` | `#FFEBED` | SearchUS filter-posting-type, ProjectUS top-details. Lives in the **red** group — third near-identical pink after `redLight` and `redLightSoft`, and not the same thing as `magenta`. |
 | `darkPurple` | `#7b1fa2` · `lightPurple` `#f3e5f5` | Monthly-alert label / bg. |
-| `hubexoPurple` | `#4D175A` · `purpleBright` `#AE3CCA` · `deepPlum` `#321432` | Hubexo brand purples (US extras). |
+| `hubexoPurple` | `#4D175A` · `purpleBright` `#AE3CCA` · `deepPlum` `#321432` | Hubexo brand purples (US extras). `hubexoPurple` has **zero references in the app** and is kept only because the product is mid-rebrand — see §1.1. |
 | `infoMain` | `#9593F0` | Periwinkle info accent. |
-| `backgroundOrange` | `#FF9F4333` | Orange wash (alpha). |
 | `textPrimary` | `#333333` | Secondary primary-text (US extra). |
 
 ### 1.4 MUI palette mapping (`MainThemeMUI5.ts`)
