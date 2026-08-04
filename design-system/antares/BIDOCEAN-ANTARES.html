@@ -70,8 +70,6 @@
   --color-scrollbar-thumb-hover:#a1a09e;
 
   --font-family-base:"Roboto",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-  --font-family-proxima:"Proxima Nova Regular","Roboto",system-ui,sans-serif;
-  --font-family-proxima-bold:"Proxima Nova Bold","Roboto",system-ui,sans-serif;
   --font-size-xxxxx-large:48px;
   --font-size-xxxx-large:40px;
   --font-size-xxx-large:32px;
@@ -694,7 +692,7 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
       <summary><span class="num">6</span> <span class="badge badge--warn">Conflict</span> Two competing token builds for the same product</summary>
       <div class="fbody">
         <dl>
-          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>102</strong> vars in one <code>:root</code> block, after finding 5 added 10 and removed 1. It was 93 before that (an earlier draft of this page said 96).</dd>
+          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>100</strong> vars in one <code>:root</code> block. Trail: 93, then 102 when finding 5 added 10 colours and dropped 1 dead one, then 100 after the two unused Proxima Nova families were removed (§04). An earlier draft of this page said 96.</dd>
           <dt>Legacy</dt><dd><code>master-design/tokens/build/tokens.bidocean.css</code> — 43 vars, different names <em>and</em> different semantics: <code>--space-2: 8px</code> there vs <code>--spacing-2: 16px</code> in Antares, plus <code>--color-brand-DEFAULT</code>, <code>--radius-sm/md/lg</code>, and a second invented hover <code>--color-brand-hover: #e00000</code>.</dd>
           <dt>Risk</dt><dd>Reading the wrong file yields <strong>half-size spacing</strong> throughout.</dd>
           <dt>Partially handled</dt><dd class="good">What can be done from this repo is done: the Antares README now opens with a stop-block naming the canonical path, listing the value collisions side by side, and stating the resolution order (<code>registry.json → product.json → ds.json → build/</code>). The legacy file itself lives in the <code>hubexo/master-design</code> repo and can only be deprecated there — see the note below.</dd>
@@ -823,10 +821,26 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
     <h2><span class="n">04</span>Typography</h2>
     <p class="lede">
       Root is <code>0.875rem</code> = <strong>14px</strong>, line-height <strong>1.43</strong>.
-      Base UI font is <strong>Roboto</strong> — Proxima Nova (Regular / Semibold / Bold / Light) is
-      used selectively. Every specimen below is rendered at its real px size with its real production
-      line-height. <code>letter-spacing: 0</code> is forced on all Typography.
+      The UI font is <strong>Roboto</strong>, and it is the <strong>only</strong> one. Every specimen
+      below is rendered at its real px size with its real production line-height.
+      <code>letter-spacing: 0</code> is forced on all Typography.
     </p>
+    <div class="notes">
+      <b>One family — corrected 2026-08-04.</b> This page previously said “Proxima Nova is used
+      selectively”. It is not used at all. <code>styles/fonts.scss</code> loads four Proxima Nova
+      <code>@font-face</code> blocks and <code>_variables.scss:34-37</code> plus
+      <code>variable.js:36-39</code> declare <code>$font-prox-semibold/bold/light/reg</code> for them,
+      but <strong>nothing in <code>apps/onebid</code> ever applies any of them</strong> — zero
+      consumers. The applied variable is <code>_variables.scss:33</code>
+      <code>$font-regular: "Roboto", sans-serif</code>, and <code>MainThemeMUI5.ts</code> declares no
+      <code>fontFamily</code> at all, so MUI falls back to its own Roboto default. The
+      <code>font.family.proxima</code> and <code>font.family.proxima-bold</code> tokens were therefore
+      removed (palette 102 → 100) — a dead declaration in the same class as the thirteen dead
+      <code>colors.ts</code> colours. No other family exists in the app: Inter, DM Sans, Poppins and
+      Lato all return zero occurrences, which is also why the <code>font.family.dm-sans</code>
+      candidate in <code>_proposed/</code> was rejected. <code>tnlm-icon</code> is a glyph font, not a
+      text family.
+    </div>
     <div id="type-rows"></div>
     <p class="notes" style="border:none;padding-left:0">
       <b>Fonts unavailable offline.</b> Webfonts are not embedded here, so specimens fall back to the

@@ -95,9 +95,7 @@ export default {
         "popover": "2px 2px 50px rgba(0,0,0,.1)"
       },
       "fontFamily": {
-        "base": "\"Roboto\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
-        "proxima": "\"Proxima Nova Regular\", \"Roboto\", system-ui, sans-serif",
-        "proxima-bold": "\"Proxima Nova Bold\", \"Roboto\", system-ui, sans-serif"
+        "base": "\"Roboto\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
       },
       "fontSize": {
         "xxxxx-large": "48px",

@@ -41,7 +41,7 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 **Source repo:** `hubexo/frontendweb_react_tnlm` (Turborepo + pnpm). This app = `apps/onebid`; APAC sibling = `apps/leadmanager`.
 **Tech stack:** React 19 + TypeScript + Vite · Material UI v5 · Emotion · SCSS modules · custom `tnlm-icon` font.
 
-> ⚠️ **US ≠ APAC.** OneBid US has its **own** theme and tokens. Do not reuse Atlas (`../atlas/`, LeadManager / APAC) values verbatim — use it only as a structural template. Notably, the **base UI font is Roboto** here (Proxima Nova is used selectively), and the US palette is a superset.
+> ⚠️ **US ≠ APAC.** OneBid US has its **own** theme and tokens. Do not reuse Atlas (`../atlas/`, LeadManager / APAC) values verbatim — use it only as a structural template. Notably, the **UI font is Roboto — and only Roboto** (see §2), and the US palette is a superset.
 
 ### Authoritative source files (all under `apps/onebid/src/`)
 
@@ -52,7 +52,7 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 | `styles/_variables.scss` | SCSS vars: fonts, sidebar width (60px), radius (8px), shadow |
 | `app/index.scss` | `:root` CSS custom properties (the runtime-themable subset) + `body` base |
 | `styles/custom.scss` | Global utilities: scrollbar, `.tnlm-popover`, link styles, badges |
-| `styles/fonts.scss` | `@font-face` (Proxima Nova family) |
+| `styles/fonts.scss` | `@font-face` blocks for the Proxima Nova family — **loaded but never applied**, see §2 |
 | `components/` | 49 directories — 35 `TNLM*` components + 14 others incl. `section/` layout primitive |
 | `layout/main-us/` | Page shell (sidebar, topbar, content container) |
 
@@ -137,7 +137,7 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 **Base:** `html` font-size `0.875rem` (**14px root**), line-height `1.43`. `body` `1rem` (=14px). All rem values below resolve against the 14px root.
 
 - **Base UI font:** `Roboto, sans-serif` (`$font-regular`) — set on `body` and inherited by MUI.
-- **Proxima Nova family** (`@font-face` in `fonts.scss`), used selectively via SCSS: `Proxima Nova Regular` / `Semibold` / `Bold` / `Light`.
+- ⛔ **Proxima Nova is NOT a font of this design system.** `fonts.scss` loads four `@font-face` blocks (`Regular` / `Semibold` / `Bold` / `Light`) and `_variables.scss:34-37` + `variable.js:36-39` declare `$font-prox-*` for them — but **nothing in `apps/onebid` ever applies any of them**. Zero consumers, verified by grep. The applied variable is `_variables.scss:33` `$font-regular: "Roboto", sans-serif`, and `MainThemeMUI5.ts` sets no `fontFamily` at all, so MUI falls back to its own Roboto default. The `font.family.proxima` and `font.family.proxima-bold` tokens were **removed 2026-08-04** (design owner confirmed Roboto; the evidence agrees) — a dead declaration in the same category as the thirteen dead `colors.ts` entries. **Do not reintroduce a second family.** The only other font in the app is `tnlm-icon`, which is a glyph font, not a text family.
 - Common weights: **400** regular, **600** semibold, **700** bold (buttons, dialog titles, section headers — all forced `700`).
 
 ### 2.1 Type scale (MUI `typography` variants)
@@ -262,4 +262,4 @@ A page lives at `products/master-design/bidocean/design-web/<page>/` with the fo
 4. Verify visually against the production capture in `reference/bidocean/<page>/`; adjust spacing/color to match.
 5. Document the anatomy, component inventory and changelog in the `handoff.html` JSON island, using fully-qualified component references (`antares/button`).
 
-> Fonts: production uses **Roboto** + **Proxima Nova**. `antares.css` falls back to a system stack (webfont CDNs are blocked in published artifacts) — fidelity is closest when viewing the file locally with those fonts installed.
+> Fonts: production uses **Roboto**, and nothing else (§2). `antares.css` falls back to a system stack (webfont CDNs are blocked in published artifacts) — fidelity is closest when viewing the file locally with Roboto installed.
