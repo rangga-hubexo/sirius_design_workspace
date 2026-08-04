@@ -25,6 +25,7 @@
   --color-red-border:#DA007C;
   --color-red-purple-badge:#DF007E;
   --color-grey-white:#ffffff;
+  --color-grey-badge-white:#FAFAFA;
   --color-grey-lighter:#f9fafc;
   --color-grey-light:#f7f7f7;
   --color-grey-gray-f6:#F6F6F6;
@@ -52,6 +53,7 @@
   --color-semantic-green:#0da738;
   --color-semantic-tortoise:#03989e;
   --color-semantic-tortoise-light:#d8f4f5;
+  --color-semantic-teal-new:#0CD2D2;
   --color-semantic-blue:#215d95;
   --color-semantic-blue-light:#ecf7ff;
   --color-semantic-light-blue-status:#F2F5FF;
@@ -95,8 +97,10 @@
   --spacing-3:24px;
   --spacing-4:32px;
 
-  --radius-base:8px;
   --radius-control:4px;
+  --radius-sm:6px;
+  --radius-base:8px;
+  --radius-badge:10px;
   --radius-full:50%;
 
   --shadow-1:0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.10);
@@ -692,7 +696,7 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
       <summary><span class="num">6</span> <span class="badge badge--warn">Conflict</span> Two competing token builds for the same product</summary>
       <div class="fbody">
         <dl>
-          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>100</strong> vars in one <code>:root</code> block. Trail: 93, then 102 when finding 5 added 10 colours and dropped 1 dead one, then 100 after the two unused Proxima Nova families were removed (§04). An earlier draft of this page said 96.</dd>
+          <dt>Canonical</dt><dd><code>sirius_design_workspace/design-system/antares/build/tokens.css</code> — <strong>104</strong> vars in one <code>:root</code> block. Trail: 93 → 102 (finding 5 added 10 colours, dropped 1 dead one) → 100 (the two unused Proxima Nova families removed, §04) → 104 (four candidates promoted out of <code>_proposed/</code>). An earlier draft of this page said 96.</dd>
           <dt>Legacy</dt><dd><code>master-design/tokens/build/tokens.bidocean.css</code> — 43 vars, different names <em>and</em> different semantics: <code>--space-2: 8px</code> there vs <code>--spacing-2: 16px</code> in Antares, plus <code>--color-brand-DEFAULT</code>, <code>--radius-sm/md/lg</code>, and a second invented hover <code>--color-brand-hover: #e00000</code>.</dd>
           <dt>Risk</dt><dd>Reading the wrong file yields <strong>half-size spacing</strong> throughout.</dd>
           <dt>Partially handled</dt><dd class="good">What can be done from this repo is done: the Antares README now opens with a stop-block naming the canonical path, listing the value collisions side by side, and stating the resolution order (<code>registry.json → product.json → ds.json → build/</code>). The legacy file itself lives in the <code>hubexo/master-design</code> repo and can only be deprecated there — see the note below.</dd>
@@ -867,6 +871,12 @@ td.mono,th.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
       </div>
       <div class="box" style="border-radius:var(--radius-control)">
         <code>--radius-control</code><br>4px<br><span class="tag">buttons · inputs (MUI default, not overridden)</span>
+      </div>
+      <div class="box" style="border-radius:var(--radius-sm)">
+        <code>--radius-sm</code><br>6px<br><span class="tag">TNLMInfoLabel — added 2026-08-04</span>
+      </div>
+      <div class="box" style="border-radius:var(--radius-badge)">
+        <code>--radius-badge</code><br>10px<br><span class="tag">notification badge — added 2026-08-04</span>
       </div>
       <div class="box" style="border-radius:var(--radius-full)">
         <code>--radius-full</code><br>50%<br><span class="tag">avatars · circle icons</span>
@@ -1298,6 +1308,7 @@ const COLORS = {
   ],
   grey:[
     ["--color-grey-white","#ffffff","surfaces, cards, sidebar, topbar"],
+    ["--color-grey-badge-white","#FAFAFA","badge fills — notifications (6 files)",6],
     ["--color-grey-lighter","#f9fafc","lightest bg"],
     ["--color-grey-light","#f7f7f7","secondary.contrastText",4],
     ["--color-grey-gray-f6","#F6F6F6","dashboard ss-nav · saved-search",6],
@@ -1327,6 +1338,7 @@ const COLORS = {
     ["--color-semantic-green","#0da738","success.main + .light"],
     ["--color-semantic-tortoise","#03989e","warning.main — teal"],
     ["--color-semantic-tortoise-light","#d8f4f5","warning light"],
+    ["--color-semantic-teal-new","#0CD2D2","\"new\" marker · notif badge",6],
     ["--color-semantic-blue","#215d95","links, bid price"],
     ["--color-semantic-blue-light","#ecf7ff","cyan-leaning"],
     ["--color-semantic-light-blue-status","#F2F5FF","project top-details",6],

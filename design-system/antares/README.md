@@ -77,6 +77,7 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 | Token | Hex | Usage |
 |---|---|---|
 | `white` | `#fff` | Surfaces, cards, sidebar, topbar, inputs. |
+| `badgeWhite` | `#FAFAFA` | Badge fills — `notifications-us/constants.ts`, 6 files. Off-white, **not** a surface; no `colors.ts` entry, it is a literal in code. |
 | `greyLighter` | `#f9fafc` | Lightest bg. |
 | `grayF6` | `#F6F6F6` | DashboardUS ss-navigation, SearchUS saved-search-btn. **1 point from `greyLight`** — pick by usage, not by eye. |
 | `greyLight` | `#f7f7f7` | Declared as the body background in `app/index.scss`, but **overridden and never rendered** — `custom.scss:15-17` wins with `!important`. Live role: MUI `secondary.contrastText`. See §6. |
@@ -106,6 +107,7 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 | `green` | `#0da738` | **Success** (`success.main` & `.light`). |
 | `tortoise` | `#03989e` | **Warning** (`warning.main`) — teal, not amber. |
 | `tortoiseLight` | `#d8f4f5` | Warning light / circle-icon bg. |
+| `tealNew` | `#0CD2D2` | The **"new" marker** teal + notification-badge fill (`topbar-notifications.tsx`, `utils/constants.ts` — 3 files). No `colors.ts` entry. Distinct from `tortoise`, which is the MUI *warning* colour. |
 | `blue` | `#215d95` | **Links** (`a` color), bid price. |
 | `blueLight` | `#ecf7ff` | Cyan-leaning. |
 | `lightBlueStatus` | `#F2F5FF` | ProjectUS top-details. Violet-leaning twin of `blueLight`. |
@@ -164,7 +166,17 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 ## 3. Spacing, radius, shadows, breakpoints
 
 - **Spacing unit:** MUI default **8px** (`sx` `p:2` = 16px, `gap:1.5` = 12px, etc.).
-- **Radius:** `$border-radius-regular` **8px** (cards, dialogs, chips, popovers, Section). **Buttons & inputs use MUI default 4px** (not overridden).
+- **Radius — production values only, deliberately not a tidy ladder:**
+
+| Token | px | Where |
+|---|---|---|
+| `radius.control` | **4px** | Buttons & inputs — MUI default, not overridden |
+| `radius.sm` | **6px** | `TNLMInfoLabel` (`index.tsx:116`, a `"6px"` string literal) |
+| `radius.base` | **8px** | `$border-radius-regular` — cards, dialogs, chips, popovers, Section, `.content-card` |
+| `radius.badge` | **10px** | Notification badge (`topbar-notifications.tsx:30`, a plain-style `10`, not an `sx` multiplier) |
+| `radius.full` | **50%** | Avatars, circle icons |
+
+  A **0 / 8 / 12 / 16** house scale was considered on 2026-08-04 and **deliberately not adopted**: production ships 4px on every control, so snapping to the scale would have made every mockup's buttons and inputs diverge from the live app. Don't round these. The sidebar nav item's **2.8px** (`sx` multiplier `0.7` against MUI's default 4) is a one-off documented inline in `antares.css`, not a token.
 - **Sidebar width:** `$width-sidebar` **60px**.
 - **Shadows** (theme `shadows[]`, custom 1–5):
   | # | Value |

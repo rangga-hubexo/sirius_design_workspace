@@ -21,6 +21,7 @@ export default {
         },
         "grey": {
           "white": "#ffffff",
+          "badge-white": "#FAFAFA",
           "lighter": "#f9fafc",
           "light": "#f7f7f7",
           "gray-f6": "#F6F6F6",
@@ -50,6 +51,7 @@ export default {
           "green": "#0da738",
           "tortoise": "#03989e",
           "tortoise-light": "#d8f4f5",
+          "teal-new": "#0CD2D2",
           "blue": "#215d95",
           "blue-light": "#ecf7ff",
           "light-blue-status": "#F2F5FF",
@@ -81,8 +83,10 @@ export default {
         "05": "4px"
       },
       "borderRadius": {
-        "base": "8px",
         "control": "4px",
+        "sm": "6px",
+        "base": "8px",
+        "badge": "10px",
         "full": "50%"
       },
       "boxShadow": {
