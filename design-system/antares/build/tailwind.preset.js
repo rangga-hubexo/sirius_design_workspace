@@ -117,9 +117,12 @@ export default {
         "small": "10px"
       },
       "fontWeight": {
+        "light": 300,
         "regular": 400,
+        "medium": 500,
         "semibold": 600,
-        "bold": 700
+        "bold": 700,
+        "extrabold": 800
       },
       "lineHeight": {
         "base": 1.43

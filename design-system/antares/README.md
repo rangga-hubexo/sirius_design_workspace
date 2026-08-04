@@ -140,7 +140,21 @@ Declared in three parallel places (keep in sync): `styles/colors.ts` (TS, widest
 
 - **Base UI font:** `Roboto, sans-serif` (`$font-regular`) — set on `body` and inherited by MUI.
 - ⛔ **Proxima Nova is NOT a font of this design system.** `fonts.scss` loads four `@font-face` blocks (`Regular` / `Semibold` / `Bold` / `Light`) and `_variables.scss:34-37` + `variable.js:36-39` declare `$font-prox-*` for them — but **nothing in `apps/onebid` ever applies any of them**. Zero consumers, verified by grep. The applied variable is `_variables.scss:33` `$font-regular: "Roboto", sans-serif`, and `MainThemeMUI5.ts` sets no `fontFamily` at all, so MUI falls back to its own Roboto default. The `font.family.proxima` and `font.family.proxima-bold` tokens were **removed 2026-08-04** (design owner confirmed Roboto; the evidence agrees) — a dead declaration in the same category as the thirteen dead `colors.ts` entries. **Do not reintroduce a second family.** The only other font in the app is `tnlm-icon`, which is a glyph font, not a text family.
-- Common weights: **400** regular, **600** semibold, **700** bold (buttons, dialog titles, section headers — all forced `700`).
+- **Where Roboto comes from:** `apps/onebid/index.html:18-20` loads it from **Google Fonts** — `family=Roboto:wght@300;400;700;900&display=swap`, behind `preconnect`. Production ships **no** Roboto files of its own; `styles/fonts/` holds only the unused Proxima faces. A mockup that wants real Roboto must load it the same way, with the **same weight list** — asking for more would make the mockup render better than the live app.
+
+- **Weights: usage, loading and tokens are three different sets.** Verified 2026-08-04:
+
+| Weight | Used in production | Downloaded | Token |
+|---|---|---|---|
+| 300 | 1× | ✅ | `light` |
+| 400 | 3× | ✅ | `regular` |
+| **500** | **4×** | ❌ **not downloaded** | `medium` |
+| **600** | **18×** | ❌ **not downloaded** | `semibold` |
+| 700 | 31× | ✅ | `bold` |
+| **800** | **3×** | ❌ **not downloaded** | `extrabold` |
+| 900 | **0×** | ✅ | — (loaded and wasted) |
+
+  So **500, 600 and 800 are synthesised by the browser**, not rendered from a real face — and 600 is 18 uses, not a corner case. `light` / `medium` / `extrabold` were added to the palette on 2026-08-04 because production uses those values and a page author otherwise has no token to reach for; the conventional CSS names are ours, production only writes the numbers. **Two follow-ups for the front end, not for this design system:** add `500;600;800` to the Google Fonts request, and drop `900`, which is downloaded on every page load and used nowhere.
 
 ### 2.1 Type scale (MUI `typography` variants)
 | Variant | rem | px | line-height px |
