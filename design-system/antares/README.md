@@ -6,6 +6,7 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 | --- | --- |
 | Machine-readable token SSOT | [tokens.json](tokens.json) |
 | Generated for front-end | [build/](build/) — `npm run build:tokens` |
+| **Legal CSS variable names** | [build/tokens.flat.json](build/tokens.flat.json) — keys are the exported names minus the dashes, so **`css_var = "--" + key`** |
 | Component layer (CSS classes) | [components/antares.css](components/antares.css) |
 | Live component gallery | [components/index.html](components/index.html) |
 | Adopted shared icons | [ds.json](ds.json) → `icons[]` |
@@ -28,6 +29,8 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 > | radius | `--radius-base` / `--radius-control` | `--radius-sm/md/lg/xl/full` | different model |
 >
 > Deprecating that file is tracked as audit finding 6 and has to be done in the `master-design` repo — it cannot be done from here. Until it is gone, the rule is this paragraph: resolve the DS via `registry.json` → `product.json` → `ds.json`, and take tokens only from the `build/` folder next to this README.
+>
+> **Never write a variable name from memory.** Derive it: the keys of [build/tokens.flat.json](build/tokens.flat.json) *are* the exported names minus the leading dashes, so `css_var = "--" + key`. That file is regenerated with the build, so it cannot drift. A handoff or page that mentions `--space-*`, `--color-neutral-*`, `--color-text-*`, `--color-surface-*`, `--radius-md` or `--color-semantic-info/danger/success` is reading the wrong vocabulary — those names do not exist here. The Antares equivalents are `--spacing-*`, `--color-grey-*`, `--radius-base` / `--radius-control`, `--color-semantic-blue` / `--color-semantic-green` and `--color-red-bci`.
 
 > 🎨 **Brand identity vs. UI primary — read this first.** The app is **mid-rebrand**, so "brand color" depends on where you look:
 > - **BidOcean brand identity:** plum **`#2D1B3D`** + red-orange **`#FF2912`** — both verified in the logos (`onebid-logo-desc.svg` / `bid-ocean-logo.svg`). Seen on **login / auth** screens. Plum-deep **`#321432`** comes from `styles/colors.ts` → `deepPlum` (line 56), **not** from a logo: the logo art uses `#321431` and `#311331`. The two logos also disagree on the red (`#FF0000` vs `#FF2912`) — more evidence of the mid-rebrand.
