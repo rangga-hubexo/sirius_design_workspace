@@ -13,6 +13,22 @@ Applies to product slug **`bidocean`** (product name **OneBid**, aka BidOcean).
 
 > **Provenance record, not a source.** Every value below is transcribed from `hubexo/frontendweb_react_tnlm` → **`apps/onebid`**, branch **`master`** (confirmed = the deployed staging portal). It documents where each token came from in production and which token plays which role. The machine-readable source of truth is **`tokens.json`** — when this document and `tokens.json` disagree, `tokens.json` wins and this document needs re-syncing. When *production code* changes, update both.
 
+> ⛔ **There is exactly one Antares token build. Do not read any other file.**
+>
+> **Canonical:** `sirius_design_workspace/design-system/antares/build/tokens.css` — 102 vars, generated from [tokens.json](tokens.json) by `npm run build:tokens`.
+>
+> **Do NOT use:** `master-design/tokens/build/tokens.bidocean.css` (a **different repo**: `hubexo/master-design`). It is a superseded 43-var build for the same product, and it is dangerous rather than merely stale because the names *look* interchangeable while the values are not:
+>
+> | Concept | Canonical (Antares) | Legacy (master-design) | Consequence |
+> |---|---|---|---|
+> | spacing step 2 | `--spacing-2: 16px` | `--space-2: 8px` | **every gap comes out half size** |
+> | spacing step 3 | `--spacing-3: 24px` | `--space-3: 12px` | same |
+> | brand red | `--color-red-bci` | `--color-brand-DEFAULT` | same hex, different name |
+> | hover red | `--color-red-bci-hover: #B20000` (measured) | `--color-brand-hover: #e00000` | legacy value is invented |
+> | radius | `--radius-base` / `--radius-control` | `--radius-sm/md/lg/xl/full` | different model |
+>
+> Deprecating that file is tracked as audit finding 6 and has to be done in the `master-design` repo — it cannot be done from here. Until it is gone, the rule is this paragraph: resolve the DS via `registry.json` → `product.json` → `ds.json`, and take tokens only from the `build/` folder next to this README.
+
 > 🎨 **Brand identity vs. UI primary — read this first.** The app is **mid-rebrand**, so "brand color" depends on where you look:
 > - **BidOcean brand identity:** plum **`#2D1B3D`** + red-orange **`#FF2912`** — both verified in the logos (`onebid-logo-desc.svg` / `bid-ocean-logo.svg`). Seen on **login / auth** screens. Plum-deep **`#321432`** comes from `styles/colors.ts` → `deepPlum` (line 56), **not** from a logo: the logo art uses `#321431` and `#311331`. The two logos also disagree on the red (`#FF0000` vs `#FF2912`) — more evidence of the mid-rebrand.
 > - **In-app UI primary:** legacy **`redBci #ff0000`** (MUI `primary.main`), used sparingly on controls/active states. The **in-app logo is still the LeadManager Hubexo mark** (sidebar + topbar); the BidOcean logo only appears on auth pages.
