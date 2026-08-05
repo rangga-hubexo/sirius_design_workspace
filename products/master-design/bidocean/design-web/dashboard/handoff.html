@@ -1,228 +1,1671 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Handoff — design manifest</title>
-<!--
-  TEMPLATE handoff.html — the single previewable handoff for a page.
-  The ONLY source of truth is the JSON island below (id="design-manifest").
-  Everything visible is rendered from it by the script at the bottom.
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Handoff — part manifest</title>
+<style>
+  :root{
+    --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ink:#15171C; --ink-2:#2C3138; --muted:#4A5058; --faint:#7C838C;
+    --paper:#E8E6E0; --panel:#FFFFFF; --panel-2:#FBFAF7; --panel-3:#F8F7F4;
+    --line:#E2E0DA; --line-soft:#EEEDE8; --line-strong:#D9D6CE;
+    --accent:#0E6E5C; --accent-deep:#0A5546; --accent-soft:#E3F0EC;
+    --amber-bg:#FDF0DC; --amber-ink:#8A4B08;
+    --green-bg:#DCF3E4; --green-ink:#146338;
+    --blue-bg:#E3E9F5;  --blue-ink:#2B4C8C;
+    --red-bg:#F8E4DF;   --red-ink:#A3341F;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 20px 56px;background:var(--paper);font-family:var(--sans);
+    font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  code,.ref{font-family:var(--mono);font-size:12.5px;background:#F2F1ED;padding:2px 7px;border-radius:4px;color:var(--ink)}
 
-  RULES (see AGENTS.md):
-    - Edit the JSON island ONLY. Never hand-edit the rendered markup or this script.
-    - Anatomy nodes: level (widget | section | component | atom), a fully-qualified
-      component ref (e.g. "antares/textfield"), classification (REUSE | EXTENSION | NET-NEW),
-      and tokens[] (names from the DS tokens.json — never raw hex).
-    - The component inventory and the CHANGED / NEW badges are DERIVED here from the
-      anatomy + the newest changelog entry — never written by hand.
-    - Changelog: newest entry first. To mark a node CHANGED/NEW, add it to the newest entry.
-    - variants[]: ONE page folder serves every tier and every state. Per-tier feature
-      locks, empty / error / loading / hover states and scroll behaviours are documented
-      here — never as separate files or folders. Each entry: kind (tier | state),
-      name, applies (tier values or "all"), and how it differs.
-    - deviations[]: documented, deliberate exceptions to the AGENTS.md rules, each with
-      a reason and the follow-up that closes it. An undocumented deviation is a bug.
--->
+  .err-banner{max-width:1080px;margin:0 auto 14px;background:var(--red-bg);color:var(--red-ink);
+    border:1px solid #EBD5CF;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600}
+  .err-banner code{background:rgba(255,255,255,.6)}
+  .warn-banner{max-width:1080px;margin:0 auto 14px;background:var(--amber-bg);color:var(--amber-ink);
+    border:1px solid #F3DDB8;border-radius:10px;padding:12px 18px;font-size:13.5px}
+
+  .sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:14px;overflow:clip;box-shadow:0 20px 50px -30px rgba(21,23,28,.35)}
+  .hd{padding:24px 28px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  /* The left column must be allowed to shrink: without min-width:0 its min-content
+     width plus an unshrinkable right column overflows the sheet, and .sheet uses
+     overflow:clip, so the version line gets cut off rather than wrapping. */
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px;flex-wrap:wrap}
+  .hd-top>div:first-child{flex:1 1 320px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hd h1{margin:6px 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word}
+  .product{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .product code{font-size:13px}
+  .hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;min-width:0;text-align:right}
+  .version{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:999px;background:currentColor}
+  .status-ready{background:var(--green-bg);color:var(--green-ink)}
+  .status-blocked{background:var(--amber-bg);color:var(--amber-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;padding:3px 9px;max-width:100%;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel-3)}
+  .chip b{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);flex:none}
+  .chip span{font-weight:500;overflow-wrap:anywhere}
+
+  /* A zero row gap made wrapped stat rows collide. */
+  .statline{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 28px;
+    border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px}
+  .statline .s{display:inline-flex;align-items:baseline;gap:7px}
+  .statline .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .statline .v{font-weight:600}
+  .statline .s.ok .v{color:var(--accent-deep)} .statline .s.warn .v{color:var(--amber-ink)} .statline .s.bad .v{color:var(--red-ink)}
+
+  .main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:28px;min-width:0}
+  h2{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  h2 small{font-size:13px;font-weight:400;color:var(--faint)}
+  .lede{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:78ch}
+
+  .table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tscroll{overflow-x:auto}
+  .trow{display:grid;border-bottom:1px solid var(--line-soft);align-items:start}
+  .trow:last-child{border-bottom:none}
+  .thead{background:var(--panel-3);border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .trow>span{padding:8px 12px;min-width:0;word-break:break-word}
+  .trow .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .trow .body{font-size:13.5px;color:var(--ink-2)}
+  .t-map{min-width:660px}.t-map .trow{grid-template-columns:44px minmax(0,1.1fr) 110px minmax(0,1.6fr)}
+  .t-req{min-width:640px}.t-req .trow{grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.4fr)}
+  .t-tok{min-width:640px}.t-tok .trow{grid-template-columns:minmax(0,1.2fr) 170px 118px minmax(0,1.4fr)}
+  .t-tier{min-width:720px}.t-tier .trow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .t-log{min-width:600px}.t-log .trow{grid-template-columns:88px 108px 104px minmax(0,2fr)}
+  .gap{border:1px solid #F3DDB8;background:var(--amber-bg);color:var(--amber-ink);
+    border-radius:8px;padding:11px 14px;font-size:13.5px}
+  .none{border:1px dashed var(--line-strong);border-radius:8px;padding:11px 14px;
+    font-size:13px;color:var(--faint);background:var(--panel-2)}
+  .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--amber-bg);color:var(--amber-ink)}
+
+  .co{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--accent);
+    color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;line-height:18px;justify-content:center;flex:none;vertical-align:text-bottom}
+  .cls{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap;display:inline-block}
+  .cls-REUSE{background:var(--accent-soft);color:var(--accent-deep)}
+  .cls-EXTENSION{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-NET-NEW{background:var(--amber-bg);color:var(--amber-ink)}
+  .cls-MOVED{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-REMOVED{background:var(--red-bg);color:var(--red-ink)}
+
+  .comp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .comp:last-child{margin-bottom:0}
+  .comp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .comp-hd h3{font-size:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .comp-hd .ref{min-width:0;overflow-wrap:anywhere}
+  .comp-hd .where{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .comp-bd{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .comp-note{font-size:13.5px;color:var(--ink-2);max-width:88ch;margin:0}
+
+  .panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+  .blk{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;min-width:0}
+  .blk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .kv{display:grid;gap:3px 18px;font-family:var(--mono);font-size:12px}
+  .kv .sp{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px;align-items:baseline}
+  .kv b{color:var(--faint);font-weight:400}
+  .kv i{font-style:normal;color:var(--ink-2)}
+  .copykv .sp b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .copykv .sp i{font-family:var(--sans);font-size:13px;color:var(--ink)}
+
+  .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .rel .r{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel-3);padding:3px 10px}
+  .rel .r b{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--faint)}
+
+  .femap{border:1px solid #BFDCD4;border-radius:8px;background:var(--accent-soft);padding:11px 14px}
+  .femap .blk-h{color:var(--accent-deep)}
+  .femap p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+
+  .gal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;padding:0 0 8px}
+  .gallery{display:flex;flex-wrap:wrap;gap:10px}
+  .specimen{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;max-width:100%}
+  .specimen .sp-l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .gal-cap{font-size:12.5px;color:var(--faint);margin:8px 0 0;max-width:88ch}
+
+  .devs{display:flex;flex-direction:column;gap:10px}
+  .dev{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dev.blocking{border-color:#EBD5CF;background:#FDF6F4}
+  .dev .tag{flex:none;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--amber-bg);color:var(--amber-ink)}
+  .dev.blocking .tag{background:var(--red-bg);color:var(--red-ink)}
+  .dev .dbody{display:flex;flex-direction:column;gap:3px}
+  .dev .drule{font-size:14px;font-weight:600}
+  .dev .reason{font-size:13.5px;color:var(--ink-2);max-width:88ch}
+  .dev .owner{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  .foot{padding:14px 28px 20px;border-top:1px solid var(--line);background:var(--panel-3);font-size:12.5px;color:var(--faint)}
+  .foot code{font-size:11.5px}
+
+  @media (max-width:1000px){
+    body{padding:14px 10px 40px}
+    .hd{padding:18px 16px 14px}.hd h1{font-size:23px}
+    .statline{padding:10px 16px}.main{padding:16px 16px 24px;gap:22px}
+    .comp-hd .where{margin-left:0;width:100%}
+  }
+  /* Once the right column has wrapped onto its own row, right-aligning it under the
+     title reads as a mistake rather than a choice. */
+  @media (max-width:700px){
+    .hd-right{align-items:flex-start;text-align:left;width:100%}
+  }
+  @media print{body{background:var(--panel);padding:0}.sheet{border:none;box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<noscript><div class="warn-banner">This handoff needs JavaScript to render. The data is still readable:
+view source and read the <code>#design-manifest</code> JSON island.</div></noscript>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DESIGN HANDOFF FORMAT · manifest 3.1 · kind: parts
+     Authors edit ONLY the JSON island below. The renderer projects it
+     into the page. Rules & field reference: developer-handoff.md
+     The island ships with a small instructional sample (2 parts) —
+     replace its content with your ticket's data, keep the structure.
+
+     `parts[]` is deliberately NOT called blocks[]: this same document carries
+     open[].blocking and readiness.blocked_by[], and the statline renders the two
+     side by side. It is not called sections[] either — Antares ships a governed
+     `section` component (.section / .section__title) and this page's own chapters
+     are sections, so that word already carries three jobs.
+
+     Four keys exist because Model B (AGENTS.md) requires them and nothing else
+     carries them:
+       page.tiers[]   which design tiers this page serves — must match meta.json
+       tier_locks[]   what each tier WITHHOLDS. One master page serves every tier,
+                      so a difference inside a page is always a lock; a genuinely
+                      different layout would be a separate page. Rendered whenever
+                      the page serves >1 tier EVEN WHEN EMPTY, as a Gap.
+       changelog[]    Result #3 of the pipeline, one entry per ticket. git history
+                      is not a substitute: it says which ticket touched the page,
+                      not what changed in design terms.
+       deviations[]   rules knowingly broken + the way back. Rendered even when
+                      empty, because an undocumented deviation is a bug.
+
+     Naming a part: say what it IS, in the design system's own words. `dialog`, not
+     `modal` — Antares, its README and production all say dialog and none of them
+     says modal. Do not restate `component` or `classification` in the name, and put
+     the context in `change`, not in the name: `name` renders in three places and a
+     long one breaks the overview table.
+     ═══════════════════════════════════════════════════════════════════ -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "dashboard",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "title": "OneBid dashboard — core tier",
+  "page": {
+    "id": "bidocean/design-web/dashboard",
+    "design_system": "antares",
     "tiers": [
-      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "dashboard",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": "",
+  "jira": null,
+  "branch": "seed/bidocean-dashboard",
+  "updated": "2026-08-05",
+  "contract_split": "This handoff owns placement, appearance, visual states, copy and the trigger graph between parts. Search semantics, saved-search persistence, tracker-folder mutations and alert delivery live in the Jira ticket's acceptance criteria, not here.",
+  "resolve_from_ds": "design-system/antares — components in components/antares.css, token names and values in build/tokens.flat.json (107 entries). Never derive a CSS variable name by hand: css_var = \"--\" + key.",
+  "translation_rules": [
+    "Build with the FE component library; fe_mapping.target names the component. Where a library default conflicts with a spec value, the spec value wins.",
+    "Preview frames are visual acceptance reference only. Their DOM is illustration — never port it or its class names.",
+    "The prototype index.html is capture-derived: it carries emotion hashes (MuiBox-root css-1kb26de) and baked computed styles. Do not read structure from it.",
+    "Every panel in this page is anchored to its trigger by a measured offset, not absolute coordinates. Reproduce the offset, not the pixel position."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "Every fe_mapping.target is null — FE fills these at handoff review.",
+      "No Jira ticket: this page was seeded from a production capture and carries an empty ticket until the first design ticket touches it.",
+      "token_delta[] rows are recorded but no decision has been taken on them yet — see open[] OPEN-1."
+    ]
   },
-  "variants": [
+  "requirements": [
     {
-      "kind": "tier",
-      "name": "core (app tier grande)",
-      "applies": [
-        "core"
-      ],
-      "differs": "/main/dashboard renders the personalised bid feed. Sidebar shows Dashboard, Project Search and Project Tracker."
+      "id": "VIS-01",
+      "statement": "The dashboard reproduces production 1:1 at 1440x900, including the hero banner, search bar, saved-search row, Suggested Bids carousel and Stay Informed tracker.",
+      "acceptance": "Each part's preview frame matches reference/bidocean/dashboard/screenshot.png. verify-capture.mjs reports pixel-delta 2.19% against a 3% threshold."
     },
     {
-      "kind": "tier",
-      "name": "lite (app tier tall)",
-      "applies": [
-        "lite"
+      "id": "VIS-02",
+      "statement": "Every filter trigger opens its own panel, anchored to the trigger, and closes on backdrop click.",
+      "acceptance": "Four filter panels captured as their own states: reference/bidocean/dashboard-filter-location, -filter-posting-type, -filter-value, -bid-close-date. Location additionally has -active, -expanded and -collapsed-selected."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The header collapses on scroll; the Suggested Bids carousel advances; tracker cards reflect Quoted / Won / Lost.",
+      "acceptance": "Captured as reference/bidocean/dashboard-scrolled, -slider-next, -tracker-quoted, -tracker-won, -tracker-lost."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Pseudo states (hover, active, focus, disabled) behave as production does.",
+      "acceptance": "The full CSSOM is inlined, so pseudo-class rules survive into the baseline. Measured on this capture: 86 :hover rules, 13 :active, 47 Mui-disabled. The Search button goes rgb(255,0,0) to rgb(178,0,0) on hover in the offline prototype."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Search, saved searches, suggested-bid ranking, tracker-folder moves and alert counts are functional behaviour.",
+      "acceptance": "Out of scope for this handoff. See the originating Jira ticket's acceptance criteria once a design ticket touches this page — this seed has none."
+    }
+  ],
+  "overview": {
+    "frames": [
+      {
+        "label": "Dashboard at rest — 1440x900, core tier",
+        "html": "<div style=\"position:relative;width:100%;max-width:720px;border:1px solid #E5E5E5;border-radius:8px;overflow:hidden;font-family:Roboto,Arial,sans-serif\"><div style=\"display:flex\"><div style=\"width:30px;background:#ffffff;border-right:1px solid #E8E8E8;min-height:300px\"></div><div style=\"flex:1\"><div style=\"height:96px;background:linear-gradient(180deg,#03989e,#0CD2D2);position:relative;padding:12px\"><span style=\"position:absolute;top:6px;right:8px;font-size:9px;background:#ffe8e8;padding:2px 5px;border-radius:4px\">AR</span><div style=\"color:#fff;font-size:11px;font-weight:700\">Good Evening, Anggi!</div><div style=\"color:#fff;font-size:9px\">Let&rsquo;s find that next opportunity.</div><div style=\"margin-top:10px;display:flex;gap:4px;background:rgba(255,255,255,.4);padding:4px;border-radius:8px\"><div style=\"flex:2;background:#fff;border-radius:4px;height:16px\"></div><div style=\"flex:1;background:#fff;border-radius:4px;height:16px\"></div><div style=\"flex:1;background:#fff;border-radius:4px;height:16px\"></div><div style=\"width:40px;background:#ff0000;border-radius:4px;height:16px\"></div></div></div><div style=\"padding:8px;background:#F5F7FA\"><div style=\"display:flex;gap:4px;justify-content:center;margin-bottom:8px\"><div style=\"font-size:8px;background:#fff;border:1px solid #E5E5E5;border-radius:4px;padding:4px 8px\">Default Search</div><div style=\"font-size:8px;border:1px dashed #D0D0D0;border-radius:4px;padding:4px 8px;color:#6a6a73\">+ Add New</div></div><div style=\"background:#d8f4f5;border-radius:8px;padding:6px;margin-bottom:6px\"><div style=\"font-size:8px;font-weight:700;margin-bottom:4px\">Suggested Bids</div><div style=\"display:flex;gap:4px\"><div style=\"flex:1;background:#fff;border-radius:4px;height:44px\"></div><div style=\"flex:1;background:#fff;border-radius:4px;height:44px\"></div></div></div><div style=\"background:#fff;border-radius:8px;padding:6px\"><div style=\"font-size:8px;font-weight:700\">Stay Informed</div></div></div></div></div></div>"
+      }
+    ],
+    "map": [
+      {
+        "part": "sidebar",
+        "callout": 1,
+        "name": "sidebar",
+        "classification": "REUSE",
+        "trigger": "always visible"
+      },
+      {
+        "part": "topbar-overlay",
+        "callout": 2,
+        "name": "topbar overlay",
+        "classification": "EXTENSION",
+        "trigger": "always visible"
+      },
+      {
+        "part": "account-menu",
+        "callout": 3,
+        "name": "account menu",
+        "classification": "NET-NEW",
+        "trigger": "click the avatar in part 2"
+      },
+      {
+        "part": "hero-greeting",
+        "callout": 4,
+        "name": "hero greeting",
+        "classification": "NET-NEW",
+        "trigger": "always visible"
+      },
+      {
+        "part": "search-bar",
+        "callout": 5,
+        "name": "search bar",
+        "classification": "EXTENSION",
+        "trigger": "always visible"
+      },
+      {
+        "part": "filter-panel",
+        "callout": 6,
+        "name": "filter panel",
+        "classification": "NET-NEW",
+        "trigger": "click any filter trigger in part 5"
+      },
+      {
+        "part": "keyword-info-tooltip",
+        "callout": 7,
+        "name": "keyword info tooltip",
+        "classification": "REUSE",
+        "trigger": "hover the info affordance on the keyword field"
+      },
+      {
+        "part": "saved-search-row",
+        "callout": 8,
+        "name": "saved search row",
+        "classification": "EXTENSION",
+        "trigger": "always visible"
+      },
+      {
+        "part": "suggested-bids-carousel",
+        "callout": 9,
+        "name": "suggested bids carousel",
+        "classification": "NET-NEW",
+        "trigger": "always visible"
+      },
+      {
+        "part": "bid-card",
+        "callout": 10,
+        "name": "bid card",
+        "classification": "EXTENSION",
+        "trigger": "rendered inside part 9"
+      },
+      {
+        "part": "stay-informed-tracker",
+        "callout": 11,
+        "name": "stay informed tracker",
+        "classification": "EXTENSION",
+        "trigger": "always visible"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "sidebar",
+      "callout": 1,
+      "name": "sidebar",
+      "classification": "REUSE",
+      "component": "antares/sidebar",
+      "change": "No change — governed rail used as-is, three icon slots for tracker, search and home.",
+      "spec": [
+        {
+          "prop": "width",
+          "value": "60px",
+          "token": "layout.sidebar-w"
+        },
+        {
+          "prop": "background",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "border-right",
+          "value": "#E8E8E8",
+          "token": "color.grey.light-gray"
+        },
+        {
+          "prop": "icon colour",
+          "value": "#6a6a73",
+          "token": "color.grey.text"
+        }
       ],
-      "differs": "The SAME route renders My Alerts instead of the bid feed, and the sidebar collapses to one item \u2014 no search, no tracker. This is the one real content difference between the tiers, so it is documented here rather than split into the legacy tall/dashboard-my-alerts folder."
+      "states": {
+        "normal": "Three icons stacked at the bottom. The active route's icon sits on a tinted square.",
+        "loading": "Rail renders immediately; it depends on no request.",
+        "empty": "n/a — the rail always has its three items on core.",
+        "error": "n/a.",
+        "mid_action": "Icon pressed shows the governed :active treatment.",
+        "focus": "2px ring, 2px offset, inside the rail bounds."
+      },
+      "copy": {
+        "tracker_aria": "Opportunity tracker",
+        "search_aria": "Project search",
+        "home_aria": "Dashboard"
+      },
+      "relationships": {
+        "closes_to": "sidebar"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "rail — dashboard active",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:60px;background:#ffffff;border-right:1px solid #E8E8E8;border-radius:4px;padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:8px\"><span style=\"display:grid;place-items:center;width:36px;height:36px;border-radius:4px;\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5.78 12.06A1 1 0 0 0 4.78 13.06L4.78 19.7A1 1 0 0 0 6.78 19.7L6.78 13.06A1 1 0 0 0 5.78 12.06Z\" fill=\"currentColor\"/><path d=\"M12 3.2A1 1 0 0 0 11 4.2L11 19.7A1 1 0 0 0 13 19.7L13 4.2A1 1 0 0 0 12 3.2Z\" fill=\"currentColor\"/><path d=\"M18.22 8.76A1 1 0 0 0 17.22 9.76L17.22 19.7A1 1 0 1 0 19.22 19.7L19.22 9.76A1 1 0 0 0 18.22 8.76Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:grid;place-items:center;width:36px;height:36px;border-radius:4px;\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:grid;place-items:center;width:36px;height:36px;border-radius:4px;background:#ffe8e8;\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g ><path d=\"M6 19L9 19L9 14C9 13.717 9.096 13.479 9.288 13.288C9.479 13.096 9.717 13 10 13L14 13C14.283 13 14.521 13.096 14.713 13.288C14.904 13.479 15 13.717 15 14L15 19L18 19L18 10L12 5.5L6 10L6 19ZM4 19L4 10C4 9.683 4.071 9.383 4.213 9.1C4.354 8.817 4.55 8.583 4.8 8.4L10.8 3.9C11.15 3.633 11.55 3.5 12 3.5C12.45 3.5 12.85 3.633 13.2 3.9L19.2 8.4C19.45 8.583 19.646 8.817 19.788 9.1C19.929 9.383 20 9.683 20 10L20 19C20 19.55 19.804 20.021 19.413 20.413C19.021 20.804 18.55 21 18 21L14 21C13.717 21 13.479 20.904 13.288 20.713C13.096 20.521 13 20.283 13 20L13 15L11 15L11 20C11 20.283 10.904 20.521 10.713 20.713C10.521 20.904 10.283 21 10 21L6 21C5.45 21 4.979 20.804 4.588 20.413C4.196 20.021 4 19.55 4 19Z\" fill=\"currentColor\"/></g></svg></span></span></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "topbar-overlay",
+      "callout": 2,
+      "name": "topbar overlay",
+      "classification": "EXTENSION",
+      "component": "antares/topbar",
+      "variant": "overlay-on-hero",
+      "change": "New variant: the topbar floats over the hero image instead of sitting on a white bar, so the bell and avatar need their own chips to stay legible against the photo.",
+      "spec": [
+        {
+          "prop": "height",
+          "value": "60px",
+          "token": "layout.topbar-h"
+        },
+        {
+          "prop": "background",
+          "value": "transparent",
+          "token": null,
+          "note": "Variant deviates from the governed white topbar — the hero image shows through."
+        },
+        {
+          "prop": "bell chip bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "bell chip radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "avatar bg",
+          "value": "#ffe8e8",
+          "token": "color.red.light"
+        },
+        {
+          "prop": "avatar radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "avatar label size",
+          "value": "16px",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar label wt",
+          "value": "500",
+          "token": "font.weight.medium"
+        }
+      ],
+      "states": {
+        "normal": "Bell and avatar chips at top right. Avatar shows the user's two-letter initials.",
+        "loading": "Chips render at once; the unread count arrives later and is absent until it does.",
+        "empty": "No unread notifications — bell renders with no count.",
+        "error": "Unread count fails to resolve — bell renders with no count, unchanged otherwise.",
+        "mid_action": "Avatar pressed — chip darkens, menu opens below it.",
+        "focus": "2px ring, 2px offset, on bell and avatar independently."
+      },
+      "copy": {
+        "bell_aria": "Notifications",
+        "avatar_aria": "Account menu",
+        "avatar_label": "AR"
+      },
+      "relationships": {
+        "opens": [
+          "account-menu"
+        ],
+        "closes_to": "topbar-overlay"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. The bell navigates to /main/notification — it is a route, not a panel."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "over the hero — no unread",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px;background:linear-gradient(135deg,#03989e,#0CD2D2);border-radius:8px\"><span style=\"position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffffff\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21.57 16.68L21.57 16.68L21.57 16.68A2.37 2.37 0 0 1 21.32 16.44A5.92 5.92 0 0 1 20.44 15.2A13.81 13.81 0 0 1 19 8.5A7 7 0 1 0 5 8.5A13.81 13.81 0 0 1 3.62 15.15A5.92 5.92 0 0 1 2.74 16.39A2.37 2.37 0 0 1 2.49 16.63L2.44 16.63L2.44 16.63A1 1 0 0 0 3 18.5L21 18.5A1 1 0 0 0 21.57 16.68ZM5.15 16.5C5.23 16.38 5.3 16.24 5.38 16.1A15.65 15.65 0 0 0 7 8.5A5 5 0 1 1 17 8.5A15.65 15.65 0 0 0 18.62 16.1C18.7 16.24 18.77 16.38 18.85 16.5L5.15 16.5Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path d=\"M14.23 19.51A1 1 0 0 0 12.86 19.87A1 1 0 0 1 12.5 20.24A1.09 1.09 0 0 1 12 20.37A1.06 1.06 0 0 1 11.5 20.24A1.09 1.09 0 0 1 11.13 19.87A1 1 0 0 0 9.77 19.51A1 1 0 0 0 9.4 20.88A3.1 3.1 0 0 0 10.5 22A3 3 0 0 0 13.5 22A3 3 0 0 0 14.59 20.91A1 1 0 0 0 14.23 19.51Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></svg></span></span><span style=\"display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffe8e8;font-size:16px;font-weight:500;color:#454550\">AR</span></div>"
+          },
+          {
+            "label": "unread count",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px;background:linear-gradient(135deg,#03989e,#0CD2D2);border-radius:8px\"><span style=\"position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffffff\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21.57 16.68L21.57 16.68L21.57 16.68A2.37 2.37 0 0 1 21.32 16.44A5.92 5.92 0 0 1 20.44 15.2A13.81 13.81 0 0 1 19 8.5A7 7 0 1 0 5 8.5A13.81 13.81 0 0 1 3.62 15.15A5.92 5.92 0 0 1 2.74 16.39A2.37 2.37 0 0 1 2.49 16.63L2.44 16.63L2.44 16.63A1 1 0 0 0 3 18.5L21 18.5A1 1 0 0 0 21.57 16.68ZM5.15 16.5C5.23 16.38 5.3 16.24 5.38 16.1A15.65 15.65 0 0 0 7 8.5A5 5 0 1 1 17 8.5A15.65 15.65 0 0 0 18.62 16.1C18.7 16.24 18.77 16.38 18.85 16.5L5.15 16.5Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path d=\"M14.23 19.51A1 1 0 0 0 12.86 19.87A1 1 0 0 1 12.5 20.24A1.09 1.09 0 0 1 12 20.37A1.06 1.06 0 0 1 11.5 20.24A1.09 1.09 0 0 1 11.13 19.87A1 1 0 0 0 9.77 19.51A1 1 0 0 0 9.4 20.88A3.1 3.1 0 0 0 10.5 22A3 3 0 0 0 13.5 22A3 3 0 0 0 14.59 20.91A1 1 0 0 0 14.23 19.51Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></svg></span><span style=\"position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ff0000;color:#ffffff;font-size:10px;font-weight:700;display:grid;place-items:center\">3</span></span><span style=\"display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffe8e8;font-size:16px;font-weight:500;color:#454550\">AR</span></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "account-menu",
+      "callout": 3,
+      "name": "account menu",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "New. Antares has no menu or popover component — antares.css has .dialog and .scrim but nothing anchored to a trigger. Spec goes to design-system/antares/_proposed/menu/.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "box-shadow",
+          "value": "2px 2px 50px rgba(0,0,0,.1)",
+          "token": "shadow.popover"
+        },
+        {
+          "prop": "item size",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "item colour",
+          "value": "#454550",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "item padding",
+          "value": "8px 16px",
+          "token": "spacing.1 spacing.2"
+        },
+        {
+          "prop": "anchor",
+          "value": "top-right of the avatar, offset measured in the capture",
+          "token": null,
+          "note": "Reproduce the offset, never the absolute coordinate — the captured value is only correct at 1440."
+        }
+      ],
+      "states": {
+        "normal": "Open below the avatar, right-aligned to it.",
+        "loading": "n/a — items are static.",
+        "empty": "n/a — the menu always has its items.",
+        "error": "n/a.",
+        "mid_action": "Item hovered takes the governed hover fill; pressing it navigates and closes the menu.",
+        "focus": "Roving focus through the items; Escape closes and returns focus to the avatar."
+      },
+      "copy": {
+        "settings": "Settings",
+        "logout": "Log out",
+        "menu_aria": "Account menu"
+      },
+      "relationships": {
+        "opened_by": [
+          "topbar-overlay"
+        ],
+        "closes_to": "topbar-overlay"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. Use the library's own menu primitive — never hand-roll focus management or keyboard traversal."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "open below the avatar",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;flex-direction:column;align-items:flex-end;gap:6px\"><span style=\"display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffe8e8;font-size:16px;font-weight:500\">AR</span><div style=\"min-width:150px;background:#ffffff;border-radius:8px;box-shadow:2px 2px 50px rgba(0,0,0,.1);padding:6px 0\"><div style=\"padding:8px 16px;font-size:14px;color:#454550\">Settings</div><div style=\"padding:8px 16px;font-size:14px;color:#454550\">Log out</div></div></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-greeting",
+      "callout": 4,
+      "name": "hero greeting",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "New. A full-bleed photographic banner carrying a time-of-day greeting and the search bar. Antares has no banner or hero component.",
+      "spec": [
+        {
+          "prop": "height",
+          "value": "196px",
+          "token": null,
+          "note": "Measured from the capture. PROPOSED layout.hero-h — see token_delta."
+        },
+        {
+          "prop": "greeting size",
+          "value": "22px",
+          "token": "font.size.x-large"
+        },
+        {
+          "prop": "greeting weight",
+          "value": "700",
+          "token": "font.weight.bold"
+        },
+        {
+          "prop": "greeting colour",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "subline size",
+          "value": "16px",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "subline weight",
+          "value": "500",
+          "token": "font.weight.medium"
+        },
+        {
+          "prop": "image treatment",
+          "value": "cover, anchored centre",
+          "token": null,
+          "note": "The photograph is content, supplied per deployment — not an asset this page owns."
+        }
+      ],
+      "states": {
+        "normal": "Greeting reflects time of day: Good Morning / Good Afternoon / Good Evening.",
+        "loading": "Banner and image render first; the name is absent until the profile resolves, and the greeting reads without it.",
+        "empty": "No display name — greeting renders without the name and without the comma.",
+        "error": "Image fails to load — the teal gradient beneath it is the fallback, text stays legible.",
+        "mid_action": "n/a — the banner has no interactive affordance of its own.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "greeting_morning": "Good Morning, {name}!",
+        "greeting_afternoon": "Good Afternoon, {name}!",
+        "greeting_evening": "Good Evening, {name}!",
+        "subline": "Let's find that next opportunity."
+      },
+      "relationships": {
+        "closes_to": "hero-greeting"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "evening — name resolved",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:120px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:22px;font-weight:700;color:#ffffff\">Good Evening, Anggi!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
+          },
+          {
+            "label": "empty — no display name",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:120px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:22px;font-weight:700;color:#ffffff\">Good Evening!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-bar",
+      "callout": 5,
+      "name": "search bar",
+      "classification": "EXTENSION",
+      "component": "antares/search-bar",
+      "variant": "hero-inset-four-filters",
+      "change": "New variant: the governed search bar gains four filter triggers inline and sits inset on the hero with a translucent trough.",
+      "spec": [
+        {
+          "prop": "trough bg",
+          "value": "rgba(255,255,255,.4)",
+          "token": null,
+          "note": "Measured from the capture. PROPOSED color.overlay.trough — see token_delta."
+        },
+        {
+          "prop": "trough radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "field bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "field radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "field text size",
+          "value": "16px",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "placeholder col",
+          "value": "#6a6a73",
+          "token": "color.grey.text"
+        },
+        {
+          "prop": "gap",
+          "value": "8px",
+          "token": "spacing.1"
+        },
+        {
+          "prop": "submit bg",
+          "value": "#ff0000",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "submit bg hover",
+          "value": "#B20000",
+          "token": "color.red.bci-hover"
+        },
+        {
+          "prop": "submit label",
+          "value": "16px / 500",
+          "token": "font.size.subtitle2, font.weight.medium"
+        },
+        {
+          "prop": "dirty dot",
+          "value": "#ff0000",
+          "token": "color.red.bci",
+          "note": "A filter with a selection shows a dot on its trigger — see the Posting Type trigger in the overview frame."
+        }
+      ],
+      "states": {
+        "normal": "Keyword field plus four filter triggers plus Search. Triggers show their label until a value is chosen.",
+        "loading": "Search pressed — the button shows the governed busy treatment; fields stay readable and disabled.",
+        "empty": "No keyword and no filters — Search is still enabled; an unfiltered search is legal.",
+        "error": "Search fails — the bar is unchanged; the error surfaces in the results region, not here.",
+        "mid_action": "A trigger pressed opens its panel and keeps the pressed treatment while the panel is open.",
+        "focus": "2px ring, 2px offset, per field and per trigger. Tab order runs left to right, Search last."
+      },
+      "copy": {
+        "keyword_placeholder": "Enter keywords here",
+        "location_label": "Location",
+        "posting_type_label": "Posting Type",
+        "value_label": "Value",
+        "bid_close_label": "Bid Close Date",
+        "submit": "Search",
+        "submit_aria": "Search projects"
+      },
+      "relationships": {
+        "opens": [
+          "filter-panel",
+          "keyword-info-tooltip"
+        ],
+        "closes_to": "search-bar"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. Truncation on the triggers is by available width, not a character count — Posting Type renders as 'Posting T…' at 1440."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "at rest",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:8px;padding:6px;border-radius:8px;background:rgba(255,255,255,.4);align-items:center;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;min-width:150px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span><span style=\"font-size:16px;color:#6a6a73\">Enter keywords here</span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Location<span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Posting T&hellip;<span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:4px;background:#ff0000;color:#ffffff;font-size:16px;font-weight:500\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#ffffff\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span>Search</span></div>"
+          },
+          {
+            "label": "posting type has a selection — dirty dot",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:8px;padding:6px;border-radius:8px;background:rgba(255,255,255,.4);align-items:center;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;min-width:150px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span><span style=\"font-size:16px;color:#6a6a73\">Enter keywords here</span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Location<span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Posting T&hellip;<span style=\"width:6px;height:6px;border-radius:999px;background:#ff0000;margin-left:2px\"></span><span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:4px;background:#ff0000;color:#ffffff;font-size:16px;font-weight:500\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#ffffff\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span>Search</span></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "filter-panel",
+      "callout": 6,
+      "name": "filter panel",
+      "classification": "NET-NEW",
+      "component": null,
+      "variant": "location | posting-type | value | bid-close-date",
+      "change": "New. One panel design, four instances, anchored to their own trigger. Antares has no popover primitive; spec goes to design-system/antares/_proposed/popover/.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "box-shadow",
+          "value": "2px 2px 50px rgba(0,0,0,.1)",
+          "token": "shadow.popover"
+        },
+        {
+          "prop": "padding",
+          "value": "16px",
+          "token": "spacing.2"
+        },
+        {
+          "prop": "row size",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "row colour",
+          "value": "#454550",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "checkbox",
+          "value": "antares/checkbox as-is",
+          "token": null
+        },
+        {
+          "prop": "scrim",
+          "value": "transparent, click-through to close",
+          "token": null,
+          "note": "antares/.scrim exists; this variant is invisible but still captures the click."
+        },
+        {
+          "prop": "anchor",
+          "value": "below its trigger, left edges aligned, offset measured in the capture",
+          "token": null,
+          "note": "Anchor to the nearer edge. The captured absolute position is 36px off at 1512 and 240px off at 1920."
+        }
+      ],
+      "states": {
+        "normal": "Open, options unselected. Location shows a collapsible region tree; Value shows a min/max pair; Bid Close Date shows a preset list.",
+        "loading": "Option list absent until it resolves; the panel keeps its width so it does not jump.",
+        "empty": "No options match the typed filter — the panel shows the empty message at row size.",
+        "error": "Option list fails — panel shows the error message; the trigger stays open so it can be retried.",
+        "mid_action": "An option selected shows Clear, the trigger gains its dirty dot, and the region row shows a partial-selection treatment.",
+        "focus": "Focus moves into the panel on open; Escape closes and returns focus to the trigger."
+      },
+      "copy": {
+        "clear": "Clear",
+        "apply": "Apply",
+        "empty_message": "No options match",
+        "panel_aria": "{filter} filter options"
+      },
+      "relationships": {
+        "opened_by": [
+          "search-bar"
+        ],
+        "closes_to": "search-bar"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. Location's three captured sub-states (-active, -expanded, -collapsed-selected) are one panel, not three components."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "location — nothing selected",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:230px;max-width:100%;background:#ffffff;border-radius:8px;box-shadow:2px 2px 50px rgba(0,0,0,.1);padding:16px\"><div style=\"display:flex;align-items:center;gap:6px;font-size:12px;color:#6a6a73;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px\"><span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g ><path d=\"M3.01 4.13C3.01 3.73 3.17 3.34 3.45 3.06C3.73 2.78 4.12 2.62 4.52 2.62L19.66 2.62C20.06 2.62 20.45 2.78 20.73 3.06C21.01 3.34 21.17 3.73 21.17 4.13L21.17 6.24C21.17 6.78 20.96 7.29 20.58 7.67L15.12 13.13L15.12 20.62C15.12 20.81 15.07 21 14.98 21.16C14.89 21.33 14.76 21.46 14.59 21.56C14.43 21.66 14.25 21.72 14.06 21.72C13.87 21.72 13.68 21.69 13.51 21.6L9.76 19.72C9.55 19.62 9.37 19.45 9.25 19.25C9.13 19.05 9.06 18.82 9.06 18.59L9.06 13.11L3.61 7.66C3.23 7.28 3.02 6.77 3.02 6.23L3.01 4.13ZM5.03 4.63L5.03 6.23L10.64 11.84C10.78 11.98 10.89 12.15 10.97 12.33C11.05 12.51 11.09 12.71 11.09 12.91L11.09 18.13L13.11 19.14L13.11 12.91C13.11 12.51 13.27 12.12 13.55 11.84L19.16 6.23L19.16 4.63L5.03 4.63Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></g></svg></span>Location</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>Mississippi</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>California</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>Georgia</div></div>"
+          },
+          {
+            "label": "location — one selected, Clear appears",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:230px;max-width:100%;background:#ffffff;border-radius:8px;box-shadow:2px 2px 50px rgba(0,0,0,.1);padding:16px\"><div style=\"display:flex;align-items:center;gap:6px;font-size:12px;color:#6a6a73;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px\"><span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g ><path d=\"M3.01 4.13C3.01 3.73 3.17 3.34 3.45 3.06C3.73 2.78 4.12 2.62 4.52 2.62L19.66 2.62C20.06 2.62 20.45 2.78 20.73 3.06C21.01 3.34 21.17 3.73 21.17 4.13L21.17 6.24C21.17 6.78 20.96 7.29 20.58 7.67L15.12 13.13L15.12 20.62C15.12 20.81 15.07 21 14.98 21.16C14.89 21.33 14.76 21.46 14.59 21.56C14.43 21.66 14.25 21.72 14.06 21.72C13.87 21.72 13.68 21.69 13.51 21.6L9.76 19.72C9.55 19.62 9.37 19.45 9.25 19.25C9.13 19.05 9.06 18.82 9.06 18.59L9.06 13.11L3.61 7.66C3.23 7.28 3.02 6.77 3.02 6.23L3.01 4.13ZM5.03 4.63L5.03 6.23L10.64 11.84C10.78 11.98 10.89 12.15 10.97 12.33C11.05 12.51 11.09 12.71 11.09 12.91L11.09 18.13L13.11 19.14L13.11 12.91C13.11 12.51 13.27 12.12 13.55 11.84L19.16 6.23L19.16 4.63L5.03 4.63Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></g></svg></span>Location</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid transparent;background:#ff0000;color:#ffffff;font-size:11px;font-weight:700\">&#10003;</span>Mississippi</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>California</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>Georgia</div><div style=\"display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid #E5E5E5;margin-top:6px\"><span style=\"font-size:13px;font-weight:500;color:#ff0000\">Clear</span></div></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "keyword-info-tooltip",
+      "callout": 7,
+      "name": "keyword info tooltip",
+      "classification": "REUSE",
+      "component": "antares/tooltip",
+      "change": "No change — governed tooltip used as-is on the keyword field's info affordance.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "#454550",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "text size",
+          "value": "12px",
+          "token": "font.size.body1"
+        },
+        {
+          "prop": "radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "padding",
+          "value": "8px",
+          "token": "spacing.1"
+        }
+      ],
+      "states": {
+        "normal": "Shown on hover and on focus of the info affordance.",
+        "loading": "n/a — copy is static.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "n/a.",
+        "focus": "Appears on keyboard focus, not hover only — it is the only place the syntax rules are stated."
+      },
+      "copy": {
+        "body": "Use quotes for an exact phrase. Separate terms with commas to match any of them.",
+        "trigger_aria": "About keyword search"
+      },
+      "relationships": {
+        "opened_by": [
+          "search-bar"
+        ],
+        "closes_to": "search-bar"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "on hover and on focus",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;align-items:flex-start;gap:6px\"><span style=\"display:inline-flex;flex:none;width:16px;height:16px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1.53A10.47 10.47 0 1 0 22.47 12A10.47 10.47 0 0 0 12 1.53ZM12 20.47A8.47 8.47 0 1 1 20.47 12A8.48 8.48 0 0 1 12 20.47Z\" fill=\"currentColor\"/><path d=\"M12 10.8A1 1 0 0 0 11 11.8L11 16.5A1 1 0 0 0 13 16.5L13 11.8A1 1 0 0 0 12 10.8Z\" fill=\"currentColor\"/><path d=\"M12 9A1 1 0 0 0 12.93 7.62A1.21 1.21 0 0 0 12.71 7.3A1 1 0 0 0 11.81 7.02A1.06 1.06 0 0 0 11.62 7.08A0.91 0.91 0 0 0 11.45 7.17A0.64 0.64 0 0 0 11.3 7.3A0.87 0.87 0 0 0 11.08 7.62A1 1 0 0 0 11.3 8.71A1 1 0 0 0 12 9Z\" fill=\"currentColor\"/></svg></span><div style=\"max-width:260px;background:#454550;color:#ffffff;border-radius:4px;padding:8px;font-size:12px;line-height:1.45\">Use quotes for an exact phrase. Separate terms with commas to match any of them.</div></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saved-search-row",
+      "callout": 8,
+      "name": "saved search row",
+      "classification": "EXTENSION",
+      "component": "antares/chip",
+      "variant": "saved-search + add-placeholder",
+      "change": "New variant: a saved search renders as a solid chip with a bookmark icon; unused slots render as dashed add-placeholders of the same size.",
+      "spec": [
+        {
+          "prop": "chip bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "chip border",
+          "value": "#E5E5E5",
+          "token": "color.grey.border"
+        },
+        {
+          "prop": "chip radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "chip label",
+          "value": "16px",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "placeholder brdr",
+          "value": "dashed #D0D0D0",
+          "token": "color.grey.gray-d0"
+        },
+        {
+          "prop": "placeholder icon",
+          "value": "#ff0000",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "gap",
+          "value": "24px",
+          "token": "spacing.3"
+        }
+      ],
+      "states": {
+        "normal": "One saved search plus two add-placeholders — three slots on core.",
+        "loading": "Three placeholder-shaped skeletons; the row height never changes.",
+        "empty": "No saved searches — all three slots render as add-placeholders.",
+        "error": "Saved searches fail to load — all three render as placeholders and the row is still usable to create one.",
+        "mid_action": "A chip pressed applies that search and repopulates the search bar above.",
+        "focus": "2px ring, 2px offset, per slot."
+      },
+      "copy": {
+        "add": "Add New Saved Search",
+        "chip_aria": "Apply saved search {name}",
+        "add_aria": "Create a saved search"
+      },
+      "relationships": {
+        "closes_to": "saved-search-row"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. Slot count is a tier concern — core shows three."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "one saved search, two open slots",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:24px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid #E5E5E5;border-radius:4px;background:#ffffff;font-size:16px\"><span style=\"display:inline-flex;flex:none;width:16px;height:16px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 25\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.6 3.5C17.4 3.3 17.1 3.1 16.7 3.1L7.2 3.1C6.9 3.1 6.6 3.3 6.3 3.5C6 3.7 6 4.1 6 4.4L6 20.9L6 21L6.1 21.1C6.1 21.1 6.2 21.1 6.2 21.2L6.3 21.2L11.3 18.1C11.6 18 11.8 18 12 18C12.2 18 12.4 18.1 12.6 18.2L17.6 21.3C17.6 21.3 17.7 21.3 17.8 21.3C17.9 21.3 17.9 21.3 18 21.3L18.1 21.2C18.1 21.2 18.1 21.1 18.1 21L18.1 4.4C18 4.1 17.9 3.8 17.6 3.5Z\" fill=\"currentColor\"/></svg></span>Default Search - anggi</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
+          },
+          {
+            "label": "empty — every slot a placeholder",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:24px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "suggested-bids-carousel",
+      "callout": 9,
+      "name": "suggested bids carousel",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "New. A tinted section holding a horizontally paged card track with a single forward affordance. Antares has no carousel or slider.",
+      "spec": [
+        {
+          "prop": "section bg",
+          "value": "#d8f4f5",
+          "token": "color.semantic.tortoise-light",
+          "note": "Renders as a gradient toward color.semantic.teal-new at the right edge."
+        },
+        {
+          "prop": "section radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "heading size",
+          "value": "18px",
+          "token": "font.size.subtitle1"
+        },
+        {
+          "prop": "heading weight",
+          "value": "700",
+          "token": "font.weight.bold"
+        },
+        {
+          "prop": "subheading wt",
+          "value": "400",
+          "token": "font.weight.regular"
+        },
+        {
+          "prop": "padding",
+          "value": "24px",
+          "token": "spacing.3"
+        },
+        {
+          "prop": "card gap",
+          "value": "16px",
+          "token": "spacing.2"
+        },
+        {
+          "prop": "next affordance",
+          "value": "32px circle, #454550 on white",
+          "token": "color.grey.black",
+          "note": "Overlaps the third card's right edge by design."
+        }
+      ],
+      "states": {
+        "normal": "Three cards visible, forward affordance shown when more exist.",
+        "loading": "Three card skeletons at the real card height; the section does not collapse.",
+        "empty": "No suggestions — the section renders the empty message and no track. It is not hidden: its absence would read as a failure.",
+        "error": "Suggestions fail — the section shows the error message and a retry.",
+        "mid_action": "Forward pressed — the track pages by one full card set. Captured as dashboard-slider-next.",
+        "focus": "The track is focusable and arrow-key navigable; the forward affordance is in tab order."
+      },
+      "copy": {
+        "heading": "Suggested Bids",
+        "subheading": "Based on your Opportunity Tracker & Saved Searches",
+        "empty_message": "No suggestions yet — save a search or track a project to get them.",
+        "next_aria": "Next suggestions"
+      },
+      "relationships": {
+        "closes_to": "suggested-bids-carousel"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. Production uses Swiper; three of its default CSS variables leak into the capture — see token_delta and deviations. Do not adopt Swiper's defaults as design values."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "section with the forward affordance",
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:440px;max-width:100%;border-radius:8px;padding:24px;background:linear-gradient(90deg,#d8f4f5,#0CD2D2)\"><div style=\"font-size:18px;margin-bottom:16px\"><b style=\"font-weight:700\">Suggested Bids</b> <span style=\"font-weight:400\">Based on your Opportunity Tracker &amp; Saved Searches</span></div><div style=\"position:relative;display:flex;gap:16px\"><div style=\"flex:1;min-width:120px;background:#ffffff;border-radius:4px;height:70px\"></div><div style=\"flex:1;min-width:120px;background:#ffffff;border-radius:4px;height:70px\"></div><span style=\"position:absolute;right:-10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:#454550\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ffffff\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.68 17.75A1 1 0 0 1 8.98 17.47A1 1 0 0 1 8.98 16.05L12.98 11.98L9 8A1 1 0 0 1 10.43 6.6L15 11.27A1 1 0 0 1 15 12.67L10.35 17.45A1 1 0 0 1 9.68 17.75Z\" fill=\"currentColor\"/></svg></span></span></div></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-card",
+      "callout": 10,
+      "name": "bid card",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "variant": "suggested-bid",
+      "change": "New variant: value-range and close-date badges on the top row, a divider above a two-action footer.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "box-shadow",
+          "value": "2px 2px 10px rgba(0,0,0,.05)",
+          "token": "shadow.card"
+        },
+        {
+          "prop": "padding",
+          "value": "16px",
+          "token": "spacing.2"
+        },
+        {
+          "prop": "badge bg",
+          "value": "#f0f0f0",
+          "token": "color.grey.gray94"
+        },
+        {
+          "prop": "badge radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "badge size",
+          "value": "13px",
+          "token": "font.size.body2"
+        },
+        {
+          "prop": "title size",
+          "value": "16px",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "title weight",
+          "value": "700",
+          "token": "font.weight.bold"
+        },
+        {
+          "prop": "title clamp",
+          "value": "2 lines, then ellipsis",
+          "token": null
+        },
+        {
+          "prop": "meta size",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "meta colour",
+          "value": "#6a6a73",
+          "token": "color.grey.text"
+        },
+        {
+          "prop": "divider",
+          "value": "#E5E5E5",
+          "token": "color.grey.border"
+        },
+        {
+          "prop": "action size",
+          "value": "14px",
+          "token": "font.size.caption"
+        }
+      ],
+      "states": {
+        "normal": "Badges, two-line title, category, location, divider, two actions.",
+        "loading": "Skeleton at the same height so the track does not reflow.",
+        "empty": "No value range — the badge renders a single dash rather than being removed, so the row keeps its shape. Visible in the Stay Informed card in the screenshot.",
+        "error": "n/a — a card either renders or is absent from the track.",
+        "mid_action": "Interested pressed — the star fills and the action reads as chosen. Hide pressed — the card leaves the track.",
+        "focus": "The card is one focus stop; the two actions are their own stops after it."
+      },
+      "copy": {
+        "interested": "Interested",
+        "hide": "Hide",
+        "interested_aria": "Mark {title} as interested",
+        "hide_aria": "Hide {title} from suggestions",
+        "no_value": "-"
+      },
+      "relationships": {
+        "opened_by": [
+          "suggested-bids-carousel"
+        ],
+        "closes_to": "suggested-bids-carousel"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. Hide and Interested mutate server state — the semantics are in the Jira ACs, not here."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "default",
+            "html": "<div style=\"width:300px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px\"><span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">$1.75m - $2.00m</span> <span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">August 18, 2026</span></div><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">West Small Craft Harbor - West Bulkhead Wall Repairs - Phase III</div><div style=\"font-size:14px;color:#6a6a73\">Goods &amp; Services</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Pass Christian, Harrison, Mississippi</div><div style=\"display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E5E5E5;padding-top:8px\"><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20605)\"><path d=\"M11.996 4.888C12.178 4.888 12.36 4.982 12.451 5.18L14.279 9.022C14.352 9.173 14.497 9.286 14.661 9.315L18.745 9.928C19.163 9.994 19.327 10.523 19.027 10.825L16.071 13.817C15.953 13.94 15.898 14.11 15.925 14.28L16.626 18.499C16.68 18.839 16.425 19.112 16.125 19.112C16.043 19.112 15.971 19.093 15.889 19.046L12.242 17.055C12.169 17.017 12.087 16.998 12.005 16.998C11.923 16.998 11.841 17.017 11.769 17.055L8.121 19.046C8.039 19.084 7.967 19.112 7.885 19.112C7.585 19.112 7.33 18.839 7.384 18.499L8.085 14.28C8.112 14.11 8.058 13.93 7.939 13.817L4.983 10.825C4.683 10.523 4.847 9.985 5.265 9.928L9.349 9.315C9.513 9.286 9.658 9.182 9.731 9.022L11.559 5.18C11.65 4.982 11.832 4.888 12.014 4.888M12.014 3C11.123 3 10.322 3.519 9.931 4.35L8.412 7.55L5.011 8.059C4.128 8.191 3.41 8.824 3.128 9.702C2.855 10.579 3.073 11.533 3.719 12.175L6.175 14.667L5.593 18.178C5.474 18.886 5.665 19.594 6.102 20.141C6.548 20.689 7.193 21 7.885 21C8.258 21 8.631 20.906 8.967 20.717L12.005 19.056L15.043 20.717C15.379 20.896 15.752 21 16.125 21C16.817 21 17.462 20.689 17.908 20.141C18.354 19.594 18.536 18.886 18.417 18.178L17.835 14.667L20.291 12.175C20.928 11.533 21.155 10.579 20.882 9.702C20.609 8.824 19.891 8.191 18.999 8.059L15.598 7.55L14.079 4.35C13.688 3.519 12.887 3 11.996 3L12.014 3Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20605\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Interested</span><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div>"
+          },
+          {
+            "label": "empty — no value range, badge keeps its shape",
+            "html": "<div style=\"width:300px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px\"><span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">-</span> <span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">August 18, 2026</span></div><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">West Small Craft Harbor - West Bulkhead Wall Repairs - Phase III</div><div style=\"font-size:14px;color:#6a6a73\">Goods &amp; Services</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Pass Christian, Harrison, Mississippi</div><div style=\"display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E5E5E5;padding-top:8px\"><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20605)\"><path d=\"M11.996 4.888C12.178 4.888 12.36 4.982 12.451 5.18L14.279 9.022C14.352 9.173 14.497 9.286 14.661 9.315L18.745 9.928C19.163 9.994 19.327 10.523 19.027 10.825L16.071 13.817C15.953 13.94 15.898 14.11 15.925 14.28L16.626 18.499C16.68 18.839 16.425 19.112 16.125 19.112C16.043 19.112 15.971 19.093 15.889 19.046L12.242 17.055C12.169 17.017 12.087 16.998 12.005 16.998C11.923 16.998 11.841 17.017 11.769 17.055L8.121 19.046C8.039 19.084 7.967 19.112 7.885 19.112C7.585 19.112 7.33 18.839 7.384 18.499L8.085 14.28C8.112 14.11 8.058 13.93 7.939 13.817L4.983 10.825C4.683 10.523 4.847 9.985 5.265 9.928L9.349 9.315C9.513 9.286 9.658 9.182 9.731 9.022L11.559 5.18C11.65 4.982 11.832 4.888 12.014 4.888M12.014 3C11.123 3 10.322 3.519 9.931 4.35L8.412 7.55L5.011 8.059C4.128 8.191 3.41 8.824 3.128 9.702C2.855 10.579 3.073 11.533 3.719 12.175L6.175 14.667L5.593 18.178C5.474 18.886 5.665 19.594 6.102 20.141C6.548 20.689 7.193 21 7.885 21C8.258 21 8.631 20.906 8.967 20.717L12.005 19.056L15.043 20.717C15.379 20.896 15.752 21 16.125 21C16.817 21 17.462 20.689 17.908 20.141C18.354 19.594 18.536 18.886 18.417 18.178L17.835 14.667L20.291 12.175C20.928 11.533 21.155 10.579 20.882 9.702C20.609 8.824 19.891 8.191 18.999 8.059L15.598 7.55L14.079 4.35C13.688 3.519 12.887 3 11.996 3L12.014 3Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20605\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Interested</span><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stay-informed-tracker",
+      "callout": 11,
+      "name": "stay informed tracker",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "variant": "tracker-update",
+      "change": "New variant of the card with a four-action footer that moves a project into a tracker folder.",
+      "spec": [
+        {
+          "prop": "section bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "section radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "heading size",
+          "value": "18px",
+          "token": "font.size.subtitle1"
+        },
+        {
+          "prop": "heading wt",
+          "value": "700",
+          "token": "font.weight.bold"
+        },
+        {
+          "prop": "card bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "card shadow",
+          "value": "2px 2px 10px rgba(0,0,0,.05)",
+          "token": "shadow.card"
+        },
+        {
+          "prop": "action size",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "action brdr",
+          "value": "#E5E5E5",
+          "token": "color.grey.border"
+        },
+        {
+          "prop": "chosen fill",
+          "value": "#0da738",
+          "token": "color.semantic.green",
+          "note": "Applies to Won only. Quoted and Lost keep the neutral treatment — captured as dashboard-tracker-quoted, -won, -lost."
+        }
+      ],
+      "states": {
+        "normal": "One card per tracked project with an update, four actions in the footer.",
+        "loading": "Card skeletons; the section keeps its height.",
+        "empty": "Nothing tracked has changed — the section states so rather than disappearing.",
+        "error": "Updates fail to load — the section shows the error and a retry.",
+        "mid_action": "An action pressed moves the card to that folder and removes it from this list.",
+        "focus": "Card first, then each of the four actions in order."
+      },
+      "copy": {
+        "heading": "Stay Informed",
+        "subheading": "Bid Opportunities that you're tracking have been updated.",
+        "quoted": "Quoted",
+        "won": "Won",
+        "lost": "Lost",
+        "hide": "Hide",
+        "empty_message": "Nothing new on the projects you're tracking.",
+        "action_aria": "Move {title} to {folder}"
+      },
+      "relationships": {
+        "closes_to": "stay-informed-tracker"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review. These four actions WRITE — they move a project between tracker folders. Never fire them to produce a screenshot; the capture agent did once and moved live production data."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "default — four actions",
+            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"font-size:18px;margin-bottom:16px\"><b style=\"font-weight:700\">Stay Informed</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">Bid Opportunities that you&rsquo;re tracking have been updated.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
+          },
+          {
+            "label": "mid action — Won chosen",
+            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"font-size:18px;margin-bottom:16px\"><b style=\"font-weight:700\">Stay Informed</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">Bid Opportunities that you&rsquo;re tracking have been updated.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#f9fafc;border:1px solid #0da738;color:#0da738\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#0da738\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
+          }
+        ]
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "color.overlay.trough",
+      "value": "rgba(255,255,255,.4)",
+      "status": "proposed",
+      "used_for": "The translucent trough the search bar sits in on the hero. No token exists for a white overlay at partial alpha."
+    },
+    {
+      "name": "layout.hero-h",
+      "value": "196px",
+      "status": "proposed",
+      "used_for": "Hero banner height. Measured from the capture; layout.* has only sidebar-w and topbar-h."
+    },
+    {
+      "name": "radius.pill",
+      "value": "120px",
+      "status": "proposed",
+      "used_for": "The fully-rounded pill on the floating assistant affordance. radius.full is 50%, which is not the same shape on a non-square box."
+    },
+    {
+      "name": "radius.lg",
+      "value": "16px",
+      "status": "proposed",
+      "used_for": "Measured on the hero inset. The radius scale stops at radius.badge (10px)."
+    },
+    {
+      "name": "swiper.theme-color",
+      "value": "#007aff",
+      "status": "not-exported",
+      "used_for": "Swiper's own --swiper-theme-color, inherited by the carousel. NOT a design value — see deviations DEV-2."
+    },
+    {
+      "name": "swiper.bullet-inactive",
+      "value": "#d9d9d9",
+      "status": "not-exported",
+      "used_for": "Swiper's --swiper-pagination-bullet-inactive-color. NOT a design value — see deviations DEV-2."
+    },
+    {
+      "name": "swiper.preloader",
+      "value": "#000",
+      "status": "not-exported",
+      "used_for": "Swiper's --swiper-preloader-color. The Antares palette has no true black; its darkest is color.grey.black #454550. NOT a design value — see deviations DEV-2."
+    }
+  ],
+  "tier_locks": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "ticket": "",
+      "date": "2026-08-05",
+      "changes": [
+        "Seeded the dashboard master from the verified production capture at reference/bidocean/dashboard (captured 2026-07-29, pixel-delta 2.19%).",
+        "Authored this handoff against manifest 3.1 — eleven parts, from the sidebar through the Stay Informed tracker.",
+        "Scoped to the core tier. The lite variant of /main/dashboard renders NotificationsUS, a different component, and is not covered by this master.",
+        "Recorded three Swiper library defaults and four unresolvable measurements in token_delta rather than inventing token names for them."
+      ]
     }
   ],
   "deviations": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/dashboard) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/dashboard/, then promote its clean index.html here as v1.0.0."
+      "rule": "No raw hex — every value references a token in the DS tokens.json",
+      "reason": "A 1:1 production capture carries production CSS by construction. The prototype holds 29 unique hex values; 24 map to governed Antares tokens and 5 do not. meta.json records tokenized: false and the two unmet gate rules rather than hiding them.",
+      "follow_up": "A tokenisation ticket substitutes the 24 governed values and decides the 5 remaining. This handoff already names all of them, so that ticket has no discovery work.",
+      "part": null
+    },
+    {
+      "rule": "No raw hex — every value references a token in the DS tokens.json",
+      "reason": "Three of the five unresolvable values are Swiper's own CSS variables (--swiper-theme-color #007aff, --swiper-pagination-bullet-inactive-color #d9d9d9, --swiper-preloader-color #000) leaking through the capture. They are third-party library defaults the design never chose, so tokenising them would enshrine an accident.",
+      "follow_up": "Override them with governed tokens when the carousel is built, or state in the DS that they are out of scope. Do not add them to tokens.json.",
+      "part": "suggested-bids-carousel"
+    },
+    {
+      "rule": "One page, one design system",
+      "reason": "The prototype links no Antares stylesheet — it carries the captured production CSS inline instead, including 186 emotion hashes. Formally the page uses no design system rather than two.",
+      "follow_up": "Linking components/antares.css is part of the tokenisation ticket, not of seeding.",
+      "part": null
     }
   ],
-  "changelog": [
+  "open": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
-      "changes": [
-        {
-          "node": "dashboard",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
-      ]
+      "id": "OPEN-1",
+      "label": "Decide the four proposed tokens (color.overlay.trough, layout.hero-h, radius.pill, radius.lg) — promote to tokens.json or replace with existing values.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Antares has no menu, popover, avatar or carousel component. Four specs are headed for _proposed/ — confirm the split before they are written.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Two earlier decisions about the lite tier disagree and this handoff inherits the conflict. The 1.2 scaffold declared tiers [lite, core] and documented the difference as a tier variant on purpose — its words: 'the SAME route renders My Alerts instead of the bid feed, and the sidebar collapses to one item. This is the one real content difference between the tiers, so it is documented here rather than split into the legacy tall/dashboard-my-alerts folder.' Seeding then narrowed meta.json to [core] because the route table renders a different component per tier (DashboardUS for grande, NotificationsUS for tall). Decide which holds: page.tiers ['core'] with lite living at my-alerts as it does now, or ['lite','core'] with a filled tier_locks[]. Standard §8 says a separate page only when the tier is a genuinely different layout — a different component arguably is.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Every fe_mapping.target is null. FE fills them at handoff review; readiness.agent_ready cannot be true until then.",
+      "owner": "front-end",
+      "blocking": true
     }
   ]
 }
 </script>
-<style>
-  :root { --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; }
-  * { box-sizing: border-box; }
-  body { font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--fg); margin: 0; padding: 24px; max-width: 980px; }
-  h1 { font-size: 22px; margin: 0 0 8px; }
-  h2 { font-size: 16px; margin: 28px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  h2 small { color: var(--muted); font-weight: 400; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
-  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 9999px; background: #f9fafb; }
-  .status-draft { background: #f3f4f6; }
-  .status-in-review { background: #fef3c7; }
-  .status-approved { background: #dcfce7; }
-  .status-archived { background: #e5e7eb; color: var(--muted); }
-  iframe { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; }
-  ul.tree, ul.tree ul { list-style: none; margin: 0; padding-left: 18px; }
-  ul.tree > li { padding: 3px 0; }
-  .lvl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
-  .cls { font-size: 11px; padding: 1px 6px; border-radius: 4px; }
-  .cls.REUSE { background: #dcfce7; }
-  .cls.EXTENSION { background: #dbeafe; }
-  .cls\.NET-NEW, .cls[class~="NET-NEW"] { background: #fef3c7; }
-  .badge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
-  .badge.NEW { background: #dcfce7; color: #166534; }
-  .badge.CHANGED { background: #fde68a; color: #92400e; }
-  .toks { color: var(--muted); font-size: 12px; }
-  .invrow { padding: 6px 0; border-bottom: 1px dashed var(--line); }
-  .cl { padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .cl ul { margin: 6px 0 0; padding-left: 18px; }
-</style>
-</head>
-<body>
-  <header id="hd"></header>
-  <section>
-    <h2>Preview</h2>
-    <iframe src="index.html" title="design preview"></iframe>
-  </section>
-  <section>
-    <h2>Anatomy</h2>
-    <div id="tree"></div>
-  </section>
-  <section>
-    <h2>Component inventory <small>(derived)</small></h2>
-    <div id="inventory"></div>
-  </section>
-  <section>
-    <h2>Variants &amp; states <small>(one page folder serves all of them)</small></h2>
-    <div id="variants"></div>
-  </section>
-  <section>
-    <h2>Documented deviations</h2>
-    <div id="deviations"></div>
-  </section>
-  <section>
-    <h2>Changelog</h2>
-    <div id="changelog"></div>
-  </section>
+
+<div id="root"></div>
 
 <script>
-  const manifest = JSON.parse(document.getElementById('design-manifest').textContent);
-  const { meta = {}, anatomy = {}, variants = [], deviations = [], changelog = [] } = manifest;
-  const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-
-  document.getElementById('hd').innerHTML =
-    '<h1>' + (esc(meta.page) || '(unnamed page)') + ' — ' + (esc(meta.product) || '(product)') + '</h1>' +
-    '<p class="tags">' +
-      '<span class="chip">' + esc(meta.designSystem) + '</span>' +
-      '<span class="chip">' + esc(meta.platform) + '</span>' +
-      '<span class="chip">tiers: ' + ((meta.tiers || []).map(esc).join(', ') || '—') + '</span>' +
-      '<span class="chip status-' + esc(meta.status) + '">' + esc(meta.status) + '</span>' +
-      '<span class="chip">v' + esc(meta.version) + '</span>' +
-      (meta.ticket ? '<span class="chip">' + esc(meta.ticket) + '</span>' : '') +
-    '</p>';
-
-  // CHANGED / NEW badges are derived from the NEWEST changelog entry
-  const newest = changelog[0] || null;
-  const badgeByPath = {};
-  if (newest) (newest.changes || []).forEach(c => { badgeByPath[c.node] = c.kind; });
-
-  const path = (node, parent) => parent ? parent + ' › ' + node.name : node.name;
-  function renderNode(node, parent) {
-    const p = path(node, parent);
-    const badge = badgeByPath[p];
-    let h = '<li><span class="lvl">' + esc(node.level) + '</span> <b>' + esc(node.name) + '</b> ';
-    if (node.component) h += '<code>' + esc(node.component) + '</code> ';
-    if (node.classification) h += '<span class="cls ' + esc(node.classification) + '">' + esc(node.classification) + '</span> ';
-    if (badge) h += '<span class="badge ' + esc(badge) + '">' + esc(badge) + '</span> ';
-    if (node.tokens && node.tokens.length) h += '<span class="toks">' + node.tokens.map(esc).join(', ') + '</span>';
-    if (node.children && node.children.length) h += '<ul>' + node.children.map(ch => renderNode(ch, p)).join('') + '</ul>';
-    return h + '</li>';
+(function () {
+  "use strict";
+  var root = document.getElementById("root");
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
-  document.getElementById('tree').innerHTML = '<ul class="tree">' + renderNode(anatomy, '') + '</ul>';
+  function fail(msg) {
+    root.innerHTML = '<div class="err-banner">Handoff format error: ' + esc(msg) +
+      ' — fix the <code>#design-manifest</code> island. See developer-handoff.md.</div>';
+  }
 
-  // Inventory is derived: every node carrying a component ref, grouped by level
-  const inv = {};
-  (function walk(node) {
-    if (node.component) {
-      const lvl = node.level || 'component';
-      inv[lvl] = inv[lvl] || { REUSE: 0, EXTENSION: 0, 'NET-NEW': 0, items: [] };
-      if (node.classification) inv[lvl][node.classification] = (inv[lvl][node.classification] || 0) + 1;
-      inv[lvl].items.push(node.component + (node.classification ? ' (' + node.classification + ')' : ''));
+  try {
+    var el = document.getElementById("design-manifest");
+    if (!el) { fail("the #design-manifest island is missing"); return; }
+    var M;
+    try { M = JSON.parse(el.textContent); }
+    catch (e) { fail("the island is not valid JSON (" + e.message + ")"); return; }
+
+    var TOP = ["manifest_version","kind","page","version","status","ticket","contract_split",
+               "resolve_from_ds","translation_rules","readiness","requirements","overview",
+               "parts","token_delta","tier_locks","changelog","deviations","open"];
+    for (var i = 0; i < TOP.length; i++) {
+      if (!(TOP[i] in M)) { fail("required field missing: " + TOP[i]); return; }
     }
-    (node.children || []).forEach(walk);
-  })(anatomy);
-  const invKeys = Object.keys(inv);
-  document.getElementById('inventory').innerHTML = invKeys.length
-    ? invKeys.map(lvl => {
-        const d = inv[lvl];
-        return '<div class="invrow"><b>' + esc(lvl) + '</b>: REUSE ' + d.REUSE + ' · EXTENSION ' + d.EXTENSION + ' · NET-NEW ' + d['NET-NEW'] +
-               '<br><small>' + d.items.map(esc).join(', ') + '</small></div>';
-      }).join('')
-    : '<p>No components with a fully-qualified reference yet.</p>';
+    if (!M.page || !M.page.id || !M.page.design_system) { fail("page.id and page.design_system are required"); return; }
+    if (!(M.page.tiers instanceof Array) || !M.page.tiers.length) {
+      fail("page.tiers[] is required and must be a non-empty array of lite | core — it must match meta.json"); return;
+    }
+    var LEGAL_TIERS = ["lite","core"];
+    for (var t = 0; t < M.page.tiers.length; t++) {
+      if (LEGAL_TIERS.indexOf(M.page.tiers[t]) === -1) {
+        fail("page.tiers[" + t + "] is \"" + M.page.tiers[t] + "\" — legal design tiers are lite | core (runtime names resolve via product.json -> tierMap)"); return;
+      }
+    }
 
-  document.getElementById('variants').innerHTML = variants.length
-    ? variants.map(v =>
-        '<div class="invrow"><span class="chip">' + esc(v.kind) + '</span> <b>' + esc(v.name) + '</b> ' +
-        '<span class="toks">applies: ' + (Array.isArray(v.applies) ? v.applies.map(esc).join(', ') : esc(v.applies)) + '</span>' +
-        '<br><small>' + esc(v.differs) + '</small></div>'
-      ).join('')
-    : '<p>No tier or state variants documented.</p>';
+    if (!M.readiness || typeof M.readiness !== "object" || M.readiness instanceof Array) { fail("readiness must be an object"); return; }
+    if (!(M.requirements instanceof Array)) { fail("requirements must be an array"); return; }
+    if (!M.overview || typeof M.overview !== "object" || M.overview instanceof Array || !(M.overview.map instanceof Array)) {
+      fail("overview.map must be an array"); return;
+    }
+    if ("frames" in M.overview && !(M.overview.frames instanceof Array)) { fail("overview.frames must be an array"); return; }
 
-  document.getElementById('deviations').innerHTML = deviations.length
-    ? deviations.map(d =>
-        '<div class="invrow"><b>' + esc(d.rule) + '</b>' +
-        '<br><small>' + esc(d.detail) + '</small>' +
-        (d.followUp ? '<br><small class="toks">follow-up: ' + esc(d.followUp) + '</small>' : '') + '</div>'
-      ).join('')
-    : '<p>None — the page follows every AGENTS.md rule.</p>';
+    if (!(M.parts instanceof Array) || M.parts.length === 0) { fail("parts[] must be a non-empty array"); return; }
+    if (!(M.token_delta instanceof Array)) { fail("token_delta must be an array"); return; }
+    if (!(M.open instanceof Array)) { fail("open must be an array"); return; }
+    if (!(M.tier_locks instanceof Array)) { fail("tier_locks must be an array (empty is fine on a single-tier page)"); return; }
+    if (!(M.deviations instanceof Array)) { fail("deviations must be an array (empty is fine — and is rendered, because an undocumented deviation is a bug)"); return; }
+    if (!(M.changelog instanceof Array) || !M.changelog.length) {
+      fail("changelog[] must be a non-empty array — one entry per ticket. This is Result #3 of the pipeline; git history is not a substitute"); return;
+    }
+    for (var c = 0; c < M.changelog.length; c++) {
+      var CL = ["version","ticket","date","changes"];
+      for (var q = 0; q < CL.length; q++) {
+        if (!(CL[q] in M.changelog[c])) { fail("required field missing: changelog[" + c + "]." + CL[q]); return; }
+      }
+      if (!(M.changelog[c].changes instanceof Array)) { fail("changelog[" + c + "].changes must be an array of strings"); return; }
+    }
+    if (M.changelog[0].version !== M.version) {
+      fail("changelog[0].version is " + M.changelog[0].version + " but the manifest says " + M.version +
+           " — the newest entry must be this version, and both must match meta.json and registry.json"); return;
+    }
+    if (M.changelog[0].ticket !== M.ticket) {
+      fail("changelog[0].ticket is " + M.changelog[0].ticket + " but the manifest says " + M.ticket +
+           " — one changelog entry per ticket"); return;
+    }
+    for (var d = 0; d < M.deviations.length; d++) {
+      var DV = ["rule","reason","follow_up"];
+      for (var e2 = 0; e2 < DV.length; e2++) {
+        if (!(DV[e2] in M.deviations[d])) { fail("required field missing: deviations[" + d + "]." + DV[e2]); return; }
+      }
+    }
 
-  document.getElementById('changelog').innerHTML = changelog.length
-    ? changelog.map(e =>
-        '<div class="cl"><b>v' + esc(e.version) + '</b> · ' + (esc(e.date) || '—') + ' · ' + (esc(e.ticket) || '—') + ' · ' + (esc(e.author) || '—') +
-        '<ul>' + (e.changes || []).map(c =>
-          '<li><span class="badge ' + esc(c.kind) + '">' + esc(c.kind) + '</span> <code>' + esc(c.node) + '</code> — ' + esc(c.detail) + '</li>'
-        ).join('') + '</ul></div>'
-      ).join('')
-    : '<p>No changelog entries.</p>';
+    var PART = ["id","callout","name","classification","component","change","spec","states","copy","relationships","fe_mapping"];
+    var CLASSES = ["REUSE","EXTENSION","NET-NEW","MOVED","REMOVED"];
+    for (var b = 0; b < M.parts.length; b++) {
+      var blk = M.parts[b], where = "parts[" + b + "]";
+      for (var f = 0; f < PART.length; f++) {
+        if (!(PART[f] in blk)) { fail("required field missing: " + where + "." + PART[f]); return; }
+      }
+      if (CLASSES.indexOf(blk.classification) === -1) {
+        fail(where + ".classification must be one of " + CLASSES.join(" | ")); return;
+      }
+      if (!(blk.spec instanceof Array)) { fail(where + ".spec must be an array of {prop, value} entries"); return; }
+      if (!blk.states || typeof blk.states !== "object" || blk.states instanceof Array) { fail(where + ".states must be an object"); return; }
+      if (!blk.copy || typeof blk.copy !== "object" || blk.copy instanceof Array) { fail(where + ".copy must be an object"); return; }
+      if (!blk.relationships || typeof blk.relationships !== "object" || blk.relationships instanceof Array) { fail(where + ".relationships must be an object"); return; }
+      if (!blk.fe_mapping || typeof blk.fe_mapping !== "object" || blk.fe_mapping instanceof Array) { fail(where + ".fe_mapping must be an object"); return; }
+      if (typeof blk.callout !== "number") { fail(where + ".callout must be a number"); return; }
+    }
+
+    var r = M.readiness;
+    if (r.agent_ready) {
+      var unfilled = M.parts.filter(function (x) { return !x.fe_mapping || !x.fe_mapping.target; });
+      var blocking = (M.open || []).filter(function (o) { return o.blocking; });
+      if (unfilled.length) { fail("readiness.agent_ready is true but " + unfilled[0].id + ".fe_mapping.target is empty"); return; }
+      if (blocking.length) { fail("readiness.agent_ready is true but " + blocking[0].id + " is a blocking open item"); return; }
+    }
+
+    var warnings = [];
+    if (M.manifest_version !== "3.1") {
+      warnings.push("This shell renders manifest 3.1 · kind: parts; the island declares " +
+        esc(M.manifest_version) + ". Rendering anyway — sections it does not know are ignored.");
+    }
+
+    function kvRows(entries) {
+      return entries.map(function (s) {
+        var v = esc(s.value) + (s.token ? " — <span style=\"color:var(--amber-ink)\">" + esc(s.token) + "</span>" : "") +
+                (s.note ? " · " + esc(s.note) : "");
+        return '<div class="sp"><b>' + esc(s.prop) + '</b><i>' + v + '</i></div>';
+      }).join("");
+    }
+    function mapRows(obj) {
+      return Object.keys(obj).map(function (k) {
+        return '<div class="sp"><b>' + esc(k) + '</b><i>' + esc(obj[k]) + '</i></div>';
+      }).join("");
+    }
+    function relStrip(rel) {
+      var out = [];
+      (rel.opened_by || []).forEach(function (x) { out.push('<span class="r"><b>opened by</b> ' + esc(x) + '</span>'); });
+      (rel.opens || []).forEach(function (x) { out.push('<span class="r"><b>opens</b> ' + esc(x) + '</span>'); });
+      if (rel.closes_to) out.push('<span class="r"><b>closes to</b> ' + esc(rel.closes_to) + '</span>');
+      return out.join("");
+    }
+    function frames(list, caption) {
+      if (!list || !list.length) return "";
+      return '<div class="gal"><span class="lbl">Preview — rendered frames (illustration, never implementation)</span>' +
+        '<div class="gallery">' + list.map(function (fr) {
+          return '<div class="specimen"><span class="sp-l">' + esc(fr.label) + '</span>' + fr.html + '</div>';
+        }).join("") + '</div>' + (caption ? '<p class="gal-cap">' + esc(caption) + '</p>' : "") + '</div>';
+    }
+
+    function render() {
+      var counts = {};
+      M.parts.forEach(function (b) { counts[b.classification] = (counts[b.classification] || 0) + 1; });
+      var countStr = M.parts.length + " — " + Object.keys(counts).map(function (k) {
+        return counts[k] + " " + k.toLowerCase(); }).join(" · ");
+
+      var ready = M.readiness.agent_ready;
+
+      var h = warnings.map(function (w) { return '<div class="warn-banner">' + w + '</div>'; }).join("");
+
+      h += '<div class="sheet"><header class="hd"><div class="hd-top"><div>' +
+        '<div class="eyebrow">Design handoff · part manifest</div>' +
+        '<h1>' + esc(M.title || M.ticket) + '</h1>' +
+        '<div class="product"><code>' + esc(M.page.id) + '</code> · design system <code>' +
+        esc(M.page.design_system) + '</code> · ' + M.parts.length + ' parts</div></div>' +
+        '<div class="hd-right"><span class="status ' + (ready ? "status-ready" : "status-blocked") + '">' +
+        '<span class="dot"></span>' + esc(M.status) + '</span>' +
+        '<span class="version">v' + esc(M.version) + ' · manifest ' + esc(M.manifest_version) + '</span></div></div>' +
+        '<div class="chips">' +
+        (M.jira ? '<a class="chip" href="' + esc(M.jira) + '"><b>ticket</b><span>' + esc(M.ticket) + '</span></a>'
+                : '<span class="chip"><b>ticket</b><span>' + esc(M.ticket) + '</span></span>') +
+        '<span class="chip"><b>functional acs</b><span>Jira ' + esc(M.ticket) + ' — not in this file</span></span>' +
+        (M.branch ? '<span class="chip"><b>branch</b><span>' + esc(M.branch) + '</span></span>' : "") +
+        (M.updated ? '<span class="chip"><b>updated</b><span>' + esc(M.updated) + '</span></span>' : "") +
+        '</div></header>';
+
+      h += '<div class="statline">' +
+        '<span class="s"><span class="k">parts</span><span class="v">' + esc(countStr) + '</span></span>' +
+        '<span class="s ' + (M.token_delta.length ? "warn" : "ok") + '"><span class="k">new tokens</span><span class="v">' +
+        M.token_delta.length + '</span></span>' +
+        '<span class="s ' + (M.page.tiers.length > 1 && !M.tier_locks.length ? "bad" : "ok") + '"><span class="k">tiers</span><span class="v">' +
+        esc(M.page.tiers.join(" + ")) + (M.page.tiers.length > 1
+          ? " · " + (M.tier_locks.length ? M.tier_locks.length + " locked" : "no locks documented")
+          : " · single tier") + '</span></span>' +
+        '<span class="s ' + (ready ? "ok" : "bad") + '"><span class="k">readiness</span><span class="v">' +
+        (ready ? "agent-ready ✓" : "blocked") + '</span></span></div>';
+
+      h += '<div class="main"><section><h2>What this is</h2><p class="lede">' +
+        esc(M.contract_split) + '</p><p class="lede">' + esc(M.resolve_from_ds) + '</p></section>';
+
+      h += '<section><h2>Overview <small>— the full picture, then the parts</small></h2>' +
+        frames(M.overview.frames) +
+        '<div style="height:14px"></div><div class="tscroll"><div class="table t-map">' +
+        '<div class="trow thead"><span>#</span><span>Part</span><span>Class</span><span>Trigger graph</span></div>' +
+        M.overview.map.map(function (m) {
+          return '<div class="trow"><span><span class="co">' + m.callout + '</span></span>' +
+            '<span class="body"><b>' + esc(m.name) + '</b></span>' +
+            '<span><span class="cls cls-' + esc(m.classification) + '">' + esc(m.classification) + '</span></span>' +
+            '<span class="body">' + esc(m.trigger) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Requirements <small>— visual acceptance; functional ACs live in the ticket</small></h2>' +
+        '<div class="tscroll"><div class="table t-req">' +
+        '<div class="trow thead"><span>ID</span><span>Statement</span><span>Acceptance</span></div>' +
+        M.requirements.map(function (q) {
+          return '<div class="trow"><span class="mono">' + esc(q.id) + '</span>' +
+            '<span class="body">' + esc(q.statement) + '</span><span class="body">' + esc(q.acceptance) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Parts</h2>' + M.parts.map(function (b) {
+        return '<div class="comp"><div class="comp-hd"><span class="co">' + b.callout + '</span>' +
+          '<span class="cls cls-' + esc(b.classification) + '">' + esc(b.classification) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3><span class="ref">' +
+          esc(b.component || "no governed component") +
+          (b.variant ? " · " + esc(b.variant) : "") + '</span></div>' +
+          '<div class="comp-bd"><p class="comp-note">' + esc(b.change) + '</p>' +
+          '<div class="panes"><div class="blk"><div class="blk-h">Spec</div><div class="kv">' + kvRows(b.spec) + '</div></div>' +
+          '<div class="blk"><div class="blk-h">States &amp; copy</div><div class="kv copykv">' +
+          mapRows(b.copy) + mapRows(b.states) + '</div></div></div>' +
+          '<div class="rel">' + relStrip(b.relationships) + '</div>' +
+          '<div class="femap"><div class="blk-h">FE mapping</div><p><strong>' +
+          esc(b.fe_mapping.target || "— unfilled: FE lead names the target at handoff review") +
+          '</strong>' + (b.fe_mapping.rules ? " — " + esc(b.fe_mapping.rules) : "") + '</p></div>' +
+          frames(b.preview && b.preview.frames) + '</div></div>';
+      }).join("") + '</section>';
+
+      h += '<section><h2>Token delta <small>— what the DS build cannot resolve today</small></h2>';
+      if (M.token_delta.length) {
+        h += '<div class="tscroll"><div class="table t-tok">' +
+          '<div class="trow thead"><span>Token</span><span>Value</span><span>Status</span><span>Used for</span></div>' +
+          M.token_delta.map(function (t) {
+            return '<div class="trow"><span class="mono">' + esc(t.name) + '</span><span class="mono">' + esc(t.value) +
+              '</span><span class="mono">' + esc(t.status) + '</span><span class="body">' + esc(t.used_for) + '</span></div>';
+          }).join("") + '</div></div>';
+      } else {
+        h += '<p class="lede">' + esc(M.token_note || "None — every value resolves from governed tokens.") + '</p>';
+      }
+      h += '</section>';
+
+      /* Tier locks — one master page serves every tier, so a difference INSIDE a page is always a
+         lock; a genuinely different layout would be a separate page. Shown whenever the page serves
+         more than one tier EVEN WITH NO ROWS: there, an empty table is a missing spec, not a clean
+         bill of health. */
+      var TL = M.tier_locks, tiers = M.page.tiers;
+      if (TL.length || tiers.length > 1) {
+        h += '<section><h2>Tier locks <small>— what each design tier withholds</small></h2>';
+        if (TL.length) {
+          h += '<div class="tscroll"><div class="table t-tier">' +
+            '<div class="trow thead"><span>Surface</span><span>Part</span><span>core</span><span>lite</span><span>Note</span></div>' +
+            TL.map(function (t) {
+              var cell = function (v) {
+                var s = esc(v == null ? '—' : v);
+                return /^LOCKED/.test(String(v)) ? '<span class="lock">LOCKED</span> ' + s.replace(/^LOCKED\s*—?\s*/, '') : s;
+              };
+              return '<div class="trow"><span class="body"><b>' + esc(t.surface) + '</b></span>' +
+                '<span class="mono">' + esc(t.part || '—') + '</span>' +
+                '<span class="body">' + cell(t.core) + '</span><span class="body">' + cell(t.lite) + '</span>' +
+                '<span class="body">' + esc(t.note || '') + '</span></div>';
+            }).join('') + '</div></div>';
+        } else {
+          h += '<div class="gap"><strong>Gap.</strong> This page serves ' + esc(tiers.join(' + ')) +
+            ' but documents no tier locks. Either every surface is identical across tiers — then say so in a row — ' +
+            'or the per-tier differences are missing and a developer will have to guess them.</div>';
+        }
+        h += '</section>';
+      }
+
+      /* deviations[], changelog[] and open[] are NOT rendered here.
+         They stay REQUIRED in the island — the validator still enforces every rule on them,
+         including changelog[0] matching this manifest's version and ticket — because the island
+         remains their single source of truth. What changed is where a human reads them: the
+         design-creation agent posts them as a comment on the ticket when it finishes.
+         Do not re-render them here and do not delete them from the island: the first would
+         duplicate the ticket comment, the second would leave the comment with nothing to say. */
+
+      h += '</div>';
+
+      h += '<div class="foot">Source of truth: the <code>#design-manifest</code> JSON island — this page is a projection of it. ' +
+        'Design-only contract: this file owns placement, appearance, visual states, copy, and the trigger graph; ' +
+        'business logic lives in the Jira ticket. Deviations, change log and open items are posted as a ticket comment ' +
+        'by the design-creation agent, not rendered here. Readiness: <code>agent_ready: ' + ready + '</code>.</div></div>';
+
+      root.innerHTML = h;
+    }
+    render();
+  } catch (e) {
+    fail("unexpected error while rendering — " + e.message);
+  }
+})();
 </script>
 </body>
 </html>
