@@ -1,6 +1,6 @@
 # AGENTS.md — Sirius Design Workspace rulebook
 
-This is the executable rulebook every agent working in this repo follows. It is the operational version of the Confluence *Folder & Naming Standard* + *Workflow & Branching Guide*. If this file and those pages ever disagree, fix both — they must say the same thing.
+This is the executable rulebook every agent working in this repo follows, and it is **the source of truth for the runbook** (decided 2026-08-05). The Confluence pages *Folder & Naming Standard*, *Workflow & Branching Guide*, and *Design Creation Agent* §7 **summarise** this file; they are not second copies of it. If this file and a page ever disagree, this file wins — change the rule here first, then re-summarise there.
 
 ## Repo map
 
@@ -12,9 +12,15 @@ design-system/_shared/                                       icons/ · assets.js
 reference/<product>/<page>[-<state>]/                        design-capture-agent's 1:1 production snapshots (read-only)
 sprints/<sprint>/<TICKET>/                                   immutable snapshot: ticket.json + exact page copies
 templates/page/                                              blank per-page anatomy (the format spec — copy to start a page)
-scripts/                                                     repo build tooling only (build-tokens.mjs, new-page.mjs)
-registry.json                                                lookup: id -> path, DS, tiers, version, status, ticket
+templates/sprint-ticket/ticket.json                          contract for the sprint snapshot record
+scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · test-handoff-validator)
+registry.json                                                GENERATED index (build-registry.mjs) — meta.json is the source of truth
 ```
+
+## The two source-of-truth rules
+
+- **`meta.json` is the source of truth for a page; `registry.json` is generated from it.** Never hand-edit `registry.json` — run `npm run build:registry`. It is committed on purpose (like `design-system/<ds>/build/`) because every agent reads it first. On a merge conflict: rebase on latest `main`, then regenerate. `npm run check` fails the build when the index has drifted from the meta files.
+- **The handoff island contract is the validator that ships inside `templates/page/handoff.html`.** It is executable, so it wins over any prose — including this file. `npm run check` runs it through `scripts/test-handoff-validator.mjs`.
 
 ## Naming — the fixed vocabularies
 
@@ -33,12 +39,24 @@ registry.json                                                lookup: id -> path,
 
 1. **Preconditions** — the ticket names product, platform, and page (or clearly defines a new page). Breeze / Jira / repo unreachable → STOP. Required fields missing → ESCALATE, never guess.
 2. **Resolve context** — `registry.json` → `product.json` (design_system + tierMap) → `ds.json` (adopted icons) → `tokens.json` (legal token names). This bundle is the constraint pack.
-3. **Branch** — `sprint-<n>/<TICKET>` from the latest `main`. If it already exists (re-run), reuse it.
-4. **Do the work — four writes that must agree, one pass:** `index.html` (token references only) · the JSON island in `handoff.html` (anatomy nodes with level, classification, fully-qualified component refs + one new changelog entry; empty/error/loading/mid-action/focus states go in `states[]` and per-tier locks in `tier_locks[]` — two separate keys, and neither is called `variants[]`, because `variant` already means a component variant (see the runbook below); any deliberate rule exception goes in `deviations[]` with a follow-up) · `meta.json` · the page's `registry.json` entry. Never touch the handoff's rendered markup or its render script.
-5. **Assets & components** — follow the runbook below.
-6. **Write the sprint snapshot on the same branch** — `sprints/<sprint>/<TICKET>/` with `ticket.json` + exact copies of every touched page folder (paths mirror master). Immutable after merge.
-7. **Open the PR** — commit `<TICKET>: <short change>`; PR title `<TICKET> — <page>: <summary>`; body = node-path change list + classification counts + proposed items + self-check. Link the PR in Jira.
-8. **Stop — never merge.** On revision, keep working the same branch; the version bumps once per ticket.
+3. **Resolve the page source — in this order, and record which one was used.**
+   - **In-flight check first.** Ask the git provider for open PRs touching `<page path>/**`. Same ticket → re-run, reuse that branch. A *different* ticket → **ESCALATE** with the three options (wait for merge · branch from that PR's head · proceed from `main` accepting the conflict). Never pick silently — the newest approved design may be sitting in that PR, not in `main`.
+   - **BASE A — master.** `products/master-design/<product>/design-<platform>/<page>/index.html` exists → build on it. If the page's `reference` capture is newer than `meta.updated_at`, add a **drift warning** to the PR body; it is not a stop.
+   - **BASE B — capture.** No master yet → promote from `meta.reference` (`baseline.html`). Only when `verify-report.json.passed === true` **and** `capture-meta.json.capture_progress !== "pending"`. Otherwise STOP and ask for a re-capture — never design on unverified pixel truth.
+   - **BASE C — template.** Neither exists → `templates/page/`, and only when the ticket defines the new page explicitly. Otherwise ESCALATE.
+   - A capture that arrives *after* a master already exists **never overwrites it**. It lands in `reference/` only; the difference becomes a reconciliation ticket, and the page records `reconciled_with_capture`.
+4. **Branch** — `sprint-<n>/<TICKET>` from the latest `main`. If it already exists (re-run), reuse it.
+5. **Do the work — three writes that must agree, one pass, then regenerate the index:**
+   - `index.html` — token references only.
+   - The JSON island in `handoff.html` — **manifest 3.1, `kind: "parts"`**. 18 required top-level keys: `manifest_version` `kind` `page` `version` `status` `ticket` `contract_split` `resolve_from_ds` `translation_rules` `readiness` `requirements` `overview` `parts` `token_delta` `tier_locks` `changelog` `deviations` `open`. Every part needs `id` `callout` `name` `classification` `component` `change` `spec[]` `states{}` `copy{}` `relationships{}` `fe_mapping{}`. `classification` ∈ `REUSE | EXTENSION | NET-NEW | MOVED | REMOVED`. `changelog[0]` must repeat the manifest's own `version` and `ticket`. `page.tiers[]` must match `meta.json`. Requirement ids: `VIS-*` are design-owned and verifiable here, `FUNC-*` belong to the Jira acceptance criteria and are only listed. Never touch the handoff's rendered markup or its render script.
+   - `meta.json` — status · version · ticket · tiers · source · reference · debt[] · route · access.
+   - Then `npm run build:registry` — the page's registry entry is generated, never typed.
+   - **Pre-3.1 island (`meta` + `anatomy` + `variants`)?** Lift it to manifest 3.1 as part of this ticket (migrate-on-touch) and set `manifest_migrated_to_3_1: true` in the sprint record. 13 of the 14 bidocean pages are still on the old shape.
+   - **`CONFLICT` is not a classification** — the manifest's enum has no such value. A requirement that contradicts a governed component becomes an `open[]` entry with `blocking: true` and `readiness.agent_ready: false` (the validator enforces that pair), plus a Design Challenge. That is how a conflict blocks a page.
+6. **Assets & components** — follow the runbook below.
+7. **Write the sprint snapshot on the same branch** — `sprints/<sprint>/<TICKET>/` with `ticket.json` (contract: `templates/sprint-ticket/ticket.json`) + exact copies of every touched page folder (paths mirror master). Immutable after merge. `pr.merged_at` stays `null` — the agent never merges and nobody backfills it by hand.
+8. **Open the PR** — commit `<TICKET>: <short change>`; PR title `<TICKET> — <page>: <summary>`; body = part-level change list + classification counts + proposed items + base used + drift warnings + self-check. Link the PR in Jira.
+9. **Stop — never merge.** On revision, keep working the same branch; the version bumps once per ticket, decided at PR-open time, and the bump ships **inside** the PR — never as a post-merge edit, because nothing may write to `main`.
 
 ## Asset & component runbook
 
@@ -67,18 +85,24 @@ Promotion out of `_proposed/` is never part of the ticket PR — it is a separat
 - **major** (X.0.0): page redesigned — anatomy substantially replaced.
 - One bump per ticket, decided at PR-open time.
 
-## registry.json conflict avoidance
+## meta.json fields that carry rules
 
-Every ticket edits `registry.json`, so it is the top merge-conflict point. Keep `pages[]` alphabetical by `id`; touch only your own entry; on conflict, rebase on latest `main` and re-apply only your entry.
+- **`ticket`** — the Jira key of the last ticket that changed this page, or `null` while no design ticket has touched it yet. `null` is legal only when `source !== "design"`; `""` is legal only inside `templates/`. Updated only by a change that bumps the version.
+- **`source`** — `design` | `capture` | `template`: where the current master came from.
+- **`reference`** — the page's capture folder, or `null`. This is the **explicit join** to the capture layer, paired with `master_page` in `capture-meta.json`. Reference folder names are capture history and follow production routes; master page names follow Model B — so `project` ↔ `project-detail`, `project-pipeline` ↔ `project-tracker`, `setting` ↔ `settings`. **Never pair them by slug similarity, and never rename a reference folder to force a match.**
+- **`debt[]`** — a rule knowingly not met yet, each entry `{ rule, reason, granted_by, granted_at, follow_up }`. An **approved** page may carry debt, but every entry must name a follow-up Jira ticket; `build-registry.mjs --check` fails otherwise. `debt` replaces the old ad-hoc `pr_gate_rules_not_yet_met`, and a `no-raw-hex` entry is what "not tokenised yet" means — there is no separate `tokenized` field.
+- **`access`** — `public` | `authenticated` | `gate`. The capture agent's work-list is every page with a `route` and `reference: null`; `access` tells it whether a session or an invite token is needed. Link-following alone will never find `/login`, `/account/*`, or `/main/notification`.
+- **`coverage_gaps[]` · `supersedes[]` · `reconciled_with_capture`** — machine-readable facts. `notes` is prose for humans and is never parsed.
 
 ## Self-check before opening the PR
 
 - Page folder has exactly four items: `index.html`, `handoff.html`, `meta.json`, `assets/`.
-- JSON island parses; every anatomy node has `level`, `classification`, and a fully-qualified `component` ref.
-- New changelog entry for this ticket exists; the rendered CHANGED/NEW badges match it.
-- `meta.json`, the island header, and `registry.json` agree on version / status / ticket / design system.
+- `npm run check` passes: the handoff island satisfies the shipped manifest 3.1 validator, and `registry.json` is in sync with every `meta.json`.
+- New `changelog[0]` entry for this ticket; its `version` and `ticket` repeat the manifest's own.
+- `meta.json`, the island `page` block, and the generated registry entry agree on version / status / ticket / tiers / design system.
 - No raw hex; every value references a token in the DS `tokens.json`; every icon is adopted (or properly proposed).
 - One design system on the page (or `meta.json` sets `"migration": true`).
 - `status` ∈ {draft, in-review, approved, archived}; `tiers[]` set; app runtime tiers resolvable via `product.json` → `tierMap`.
-- NET-NEW items sit in the right `_proposed/` and are flagged in the inventory.
+- NET-NEW items sit in the right `_proposed/` and appear in the manifest.
+- Any blocking `open[]` item is paired with `readiness.agent_ready: false`.
 - Sprint snapshot written (`ticket.json` + exact page copies); nothing inside `sprints/` was modified.
