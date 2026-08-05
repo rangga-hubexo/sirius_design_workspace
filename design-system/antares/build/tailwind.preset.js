@@ -12,28 +12,38 @@ export default {
         },
         "red": {
           "bci": "#ff0000",
-          "bci-hover": "#e60000",
+          "bci-hover": "#B20000",
           "light": "#ffe8e8",
           "light-soft": "#fff0f1",
+          "light-magenta": "#FFEBED",
           "border": "#DA007C",
           "purple-badge": "#DF007E"
         },
         "grey": {
           "white": "#ffffff",
+          "badge-white": "#FAFAFA",
           "lighter": "#f9fafc",
           "light": "#f7f7f7",
+          "gray-f6": "#F6F6F6",
           "background-blue": "#F5F7FA",
           "table-stripped": "#f7f8fa",
           "gray94": "#f0f0f0",
           "default": "#f3f3f3",
           "regular": "#e0e0e0",
           "light-gray": "#E8E8E8",
+          "border": "#E5E5E5",
+          "light-gray2": "#E2E2E2",
+          "gray-d0": "#D0D0D0",
           "new-gray": "#cac8c8",
           "table-border": "#ced3d8",
           "main": "#b0b0b0",
           "cool-bci": "#808080",
+          "shape-secondary": "#7F7F86",
           "text": "#6a6a73",
+          "subtitle": "#666666",
+          "black47": "#474747",
           "black": "#454550",
+          "ultra-dark-gray": "#393939",
           "text-primary": "#333333",
           "disabled-bg": "#FBFBFB"
         },
@@ -41,15 +51,16 @@ export default {
           "green": "#0da738",
           "tortoise": "#03989e",
           "tortoise-light": "#d8f4f5",
+          "teal-new": "#0CD2D2",
           "blue": "#215d95",
           "blue-light": "#ecf7ff",
+          "light-blue-status": "#F2F5FF",
           "bci-blue": "#0039ff",
           "bci-aqua-10": "#e4f8f9",
           "magenta": "#ff7676",
           "dark-purple": "#7b1fa2",
           "light-purple": "#f3e5f5",
-          "info-main": "#9593F0",
-          "background-orange": "#FF9F4333"
+          "info-main": "#9593F0"
         },
         "alert": {
           "success-bg": "#FFF1E6",
@@ -72,8 +83,10 @@ export default {
         "05": "4px"
       },
       "borderRadius": {
-        "base": "8px",
         "control": "4px",
+        "sm": "6px",
+        "base": "8px",
+        "badge": "10px",
         "full": "50%"
       },
       "boxShadow": {
@@ -86,9 +99,7 @@ export default {
         "popover": "2px 2px 50px rgba(0,0,0,.1)"
       },
       "fontFamily": {
-        "base": "\"Roboto\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
-        "proxima": "\"Proxima Nova Regular\", \"Roboto\", system-ui, sans-serif",
-        "proxima-bold": "\"Proxima Nova Bold\", \"Roboto\", system-ui, sans-serif"
+        "base": "\"Roboto\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
       },
       "fontSize": {
         "xxxxx-large": "48px",
@@ -106,9 +117,12 @@ export default {
         "small": "10px"
       },
       "fontWeight": {
+        "light": 300,
         "regular": 400,
+        "medium": 500,
         "semibold": 600,
-        "bold": 700
+        "bold": 700,
+        "extrabold": 800
       },
       "lineHeight": {
         "base": 1.43

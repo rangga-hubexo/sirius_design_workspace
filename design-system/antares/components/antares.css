@@ -49,8 +49,10 @@
   --alertWarnBd:var(--color-alert-warn-border);
 
   /* ---- type (14px root, lh 1.43) ---- */
-  --font-base:var(--font-family-base); --font-prox:var(--font-family-proxima);
-  --font-prox-bold:var(--font-family-proxima-bold); --lh:var(--font-lineHeight-base);
+  /* Roboto is the ONLY family — there is deliberately no second alias here.
+     See the font.family note in tokens.json: the Proxima Nova faces are declared
+     in production but never applied, so they were removed from the palette. */
+  --font-base:var(--font-family-base); --lh:var(--font-lineHeight-base);
   --t-xxxxxLarge:var(--font-size-xxxxx-large); --t-xxxxLarge:var(--font-size-xxxx-large);
   --t-xxxLarge:var(--font-size-xxx-large); --t-xxLarge:var(--font-size-xx-large);
   --t-xLarge:var(--font-size-x-large); --t-large:var(--font-size-large);
@@ -82,7 +84,9 @@ body{
   font-size:var(--t-caption);          /* 14px */
   line-height:var(--lh);
   color:var(--black);
-  background:var(--greyLight);          /* #f7f7f7 */
+  background:var(--backgroundBlue);     /* #F5F7FA — styles/custom.scss:15-17 sets
+                                           body{background-color:#f5f7fa !important},
+                                           which beats the $greyLight in app/index.scss */
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
@@ -91,7 +95,9 @@ a:hover{text-decoration:underline;}
 a.blue-linked{color:var(--bciBlue);}
 
 /* ---------- Type scale utilities ---------- */
-.t-xxxxxLarge{font-size:var(--t-xxxxxLarge);line-height:1.43;}
+.t-xxxxxLarge{font-size:var(--t-xxxxxLarge);line-height:60px;}   /* source is 4.286rem
+   against the 14px root = 60px. NOT 48*1.43=68.6 — the `// 48px * 1.43` comment in
+   MainThemeMUI5.ts:381 is itself wrong. This is the one variant where lh_rem*14 != fs*1.43. */
 .t-xxxxLarge{font-size:var(--t-xxxxLarge);line-height:1.43;}
 .t-xxxLarge{font-size:var(--t-xxxLarge);line-height:1.43;}
 .t-xxLarge{font-size:var(--t-xxLarge);line-height:1.43;}
@@ -108,26 +114,57 @@ a.blue-linked{color:var(--bciBlue);}
 .c-muted{color:var(--greyCoolBci);} .c-text{color:var(--greyText);} .c-brand{color:var(--redBci);}
 
 /* ============================================================
-   APP SHELL  (layout/main-us)
+   APP SHELL  (layout/MainLayout.scss + layout/main-us/widgets/layout.tsx:156-180)
+
+   Production anatomy, verified line by line:
+
+     .main-layout-wrapper      height:100vh · flex column
+       #main-layout            flex row · flex:1 · height:0 · overflow:auto   <- THE SCROLL CONTAINER
+         Sidebar               60px rail · white · 1px gray94 all round · sticky · z-index 10
+         .main-layout-content  flex column · width:calc(100% - 60px)
+           Topbar              white · 52 (xs) / 60 (md) · shadow · sticky · z-index 9
+           .main-content       flex:1 · height:0 · NO background · its overflow is commented out
+             Container         maxWidth=false · px: md 24 / xs 0
+
+   Antares class -> production counterpart:
+     .app-shell-wrapper  ->  .main-layout-wrapper
+     .app-shell          ->  #main-layout           (the element that scrolls)
+     .main-col           ->  .main-layout-content
+     .content            ->  .main-content + Container
+
+   Three corrections from finding 3, where this model used to be inverted:
+   1. the scroll lives on the ROW (.app-shell), never on .content
+   2. neither the row nor .content paints a background — the body #F5F7FA shows
+      through both
+   3. there is NO white card at shell level. White starts at .section / .card /
+      .content-card; the production `MainContent` card is page-level (see below)
    ============================================================ */
-.app-shell{display:flex;min-height:100vh;background:var(--greyLight);}
+.app-shell-wrapper{height:100vh;display:flex;flex-direction:column;position:relative;}
+.app-shell{display:flex;position:relative;width:100%;flex:1;height:0;overflow:auto;}
 .sidebar{
   width:var(--sidebar-w);flex:none;background:var(--white);
-  border-right:1px solid var(--gray94);
+  border:1px solid var(--gray94);      /* all four sides — sidebar.tsx:55 */
   display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);
   padding:var(--sp-1);position:sticky;top:0;height:100vh;z-index:10;
 }
 .sidebar__logo{width:40px;height:40px;border-radius:6px;background:var(--greyLight);flex:none;}
 .sidebar__spacer{flex:1;}
 .sidebar__item{
-  width:44px;height:44px;aspect-ratio:1/1;border-radius:6px;
+  /* sidebar.tsx:96-97 sizes the item by aspect-ratio inside the 60px rail, not by a fixed
+     px box; borderRadius:0.7 is an sx multiplier and the theme sets no `shape`, so it
+     resolves against MUI's default 4px = 2.8px. */
+  width:100%;aspect-ratio:1/1;border-radius:2.8px;
   display:grid;place-items:center;color:var(--black);cursor:pointer;
 }
 .sidebar__item:hover{background:rgba(0,0,0,.05);}
 .sidebar__item.is-active{color:var(--redBci);background:rgba(0,0,0,.05);}
 .sidebar__item svg{width:29px;height:29px;}   /* icon size 1.8 */
 
-.main-col{flex:1;min-width:0;display:flex;flex-direction:column;}
+/* = .main-layout-content — note the explicit width, not just flex:1 */
+.main-col{
+  display:flex;flex-direction:column;position:relative;
+  flex:1;min-width:0;width:calc(100% - var(--sidebar-w));
+}
 .topbar{
   background:var(--white);height:var(--topbar-h);
   display:flex;align-items:center;gap:var(--sp-2);padding:0 var(--sp-3);
@@ -137,8 +174,35 @@ a.blue-linked{color:var(--bciBlue);}
 .topbar__right{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);}
 .topbar__icon{width:22px;height:22px;border-radius:6px;background:var(--greyLight);display:grid;place-items:center;color:var(--black);cursor:pointer;}
 .topbar__avatar{width:30px;height:30px;border-radius:50%;background:var(--greyRegular);}
-.content{flex:1;background:var(--backgroundBlue);padding:var(--sp-3);overflow:auto;}
+/* = .main-content + its Container. No background and NO overflow of its own:
+   .main-content's overflow is commented out in MainLayout.scss and the scroll
+   belongs to .app-shell. Padding is the Container's px only — no vertical px. */
+.content{display:flex;flex:1;height:0;position:relative;padding:0 var(--sp-3);}
 @media (max-width:900px){ .topbar{height:var(--topbar-h-xs);padding:0 var(--sp-2);} .content{padding:0;} }
+
+/* ------------------------------------------------------------
+   CONTENT CARD  (layout/main-us/widgets/main-content.tsx, exported as `MainContent`)
+
+   NOT part of the app shell — that was the core of finding 3. It is a PAGE-level
+   surface, used in 9 files: DashboardUS (content-top / content-card /
+   content-bottom), ProjectTrackerUS (card / card-loader), SettingUS (profile /
+   detail) and notifications-us (template-layout / side-card).
+
+   Name trap: production has TWO different things called main-content — the shell's
+   transparent flex pane (`.main-content` in MainLayout.scss) and this white card
+   (the `MainContent` component). Antares names the card .content-card so a page
+   can never confuse them.
+
+   padding theme.spacing(3) = 24 · white · radius shape.borderRadius * 2 = 8px (the
+   theme sets no `shape`, so MUI's default 4 doubles to 8) · theme.shadows[1] ·
+   radius flattens to 0 below md.
+   ------------------------------------------------------------ */
+.content-card{
+  background:var(--white);padding:var(--sp-3);position:relative;
+  border-radius:var(--radius);box-shadow:var(--shadow-1);
+  display:flex;flex-direction:column;
+}
+@media (max-width:900px){ .content-card{border-radius:0;} }
 
 /* ============================================================
    SECTION  (components/section)
@@ -245,7 +309,10 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 /* ============================================================
    TOOLTIP / POPOVER
    ============================================================ */
-.tooltip{background:var(--white);border:1px solid var(--greyRegular);color:var(--black);font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);}
+/* Tooltip ink is the literal `color:"black"` (#000) in MainThemeMUI5.ts:297 — NOT grey.black
+   #454550. There is no true-black entry in the palette, so this stays a literal until the
+   missing-colours ticket decides whether to add one. */
+.tooltip{background:var(--white);border:1px solid var(--greyRegular);color:#000;font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);}
 .tnlm-popover{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-popover);overflow:hidden;}
 .tnlm-popover__header{color:var(--redBci);font-weight:600;padding:12px;border-bottom:1px solid var(--greyRegular);}
 .tnlm-popover__body{color:var(--black);padding:12px;}

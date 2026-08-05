@@ -1,154 +1,200 @@
 {
-  "_note": "WAITING ROOM \u2014 NET-NEW token candidates, not part of Antares yet. These are the values the project-detail master (NLM-347) declares in its own inline :root that have NO equivalent in the production palette (design-system/antares/tokens.json). Nothing here is generated into build/ and no page may reference them. Only the design owner promotes: on approval a value moves into tokens.json under the group named below and is deleted from this file; on rejection the page is reworked to use an existing token. Everything else in that page's inline block already maps onto an existing Antares token \u2014 see the deviations block in the page's handoff.html.",
+  "_note": "ADJUDICATED 2026-08-04 — this is no longer a queue, it is a rework list. All 21 candidates raised by project-detail (NLM-347) were decided after verifying each value against hubexo/frontendweb_react_tnlm -> apps/onebid. FOUR were promoted into tokens.json and deleted from this file: color.semantic.teal-new (#0CD2D2), color.grey.badge-white (#FAFAFA), radius.sm (6px) and radius.pill -> promoted under the corrected name radius.badge (10px, a plain-style 10 rather than an sx multiplier). SEVENTEEN were rejected and remain below, each carrying rejectionClass, decision and the token the page should use instead. Rejection classes: duplicate (3 - the value already entered the palette via audit finding 5), invented (5 - zero occurrences in the app), dead-in-source (2 - the value is one of the thirteen dead colors.ts entries the audit deliberately excluded), measurement-artifact (3 - a screenshot measurement, not a production value), unverified (1), wrong-value (1), not-a-ui-value (1), plus font.family.dm-sans (rejected earlier the same day when the design owner confirmed Roboto is the only family). NOTHING here blocks the design system any more; what remains is page work on project-detail, which is 1.0.0 under NLM-347 and therefore needs the normal ticket flow (version bump + handoff changelog + registry entry), not an edit from a DS pass. Nothing in this file may be referenced by any page.",
   "source": "products/master-design/bidocean/design-web/project-detail/index.html",
   "ticket": "NLM-347",
   "candidates": [
     {
       "group": "color.semantic",
-      "name": "teal-new",
-      "value": "#0CD2D2",
-      "pageVar": "--new",
-      "usage": "\"New\" marker fill and the topbar bell count badge."
-    },
-    {
-      "group": "color.semantic",
       "name": "teal-new-text",
       "value": "#0A9CA0",
       "pageVar": "--new-text",
-      "usage": "Text on the \"New\" marker."
+      "usage": "Text on the \"New\" marker.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "invented",
+      "decision": "#0A9CA0 has ZERO occurrences in apps/onebid. Rework: use an existing text colour — color.grey.black for body ink."
     },
     {
       "group": "color.semantic",
       "name": "link-blue-alt",
       "value": "#0277BD",
       "pageVar": "--link-blue",
-      "usage": "In-card link colour. Antares links are color.semantic.blue #215d95 \u2014 reconcile rather than adopt if possible."
+      "usage": "In-card link colour. Antares links are color.semantic.blue #215d95 — reconcile rather than adopt if possible.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "invented",
+      "decision": "#0277BD has ZERO occurrences in apps/onebid, and this candidate's own note already said to reconcile rather than adopt. Rework: use color.semantic.blue #215d95, the production link colour."
     },
     {
       "group": "color.grey",
       "name": "border-faint",
       "value": "#E2E2E2",
       "pageVar": "--border-faint",
-      "usage": "Hairline inside cards. Very close to color.grey.regular #e0e0e0 \u2014 likely reconcile, not adopt."
+      "usage": "Hairline inside cards. Very close to color.grey.regular #e0e0e0 — likely reconcile, not adopt.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "duplicate",
+      "decision": "Same value as color.grey.light-gray2 #E2E2E2, added to the palette on this date by audit finding 5 (source name lightGray2, colors.ts:60). Rework: reference color.grey.light-gray2."
     },
     {
       "group": "color.grey",
       "name": "top-divider",
       "value": "#E6E6E6",
       "pageVar": "--top-divider",
-      "usage": "Divider under the collapsed header."
-    },
-    {
-      "group": "color.grey",
-      "name": "badge-white",
-      "value": "#FAFAFA",
-      "pageVar": "--badge-white",
-      "usage": "Neutral badge fill."
+      "usage": "Divider under the collapsed header.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "dead-in-source",
+      "decision": "#E6E6E6 is colors.ts:21 greyTableBorderLight, which is one of the thirteen dead colors.ts entries the audit deliberately excluded — declared but never used in the app. Rework: use color.grey.light-gray #E8E8E8 or color.grey.regular #e0e0e0."
     },
     {
       "group": "color.grey",
       "name": "dark-text",
       "value": "#393939",
       "pageVar": "--dark-text",
-      "usage": "Strong body text. Antares has color.grey.text-primary #333333 \u2014 likely reconcile, not adopt."
+      "usage": "Strong body text. Antares has color.grey.text-primary #333333 — likely reconcile, not adopt.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "duplicate",
+      "decision": "Same value as color.grey.ultra-dark-gray #393939, added to the palette on this date by audit finding 5 (source name ultraDarkGray, colors.ts:58). Rework: reference color.grey.ultra-dark-gray."
     },
     {
       "group": "color.grey",
       "name": "scrollbar-track",
       "value": "#EDEDED",
       "pageVar": "--sb-track",
-      "usage": "Scrollbar track. Antares defines only the thumb colours."
+      "usage": "Scrollbar track. Antares defines only the thumb colours.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "not-a-ui-value",
+      "decision": "#EDEDED appears only inside mock illustration artwork (assets/svg/relationship-mapping-mock.svg, company-overview-mock.svg) — never as scrollbar chrome. Production ships a TRANSPARENT scrollbar track (README section 6). Rework: drop the fill."
     },
     {
       "group": "color.grey",
       "name": "scrollbar-thumb-alt",
       "value": "#B2B2B2",
       "pageVar": "--sb-thumb",
-      "usage": "Scrollbar thumb. Antares uses color.scrollbar.thumb #c8c6c4 \u2014 likely reconcile, not adopt."
+      "usage": "Scrollbar thumb. Antares uses color.scrollbar.thumb #c8c6c4 — likely reconcile, not adopt.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "invented",
+      "decision": "#B2B2B2 has ZERO occurrences in apps/onebid. The real thumb is color.scrollbar.thumb #c8c6c4, hover #a1a09e. Rework: use those."
     },
     {
       "group": "color.alert",
       "name": "info-bg-solid",
       "value": "#F2F5FF",
       "pageVar": "--alert-bg",
-      "usage": "Status alert bar fill. Antares uses the translucent color.alert.info-bg rgba(0,57,255,.05)."
+      "usage": "Status alert bar fill. Antares uses the translucent color.alert.info-bg rgba(0,57,255,.05).",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "duplicate",
+      "decision": "Same value as color.semantic.light-blue-status #F2F5FF, added to the palette on this date by audit finding 5 (source name lightBlueStatus, colors.ts:57). Rework: reference color.semantic.light-blue-status."
     },
     {
       "group": "color.brand",
       "name": "plum-text",
       "value": "#210522",
       "pageVar": "--bid-date-text",
-      "usage": "Text on the bid-close-date callout."
+      "usage": "Text on the bid-close-date callout.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "dead-in-source",
+      "decision": "#210522 is colors.ts:63 textPrimary2, one of the thirteen dead colors.ts entries the audit deliberately excluded. Rework: use color.grey.text-primary #333333."
     },
     {
       "group": "font.family",
       "name": "dm-sans",
       "value": "'DM Sans', sans-serif",
       "pageVar": "--font-av",
-      "usage": "Avatar initials. NET-NEW typeface \u2014 needs a deliberate decision, not a silent adoption."
-    },
-    {
-      "group": "radius",
-      "name": "sm",
-      "value": "6px",
-      "pageVar": "--rb",
-      "usage": "Small control radius. Antares has base 8px and control 4px."
-    },
-    {
-      "group": "radius",
-      "name": "pill",
-      "value": "10px",
-      "pageVar": "(literal 10px)",
-      "usage": "Count pills \u2014 .tab-badge and .pf-count. Atlas already has radius.pill 10px, so this is likely a real shared value rather than a page invention."
+      "usage": "Avatar initials. NET-NEW typeface — needs a deliberate decision, not a silent adoption.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "decision": "Rejected by the design owner: the UI font is Roboto and it is the only family. 'DM Sans' has ZERO occurrences anywhere in apps/onebid, so this was never a production value. Antares went further on the same evidence and removed font.family.proxima / proxima-bold, which were declared in fonts.scss and _variables.scss but never applied — the palette now carries exactly one family. Rework: the avatar-initials node must use font.family.base (--font-family-base). Do not re-propose a second typeface without a Design Challenge."
     },
     {
       "group": "radius",
       "name": "panel",
       "value": "16px",
       "pageVar": "--rp",
-      "usage": "Outer panel radius."
+      "usage": "Outer panel radius.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "unverified",
+      "decision": "No 16px radius found in apps/onebid: there is no borderRadius:\"16px\", and the borderRadius: 4 hits are plain style objects (4px), not sx multipliers. A 0/8/12/16 house scale was considered on this date and deliberately not adopted, so 16px has no basis either way. Rework: use radius.base 8px."
     },
     {
       "group": "shadow",
       "name": "card-tight",
       "value": "0px 2px 2.5px rgba(0,0,0,0.08)",
       "pageVar": "--shadow-card",
-      "usage": "Card lift. Collides by name with the production shadow.card 2px 2px 10px rgba(0,0,0,.05) \u2014 must be renamed or reconciled before promotion."
+      "usage": "Card lift. Collides by name with the production shadow.card 2px 2px 10px rgba(0,0,0,.05) — must be renamed or reconciled before promotion.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "invented",
+      "decision": "No such shadow in apps/onebid. The \"2.5px\" grep hits are padding (styles/pages/_searchResult.scss:151 padding: 0 2.5px), not a shadow. Rework: use shadow.card or shadow.5."
     },
     {
       "group": "shadow",
       "name": "bar",
       "value": "0px 2px 4px rgba(0,0,0,0.08)",
       "pageVar": "--shadow-bar",
-      "usage": "Topbar shadow. Production topbar is 0 2px 4px #e0e0e0."
+      "usage": "Topbar shadow. Production topbar is 0 2px 4px #e0e0e0.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "wrong-value",
+      "decision": "The topbar shadow already exists and this candidate restates it incorrectly: production is boxShadow \"0 2px 4px #e0e0e0\" (a solid grey), not rgba(0,0,0,0.08). It is already applied by .topbar in antares.css via --greyRegular. Rework: none needed, use .topbar."
     },
     {
       "group": "shadow",
       "name": "stuck",
       "value": "0px 4px 10px rgba(0,0,0,0.12)",
       "pageVar": "--shadow-stuck",
-      "usage": "Pinned collapsed-header shadow."
+      "usage": "Pinned collapsed-header shadow.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "invented",
+      "decision": "No such shadow in apps/onebid. The \"4px 10px\" grep hit is padding (components/TNLMInfoLabel/index.tsx:134 padding: \"4px 10px\"), not a shadow. Rework: use shadow.popover for raised overlays."
     },
     {
       "group": "layout",
       "name": "topbar-h-project-detail",
       "value": "62px",
       "pageVar": "--topbar-h",
-      "usage": "Topbar height on this page. Production Antares is 60px \u2014 a 2px divergence that should be resolved, not tokenised."
+      "usage": "Topbar height on this page. Production Antares is 60px — a 2px divergence that should be resolved, not tokenised.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "measurement-artifact",
+      "decision": "Production topbar is 60px (md) / 52px (xs) — layout.topbar-h and layout.topbar-h-xs. 62px appears nowhere in layout/ and reads as a screenshot measurement that included borders. Rework: use layout.topbar-h."
     },
     {
       "group": "layout",
       "name": "sidebar-w-project-detail",
       "value": "61px",
       "pageVar": "--leftnav-w",
-      "usage": "Left rail width on this page. Production Antares is 60px \u2014 same 1px divergence question."
+      "usage": "Left rail width on this page. Production Antares is 60px — same 1px divergence question.",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "measurement-artifact",
+      "decision": "Production rail is 60px (layout.sidebar-w) plus a 1px gray94 border on all four sides (sidebar.tsx:55). 61px is that border counted into the width. Rework: use layout.sidebar-w and let the border sit outside it."
     },
     {
       "group": "layout",
       "name": "collapsed-header-h",
       "value": "62px",
       "pageVar": "--collapsed-h",
-      "usage": "Height of the pinned collapsed header (NLM-4)."
+      "usage": "Height of the pinned collapsed header (NLM-4).",
+      "status": "REJECTED",
+      "decidedOn": "2026-08-04",
+      "rejectionClass": "measurement-artifact",
+      "decision": "Same 62px artifact as topbar-h-project-detail; nothing in layout/ declares it. Rework: use layout.topbar-h, or record the collapsed height as a page-level literal with a deviation note if the collapsed state is genuinely a different height."
     }
-  ]
+  ],
+  "adjudication": {
+    "date": "2026-08-04",
+    "total": 21,
+    "promoted": 4,
+    "rejected": 17,
+    "verifiedAgainst": "hubexo/frontendweb_react_tnlm @ master a0c60e3 -> apps/onebid"
+  }
 }
