@@ -85,7 +85,67 @@ async function buildDS(ds) {
   await writeFile(path.join(buildDir, 'tailwind.preset.js'), presetJs);
   await writeFile(path.join(buildDir, 'tokens.flat.json'), JSON.stringify(flat, null, 2) + '\n');
   console.log(`  build ${ds}: ${Object.keys(flat).length} tokens -> design-system/${ds}/build/`);
+  await syncGallerySwatches(ds, dir, flat);
   return true;
+}
+
+/**
+ * Regenerate the colour swatches inside components/index.html between the COLORS markers.
+ *
+ * WHY THIS IS A BUILD STEP. The swatches were hardcoded hex and had silently fallen 29 colours
+ * behind the palette — the design system's own showcase disagreed with the design system. A
+ * browser cannot fix this itself: reading the token names out of the linked stylesheet at runtime
+ * throws SecurityError on file://, verified. So the sync has to happen where the tokens are
+ * already in hand, which is here. Now `npm run build:tokens` cannot leave the two out of step.
+ *
+ * Backgrounds are emitted as var(--token) rather than the literal, so a swatch can never show a
+ * stale colour; the literal is printed as the label only.
+ */
+async function syncGallerySwatches(ds, dir, flat) {
+  const file = path.join(dir, 'components', 'index.html');
+  let html;
+  try { html = await readFile(file, 'utf8'); } catch { return; }
+  const START = /(\n\s*<!-- COLORS:START[\s\S]*?-->)([\s\S]*?)(\n\s*<!-- COLORS:END -->)/;
+  if (!START.test(html)) return;
+
+  // Group headings and notes are editable HERE, next to the grouping they describe.
+  const GROUPS = [
+    ['brand', 'Brand identity', 'From the product logos. Seen on <b>login / auth</b> screens. The app is mid-rebrand: these are the BidOcean marks, while in-app controls use the legacy red primary.'],
+    ['red', 'UI primary — red', '<code>red.bci</code> is the theme <b>primary</b> AND <b>error</b>. Applied sparingly in-app; everything else is neutral grey. <code>bci-hover</code> is MUI\'s computed <code>primary.dark</code>, measured on production.'],
+    ['grey', 'Greys', 'Ordered light → dark. Several sit within a few points of each other — pick by the production usage recorded in <code>tokens.json</code>, never by eye.'],
+    ['semantic', 'Semantic accents', 'Note that <b>warning is teal</b>, not amber.'],
+    ['alert', 'Alert fills', '<b>Success fill is peach</b>, not green.'],
+    ['scrollbar', 'Scrollbar', 'Thumb only — production ships a transparent track.'],
+  ];
+
+  const swatch = (key, value) => {
+    const alpha = /rgba|^#[0-9a-f]{8}$/i.test(value);
+    const light = /^#(f|e)/i.test(value);
+    return `    <div class="sw" title="--${key}">` +
+      `<div class="chip-color" style="background:var(--${key})${light ? ';border-bottom:1px solid var(--greyRegular)' : ''}"></div>` +
+      `<div class="meta"><div class="nm">${key.replace(/^color-/, '').replace(/-/g, '‑')}</div>` +
+      `<div class="hex">${value}${alpha ? ' <span style="opacity:.6">alpha</span>' : ''}</div></div></div>`;
+  };
+
+  let body = '', shown = 0;
+  for (const [group, heading, note] of GROUPS) {
+    const keys = Object.keys(flat).filter((k) => k.startsWith(`color-${group}-`));
+    if (!keys.length) continue;
+    shown += keys.length;
+    body += `\n  <h2 class="ds">${heading}</h2>\n  <p class="ds-note">${note}</p>\n  <div class="swgrid">\n` +
+      keys.map((k) => swatch(k, flat[k])).join('\n') + '\n  </div>\n';
+  }
+
+  const total = Object.keys(flat).filter((k) => k.startsWith('color-')).length;
+  if (shown !== total) {
+    // A colour group with no heading above would vanish from the gallery — say so, loudly.
+    const missing = Object.keys(flat).filter((k) => k.startsWith('color-') &&
+      !GROUPS.some(([g]) => k.startsWith(`color-${g}-`)));
+    console.log(`  ! ${ds}: ${total - shown} colour token(s) have no group heading and are NOT shown: ${missing.join(', ')}`);
+  }
+
+  await writeFile(file, html.replace(START, (_, a, __, c) => a + body + c));
+  console.log(`  gallery ${ds}: ${shown}/${total} colour swatches regenerated`);
 }
 
 const arg = process.argv[2];
