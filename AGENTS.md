@@ -22,6 +22,16 @@ registry.json                                                GENERATED index (bu
 - **`meta.json` is the source of truth for a page; `registry.json` is generated from it.** Never hand-edit `registry.json` — run `npm run build:registry`. It is committed on purpose (like `design-system/<ds>/build/`) because every agent reads it first. On a merge conflict: rebase on latest `main`, then regenerate. `npm run check` fails the build when the index has drifted from the meta files.
 - **The handoff island contract is the validator that ships inside `templates/page/handoff.html`.** It is executable, so it wins over any prose — including this file. `npm run check` runs it through `scripts/test-handoff-validator.mjs`.
 
+### One handoff format: manifest 3.1
+
+Adopted 2026-08-06 (`7446f63 feat(handoff): adopt design manifest 3.1 as the handoff format`). Only `kind: "parts"` islands are legal in new work.
+
+**Superseded — do not follow, and do not copy vocabulary from:** the manifest **1.2** lineage that lives in the agents workspace (`sirius_spec_sprint_agent/template/page/handoff.html`, `template/page/HANDOFF-SPEC.md`, `scripts/handoff-island.json`, `scripts/build-handoff.py`, `scripts/handoff-export.py`) and its Confluence page, now titled *[UNUSED] Developer Handoff Template*. 1.2 used `anatomy[]` with `level` (`widget|section|component|atom`), `depth`, `page_structure`/`page_css`, and a `CONFLICT` classification. **None of those exist in 3.1** — that is where the stale `anatomy`/`level` wording in earlier versions of this file came from. `handoff-export.py` also only understands `anatomy`, so it cannot read a 3.1 island.
+
+Thirteen of the fourteen `bidocean` pages still carry a pre-3.1 island. They are lifted by the ticket that next touches them (migrate-on-touch), not in a bulk migration PR.
+
+Two 1.2 rules that were never about the manifest version and still hold: **read the island, never parse the rendered handoff HTML** (a ~100 KB DOM is not a data source), and **`css_var` comes from `design-system/<ds>/build/tokens.flat.json`** — its keys are the exported variable names minus the leading dashes, so `css_var = "--" + key`. Never kebab-case a token name by hand: values are written `var(--name, fallback)`, so a wrong variable name renders the fallback and the page silently shows the wrong number (Antares exports `--spacing-3: 24px`; the retired build's `--space-*` scale is half-size).
+
 ## Naming — the fixed vocabularies
 
 - **Products (canonical lowercase slugs):** `leadmanager` → DS `atlas`; `bidocean` → DS `antares`. `bidocean` is the product **OneBid** (aka BidOcean); its slug matches the production domain `portal.bidocean.com`. **Treat `onebid` / `OneBid` as the same product = `bidocean`** (aliases live in `product.json`).
