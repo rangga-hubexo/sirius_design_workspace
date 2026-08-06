@@ -79,7 +79,7 @@ Two 1.2 rules that were never about the manifest version and still hold: **read 
 | Icon does not exist anywhere | Create `_shared/_proposed/icon-<name>.svg`. Do NOT register it yet. Mark NET-NEW. |
 | New variant of a governed component | Classification EXTENSION; document the variant in the handoff; never edit the governed spec. |
 | Component does not exist in this DS | Spec to `design-system/<ds>/_proposed/<component>/`; classification NET-NEW. |
-| Requirement contradicts a governed component/token | Classification CONFLICT → STOP that node, raise a Design Challenge, escalate. |
+| Requirement contradicts a governed component/token | **This is not a classification** — the 3.1 enum has no `CONFLICT` value and the validator rejects it. Add a **blocking** `open[]` entry paired with `readiness.agent_ready: false` (the validator enforces the pair), raise a Design Challenge, and stop that page. Same rule as step 5 above. |
 
 Promotion out of `_proposed/` is never part of the ticket PR — it is a separate follow-up on the design owner's explicit instruction.
 
