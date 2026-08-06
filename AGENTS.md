@@ -26,7 +26,9 @@ registry.json                                                GENERATED index (bu
 
 Adopted 2026-08-06 (`7446f63 feat(handoff): adopt design manifest 3.1 as the handoff format`). Only `kind: "parts"` islands are legal in new work.
 
-**Superseded — do not follow, and do not copy vocabulary from:** the manifest **1.2** lineage that lives in the agents workspace (`sirius_spec_sprint_agent/template/page/handoff.html`, `template/page/HANDOFF-SPEC.md`, `scripts/handoff-island.json`, `scripts/build-handoff.py`, `scripts/handoff-export.py`) and its Confluence page, now titled *[UNUSED] Developer Handoff Template*. 1.2 used `anatomy[]` with `level` (`widget|section|component|atom`), `depth`, `page_structure`/`page_css`, and a `CONFLICT` classification. **None of those exist in 3.1** — that is where the stale `anatomy`/`level` wording in earlier versions of this file came from. `handoff-export.py` also only understands `anatomy`, so it cannot read a 3.1 island.
+**Superseded — do not follow, and do not copy vocabulary from:** the manifest **1.2** lineage, retired in the agents workspace to `sirius_spec_sprint_agent/archive/handoff-manifest-1.2/` (the carrier, `HANDOFF-SPEC.md`, the island fixture and `build-handoff.py`), and its Confluence page, now titled *[UNUSED] Developer Handoff Template*. 1.2 used `anatomy[]` with `level` (`widget|section|component|atom`), `depth`, `page_structure`/`page_css`, and a `CONFLICT` classification. **None of those exist in 3.1** — that is where the stale `anatomy`/`level` wording in earlier versions of this file came from.
+
+`scripts/handoff-export.py` is the one 1.2-era tool **not** retired: it stayed in `sirius_spec_sprint_agent/scripts/` and reads both shapes, detecting the version from the island's structure rather than its `version` string, so a hand-edited version field cannot change how a file is read. Use it to read a handoff — never parse the rendered HTML.
 
 Thirteen of the fourteen `bidocean` pages still carry a pre-3.1 island. They are lifted by the ticket that next touches them (migrate-on-touch), not in a bulk migration PR.
 
