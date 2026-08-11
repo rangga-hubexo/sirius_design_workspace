@@ -8,12 +8,12 @@ This is the executable rulebook every agent working in this repo follows, and it
 products/master-design/<product>/design-<platform>/<page>/   index.html · handoff.html · meta.json · assets/
 design-system/<ds>/                                          README.md (provenance) · ds.json · tokens.json · themes/ · components/ · assets/ · _proposed/ · build/
 design-system/<ds>/components/                               <ds>.css (component layer a page links) · index.html (live gallery)
-design-system/_shared/                                       icons/ · assets.json · _proposed/   (assets used by >1 DS)
+design-system/_shared/                                       icons/ · assets.json · media/ · media.json · _proposed/   (assets used by >1 DS)
 reference/<product>/<page>[-<state>]/                        design-capture-agent's 1:1 production snapshots (read-only)
 sprints/<sprint>/<TICKET>/                                   immutable snapshot: ticket.json + exact page copies
 templates/page/                                              blank per-page anatomy (the format spec — copy to start a page)
 templates/sprint-ticket/ticket.json                          contract for the sprint snapshot record
-scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · test-handoff-validator)
+scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · extract-assets · test-handoff-validator)
 registry.json                                                GENERATED index (build-registry.mjs) — meta.json is the source of truth
 ```
 
@@ -50,7 +50,7 @@ Two 1.2 rules that were never about the manifest version and still hold: **read 
 ## Per-ticket execution sequence
 
 1. **Preconditions** — the ticket names product, platform, and page (or clearly defines a new page). Breeze / Jira / repo unreachable → STOP. Required fields missing → ESCALATE, never guess.
-2. **Resolve context** — `registry.json` → `product.json` (design_system + tierMap) → `ds.json` (adopted icons) → `tokens.json` (legal token names). This bundle is the constraint pack.
+2. **Resolve context** — `registry.json` → `product.json` (design_system + tierMap) → `ds.json` (adopted icons + media) → `tokens.json` (legal token names). This bundle is the constraint pack.
 3. **Resolve the page source — in this order, and record which one was used.**
    - **In-flight check first.** Ask the git provider for open PRs touching `<page path>/**`. Same ticket → re-run, reuse that branch. A *different* ticket → **ESCALATE** with the three options (wait for merge · branch from that PR's head · proceed from `main` accepting the conflict). Never pick silently — the newest approved design may be sitting in that PR, not in `main`.
    - **BASE A — master.** `products/master-design/<product>/design-<platform>/<page>/index.html` exists → build on it. If the page's `reference` capture is newer than `meta.updated_at`, add a **drift warning** to the PR body; it is not a stop.
@@ -77,11 +77,19 @@ Two 1.2 rules that were never about the manifest version and still hold: **read 
 | Icon already adopted by the page's DS | Use it — reference `_shared/icons/`. |
 | Icon in `_shared/` but not adopted by this DS | Add its name to the DS's `ds.json` → `icons[]` (+ note in PR). |
 | Icon does not exist anywhere | Create `_shared/_proposed/icon-<name>.svg`. Do NOT register it yet. Mark NET-NEW. |
+| Illustration / logo / mask / feature art | **Not an icon** — resolve from `_shared/media.json` (shared) or `design-system/<ds>/media.json` (product-specific), by the DS `name`, and check it is in `ds.json` → `media[]`. |
+| That asset does not exist anywhere | It is art, so it comes from the front-end or the designer, never from `_shared/icons/`. Add it upstream in `frontendweb_react_tnlm` and re-run `npm run build:assets`, or park it in `_shared/_proposed/` and mark NET-NEW. |
 | New variant of a governed component | Classification EXTENSION; document the variant in the handoff; never edit the governed spec. |
 | Component does not exist in this DS | Spec to `design-system/<ds>/_proposed/<component>/`; classification NET-NEW. |
 | Requirement contradicts a governed component/token | **This is not a classification** — the 3.1 enum has no `CONFLICT` value and the validator rejects it. Add a **blocking** `open[]` entry paired with `readiness.agent_ready: false` (the validator enforces the pair), raise a Design Challenge, and stop that page. Same rule as step 5 above. |
 
 Promotion out of `_proposed/` is never part of the ticket PR — it is a separate follow-up on the design owner's explicit instruction.
+
+**`_shared/icons/` and `_shared/media/` are GENERATED — never drop a file into either by hand.** `extract-icons.mjs` opens with `fs.rmSync` on `icons/` and `extract-assets.mjs` does the same to `media/`, so a hand-added file disappears at the next refresh with no error, and both scripts overwrite their `ds.json` array wholesale (`icons[]`, `media[]`) so hand-added adoptions go too. The source of truth is upstream: the IcoMoon project for icons, `frontendweb_react_tnlm/apps/*/src/assets/` for media. Fix it there, then re-run. The two scripts are read-modify-write on `ds.json` and so compose in either order.
+
+**The two sets are different asset classes and the type prefix is what keeps them apart.** `icons/` is 214 monochrome 24×24 `currentColor` font glyphs; `media/` is multi-colour art with varied viewBox and no counterpart in the `tnlm-icon` font. Eleven media files kebab down to a name that already exists as a glyph (`arrow-down`, `briefcase`, `lock`, `task`, `export`, …), so `img-arrow-down` and `icon-arrow-down` are different assets. Never derive one name from the other, and read `fe_path` / `fe_class` from the index rather than inferring it from a filename.
+
+**`media/` is flat on purpose — do not reorganise it into per-type subfolders** (decided 2026-08-11). Asset type is DATA: the `type` field in `media.json` plus the filename prefix, the same rule as tiers. Three reasons it is not a folder. The prefix is collision-proof and a folder is not — with `_shared/illustrations/lock.svg` the only thing separating it from the `lock` glyph is its directory, so anything keyed by basename (a sprite map, a flat index) collides, while `illus-lock` cannot. Keeping both prefix and folder writes the type twice (`media/illustrations/illus-no-project.svg`), and AGENTS.md mandates the prefix, so the folder is the redundant half. And the folder has to be named for the union of what it holds, which is not just illustrations and logos — it is also 5 masks, 3 mocks, 2 emoji and a file-type icon. The one thing a JSON field genuinely cannot express is path-based governance: if brand assets ever need a reviewer that other media does not, splitting `logos/` out so CODEOWNERS can address it is the right reason to revisit this — no other reason is.
 
 ## New page (not yet in registry)
 
