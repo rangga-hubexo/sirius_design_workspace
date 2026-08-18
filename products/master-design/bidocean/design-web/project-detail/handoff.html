@@ -198,8 +198,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
      the context in `change`, not in the name: `name` renders in three places and a
      long one breaks the overview table.
      ═══════════════════════════════════════════════════════════════════ -->
-<script type="application/json" id="design-manifest">
-{
+<script type="application/json" id="design-manifest">{
   "manifest_version": "3.1",
   "kind": "parts",
   "page": {
@@ -213,8 +212,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "title": "Project contacts - one card per role, panel lists every role",
   "version": "1.1.0",
   "status": "in-review",
-  "ticket": "NLM-637",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-637",
+  "ticket": "NLM-639",
+  "jira": "https://bcisuite.atlassian.net/browse/NLM-639",
   "branch": "sprint-08/NLM-637",
   "updated": "2026-08-18",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Where the contacts come from (GET /api/v1/posting/{ebiddoc_number}/additional_contacts/), how membership scoping resolves upstream, and every field-level semantic live in NLM-637's acceptance criteria and its Spec Refiner block. An agent must read both - and the Spec Refiner block overrides the Product description above it wherever they conflict.",
@@ -226,13 +225,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "The relationships graph is interaction design, not business logic."
   ],
   "readiness": {
-    "agent_ready": false,
-    "blocked_by": [
-      "OPEN-2"
-    ],
-    "unfilled_slots": [
-      "fe_mapping.target on all 8 parts - the FE component names were not supplied to design; source them from the NLM-637 Impact Analysis Report or code-connect before build."
-    ]
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
   },
   "requirements": [
     {
@@ -258,12 +253,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "VIS-05",
       "statement": "A company or person holding two roles appears twice.",
-      "acceptance": "Two cards and two panel rows, no de-duplication, ids kept unique (callouts 1, 5)."
+      "acceptance": "Two cards and two panel rows for one company - demo toolbar 'NLM-639 Contacts' -> 'Dual role' shows Northgate Construction Group as both General Contractor and Construction Manager, identical but for the role."
     },
     {
       "id": "VIS-06",
       "statement": "A project with no additional contacts is unchanged.",
-      "acceptance": "Exactly the Owner and Solicitor cards; the panel still renders with those two rows (callouts 1, 6)."
+      "acceptance": "Demo toolbar 'NLM-639 Contacts' -> 'No additional' leaves exactly Owner + the two Solicitor cards; the panel still renders those three rows and shows no empty state or placeholder."
     },
     {
       "id": "VIS-07",
@@ -372,7 +367,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "order",
-          "value": "Owner and Solicitor first (unchanged), then additional contacts grouped by role and sorted alphabetically by role \u2014 retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+          "value": "Owner and Solicitor first (unchanged), then additional contacts grouped by role and sorted alphabetically by role — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
         },
         {
           "prop": "title source",
@@ -402,8 +397,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx. The card itself is reused unchanged; TabContacts (tab-contacts.tsx) is what must iterate every row of the additional_contacts response instead of emitting only Owner/Solicitor. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       }
     },
     {
@@ -439,8 +435,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the avatar chip is internal to the card component, not a separate FE component. Initials and background follow the existing Owner/Solicitor treatment. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       }
     },
     {
@@ -475,8 +472,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the Company Role line renders design_discipline, or the verbatim 'Undefined' when it is blank (Spec Refiner id-0). Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       },
       "preview": {
         "frames": [
@@ -506,7 +504,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "address format",
-          "value": "street, city, STATE-zip (e.g. 1409 Coliseum Blvd, Montgomery, AL-36110) \u2014 retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+          "value": "street, city, STATE-zip (e.g. 1409 Coliseum Blvd, Montgomery, AL-36110) — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
         }
       ],
       "states": {
@@ -523,8 +521,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the footer keeps each detail's icon-label and renders '-' for a missing value (Spec Refiner id-2). It must NOT reuse the page's data-nullable hide path. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       },
       "preview": {
         "frames": [
@@ -562,8 +561,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "TabContacts",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contacts.tsx emits the stable per-card anchor id; SidebarContactCard (sidebar-contact-card.tsx) resolves it for the scroll. Both sides must agree on the id derivation. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       }
     },
     {
@@ -580,7 +580,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "order",
-          "value": "identical to the card order \u2014 retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+          "value": "identical to the card order — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
         },
         {
           "prop": "empty",
@@ -600,8 +600,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "SidebarContacts",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "sidebar-contacts.tsx - the panel builder currently derives only owner/solicitor and must produce an entry per role. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       }
     },
     {
@@ -645,8 +646,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "SidebarContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "sidebar-contact-card.tsx - one listing entry per role, carrying the company name and the More Info link. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       }
     },
     {
@@ -685,8 +687,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE component name not supplied by design. It comes from the NLM-637 Impact Analysis Report (Confluence) or code-connect, not from this handoff - recorded in readiness.unfilled_slots."
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the blank-role fallback is a render branch inside the card, not a separate component; SidebarContactCard applies the same 'Undefined' title in the panel. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
       }
     }
   ],
@@ -704,7 +707,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "version": "1.1.0",
-      "ticket": "NLM-637",
+      "ticket": "NLM-639",
       "date": "2026-08-18",
       "changes": [
         "Contact card now repeats once per contact returned, ordered alphabetically by role after Owner and Solicitor.",
@@ -713,7 +716,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "Blank design_discipline renders as 'Undefined' on both the card title and the Company Role line.",
         "A missing phone, email or address part renders '-' instead of being removed.",
         "Handoff island migrated from the pre-3.1 meta/anatomy/variants shape to manifest 3.1 (migrate-on-touch).",
-        "Re-keyed from NLM-611 to NLM-637. NLM-637's Spec Refiner carries 3 rows where NLM-611 carried 6 \u2014 the card/panel ordering rule, the panel-order rule and the address format are no longer specified. The behaviour is retained and recorded as OPEN-6."
+        "Re-keyed from NLM-611 to NLM-637. NLM-637's Spec Refiner carries 3 rows where NLM-611 carried 6 — the card/panel ordering rule, the panel-order rule and the address format are no longer specified. The behaviour is retained and recorded as OPEN-6.",
+        "Re-keyed from the epic NLM-637 to its [UIX-01] design child NLM-639, which owns the page change and carries the per-scenario spec.",
+        "OPEN-2 decided: contact details keep the label and render '-'; the NLM-22 Overview rows keep hiding. Both conventions now coexist by decision, recorded as a deviation.",
+        "fe_mapping.target filled on all 8 parts from the NLM-637 Impact Analysis Report (Confluence 3623649312).",
+        "VIS-05 and VIS-06 are now demonstrable on the page via the 'NLM-639 Contacts' demo toolbar group ('Dual role', 'No additional').",
+        "readiness.agent_ready flipped to true - no blocking open item and no unfilled fe_mapping.target remains."
       ]
     }
   ],
@@ -726,7 +734,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "rule": "one address format per page",
       "reason": "The added cards render 'STATE-zip' (AL-36110) while the three pre-existing cards render 'STATE zip' (TX 78701). NLM-611 mandated the hyphenated form; NLM-637 does not specify an address format at all, so the added cards now follow a convention with no written basis.",
-      "follow_up": "OPEN-6 \u2014 confirm the format with Tech Delivery, or align the added cards with the existing ones."
+      "follow_up": "OPEN-6 — confirm the format with Tech Delivery, or align the added cards with the existing ones."
     },
     {
       "rule": "one titling convention per surface",
@@ -737,6 +745,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "panel rows are uniform",
       "reason": "Added rows omit the .cp-role sub-line because the row label already is the role; pre-existing Solicitor rows keep theirs.",
       "follow_up": "OPEN-1 - fold into the same titling decision."
+    },
+    {
+      "rule": "one null convention per page",
+      "reason": "Decided 2026-08-18 (OPEN-2). Contact details keep their label and render '-' per Spec Refiner id-2, while the 3 Overview rows shipped by NLM-22 stay on the data-nullable hide path. Aligning Overview to the dash would change behaviour NLM-637/NLM-639 never asked to change and would edit another ticket's work.",
+      "follow_up": "OPEN-2 - raise a page-wide null-convention alignment ticket if review finds the mixed result confusing."
+    },
+    {
+      "rule": "branch is sprint-<n>/<TICKET>",
+      "reason": "This work is keyed to NLM-639 but ships on branch sprint-08/NLM-637. sprint-08/NLM-639 already exists on origin carrying PR #13, an unrelated build of this same page; pushing the mandated branch name would overwrite that PR.",
+      "follow_up": "Resolve PR #13 first (it drops 6 page sections, the tab bar and NLM-22's null hiding, and skipped npm run check), then rename this branch if still wanted."
     }
   ],
   "open": [
@@ -748,9 +766,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "OPEN-2",
-      "label": "Two contradictory null conventions would coexist on one page. project-detail already ships a null pattern from NLM-22 - rows marked data-nullable=\"true\" are hidden entirely by toggleNullHiding(), live on 3 Overview rows. Spec Refiner id-2 mandates the opposite for contact details: keep the label, render '-'. The card footer also has no text label today, only a phone/mail icon, so \"keeps that detail's label\" has no referent. Needs a decision before build.",
-      "owner": "tech delivery + design owner",
-      "blocking": true
+      "label": "DECIDED 2026-08-18 - follow the Spec Refiner. Contact details keep their label and render '-' (NLM-637 Spec Refiner id-2, spelled out per-field in NLM-639 row id-5); the 3 NLM-22 Overview rows keep hiding via data-nullable/toggleNullHiding(). Two null conventions therefore coexist on this page by decision, recorded in deviations[]. Residual, non-blocking: schedule a page-wide null-convention alignment if the mixed result proves confusing in review. The card footer's label is its phone/mail icon - there is no text label to keep.",
+      "owner": "design owner",
+      "blocking": false
     },
     {
       "id": "OPEN-3",
@@ -777,8 +795,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "blocking": false
     }
   ]
-}
-</script>
+}</script>
 
 <div id="root"></div>
 

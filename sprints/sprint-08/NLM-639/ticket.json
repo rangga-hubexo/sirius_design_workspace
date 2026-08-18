@@ -1,12 +1,15 @@
 {
   "schemaVersion": 1,
-  "ticket": "NLM-637",
+  "ticket": "NLM-639",
   "sprint": "sprint-08",
   "branch": "sprint-08/NLM-637",
   "jira": {
-    "url": "https://bcisuite.atlassian.net/browse/NLM-637",
-    "spec_version": "no spec version header; description + Spec Refiner (3 rows) read 2026-08-18",
-    "feedback_resolved": []
+    "url": "https://bcisuite.atlassian.net/browse/NLM-639",
+    "epic": "https://bcisuite.atlassian.net/browse/NLM-637",
+    "spec_version": "NLM-639 Detailed Specification (7 rows, id-0..id-6) + NLM-637 description & Spec Refiner (3 rows) read 2026-08-18",
+    "feedback_resolved": [
+      "OPEN-2 - null convention decided 2026-08-18 in favour of Spec Refiner id-2 (keep label, render '-')"
+    ]
   },
   "pr": {
     "url": "",
@@ -55,7 +58,7 @@
       "FUNC-01",
       "FUNC-02"
     ],
-    "_note": "FUNC ids belong to the Jira acceptance criteria and are listed, never verified here."
+    "_note": "FUNC ids belong to the Jira acceptance criteria and are listed, never verified here. All 9 VIS ids are now demonstrable on the page - VIS-05 and VIS-06 via the 'NLM-639 Contacts' demo toolbar group."
   },
   "classifications": {
     "REUSE": 1,
@@ -79,9 +82,9 @@
     },
     {
       "id": "OPEN-2",
-      "blocking": true,
-      "owner": "tech delivery + design owner",
-      "label": "Two contradictory null conventions would coexist on one page. project-detail already ships a null pattern from NLM-22 - rows marked data-nullable=\"true\" are hidden entirely by toggleNullHiding(), live on 3 Overview rows. Spec Refiner id-2 mandates the opposite for contact details: keep the label, render '-'. The card footer also has no text label today, only a phone/mail icon, so \"keeps that detail's label\" has no referent. Needs a decision before build."
+      "blocking": false,
+      "owner": "design owner",
+      "label": "DECIDED 2026-08-18 - follow the Spec Refiner. Contact details keep their label and render '-'; the 3 NLM-22 Overview rows keep hiding. Two null conventions coexist on this page by decision, recorded in deviations. Residual, non-blocking: schedule a page-wide alignment if review finds the mixed result confusing."
     },
     {
       "id": "OPEN-3",
@@ -106,18 +109,24 @@
       "blocking": false,
       "owner": "tech delivery (Spec Refiner author)",
       "label": "Three behaviours were built to NLM-611's Spec Refiner and survive in the markup, but NLM-637's Spec Refiner does not carry them: (a) extra cards ordered alphabetically by role after Owner/Solicitor, (b) the Contacts panel listing roles in the same order as the cards, and (c) the 'street, city, STATE-zip' address format. Nothing in NLM-637 contradicts them, but they are no longer ticket-mandated. Confirm each, or drop it."
+    },
+    {
+      "id": "OPEN-7",
+      "blocking": false,
+      "owner": "tech delivery + design owner",
+      "label": "PR #13 (branch sprint-08/NLM-639) is an unrelated build of this same page and is still open. It reduces index.html from 982 to 384 lines, dropping the Overview, Description, Notices, Bid Result and Pre-Bid sections, the tab bar, NLM-22's toggleNullHiding/data-nullable behaviour and the demo state switcher, and its own body records npm run check as skipped and empties meta.json debt[]. It should be closed or reworked; this ticket did not touch it."
     }
   ],
   "deviations": [
     {
       "rule": "index.html carries token references only",
-      "reason": "The avatar keeps font-family var(--font-av) ('DM Sans', rejected 2026-08-04) and inline hex backgrounds. NLM-637's Scope boundary explicitly forbids redesigning the card, so reworking it here would exceed the ticket.",
+      "reason": "The avatar keeps font-family var(--font-av) ('DM Sans', rejected 2026-08-04) and inline hex backgrounds. NLM-639's Scope boundary explicitly forbids redesigning the card, so reworking it here would exceed the ticket.",
       "follow_up": "Raise a dedicated token-rework ticket for project-detail covering all 17 rejected page vars; the debt now spans every added card."
     },
     {
       "rule": "one address format per page",
       "reason": "The added cards render 'STATE-zip' (AL-36110) while the three pre-existing cards render 'STATE zip' (TX 78701). NLM-611 mandated the hyphenated form; NLM-637 does not specify an address format at all, so the added cards now follow a convention with no written basis.",
-      "follow_up": "OPEN-6 \u2014 confirm the format with Tech Delivery, or align the added cards with the existing ones."
+      "follow_up": "OPEN-6 — confirm the format with Tech Delivery, or align the added cards with the existing ones."
     },
     {
       "rule": "one titling convention per surface",
@@ -128,15 +137,25 @@
       "rule": "panel rows are uniform",
       "reason": "Added rows omit the .cp-role sub-line because the row label already is the role; pre-existing Solicitor rows keep theirs.",
       "follow_up": "OPEN-1 - fold into the same titling decision."
+    },
+    {
+      "rule": "branch is sprint-<n>/<TICKET>",
+      "reason": "Keyed to NLM-639 but shipping on sprint-08/NLM-637, because sprint-08/NLM-639 already exists on origin carrying PR #13. Pushing the mandated name would overwrite that PR.",
+      "follow_up": "OPEN-7 - resolve PR #13, then rename the branch if still wanted."
+    },
+    {
+      "rule": "one null convention per page",
+      "reason": "Decided 2026-08-18 (OPEN-2): contacts render '-', Overview rows keep hiding.",
+      "follow_up": "OPEN-2 - page-wide alignment ticket if review asks for it."
     }
   ],
   "validation": {
-    "handoff_validator": "pass - run against templates/page/handoff.html renderer, no err/warn banner",
-    "registry_check": "not run - preview only",
-    "_note": "PREVIEW produced outside the ticket flow. Nothing written to products/ or reference/."
+    "handoff_validator": "pass - npm run check, 67/67",
+    "registry_check": "pass - npm run build:registry --check, 14 pages, 0 errors",
+    "_note": "Written to products/ and sprints/ on branch sprint-08/NLM-637. reference/ untouched."
   },
   "readiness": {
-    "agent_ready": false,
-    "_note": "OPEN-2 is blocking, so agent_ready must be false - the handoff validator enforces that pair."
+    "agent_ready": true,
+    "_note": "No blocking open item remains and fe_mapping.target is filled on all 8 parts from the NLM-637 Impact Analysis Report (Confluence 3623649312)."
   }
 }

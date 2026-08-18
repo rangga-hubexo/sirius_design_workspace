@@ -266,6 +266,11 @@
     .files-empty-title{font-size:14px;font-weight:600;color:#808080}
     .files-empty-desc{font-size:12px;color:#808080;text-align:center;max-width:320px;line-height:1.6}
     body.demo-files-empty .files-list{display:none}
+    /* NLM-639 demo states — VIS-05 (one company, two roles) and VIS-06 (no additional contacts) */
+    .co-dual,.cp-dual{display:none}
+    body.demo-co-dual .co-dual{display:block}
+    body.demo-co-dual .cp-dual{display:flex}
+    body.demo-co-none .co-added,body.demo-co-none .cp-added{display:none}
     body.demo-files-empty .files-empty{display:flex}
 
     /* ─── NOTICES (content from Pre-Bid Buddy) ─── */
@@ -371,6 +376,23 @@
     @media (prefers-reduced-motion:reduce) { .collapsed-header,.tabs-bar,.right-panel{transition:none!important} }
   </style>
 
+
+<style id="demo-only">
+  /* DEMO CHROME — not part of the design. Lives only in sprints/sprint-08/NLM-639/demo/. */
+  .contact-section{scroll-margin-top:96px}
+  #demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#321432;color:#fff;
+    font:600 13px/1.45 Roboto,sans-serif;padding:11px 16px;display:flex;gap:14px;
+    align-items:center;justify-content:center;flex-wrap:wrap}
+  #demo-bar b{color:#0CD2D2;font-weight:700}
+  #demo-bar .sep{opacity:.45}
+  #demo-btn{background:#0CD2D2;color:#321432;border:0;border-radius:6px;padding:5px 12px;
+    font:600 12px Roboto,sans-serif;cursor:pointer}
+  #demo-btn:hover{filter:brightness(1.08)}
+  body.demo-on .co-added,body.demo-on .cp-added{outline:2px dashed #0CD2D2;outline-offset:3px;border-radius:10px;position:relative}
+  body.demo-on .co-added::after,body.demo-on .cp-added::after{content:"added by NLM-639";position:absolute;
+    top:-9px;right:8px;background:#0CD2D2;color:#321432;font:700 10px/1 Roboto,sans-serif;
+    padding:3px 7px;border-radius:4px;letter-spacing:.3px}
+</style>
 </head>
 <body>
 
@@ -421,6 +443,11 @@
     <button class="demo-toggle" data-desc="scope" onclick="setDescState('scope')">Scope</button>
     <button class="demo-toggle" data-desc="additional" onclick="setDescState('additional')">Add'l</button>
     <button class="demo-toggle" data-desc="empty" onclick="setDescState('empty')">Empty</button>
+    <span class="demo-toolbar-sep"></span>
+    <span class="demo-toolbar-label">NLM-639 Contacts</span>
+    <button class="demo-toggle active" data-co="all" onclick="setCoState('all')">All roles</button>
+    <button class="demo-toggle" data-co="dual" onclick="setCoState('dual')">Dual role</button>
+    <button class="demo-toggle" data-co="none" onclick="setCoState('none')">No additional</button>
     <span class="demo-toolbar-sep"></span>
     <span class="demo-toolbar-label">Files</span>
     <button class="demo-toggle" data-pf="single" onclick="setPfState('single')">Legacy · 1</button>
@@ -605,7 +632,19 @@
               </div>
             </div>
           </div>
-          <div class="contact-section" id="contact-designer">
+          <div class="contact-section co-added co-dual" id="contact-construction-manager">
+            <div class="sec-hd">Construction Manager</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Construction Manager</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Northgate Construction Group</a><div class="co-addr">415 Commerce Way, Marietta, GA-30060</div></div>
+              <div class="av-row"><div class="av-circle" style="background:#6A6A73">NC</div><div class="av-name">Operations Manager</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (770) 555-0600</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>bids@northgate-cg.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section co-added" id="contact-designer">
             <div class="sec-hd">Designer</div>
             <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Designer</div></div>
             <div class="co-card">
@@ -617,7 +656,7 @@
               </div>
             </div>
           </div>
-          <div class="contact-section" id="contact-engineer">
+          <div class="contact-section co-added" id="contact-engineer">
             <div class="sec-hd">Engineer</div>
             <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Engineer</div></div>
             <div class="co-card">
@@ -629,7 +668,7 @@
               </div>
             </div>
           </div>
-          <div class="contact-section" id="contact-general-contractor">
+          <div class="contact-section co-added" id="contact-general-contractor">
             <div class="sec-hd">General Contractor</div>
             <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">General Contractor</div></div>
             <div class="co-card">
@@ -641,7 +680,7 @@
               </div>
             </div>
           </div>
-          <div class="contact-section" id="contact-undefined">
+          <div class="contact-section co-added" id="contact-undefined">
             <div class="sec-hd">Undefined</div>
             <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Undefined</div></div>
             <div class="co-card">
@@ -809,7 +848,14 @@
               </div>
               <a class="more-info" href="#contact-solicitor-structural-engineering"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
             </div>
-            <div class="cp-card">
+            <div class="cp-card cp-added cp-dual">
+              <div>
+                <span class="cp-lbl">Construction Manager</span>
+                <div class="cp-co">Northgate Construction Group</div>
+              </div>
+              <a class="more-info" href="#contact-construction-manager"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card cp-added">
               <div>
                 <span class="cp-lbl">Designer</span>
                 <div class="cp-co">Meridian Design Studio</div>
@@ -817,7 +863,7 @@
               </div>
               <a class="more-info" href="#contact-designer"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
             </div>
-            <div class="cp-card">
+            <div class="cp-card cp-added">
               <div>
                 <span class="cp-lbl">Engineer</span>
                 <div class="cp-co">Apex Civil Engineering</div>
@@ -825,7 +871,7 @@
               </div>
               <a class="more-info" href="#contact-engineer"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
             </div>
-            <div class="cp-card">
+            <div class="cp-card cp-added">
               <div>
                 <span class="cp-lbl">General Contractor</span>
                 <div class="cp-co">Northgate Construction Group</div>
@@ -833,7 +879,7 @@
               </div>
               <a class="more-info" href="#contact-general-contractor"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
             </div>
-            <div class="cp-card">
+            <div class="cp-card cp-added">
               <div>
                 <span class="cp-lbl">Undefined</span>
                 <div class="cp-co">Pinnacle Supply Co.</div>
@@ -986,6 +1032,15 @@ function setDescState(state) {
   document.querySelectorAll('[data-desc]').forEach(b => b.classList.toggle('active', b.dataset.desc === state));
 }
 
+/* ─── NLM-639 CONTACTS DEMO STATES ─── */
+/* VIS-05: the same company holding two roles yields two cards, never de-duplicated.
+   VIS-06: a project with no additional contacts falls back to Owner + Solicitor only. */
+function setCoState(state) {
+  document.body.classList.toggle('demo-co-dual', state === 'dual');
+  document.body.classList.toggle('demo-co-none', state === 'none');
+  document.querySelectorAll('[data-co]').forEach(b => b.classList.toggle('active', b.dataset.co === state));
+}
+
 /* ─── PROJECT FILES PANEL — state machine + interactions (NLM-347) ─── */
 (function(){
   const card       = document.getElementById('pfCard');
@@ -1062,5 +1117,23 @@ function setDescState(state) {
 })();
 </script>
 
+
+<div id="demo-bar">
+  <span><b>NLM-639</b> · Project contacts — one card per role</span>
+  <span class="sep">|</span>
+  <span>4 contact cards + 4 panel rows added to the Owner/Solicitor set · toolbar covers the dual-role and no-additional states</span>
+  <span class="sep">|</span>
+  <button id="demo-btn">highlight what NLM-639 added</button>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('demo-btn');
+  b.addEventListener('click',function(){
+    document.body.classList.toggle('demo-on');
+    b.textContent=document.body.classList.contains('demo-on')
+      ? 'hide highlight' : 'highlight what NLM-639 added';
+  });
+})();
+</script>
 </body>
 </html>

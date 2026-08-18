@@ -1,10 +1,10 @@
-# NLM-637 — demo run sheet
+# NLM-639 — demo run sheet
 
 Everything here is **demo chrome**. It is not part of the design and never ships. The real
 deliverables are the three files under `products/master-design/bidocean/design-web/project-detail/`.
 
-Jira: https://bcisuite.atlassian.net/browse/NLM-637
-Branch: `sprint-08/NLM-637`
+Jira: https://bcisuite.atlassian.net/browse/NLM-639 (epic: NLM-637)
+Branch: `sprint-08/NLM-637` (see RESUME.md — `sprint-08/NLM-639` is taken by PR #13)
 
 ---
 
@@ -32,7 +32,7 @@ the background — unrelated to this ticket, and nothing to fix before a demo. S
 
 | Order | File | What it shows |
 |---|---|---|
-| 1 | `sprints/sprint-08/NLM-637/demo/index-highlight.html` | The page, with a toggle that outlines everything NLM-637 added |
+| 1 | `sprints/sprint-08/NLM-639/demo/index-highlight.html` | The page, with a toggle that outlines everything NLM-639 added |
 | 2 | `products/master-design/bidocean/design-web/project-detail/handoff.html` | The manifest 3.1 handoff FE consumes |
 
 Open both as `file://` URLs in Chrome before the demo starts so nothing loads live on screen.
@@ -44,7 +44,7 @@ Open both as `file://` URLs in Chrome before the demo starts so nothing loads li
 **1 · The page as it stands** — open `index-highlight.html`, scroll to the Contacts section.
 Seven contact cards; the right-hand panel lists all seven roles in the same order.
 
-**2 · What the ticket actually added** — click **"highlight what NLM-637 added"** in the bottom bar.
+**2 · What the ticket actually added** — click **"highlight what NLM-639 added"** in the bottom bar.
 Four cards and four panel rows light up. The three above them — Owner, Solicitor (Architecture),
 Solicitor (Structural Engineering) — are untouched, which is the ticket's Scope boundary holding:
 *this feature adds cards, it does not redesign them.*
@@ -65,24 +65,36 @@ own anchor; the summary panel and the cards are wired to each other.
 PARTS  8 — 5 extension · 1 reuse · 2 net-new
 NEW TOKENS  0
 TIERS  lite + core · 1 locked
-READINESS  blocked
+READINESS  ready
 ```
 
 `NEW TOKENS 0` is the Scope boundary again — the feature reuses the existing card and proposes
 nothing new. Scroll to **Parts** to show that each part carries spec, states, copy, relationships
 and an fe_mapping slot.
 
-**6 · Why READINESS says blocked** — this is the strongest thing to show, not the weakest.
-`readiness.agent_ready` is `false` because **OPEN-2** is blocking:
+**6 · The two negative scenarios** — in the bottom demo toolbar, find the **NLM-639 Contacts** group.
+- **Dual role** — Northgate Construction Group appears twice, once as *General Contractor* and once as
+  *Construction Manager*. Identical company, address and person; only the role differs. That is
+  Scenario 4's no-de-duplication rule made visible.
+- **No additional** — the page falls back to exactly Owner + the two Solicitor cards. The Contacts
+  panel still renders those three rows, with no empty state and no placeholder. That is Scenario 5.
+- **All roles** returns to the default.
 
-> `project-detail` already ships a null pattern from NLM-22 — rows marked `data-nullable="true"`
-> are *hidden entirely*. NLM-637's Spec Refiner id-5 mandates the opposite for contact details:
-> keep the label, render `-`. Two contradictory conventions on one page.
+**7 · Why READINESS now says ready** — `readiness.agent_ready` is `true`. It was `false` until two
+things were settled, and both are worth naming:
+- **OPEN-2** was a genuine contradiction: `project-detail` already ships NLM-22's null pattern, where
+  rows marked `data-nullable="true"` are *hidden entirely*, while Spec Refiner id-2 mandates the
+  opposite for contact details — keep the label, render `-`. The handoff refused to declare itself
+  ready while that decision was outstanding. It was decided on 2026-08-18 in favour of the Spec
+  Refiner, and the resulting two-conventions-on-one-page is recorded as a deviation rather than
+  quietly smoothed over.
+- **`fe_mapping.target`** was unfilled on all 8 parts. It is now filled from the Impact Analysis
+  Report: `TabContactCard`, `TabContacts`, `SidebarContacts`, `SidebarContactCard`.
 
-The handoff refuses to declare itself ready while a human decision is outstanding. It names the
-decision, names the owner, and stops. That is the system working, not failing.
-
----
+**8 · The thing to raise in the room** — **PR #13** is open on this same page from an unrelated build.
+It cuts the page from 982 lines to 384, deleting the Overview, Description, Notices, Bid Result and
+Pre-Bid sections, the tab bar and NLM-22's null hiding, and its own body records `npm run check` as
+skipped. It needs closing or reworking before anything merges. Tracked as OPEN-7.
 
 ## Questions you should expect
 
@@ -91,17 +103,17 @@ decision, names the owner, and stops. That is the system working, not failing.
 
 **"Are the tokens done?"** The values exist in antares; the references do not yet. Of the 35
 page-local vars, 18 match an antares value exactly, 17 were adjudicated on 2026-08-04 and each
-carries its own rework target, and `--font` maps to `font.family.base`. NLM-637 itself adds **no**
+carries its own rework target, and `--font` maps to `font.family.base`. NLM-639 itself adds **no**
 new literal values and **no** new CSS classes — it inherits the existing debt rather than growing
 it. Recorded in `meta.json` → `debt[]`.
 
-**"Can FE build from this today?"** Not yet, and the handoff says so plainly:
-`fe_mapping.target` is unfilled on all 8 parts because the FE component names were never supplied
-to design. They come from the NLM-637 Impact Analysis Report or from code-connect.
+**"Can FE build from this today?"** Yes. `fe_mapping.target` is filled on all 8 parts, sourced from
+the Impact Analysis Report (Confluence 3623649312): `TabContactCard`, `TabContacts`,
+`SidebarContacts`, `SidebarContactCard`, all in `frontendweb_react_tnlm`.
 
-**"What is not shown here?"** Two acceptance criteria are specified in the handoff but not yet
-rendered on the page: **VIS-05** (one company holding two roles → two cards, no de-duplication)
-and **VIS-06** (a project with no additional contacts). Say it before someone finds it.
+**"What is not shown here?"** Every VIS criterion is now demonstrable — VIS-05 and VIS-06 through the
+**NLM-639 Contacts** toolbar group. What is *not* covered is Lite pixel truth: `reference/bidocean/project`
+is a `core` capture only, and NLM-639 is titled `[Lite]`. Tracked as OPEN-4.
 
 ---
 
