@@ -101,11 +101,24 @@ longer ticket-mandated. Nothing contradicts them; they just need confirming or d
 3. The `street, city, STATE-zip` address format (`1409 Coliseum Blvd, Montgomery, AL-36110`) — note
    the three pre-existing cards use `STATE zip` with a space, so the page is currently inconsistent
 
-### Two acceptance criteria are specified but not drawn
+### Every acceptance criterion is drawn — use the toolbar
 
-`VIS-05` (one company holding two roles → two cards) and `VIS-06` (a project with no additional
-contacts) are in the handoff contract but are not shown in `index.html`. Build to the contract; do
-not expect a picture.
+`index.html` carries a demo toolbar along the bottom. The **NLM-639 CONTACTS** group switches the
+three states you need to build against:
+
+| Toggle | State |
+|---|---|
+| **All roles** | The full set — 5 added cards and 5 added panel rows alongside Owner and Solicitor |
+| **Dual role** | `VIS-05` — Northgate Construction Group holds both *Construction Manager* and *General Contractor*, so it appears twice, no de-duplication, with distinct anchor ids |
+| **No additional** | `VIS-06` — only Owner and Solicitor; the panel still renders with those two rows |
+
+The added markup is marked semantically, which is the fastest way to see the diff:
+
+- `.co-added` on each added contact card · `.co-dual` on the dual-role one
+- `.cp-added` on each added panel row · `.cp-dual` on the dual-role one
+
+These classes are structural markers for the design, not styling hooks — do not carry them into
+production CSS.
 
 ---
 
