@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OneBid — Bid Detail · Project Files panel (NLM-347)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── DESIGN TOKENS — Project Details v2 (TNLM-I-Dev-2025), reconciled to NLM-22 ── */
+    :root {
+      --bci-black:     #454550;
+      --bci-gray:      #6A6A73;
+      --bci-muted:     #808080;
+      --bci-red:       #FF0000;
+      --brand-blue:    #0039FF;
+      --dark-text:     #393939;
+      --text-primary:  #333333;
+      --page-bg:       #F5F7FA;
+      --card-bg:       #FFFFFF;
+      --card-border:   #E8E8E8;
+      --border-faint:  #E2E2E2;
+      --top-divider:   #E6E6E6;
+      --alert-bg:      #F2F5FF;
+      --bid-date-bg:   #FFE8E8;
+      --bid-date-text: #210522;
+      --chip-bg:       #F5F7FA;
+      --badge-purple:  #9593F0;
+      --badge-white:   #FAFAFA;
+      --btn-dark:      #321432;
+      --link-blue:     #0277BD;
+      --prebid-accent: #0039FF;
+      --new:           #0CD2D2;
+      --new-text:      #0A9CA0;
+      --sb-track:      #EDEDED;
+      --sb-thumb:      #B2B2B2;
+      --shadow-card:   0px 2px 2.5px rgba(0,0,0,0.08);
+      --shadow-bar:    0px 2px 4px rgba(0,0,0,0.08);
+      --shadow-stuck:  0px 4px 10px rgba(0,0,0,0.12);
+      --font:          'Roboto', sans-serif;
+      --font-av:       'DM Sans', sans-serif;
+      --r:  8px;
+      --rb: 6px;
+      --rp: 16px;
+
+      /* NLM-4 collapsing-header geometry (kept) */
+      --topbar-h:    62px;
+      --leftnav-w:   61px;
+      --collapsed-h: 62px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    a{text-decoration:none;color:inherit}
+    button{font-family:var(--font);cursor:pointer;background:none;border:none}
+    body{font-family:var(--font);color:var(--bci-black);background:var(--page-bg);width:100%;min-width:0;display:flex}
+
+    /* ─── LEFT NAV (61px) ─── */
+    .left-nav{width:var(--leftnav-w);min-width:var(--leftnav-w);height:100vh;position:sticky;top:0;background:#fff;border-right:1px solid var(--card-border);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 4px 16px;z-index:20}
+    .left-nav-icons{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+    .nav-item{position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;color:var(--bci-gray);transition:background .15s,color .15s}
+    .nav-item:hover{background:#ECEEF3;color:var(--bci-black)}
+    .nav-item svg{width:24px;height:24px;flex-shrink:0}
+    .nav-label{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:#fff;border:1px solid var(--card-border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--bci-red);white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.1);pointer-events:none;z-index:30}
+    .nav-item:hover .nav-label{display:block}
+
+    /* ─── CONTENT WRAPPER ─── */
+    .content{flex:1;display:flex;flex-direction:column;overflow:hidden;height:100vh;position:relative}
+
+    /* ─── TOPBAR (62px) ─── */
+    .topbar{height:var(--topbar-h);min-height:var(--topbar-h);background:#fff;box-shadow:var(--shadow-bar);display:flex;align-items:center;gap:24px;padding:0 24px;z-index:60;flex-shrink:0}
+    .topbar-title{flex:1;font-size:18px;font-weight:700;color:var(--bci-black)}
+    .topbar-bell{position:relative;width:41px;height:31px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .topbar-bell svg{width:24px;height:24px;color:var(--bci-gray)}
+    .topbar-bell-badge{position:absolute;top:0;right:0;min-width:18px;height:18px;background:#0CD2D2;border:2px solid #fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:400;padding:0 3px;line-height:1}
+    .topbar-avatar{width:42px;height:42px;border-radius:4px;background:#FFE8E8;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:16px;color:red;font-weight:500}
+
+    /* ─── DEMO TOOLBAR — floating pill (header + NLM-22 state toggles) ─── */
+    .demo-toolbar{position:fixed;bottom:20px;left:calc(var(--leftnav-w) + 16px);z-index:999;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;padding:8px 12px;gap:8px;font-size:12px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;max-width:calc(100vw - var(--leftnav-w) - 48px)}
+    .demo-toolbar-label{color:rgba(255,255,255,0.45);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;font-size:10px;white-space:nowrap}
+    .demo-toolbar-sep{width:1px;height:16px;background:rgba(255,255,255,0.15)}
+    .demo-toggle{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:4px 10px;font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.12s;white-space:nowrap}
+    .demo-toggle:hover{background:rgba(255,255,255,0.15);color:#fff}
+    .demo-toggle.active{background:var(--bci-red);border-color:var(--bci-red);color:#fff}
+
+    /* ─── COLLAPSED PINNED HEADER (NLM-4 enhancement) ─── */
+    .collapsed-header {
+      position: fixed;
+      top: var(--topbar-h);
+      left: var(--leftnav-w);
+      right: 0;
+      height: var(--collapsed-h);
+      background: #fff;
+      box-shadow: var(--shadow-stuck);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.is-collapsed .collapsed-header { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .cl-left{display:flex;flex-direction:row;align-items:center;gap:16px;min-width:0;flex:1;overflow:hidden}
+    .cl-title{font-size:14px;font-weight:700;color:var(--bci-black);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+    .cl-divider{width:1px;height:20px;background:var(--card-border);flex-shrink:0}
+    .cl-addr{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--bci-gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+    .cl-addr svg{width:16px;height:16px;flex-shrink:0}
+    .cl-right{display:flex;align-items:center;gap:16px;flex-shrink:0}
+    .cl-biddate{display:flex;flex-direction:row;align-items:center;gap:8px;flex-shrink:0}
+    .cl-biddate-label{font-size:14px;font-weight:400;color:var(--bci-black);line-height:1.4;white-space:nowrap}
+    .cl-biddate-value{font-size:14px;font-weight:700;color:var(--bci-black);line-height:1.4;white-space:nowrap}
+
+    /* ─── SCROLL AREA ─── */
+    .scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
+    .scroll-area::-webkit-scrollbar{width:8px}
+    .scroll-area::-webkit-scrollbar-track{background:var(--sb-track);border-radius:8px}
+    .scroll-area::-webkit-scrollbar-thumb{background:var(--sb-thumb);border-radius:8px}
+    .inner{padding:24px;display:flex;gap:16px;align-items:flex-start}
+    .main-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+    .right-panel{width:400px;min-width:400px;flex-shrink:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;transition:top 0.26s cubic-bezier(0.22,1,0.36,1)}
+    body.is-collapsed .right-panel{top:var(--collapsed-h)}
+    .card{background:var(--card-bg);border-radius:var(--r);box-shadow:var(--shadow-card)}
+
+    /* NEW badge — net-new beyond UX-01/NLM-22 (Files) */
+    .new-tag{display:inline-block;margin-left:8px;background:rgba(12,210,210,.15);color:var(--new-text);font-size:10px;font-weight:700;letter-spacing:.4px;border-radius:4px;padding:1px 6px;vertical-align:middle;text-transform:uppercase}
+
+    /* ─── HEADER CARD ─── */
+    .header-card{padding:16px;display:flex;flex-direction:column;gap:16px;position:relative}
+    .badges-row{display:flex;gap:8px;flex-wrap:wrap}
+    .badge-chip{background:var(--chip-bg);border-radius:var(--rb);padding:8px;font-size:14px;color:var(--bci-black);line-height:1.262;white-space:nowrap}
+    .project-title{font-size:18px;font-weight:700;color:var(--bci-black);line-height:1.43;letter-spacing:.1279px;max-width:543px}
+    .project-title mark{background:#fff3cd;color:var(--bci-black);border-radius:2px;padding:0 2px}
+    .location-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .location-text{font-size:14px;color:var(--bci-black);letter-spacing:.17px;line-height:1.43}
+    .dates-row{display:flex;gap:24px;align-items:center;margin-top:24px;flex-wrap:wrap}
+    .date-block{display:flex;flex-direction:column}
+    .date-label{font-size:14px;color:var(--bci-muted);line-height:1.752;width:98px}
+    .date-value{font-size:14px;color:var(--bci-black);line-height:1.752;white-space:nowrap}
+    /* REQ-02: Owner Reference # — date-block, tagged NEW */
+    .date-block.is-new .date-label{display:flex;align-items:center;gap:6px}
+    .date-block.is-new .date-label::after{content:'NEW';font-size:9px;font-weight:700;color:var(--bci-red);background:#FFE8E8;padding:1px 4px;border-radius:3px;letter-spacing:0.4px}
+    .bid-date-callout{background:var(--bid-date-bg);border-radius:4px;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+    .bid-date-label{font-size:14px;color:var(--bci-black);line-height:1.752}
+    .bid-date-value{font-size:15px;font-weight:800;color:var(--bid-date-text);line-height:1.752;white-space:nowrap}
+
+    /* REQ-01: PREBID SUB-BLOCK (NLM-22 styling) */
+    .prebid-block{background:#F7F8FA;border:1px solid var(--card-border);border-left:3px solid var(--prebid-accent);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+    .prebid-block.hidden{display:none}
+    .prebid-block-title{font-size:11px;font-weight:700;color:var(--bci-gray);text-transform:uppercase;letter-spacing:0.7px;display:flex;align-items:center;gap:6px}
+    .prebid-block-title::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--prebid-accent)}
+    .prebid-block-title .new-tag{margin-left:2px}
+    .prebid-rows{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:24px}
+    .prebid-row{display:flex;flex-direction:column;gap:3px}
+    .prebid-row.hidden{display:none}
+    .prebid-label{font-size:14px;font-weight:400;color:var(--bci-muted);line-height:1.752}
+    .prebid-value{font-size:14px;font-weight:400;color:var(--bci-black);line-height:1.43;letter-spacing:.17px}
+
+    .alert-bar{background:var(--alert-bg);border-radius:0 0 var(--r) var(--r);padding:8px;display:flex;align-items:center;gap:8px;margin:0 -16px -16px}
+    .alert-text{font-size:14px;color:var(--bci-black);line-height:21px}
+    .alert-text strong{font-weight:700}
+
+    /* ─── TABS (sticky + collapse offset) ─── */
+    .tabs-bar{border-bottom:1px solid #D9D9D9;display:flex;background:var(--page-bg);position:sticky;top:0;z-index:40;transition:top 0.26s cubic-bezier(0.22,1,0.36,1)}
+    body.is-collapsed .tabs-bar{top:var(--collapsed-h)}
+    .tab{padding:8px 16px;font-size:14px;font-weight:600;color:rgba(0,0,0,.6);cursor:pointer;white-space:nowrap;line-height:24px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s;display:flex;align-items:center;gap:6px}
+    .tab.active{color:var(--bci-red);border-bottom-color:var(--bci-red)}
+    .tab:hover:not(.active){color:var(--bci-black)}
+    .tab-badge{background:#fff;color:var(--bci-muted);border-radius:10px;padding:1px 7px;font-size:11px;font-weight:600;border:1px solid var(--card-border)}
+    .tab.active .tab-badge{background:#fff0f0;color:var(--bci-red);border-color:#ffd5d5}
+    .tab .new-tag{margin-left:2px}
+
+    /* ─── OVERVIEW / DETAILS CARD ─── */
+    .details-card{padding:16px;display:flex;flex-direction:column;gap:16px}
+    .field-row{display:flex;gap:16px;align-items:flex-start}
+    .field-row.hidden{display:none}
+    .field-label{width:206px;min-width:206px;font-size:14px;color:var(--bci-muted);line-height:1.752}
+    .field-value{flex:1;font-size:16px;color:var(--bci-black);line-height:1.752}
+    .field-value mark{background:#fff3cd;color:var(--bci-black);border-radius:2px;padding:0 2px}
+    .fv-id{color:var(--dark-text);white-space:nowrap}
+    .fv-link{color:var(--brand-blue);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+    .fv-link:hover{text-decoration:underline}
+    .field-group-label{padding:14px 0 6px;font-size:11px;font-weight:700;color:var(--bci-gray);text-transform:uppercase;letter-spacing:0.7px;border-bottom:1px solid var(--card-border);margin-bottom:2px;display:flex;align-items:center;gap:8px}
+
+    /* ─── CONTACTS ─── */
+    .contact-section{padding:0 16px 16px}
+    .sec-hd{border-bottom:1px solid var(--card-border);padding:16px 0;font-size:18px;font-weight:700;color:var(--text-primary);line-height:1.5;letter-spacing:.15px}
+    .role-wrap{padding:16px 0 8px}
+    .role-lbl{font-size:14px;color:var(--bci-gray);line-height:1.43;letter-spacing:.17px}
+    .role-val{font-size:14px;color:var(--bci-black);line-height:1.43;margin-top:2px}
+    .co-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r);padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+    .co-name{display:block;font-size:16px;font-weight:700;color:var(--text-primary);line-height:1.5;letter-spacing:.15px;cursor:pointer}
+    .co-name:hover{text-decoration:underline}
+    .co-addr{font-size:14px;color:var(--bci-black);line-height:1.43;letter-spacing:.17px;margin-top:8px}
+    .av-row{background:var(--chip-bg);border-radius:var(--r);padding:8px 16px;display:flex;align-items:center;gap:16px}
+    .av-circle{width:32px;height:32px;border-radius:100px;background:var(--bci-black);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-av);font-size:16px;color:#FFFBFE;flex-shrink:0}
+    .av-name{font-size:16px;font-weight:700;color:var(--text-primary);line-height:1.5;letter-spacing:.15px}
+    .co-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 24px}
+    .co-item{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--text-primary);line-height:1.43;letter-spacing:.17px;white-space:nowrap}
+    .co-item svg{width:18px;height:18px;flex-shrink:0}
+
+    /* ─── PLAN HOLDERS ─── */
+    .ph-section{padding:0 16px 16px}
+    .ph-section .sec-hd{border-bottom:1px solid var(--card-border)}
+    .tender-row{border-bottom:1px solid var(--card-border);padding:20px 8px;display:flex;align-items:center;background:var(--card-bg)}
+    .tender-row:last-child{border-bottom:none}
+    .tender-row:hover{background:#fafafa}
+    .t-main{display:flex;align-items:center;flex:1;min-width:0}
+    .t-co-col{width:447px;min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+    .t-co-name{font-size:16px;font-weight:600;color:var(--bci-black);letter-spacing:.15px;line-height:1.6;cursor:pointer;overflow-wrap:break-word}
+    .t-co-name:hover{text-decoration:underline}
+    .t-ct-name{font-size:14px;color:var(--bci-black);line-height:1.43;letter-spacing:.17px}
+    .badge-pill{display:inline-block;background:var(--badge-purple);border-radius:var(--rp);padding:0 8px;font-size:14px;font-weight:600;color:var(--badge-white);line-height:1.5;letter-spacing:.15px;white-space:nowrap;vertical-align:middle;margin-left:8px}
+    .t-em-col{width:227.5px;display:flex;flex-direction:column;gap:16px}
+    .t-dt-col{flex:1;display:flex;flex-direction:column;gap:16px}
+    .t-info{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--text-primary);line-height:1.43;letter-spacing:.17px;white-space:nowrap}
+    .t-info svg{width:18px;height:18px;flex-shrink:0}
+
+    /* ─── BID RESULTS SECTION ─── */
+    .card.br-section{display:flex;flex-direction:column;overflow:hidden}
+    .br-header{padding:0 16px;border-bottom:1px solid #E8E8E8;display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+    .br-header-title{font-size:18px;font-weight:700;color:#333333;line-height:1.5;letter-spacing:.15px;white-space:nowrap}
+    .br-preview-wrap{display:flex;align-items:center;gap:6px;background:#F5F7FA;border:1px solid #E8E8E8;border-radius:8px;padding:6px 10px}
+    .br-preview-label{font-size:11px;font-weight:600;color:#808080;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+    .br-preview-divider{width:1px;height:14px;background:#E8E8E8;flex-shrink:0}
+    .br-toggle-btn{font-size:12px;font-weight:500;padding:3px 10px;border-radius:4px;border:none;color:#808080;background:transparent;cursor:pointer;transition:all .15s;font-family:var(--font)}
+    .br-toggle-btn.is-active{color:#FF0000;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+    .br-toggle-btn:hover:not(.is-active){color:#454550;background:rgba(0,0,0,0.04)}
+    .br-content{padding:16px;display:flex;flex-direction:column;gap:20px}
+    .br-field-rows{display:flex;flex-direction:column}
+    .br-field-row{display:flex;gap:16px;align-items:flex-start;padding:8px 0}
+    .br-field-label{width:206px;min-width:206px;font-size:14px;color:#808080;line-height:1.752}
+    .br-field-value{flex:1;font-size:14px;color:#454550;line-height:1.752}
+    .br-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;gap:10px;border:1px solid #E8E8E8;border-radius:8px}
+    .br-empty-title{font-size:14px;font-weight:600;color:#808080}
+    .br-empty-desc{font-size:12px;color:#808080;text-align:center;max-width:300px;line-height:1.6}
+    @keyframes sk-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .sk{background:#E8E8E8;border-radius:4px;animation:sk-pulse 1.5s ease-in-out infinite}
+    .br-loading{padding:16px;display:flex;flex-direction:column;gap:16px}
+    .br-sk-row{height:18px;border-radius:4px}
+
+    /* ─── DESCRIPTION (split per REQ-05) ─── */
+    .desc-section{padding:16px;display:flex;flex-direction:column;gap:12px}
+    .desc-body{font-size:14px;color:var(--bci-black);line-height:1.6;letter-spacing:.17px;white-space:pre-wrap}
+    .desc-body p{margin-bottom:10px}
+    .desc-body p:last-child{margin-bottom:0}
+    .desc-body a{color:var(--link-blue);text-decoration:underline}
+    .desc-body mark{background:#fff3cd;color:var(--bci-black);border-radius:2px;padding:0 2px}
+    .desc-subhd{font-size:16px;font-weight:700;color:#454550;margin-bottom:8px}
+    .desc-class{background:var(--chip-bg);border-radius:var(--r);padding:16px;font-size:14px;color:var(--bci-black);line-height:1.72;letter-spacing:.17px}
+    .desc-class mark{background:#fff3cd;color:var(--bci-black);border-radius:2px;padding:0 2px}
+
+    /* ─── FILES (NLM-46 scope — beyond UX-01/NLM-22, tracked HBXPILM-E-126) ─── */
+    .files-card{padding:16px;display:flex;flex-direction:column;gap:0}
+    .files-scope-note{display:flex;align-items:center;gap:8px;background:rgba(12,210,210,.10);border:1px solid rgba(12,210,210,.30);border-radius:6px;padding:8px 12px;font-size:12px;color:#0A7A7D;line-height:1.5;margin-bottom:8px}
+    .file-row{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--card-border);font-size:14px;color:var(--text-primary);padding:8px 0;cursor:pointer}
+    .file-row:first-of-type{border-top:none}
+    .file-row:hover .file-name{text-decoration:underline;color:var(--brand-blue)}
+    .file-ic{width:20px;height:20px;color:var(--btn-dark);flex-shrink:0}
+    .file-name{flex:1;font-size:14px;color:var(--text-primary);line-height:1.43}
+    .file-meta{font-size:12px;color:var(--bci-muted);white-space:nowrap}
+    .file-dl{width:20px;height:20px;color:var(--bci-gray);flex-shrink:0}
+    .files-empty{display:none;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;gap:10px;border:1px solid var(--card-border);border-radius:var(--r)}
+    .files-empty-title{font-size:14px;font-weight:600;color:#808080}
+    .files-empty-desc{font-size:12px;color:#808080;text-align:center;max-width:320px;line-height:1.6}
+    body.demo-files-empty .files-list{display:none}
+    body.demo-files-empty .files-empty{display:flex}
+
+    /* ─── NOTICES (content from Pre-Bid Buddy) ─── */
+    .notices-card{padding:16px;display:flex;flex-direction:column;gap:0}
+    .notice-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--card-border);font-size:14px;color:var(--bci-black);line-height:1.6;letter-spacing:.17px}
+    .sec-hd + .notice-item{border-top:none}
+    .notice-item svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--brand-blue)}
+
+    /* ─── RIGHT PANEL ─── */
+    .cp-hd{height:62px;border-bottom:1px solid var(--top-divider);padding:0 24px;display:flex;align-items:center}
+    .cp-title{font-size:18px;font-weight:600;color:var(--bci-black);line-height:1.5;letter-spacing:.15px}
+    .cp-body{padding:16px;display:flex;flex-direction:column;gap:16px}
+    .cp-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r);padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+    .cp-lbl-row{display:flex;align-items:center;justify-content:space-between}
+    .cp-lbl{font-size:14px;color:var(--bci-black);line-height:1.5;letter-spacing:.15px}
+    .cp-co{font-size:16px;font-weight:700;color:var(--bci-black);line-height:1.5;letter-spacing:.15px;cursor:pointer}
+    .cp-co:hover{text-decoration:underline}
+    .cp-role{font-size:14px;color:var(--bci-black);line-height:1.43;letter-spacing:.17px;margin-top:4px}
+    .more-info{display:flex;align-items:center;font-size:14px;color:var(--bci-black);line-height:1.43;letter-spacing:.17px;cursor:pointer}
+    .more-info svg{width:24px;height:24px}
+    .more-info:hover{text-decoration:underline}
+    .ph-mini{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r);padding:16px 24px}
+    .ph-mini-hd{border-bottom:1px solid var(--border-faint);padding:12px 0;margin-bottom:16px}
+    .ph-mini-title{font-size:18px;font-weight:600;color:var(--bci-black);line-height:1.5;letter-spacing:.15px}
+    .ph-mini-row{display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--text-primary);line-height:1.5;letter-spacing:.15px;margin-bottom:16px}
+    .become-btn{width:100%;border:1px solid var(--border-faint);border-radius:var(--r);padding:8px 24px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+    .become-btn span{font-size:14px;font-weight:600;color:var(--btn-dark);line-height:26px;white-space:nowrap}
+    .become-btn:hover{background:#f5f5f5}
+    .files-mini-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--text-primary);line-height:1.5}
+
+    /* Scroll-hint pill (prototype-only) */
+    .scroll-hint{position:fixed;bottom:24px;right:24px;background:var(--bci-black);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:1;transition:opacity 0.3s;pointer-events:none;display:flex;align-items:center;gap:6px}
+    .scroll-hint svg{width:16px;height:16px}
+    body.is-collapsed .scroll-hint{opacity:0}
+
+    /* ═══════════ PROJECT FILES PANEL (NLM-347) — sidebar, above Contacts ═══════════ */
+    .pf-card{display:flex;flex-direction:column;overflow:hidden}
+    /* header — fixed (does not scroll with list) */
+    .pf-hd{padding:12px 16px;border-bottom:1px solid var(--card-border);display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+    .pf-title-row{display:flex;align-items:center;gap:8px}
+    .pf-title{font-size:16px;font-weight:700;color:var(--text-primary);line-height:1.5;letter-spacing:.15px}
+    .pf-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 7px;background:#EEF0F4;color:var(--bci-black);border-radius:10px;font-size:12px;font-weight:600;line-height:1}
+    .pf-count.hidden{display:none}
+
+    /* body variants */
+    .pf-body{padding:4px 16px 8px}
+    .pf-body.hidden{display:none}
+
+    /* file list — scrollable when it overflows */
+    /* caps the body at ~4 rows — a longer list scrolls inside the card */
+    .pf-list{display:flex;flex-direction:column;max-height:192px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}
+    .pf-list:hover{scrollbar-color:var(--sb-thumb) transparent}
+    .pf-list::-webkit-scrollbar{width:8px}
+    .pf-list::-webkit-scrollbar-track{background:transparent}
+    .pf-list::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
+    .pf-list:hover::-webkit-scrollbar-thumb{background:var(--sb-thumb)}
+
+    .pf-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--card-border)}
+    .pf-row:first-child{border-top:none}
+    .pf-file-ic{width:18px;height:18px;color:var(--btn-dark);flex-shrink:0;margin-top:2px}
+    .pf-file-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .pf-file-name{font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    /* styled filename tooltip (shown only when truncated) */
+    .pf-tip{position:fixed;z-index:1001;background:rgba(15,23,42,.95);color:#fff;font-size:12px;line-height:1.4;padding:6px 10px;border-radius:6px;max-width:280px;word-break:break-all;box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none}
+    .pf-tip.show{opacity:1;transform:translateY(0)}
+    .pf-dl{flex-shrink:0;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:var(--bci-gray);transition:background .12s,color .12s}
+    .pf-dl svg{width:18px;height:18px}
+    .pf-dl:hover{background:#FFE8E8;color:var(--bci-red)}
+
+    /* empty — whole panel omitted */
+    .pf-card.hidden{display:none}
+
+    /* ─── TABLET (≤ 1024px) ─── */
+    @media (max-width: 1024px) {
+      .inner{flex-direction:column}
+      .right-panel{width:100%;min-width:0;position:static}
+      .prebid-rows{grid-template-columns:1fr 1fr;gap:16px}
+      .field-label{width:180px;min-width:180px}
+      .co-grid{grid-template-columns:1fr;padding:0 16px}
+      .t-co-col{width:auto}
+      .t-em-col{width:auto}
+      .cl-addr{display:none}
+    }
+
+    /* ─── MOBILE (≤ 640px) ─── */
+    @media (max-width: 640px) {
+      .left-nav{width:48px;min-width:48px;padding:16px 4px 12px}
+      .nav-item{width:40px;height:40px}
+      .collapsed-header{left:48px}
+      .topbar{padding:0 16px;gap:12px}
+      .topbar-title{font-size:16px}
+      .inner{padding:16px;gap:12px}
+      .dates-row{gap:16px}
+      .prebid-rows{grid-template-columns:1fr;gap:12px}
+      .field-row{flex-direction:column;gap:4px}
+      .field-label{width:auto;min-width:0;font-size:14px}
+      .tab{padding:8px 12px;font-size:14px}
+      .t-main{flex-direction:column;align-items:flex-start;gap:12px}
+      .t-info{white-space:normal}
+    }
+
+    /* ─── A11Y ─── */
+    @media (prefers-reduced-motion:reduce) { .collapsed-header,.tabs-bar,.right-panel{transition:none!important} }
+  </style>
+
+
+<style id="demo-only">
+  /* DEMO CHROME — not part of the design. Lives only in sprints/sprint-08/NLM-637/demo/. */
+  .contact-section{scroll-margin-top:96px}
+  #demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#321432;color:#fff;
+    font:600 13px/1.45 Roboto,sans-serif;padding:11px 16px;display:flex;gap:14px;
+    align-items:center;justify-content:center;flex-wrap:wrap}
+  #demo-bar b{color:#0CD2D2;font-weight:700}
+  #demo-bar .sep{opacity:.45}
+  #demo-btn{background:#0CD2D2;color:#321432;border:0;border-radius:6px;padding:5px 12px;
+    font:600 12px Roboto,sans-serif;cursor:pointer}
+  #demo-btn:hover{filter:brightness(1.08)}
+  body.demo-on [data-demo="added"]{outline:2px dashed #0CD2D2;outline-offset:3px;border-radius:10px}
+  body.demo-on [data-demo="added"]::after{content:"added by NLM-637";position:absolute;
+    top:-9px;right:8px;background:#0CD2D2;color:#321432;font:700 10px/1 Roboto,sans-serif;
+    padding:3px 7px;border-radius:4px;letter-spacing:.3px}
+  body.demo-on [data-demo="added"]{position:relative}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LEFT NAV ═══════════ -->
+<nav class="left-nav">
+  <svg width="37" height="36" viewBox="0 0 37 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LeadManager">
+    <path d="M10.7185 14.8092C11.9564 14.3281 13.1453 13.6908 14.2423 12.891C15.3392 12.0913 16.3167 11.1628 17.1532 10.1333C17.6496 9.52348 18.097 8.88 18.4954 8.20588C19.9263 5.77905 20.6954 2.97532 20.6556 0.0796687C20.6556 0.0520911 20.6556 0.0275776 20.6556 0H16.3351C16.3351 0.0275776 16.3351 0.0520911 16.3351 0.0796687H16.332C16.3474 0.998923 16.2524 1.90592 16.0532 2.78228C15.9031 3.44108 15.6947 4.08149 15.4342 4.69739C15.3025 5.00994 15.1493 5.31329 14.9899 5.61052C14.1994 7.08132 13.0871 8.3836 11.699 9.39172C10.3109 10.3998 8.7298 11.0586 7.0874 11.3528C8.45709 12.3272 9.6797 13.4916 10.7215 14.8061L10.7185 14.8092Z" fill="#FF0000"/>
+    <path d="M7.9393 27.3172C9.2906 26.3152 10.7737 25.5124 12.3487 24.9302C12.2751 23.6034 12.033 22.2766 11.6133 20.9866C11.1935 19.6965 10.6113 18.4801 9.89118 17.3647C9.46526 16.7028 8.99031 16.0777 8.4694 15.4894C6.60331 13.3813 4.17342 11.7848 1.40952 10.9269C1.38195 10.9177 1.35743 10.9085 1.32986 10.9023L0.67412 13.0565L0 15.0145C0.0245135 15.0237 0.0490269 15.0298 0.0704762 15.039V15.0451C1.94269 15.6151 3.60041 16.6569 4.91801 18.0296C6.07627 19.2369 6.96795 20.6955 7.49805 22.3287C8.02816 23.9619 8.16605 25.6686 7.9393 27.3233V27.3172Z" fill="#FF0000"/>
+    <path d="M18.5015 25.9873C17.1441 25.9873 15.8081 26.1681 14.5242 26.5082C13.7643 26.7105 13.0228 26.9678 12.3027 27.2804C9.71651 28.4049 7.44595 30.2251 5.7729 32.5906C5.75758 32.6121 5.7392 32.6366 5.72388 32.658L7.52562 33.9143L9.22317 35.1982C9.23849 35.1768 9.25381 35.1553 9.2722 35.1339H9.27526C10.3968 33.5252 11.9013 32.2689 13.6172 31.4385C15.1217 30.7123 16.7856 30.3139 18.5015 30.3139C20.2175 30.3139 21.8813 30.7123 23.3858 31.4385C22.8527 29.8451 22.5462 28.1843 22.4788 26.5082C21.1949 26.1681 19.862 25.9904 18.5046 25.9904L18.5015 25.9873Z" fill="#FF0000"/>
+    <path d="M32.0759 18.0204C32.0207 18.0204 31.9625 18.0235 31.9074 18.0235C30.2834 18.0235 28.6655 17.7998 27.1027 17.3616C26.3827 18.477 25.8005 19.6935 25.3807 20.9835C24.9609 22.2766 24.7188 23.6003 24.6453 24.9271C24.6024 25.7115 24.6177 26.499 24.6943 27.2773C24.9639 30.0841 25.9935 32.8082 27.7278 35.1278C27.7431 35.1492 27.7615 35.1737 27.7769 35.1952L29.5081 33.8868L31.2241 32.5876H31.2271C30.0444 31.0218 29.312 29.2016 29.0546 27.3141C28.8279 25.6594 28.9658 23.9527 29.4959 22.3195C30.026 20.6863 30.9176 19.2247 32.0759 18.0204Z" fill="#FF0000"/>
+    <path d="M36.5832 13.8225L36.3167 13.0473V13.0411L35.664 10.8962C35.6364 10.9054 35.6119 10.9146 35.5874 10.9207C33.7397 11.555 31.7847 11.6868 29.9156 11.3497C28.2701 11.0525 26.689 10.3967 25.3009 9.38862C23.9129 8.38051 22.8006 7.08129 22.01 5.60742C21.5044 7.20999 20.7782 8.73289 19.8467 10.1302C20.6863 11.1597 21.6607 12.0912 22.7607 12.8879C23.8608 13.6846 25.0466 14.325 26.2845 14.803C27.0169 15.088 27.7707 15.3148 28.5336 15.4833C29.6429 15.7284 30.7766 15.8571 31.9165 15.8571C33.6018 15.8571 35.2932 15.5844 36.9295 15.0267C36.954 15.0175 36.9785 15.0114 37 15.0022L36.5894 13.8164L36.5832 13.8225Z" fill="#FF0000"/>
+  </svg>
+  <div class="left-nav-icons">
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,3H5C3.9,3,3,3.9,3,5v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V5C21,3.9,20.1,3,19,3z M9,17H7V7h2V17z M13,12h-2V7h2V12z M17,15h-2V7h2V15z"/></svg><span class="nav-label">Project Tracker</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="nav-label">Project Search</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v8h5v-5h4v5h5v-8h3z"/></svg><span class="nav-label">Dashboard</span></div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<div class="content">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-title">Project Details</div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="topbar-bell">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span class="topbar-bell-badge">22</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="topbar-avatar">A</div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M16.0923 9.50166C16.3651 9.22926 16.8049 9.22926 17.0777 9.50166C17.3505 9.7745 17.3505 10.2151 17.0777 10.488L12.4878 15.0778C12.2151 15.3506 11.7753 15.3505 11.5025 15.0778L6.91167 10.488C6.63949 10.2156 6.63937 9.7765 6.9107 9.50361C7.18773 9.23515 7.63875 9.23297 7.90777 9.50166L11.9996 13.5944L16.0923 9.50166Z" fill="#6A6A73"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- DEMO TOOLBAR -->
+  <div class="demo-toolbar">
+    <span class="demo-toolbar-label">NLM-46</span>
+    <button class="demo-toggle active" id="btnFull" onclick="forceState('full')">Full header</button>
+    <button class="demo-toggle" id="btnCollapsed" onclick="forceState('collapsed')">Collapsed</button>
+    <span class="demo-toolbar-sep"></span>
+    <button class="demo-toggle" id="toggleNullHide" onclick="toggleNullHiding(this)">Null Hiding: OFF</button>
+    <span class="demo-toolbar-sep"></span>
+    <span class="demo-toolbar-label">Desc</span>
+    <button class="demo-toggle active" data-desc="both" onclick="setDescState('both')">Both</button>
+    <button class="demo-toggle" data-desc="scope" onclick="setDescState('scope')">Scope</button>
+    <button class="demo-toggle" data-desc="additional" onclick="setDescState('additional')">Add'l</button>
+    <button class="demo-toggle" data-desc="empty" onclick="setDescState('empty')">Empty</button>
+    <span class="demo-toolbar-sep"></span>
+    <span class="demo-toolbar-label">Files</span>
+    <button class="demo-toggle" data-pf="single" onclick="setPfState('single')">Legacy · 1</button>
+    <button class="demo-toggle active" data-pf="multi" onclick="setPfState('multi')">Legacy · 4</button>
+    <button class="demo-toggle" data-pf="many" onclick="setPfState('many')">Legacy · 8 (scroll)</button>
+    <button class="demo-toggle" data-pf="empty" onclick="setPfState('empty')">Empty (hidden)</button>
+  </div>
+
+  <!-- COLLAPSED PINNED HEADER (NLM-4 enhancement) -->
+  <div class="collapsed-header" id="collapsedHeader" aria-hidden="true" aria-label="Collapsed project header">
+    <div class="cl-left">
+      <span class="cl-title">Phase 1 Culvert Hyde Park Street — Juvenile Justice Center</span>
+      <span class="cl-divider"></span>
+      <span class="cl-addr">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#6A6A73"/></svg>
+        3600 S Las Vegas Blvd, Las Vegas
+      </span>
+    </div>
+    <div class="cl-right">
+      <div class="cl-biddate">
+        <span class="cl-biddate-label">Bid Close Date</span>
+        <span class="cl-biddate-value">June 5, 2026 1:00 pm CST</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area" id="scrollArea">
+    <div class="inner">
+
+      <!-- ─────────── MAIN COLUMN ─────────── -->
+      <div class="main-col">
+
+        <!-- HEADER CARD -->
+        <div class="card header-card">
+          <div class="badges-row">
+            <span class="badge-chip">$355.90m</span>
+            <span class="badge-chip">Goods &amp; Services Request</span>
+            <span class="badge-chip">Commercial, Industrial</span>
+            <span class="badge-chip">Construction Commenced</span>
+          </div>
+          <div>
+            <h1 class="project-title">Phase 1 Culvert Hyde Park Street — Juvenile Justice Center</h1>
+            <div class="location-row">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#454550"/></svg>
+              <span class="location-text">3600 S Las Vegas Blvd, Las Vegas</span>
+            </div>
+            <div class="dates-row">
+              <div class="date-block"><span class="date-label">First Posted</span><span class="date-value">Apr 2, 2026</span></div>
+              <div class="date-block"><span class="date-label">Last Update</span><span class="date-value">May 10, 2026</span></div>
+              <div class="date-block"><span class="date-label">Pre-Bid Date</span><span class="date-value">May 12, 2026 10:21 AM CST</span></div>
+              <div class="bid-date-callout">
+                <span class="bid-date-label">Bid Close Date</span>
+                <span class="bid-date-value">June 5, 2026 1:00 pm CST</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-bar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z" fill="#0039FF"/></svg>
+            <span class="alert-text"><strong>Status:</strong> Construction commenced, additional consultants listed.</span>
+          </div>
+        </div>
+
+        <!-- SENTINEL — IntersectionObserver pins the collapsed header -->
+        <div id="header-sentinel" style="height:0;overflow:hidden"></div>
+
+        <!-- TABS — Bid Results · Plan Holders · Overview · Contacts · Description · Files(NEW) -->
+        <div class="tabs-bar" id="tabsBar">
+          <div class="tab active" data-tab="Bid Results">Bid Results</div>
+          <div class="tab" data-tab="Overview">Overview</div>
+          <div class="tab" data-tab="Pre-Bid">Pre-Bid</div>
+          <div class="tab" data-tab="Contacts">Contacts <span class="tab-badge">5</span></div>
+          <div class="tab" data-tab="Description">Description</div>
+          <div class="tab" data-tab="Notices">Notices</div>
+          <div class="tab" data-tab="Plan Holders">Plan Holders <span class="tab-badge">10</span></div>
+        </div>
+
+        <!-- ═════ BID RESULTS SECTION ═════ -->
+        <div id="section-bidresult" style="height:0;overflow:hidden"></div>
+        <div class="card br-section">
+          <div class="br-header">
+            <span class="br-header-title">Bid Results</span>
+            <div class="br-preview-wrap">
+              <span class="br-preview-label">Preview</span>
+              <div class="br-preview-divider"></div>
+              <button class="br-toggle-btn is-active" data-br-state="populated">Populated</button>
+              <button class="br-toggle-btn" data-br-state="loading">Loading</button>
+              <button class="br-toggle-btn" data-br-state="empty">Empty</button>
+            </div>
+          </div>
+          <div class="br-loading" id="br-state-loading" style="display:none">
+            <div class="sk br-sk-row" style="width:100%"></div>
+            <div class="sk br-sk-row" style="width:85%"></div>
+            <div class="sk br-sk-row" style="width:100%"></div>
+            <div class="sk br-sk-row" style="width:90%"></div>
+          </div>
+          <div id="br-state-populated" class="br-content">
+            <div class="br-field-rows">
+              <div class="br-field-row"><span class="br-field-label">Award Date</span><span class="br-field-value">March 15, 2026</span></div>
+              <div class="br-field-row"><span class="br-field-label">Award Status</span><span class="br-field-value">Awarded</span></div>
+              <div class="br-field-row"><span class="br-field-label">Comments</span><span class="br-field-value">Contract awarded to lowest responsible bidder per state procurement guidelines.</span></div>
+            </div>
+          </div>
+          <div id="br-state-empty" class="br-content" style="display:none">
+            <div class="br-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" fill="#B0B0B0"/></svg>
+              <div class="br-empty-title">No Bid Results Available</div>
+              <div class="br-empty-desc">Bid results will appear here once they are posted.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═════ OVERVIEW SECTION ═════ -->
+        <div id="section-overview" style="height:0;overflow:hidden"></div>
+        <div class="card details-card">
+          <div class="sec-hd" style="margin:-16px -16px 0;padding:16px;border-radius:var(--r) var(--r) 0 0">Overview</div>
+
+          <!-- Content from Pre-Bid Buddy · Overview tab -->
+          <div class="field-row"><span class="field-label">Project ID</span><span class="field-value fv-id">134789</span></div>
+          <div class="field-row"><span class="field-label">Quest Number</span><span class="field-value"><a class="fv-link">289117017 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 6.41V10h2V3h-7z" fill="#0039FF"/></svg></a></span></div>
+          <div class="field-row"><span class="field-label">Posting Type</span><span class="field-value">Project Opportunities, Goods &amp; Services (G&amp;S), Request</span></div>
+          <div class="field-row"><span class="field-label">Trades Group</span><span class="field-value">Building System</span></div>
+          <div class="field-row"><span class="field-label">Trades</span><span class="field-value">Insulation, Roofing</span></div>
+          <div class="field-row"><span class="field-label">Project Sectors</span><span class="field-value">Commercial, Industrial</span></div>
+          <div class="field-row" data-nullable="true"><span class="field-label">Construction Type</span><span class="field-value">Addition/Expansion</span></div>
+          <div class="field-row" data-nullable="true"><span class="field-label">Funding Type</span><span class="field-value">Federal, State</span></div>
+          <div class="field-row"><span class="field-label">State</span><span class="field-value">Florida</span></div>
+          <div class="field-row"><span class="field-label">County</span><span class="field-value">Miami-Dade County</span></div>
+          <div class="field-row"><span class="field-label">City</span><span class="field-value">Miami</span></div>
+          <div class="field-row"><span class="field-label">Bid Closing Date</span><span class="field-value">November 2027</span></div>
+          <div class="field-row"><span class="field-label">Bid Received</span><span class="field-value">All bids will be received online through QuestCDN.com.<br>Bids will be electronically opened and read through Microsoft Teams.<br>Please use the below link or call-in number/Conference ID to see and/or hear the bid opening results:<br>1. Microsoft Teams Link: <a class="fv-link" href="https://tinyurl.com/CookLittleFork" target="_blank" rel="noopener">https://tinyurl.com/CookLittleFork</a><br>2. Call: 1-612-428-8778 / Conference ID: 695 185 84# Passcode: XL3xw6bN</span></div>
+        </div>
+
+        <!-- ═════ PRE-BID SECTION (content from Pre-Bid Buddy · Pre-Bid tab) ═════ -->
+        <div id="section-prebid" style="height:0;overflow:hidden"></div>
+        <div class="card details-card">
+          <div class="sec-hd" style="margin:-16px -16px 0;padding:16px;border-radius:var(--r) var(--r) 0 0">Pre-Bid</div>
+          <div class="field-row"><span class="field-label">Pre-Bid Date</span><span class="field-value">May 12, 2026 10:21 AM CST</span></div>
+          <div class="field-row"><span class="field-label">Pre-Bid Location</span><span class="field-value">Please register prior to the webinar's start using this link: <a href="https://us02web.zoom.us/webinar/register/WN_OMBg_22QR9yKTmYqbMer7A" target="_blank" rel="noopener" style="color:var(--brand-blue);text-decoration:underline;word-break:break-word">https://us02web.zoom.us/webinar/register/WN_OMBg_22QR9yKTmYqbMer7A</a><br><br>Office and Maintenance Building, Winchester, IL 62694</span></div>
+          <div class="field-row"><span class="field-label">Plan Information</span><span class="field-value">Bidding Documents may be examined at the following locations:<br><br>Civil West Engineering Services, Inc.<br>486 E St<br>Coos Bay, OR 97420<br>541-266-8601<br><br>Harbor Sanitary District<br>16408 Lower Harbor Rd<br>Brookings, OR 97415<br>541-469-5225<br><br>To be eligible to Bid and be listed on plan holders' list, bidders must download Bidding Documents and/or purchase them from Engineer. Complete digital project bidding documents are available for this Project at <a href="https://www.civilwest.com/bidding" target="_blank" rel="noopener" style="color:var(--brand-blue);text-decoration:underline;word-break:break-word">www.civilwest.com/bidding</a> under Current Bidding tab Ebid doc #10202995. Please contact QuestCDN at 952-233-1632 or <a href="mailto:info@questcdn.com" style="color:var(--brand-blue);text-decoration:underline">info@questcdn.com</a> for assistance in free-membership registration, downloading, and working with this digital project information. Please contact us at 541-266-8601 if you have any questions.</span></div>
+          <div class="field-row"><span class="field-label">Plan Documents</span><span class="field-value"><a href="#" style="display:inline-flex;align-items:center;gap:8px;background:var(--bci-red);color:#fff;border-radius:6px;padding:8px 20px;font-size:14px;font-weight:600;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Get Plan</a></span></div>
+        </div>
+
+        <!-- ═════ CONTACTS SECTION ═════ -->
+        <div id="section-contacts" style="height:0;overflow:hidden"></div>
+        <div class="card">
+          <div class="sec-hd" style="padding:16px;margin:0;border-radius:var(--r) var(--r) 0 0">Contacts</div>
+          <div class="contact-section" id="contact-owner">
+            <div class="sec-hd">Owner</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Owner</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Riverside Developments LLC</a><div class="co-addr">1450 Riverside Drive, Austin, TX 78701</div></div>
+              <div class="av-row"><div class="av-circle">RD</div><div class="av-name">James Morales</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (512) 555-0100</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>info@riverside-dev.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section" id="contact-solicitor-architecture">
+            <div class="sec-hd">Solicitor</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Design Discipline: Architecture</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Hart &amp; Bauer Architects</a></div>
+              <div class="av-row"><div class="av-circle" style="background:#6A6A73">HB</div><div class="av-name">Lead Design Consultant</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (512) 555-0200</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>contact@hartbauer.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section" id="contact-solicitor-structural-engineering">
+            <div class="sec-hd">Solicitor</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Design Discipline: Structural Engineering</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Structural Engineers Co.</a></div>
+              <div class="av-row"><div class="av-circle" style="background:#9593F0">SE</div><div class="av-name">Engineering Lead</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (512) 555-0300</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>info@structeng.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section" data-demo="added" id="contact-designer">
+            <div class="sec-hd">Designer</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Designer</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Meridian Design Studio</a><div class="co-addr">2200 Guadalupe St, Austin, TX-78705</div></div>
+              <div class="av-row"><div class="av-circle" style="background:#0CD2D2">MD</div><div class="av-name">Design Principal</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (512) 555-0400</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>studio@meridian-design.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section" data-demo="added" id="contact-engineer">
+            <div class="sec-hd">Engineer</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Engineer</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Apex Civil Engineering</a><div class="co-addr">88 Braker Ln, Austin, TX-78758</div></div>
+              <div class="av-row"><div class="av-circle" style="background:#9593F0">AC</div><div class="av-name">Project Engineer</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>-</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>hello@apexcivil.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section" data-demo="added" id="contact-general-contractor">
+            <div class="sec-hd">General Contractor</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">General Contractor</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Northgate Construction Group</a><div class="co-addr">415 Commerce Way, Marietta, GA-30060</div></div>
+              <div class="av-row"><div class="av-circle" style="background:#6A6A73">NC</div><div class="av-name">Operations Manager</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (770) 555-0600</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>bids@northgate-cg.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-section" data-demo="added" id="contact-undefined">
+            <div class="sec-hd">Undefined</div>
+            <div class="role-wrap"><div class="role-lbl">Company Role</div><div class="role-val">Undefined</div></div>
+            <div class="co-card">
+              <div><a href="#" class="co-name">Pinnacle Supply Co.</a><div class="co-addr">1409 Coliseum Blvd, Montgomery, AL-36110</div></div>
+              <div class="av-row"><div class="av-circle" style="background:#454550">PS</div><div class="av-name">Account Lead</div></div>
+              <div class="co-grid">
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1-.24 1.1.37 2.3.57 3.6.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.3.2 2.5.57 3.6.11.33.03.72-.24 1L6.6 10.8z" fill="#454550"/></svg>+1 (334) 555-0700</div>
+                <div class="co-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>-</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ═════ DESCRIPTION SECTION (REQ-05 split) ═════ -->
+        <div id="section-description" style="height:0;overflow:hidden"></div>
+        <div class="card desc-section">
+          <div class="sec-hd" style="margin:-16px -16px 0;padding:16px;border-radius:var(--r) var(--r) 0 0">Description</div>
+
+          <div id="descScopeBlock">
+            <div class="desc-subhd">Description / Scope</div>
+            <div class="desc-body"><p>The Riverside Commercial Tower — Stage 2 Construction project involves the construction of a 28-level premium <mark>commercial</mark> office tower located in the heart of Austin's central business district along Riverside Drive. This stage covers structural works, façade, and core services installation following the completion of basement and podium works in Stage 1.</p>
+<p>Refer Project ID: <a href="#">18847-01</a> — Stage 1 Foundation Works (Construction completed)</p></div>
+          </div>
+
+          <div id="descAdditionalBlock">
+            <div class="desc-subhd" style="border-top:1px solid var(--card-border);padding-top:16px">Additional Project Description</div>
+            <div class="desc-body"><p>The development aims to deliver approximately 42,000 sqm of gross floor area across 28 above-ground levels, with 3 basement levels for parking. The building will feature a reinforced concrete structural system with a curtain-wall glass façade and modern sustainable design principles targeting LEED Gold certification.</p>
+<p>Tenderers are invited to submit bids for the lump-sum construction contract. Tender documents and site visit registration are available via the plan holder register. All queries must be submitted in writing to the project solicitor by June 30, 2024. Late submissions will not be accepted.</p></div>
+          </div>
+
+          <div id="descEmptyBlock" style="display:none">
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;gap:10px;border:1px solid var(--card-border);border-radius:var(--r)">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="#B0B0B0"/></svg>
+              <div style="font-size:14px;font-weight:600;color:#808080">No Description Available</div>
+              <div style="font-size:12px;color:#808080;text-align:center;max-width:300px;line-height:1.6">Description will appear here once it is posted by the owner.</div>
+            </div>
+          </div>
+
+          <div class="desc-class"><b>Bid Source Classification Data</b><br>Construction Project · <mark>Commercial</mark> Office · High-Rise · CBD · Reinforced Concrete · Curtain Wall · LEED Gold · Lump Sum · Public Tender · General <mark>Contracting</mark></div>
+        </div>
+
+        <!-- ═════ NOTICES SECTION (content from Pre-Bid Buddy · Notices tab) ═════ -->
+        <div id="section-notices" style="height:0;overflow:hidden"></div>
+        <div class="card notices-card">
+          <div class="sec-hd" style="margin:-16px -16px 16px;padding:16px;border-radius:var(--r) var(--r) 0 0">Notices</div>
+          <div class="notice-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>Q&amp;A Deadline is on 05/19/2026, 4:00 PM.</div>
+          <div class="notice-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>This solicitation has some or all Local funding, additional requirements may apply.</div>
+          <div class="notice-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>Addendum #1 issued, bid date extended from 05/26/26.</div>
+          <div class="notice-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>Q&amp;A set #1 issued.</div>
+        </div>
+
+        <!-- ═════ PLAN HOLDERS SECTION ═════ -->
+        <div id="section-plan-holders" style="height:0;overflow:hidden"></div>
+        <div class="card ph-section">
+          <div class="sec-hd">Plan Holders (10)</div>
+          <div class="tender-row">
+            <div class="t-main">
+              <div class="t-co-col"><div><a href="#" class="t-co-name">JM Young &amp; Sons Inc</a><span class="badge-pill">General Contractor</span></div><div class="t-ct-name">Sarah Kim</div></div>
+              <div class="t-em-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>info@jmyoung.com</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" fill="#454550"/></svg>+1 512 555-1001</div></div>
+              <div class="t-dt-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" fill="#454550"/></svg>Oct 9, 2025</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="#454550"/></svg>Full Plans</div></div>
+            </div>
+          </div>
+          <div class="tender-row">
+            <div class="t-main">
+              <div class="t-co-col"><div><a href="#" class="t-co-name">Strongland Roofing System</a><span class="badge-pill">Roofing</span></div><div class="t-ct-name">Tom Reed</div></div>
+              <div class="t-em-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>bids@strongland.com</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" fill="#454550"/></svg>+1 512 555-1002</div></div>
+              <div class="t-dt-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" fill="#454550"/></svg>Oct 9, 2025</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="#454550"/></svg>Roofing Drawings</div></div>
+            </div>
+          </div>
+          <div class="tender-row">
+            <div class="t-main">
+              <div class="t-co-col"><div><a href="#" class="t-co-name">Commercial Mechanical Inc.</a><span class="badge-pill">Mechanical</span></div><div class="t-ct-name">Ana Ruiz</div></div>
+              <div class="t-em-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>projects@commercialmech.com</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" fill="#454550"/></svg>+1 512 555-1003</div></div>
+              <div class="t-dt-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" fill="#454550"/></svg>Oct 9, 2025</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="#454550"/></svg>Full Plans</div></div>
+            </div>
+          </div>
+          <div class="tender-row" style="border-bottom:none">
+            <div class="t-main">
+              <div class="t-co-col"><div><a href="#" class="t-co-name">ARK Contracting</a><span class="badge-pill">General Contractor</span></div><div class="t-ct-name">Dev Patel</div></div>
+              <div class="t-em-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#454550"/></svg>info@arkcontracting.com</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" fill="#454550"/></svg>+1 512 555-1004</div></div>
+              <div class="t-dt-col"><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" fill="#454550"/></svg>Oct 9, 2025</div><div class="t-info"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="#454550"/></svg>Full Plans</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.main-col -->
+
+      <!-- ─────────── RIGHT PANEL ─────────── -->
+      <div class="right-panel">
+
+        <!-- ═════ PROJECT FILES PANEL (NLM-347) ═════ -->
+        <div class="card pf-card" id="pfCard">
+          <!-- header (fixed) -->
+          <div class="pf-hd">
+            <div class="pf-title-row">
+              <span class="pf-title">Project Files</span>
+              <span class="pf-count" id="pfCount">4</span>
+            </div>
+          </div>
+
+          <!-- body A · legacy file list -->
+          <div class="pf-body" id="pfBodyLegacy">
+            <div class="pf-list" id="pfList">
+              <div class="pf-row" data-file="1">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Bid-Form-Addendum-2.pdf">Bid-Form-Addendum-2.pdf</span>                </div>
+                <button class="pf-dl" title="Download Bid-Form-Addendum-2.pdf" aria-label="Download Bid-Form-Addendum-2.pdf"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="2">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Project-Specifications-Division-01-through-16-General-Requirements-and-Technical-Sections.pdf">Project-Specifications-Division-01-through-16-General-Requirements-and-Technical-Sections.pdf</span>                </div>
+                <button class="pf-dl" title="Download Project-Specifications-Division-01-through-16-General-Requirements-and-Technical-Sections.pdf" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="3">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Structural-Drawings-S-100.pdf">Structural-Drawings-S-100.pdf</span>                </div>
+                <button class="pf-dl" title="Download Structural-Drawings-S-100.pdf" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="4">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Geotechnical-Report.pdf">Geotechnical-Report.pdf</span>                </div>
+                <button class="pf-dl" title="Download Geotechnical-Report.pdf" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="5">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Architectural-Plans-A-201.pdf">Architectural-Plans-A-201.pdf</span>                </div>
+                <button class="pf-dl" title="Download Architectural-Plans-A-201.pdf" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="6">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Electrical-Single-Line-Diagram.pdf">Electrical-Single-Line-Diagram.pdf</span>                </div>
+                <button class="pf-dl" title="Download Electrical-Single-Line-Diagram.pdf" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="7">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Instructions-to-Bidders.docx">Instructions-to-Bidders.docx</span>                </div>
+                <button class="pf-dl" title="Download Instructions-to-Bidders.docx" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+              <div class="pf-row" data-file="8">
+                <svg class="pf-file-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M20.64,8.71L13.91,1.96s0,0,0,0c-.07-.07-.16-.13-.26-.17-.1-.04-.2-.06-.3-.06,0,0,0,0,0,0H6.59s0,0,0,0h-.02c-1.79,.04-3.48,1.74-3.48,3.5,0,0,0,0,0,0s0,0,0,0v13.54s0,0,0,0,0,0,0,0c0,1.8,1.7,3.5,3.5,3.5h10.84c.86,0,1.75-.4,2.43-1.09,.68-.68,1.06-1.56,1.06-2.4,0,0,0,0,0,0V9.29c0-.24-.11-.44-.27-.59Zm-4.58-.2c-.91,0-1.92-1.01-1.92-1.92v-2.15l4.06,4.07h-2.15Zm2.67,11.57c-.39,.39-.88,.62-1.31,.62H6.58c-.91,0-1.92-1-1.92-1.92,0,0,0,0,0,0s0,0,0,0V5.23s0,0,0,0,0,0,0,0c0-.91,.99-1.89,1.93-1.92h5.97v3.27s0,0,0,0,0,0,0,0c0,1.8,1.71,3.5,3.5,3.5h3.27v8.69s0,0,0,0,0,0,0,0c0,.42-.22,.91-.6,1.29Z"/><path d="M10.65,17.98H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M13.35,15.27H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79h6.77c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79Z"/><path d="M6.58,14.14h4.06c.44,0,.79-.35,.79-.79s-.35-.79-.79-.79H6.58c-.44,0-.79,.35-.79,.79s.35,.79,.79,.79Z"/></svg>                <div class="pf-file-main">
+                  <span class="pf-file-name" title="Site-Survey-and-Utility-Plan.pdf">Site-Survey-and-Utility-Plan.pdf</span>                </div>
+                <button class="pf-dl" title="Download Site-Survey-and-Utility-Plan.pdf" aria-label="Download file"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cp-hd"><div class="cp-title">Contacts</div></div>
+          <div style="height:4px"></div>
+          <div class="cp-body">
+            <div class="cp-card">
+              <div>
+                <div class="cp-lbl-row"><span class="cp-lbl">Owner</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#6A6A73" stroke-width="1.5"/><path d="M7 8h10M7 12h7M7 16h5" stroke="#6A6A73" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="cp-co">Riverside Developments LLC</div>
+              </div>
+              <a class="more-info" href="#contact-owner"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card">
+              <div>
+                <span class="cp-lbl">Solicitor</span>
+                <div class="cp-co">Hart &amp; Bauer Architects</div>
+                <div class="cp-role">Architecture</div>
+              </div>
+              <a class="more-info" href="#contact-solicitor-architecture"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card">
+              <div>
+                <span class="cp-lbl">Solicitor</span>
+                <div class="cp-co">Structural Engineers Co.</div>
+                <div class="cp-role">Structural Engineering</div>
+              </div>
+              <a class="more-info" href="#contact-solicitor-structural-engineering"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card" data-demo="added">
+              <div>
+                <span class="cp-lbl">Designer</span>
+                <div class="cp-co">Meridian Design Studio</div>
+                
+              </div>
+              <a class="more-info" href="#contact-designer"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card" data-demo="added">
+              <div>
+                <span class="cp-lbl">Engineer</span>
+                <div class="cp-co">Apex Civil Engineering</div>
+                
+              </div>
+              <a class="more-info" href="#contact-engineer"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card" data-demo="added">
+              <div>
+                <span class="cp-lbl">General Contractor</span>
+                <div class="cp-co">Northgate Construction Group</div>
+                
+              </div>
+              <a class="more-info" href="#contact-general-contractor"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+            <div class="cp-card" data-demo="added">
+              <div>
+                <span class="cp-lbl">Undefined</span>
+                <div class="cp-co">Pinnacle Supply Co.</div>
+                
+              </div>
+              <a class="more-info" href="#contact-undefined"><span>More Info</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5v10z" fill="#454550"/></svg></a>
+            </div>
+
+          </div>
+        </div>
+        <div class="ph-mini">
+          <div class="ph-mini-hd"><div class="ph-mini-title">Plan Holders</div></div>
+          <div class="ph-mini-row"><span>Total Holders</span><span>10</span></div>
+          <button class="become-btn"><span>Become a Planholder</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 6.41V10h2V3h-7z" fill="#321432"/></svg></button>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /.scroll-area -->
+
+</div><!-- /.content -->
+
+<!-- Scroll hint pill (prototype-only) -->
+<div class="scroll-hint">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+  Scroll down to see the header collapse
+</div>
+
+<script>
+(function(){
+  /* ─── COLLAPSE: IntersectionObserver on sentinel (NLM-4) ─── */
+  const sentinel = document.getElementById('header-sentinel');
+  const scrollArea = document.getElementById('scrollArea');
+  let forcedState = null;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => { if (forcedState !== null) return; setCollapsed(!entry.isIntersecting); },
+    { root: scrollArea, threshold: 0 }
+  );
+  observer.observe(sentinel);
+
+  function setCollapsed(collapsed) {
+    document.body.classList.toggle('is-collapsed', collapsed);
+    document.getElementById('collapsedHeader').setAttribute('aria-hidden', String(!collapsed));
+  }
+
+  if (location.search.includes('state=collapsed')) {
+    setCollapsed(true);
+    document.querySelector('.demo-toolbar').style.display = 'none';
+    document.querySelector('.scroll-hint').style.display = 'none';
+  }
+
+  window.forceState = function(state) {
+    forcedState = state;
+    document.getElementById('btnFull').classList.toggle('active', state === 'full');
+    document.getElementById('btnCollapsed').classList.toggle('active', state === 'collapsed');
+    if (state === 'full') { setCollapsed(false); scrollArea.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else { setCollapsed(true); }
+    clearTimeout(window._forceTimer);
+    window._forceTimer = setTimeout(() => {
+      forcedState = null;
+      document.getElementById('btnFull').classList.remove('active');
+      document.getElementById('btnCollapsed').classList.remove('active');
+    }, 3000);
+  };
+
+  /* ─── TAB SCROLL-SPY (incl. Files) ─── */
+  const SECTIONS = [
+    { label: 'Bid Results',  id: 'section-bidresult'    },
+    { label: 'Overview',     id: 'section-overview'     },
+    { label: 'Pre-Bid',      id: 'section-prebid'       },
+    { label: 'Contacts',     id: 'section-contacts'     },
+    { label: 'Description',  id: 'section-description'  },
+    { label: 'Notices',      id: 'section-notices'      },
+    { label: 'Plan Holders', id: 'section-plan-holders' },
+  ];
+
+  function setActiveTab(label) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === label));
+  }
+
+  let scrollingProgrammatically = false;
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const label = tab.dataset.tab;
+      const section = SECTIONS.find(s => s.label === label);
+      if (!section) return;
+      setActiveTab(label);
+      const target = document.getElementById(section.id);
+      if (!target) return;
+      scrollingProgrammatically = true;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      clearTimeout(window._scrollTimer);
+      window._scrollTimer = setTimeout(() => { scrollingProgrammatically = false; }, 700);
+    });
+  });
+
+  scrollArea.addEventListener('scroll', () => {
+    if (scrollingProgrammatically) return;
+    const areaTop = scrollArea.getBoundingClientRect().top;
+    let active = SECTIONS[0].label;
+    SECTIONS.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (!el) return;
+      if (el.getBoundingClientRect().top - areaTop <= 80) active = s.label;
+    });
+    setActiveTab(active);
+  });
+  setActiveTab(SECTIONS[0].label);
+})();
+
+/* ─── BID RESULTS 3-STATE TOGGLE (NLM-22) ─── */
+const brToggleBtns = document.querySelectorAll('[data-br-state]');
+const brLoading    = document.getElementById('br-state-loading');
+const brPopulated  = document.getElementById('br-state-populated');
+const brEmpty      = document.getElementById('br-state-empty');
+function brShow(st) {
+  brLoading.style.display   = st === 'loading'   ? '' : 'none';
+  brPopulated.style.display = st === 'populated' ? '' : 'none';
+  brEmpty.style.display     = st === 'empty'     ? '' : 'none';
+}
+brToggleBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    brToggleBtns.forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    brShow(btn.dataset.brState);
+  });
+});
+brShow('populated');
+
+/* ─── NLM-22 DEMO TOGGLES ─── */
+/* REQ-06: null-state hiding — Overview rows */
+function toggleNullHiding(btn) {
+  const rows = document.querySelectorAll('[data-nullable="true"]');
+  if (!rows.length) return;
+  const willHide = !rows[0].classList.contains('hidden');
+  rows.forEach(r => r.classList.toggle('hidden', willHide));
+  btn.classList.toggle('active', willHide);
+  btn.textContent = willHide ? 'Null Hiding: ON' : 'Null Hiding: OFF';
+}
+
+/* REQ-05: description 4-state toggle */
+function setDescState(state) {
+  const scope      = document.getElementById('descScopeBlock');
+  const additional = document.getElementById('descAdditionalBlock');
+  const empty      = document.getElementById('descEmptyBlock');
+  scope.style.display      = (state === 'both' || state === 'scope')      ? '' : 'none';
+  additional.style.display = (state === 'both' || state === 'additional') ? '' : 'none';
+  empty.style.display      = state === 'empty' ? '' : 'none';
+  document.querySelectorAll('[data-desc]').forEach(b => b.classList.toggle('active', b.dataset.desc === state));
+}
+
+/* ─── PROJECT FILES PANEL — state machine + interactions (NLM-347) ─── */
+(function(){
+  const card       = document.getElementById('pfCard');
+  const bodyLegacy = document.getElementById('pfBodyLegacy');
+  const count      = document.getElementById('pfCount');
+  const rows       = Array.from(document.querySelectorAll('#pfList .pf-row'));
+
+  /* lightweight prototype toast */
+  let toastTimer;
+  function toast(msg){
+    let t = document.getElementById('pfToast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'pfToast';
+      t.style.cssText = 'position:fixed;bottom:72px;right:24px;background:#454550;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:500;z-index:1000;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;transition:opacity .2s;pointer-events:none;max-width:320px';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    requestAnimationFrame(() => { t.style.opacity = '1'; });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+  }
+
+  window.setPfState = function(state){
+    card.classList.remove('hidden');
+    bodyLegacy.classList.remove('hidden');
+    const showN = n => rows.forEach((r,i) => { r.style.display = i < n ? '' : 'none'; });
+
+    switch(state){
+      case 'single':
+        showN(1); count.classList.add('hidden'); break;
+      case 'multi':
+        showN(4); count.textContent = '4'; count.classList.remove('hidden'); break;
+      case 'many':
+        showN(8); count.textContent = '8'; count.classList.remove('hidden'); break;
+      case 'empty':
+        card.classList.add('hidden'); break;
+    }
+    document.querySelectorAll('[data-pf]').forEach(b => b.classList.toggle('active', b.dataset.pf === state));
+  };
+
+  /* download — simulate native browser download */
+  rows.forEach(row => {
+    const dl = row.querySelector('.pf-dl');
+    const name = row.querySelector('.pf-file-name').textContent;
+    dl.addEventListener('click', () => toast('Downloading ' + name + ' …'));
+  });
+
+  /* filename tooltip — full name on hover, only when the label is truncated */
+  const tip = document.createElement('div');
+  tip.className = 'pf-tip';
+  document.body.appendChild(tip);
+  let tipTimer;
+  rows.forEach(row => {
+    const nameEl = row.querySelector('.pf-file-name');
+    const full = nameEl.getAttribute('title') || nameEl.textContent;
+    nameEl.setAttribute('data-full', full);
+    nameEl.removeAttribute('title');          /* suppress the native tooltip → no double */
+    nameEl.addEventListener('mouseenter', () => {
+      if (nameEl.scrollWidth <= nameEl.clientWidth) return;   /* not truncated → no tooltip */
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => {
+        tip.textContent = nameEl.getAttribute('data-full');
+        const r = nameEl.getBoundingClientRect();
+        tip.style.left = Math.min(r.left, window.innerWidth - 288) + 'px';
+        tip.style.top  = (r.bottom + 6) + 'px';
+        tip.classList.add('show');
+      }, 300);
+    });
+    nameEl.addEventListener('mouseleave', () => { clearTimeout(tipTimer); tip.classList.remove('show'); });
+  });
+
+  setPfState('multi');
+})();
+</script>
+
+
+<div id="demo-bar">
+  <span><b>NLM-637</b> · Project contacts — one card per role</span>
+  <span class="sep">|</span>
+  <span>4 contact cards + 4 panel rows added to the Owner/Solicitor set</span>
+  <span class="sep">|</span>
+  <button id="demo-btn">highlight what NLM-637 added</button>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('demo-btn');
+  b.addEventListener('click',function(){
+    document.body.classList.toggle('demo-on');
+    b.textContent=document.body.classList.contains('demo-on')
+      ? 'hide highlight' : 'highlight what NLM-637 added';
+  });
+})();
+</script>
+</body>
+</html>
