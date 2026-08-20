@@ -1,0 +1,80 @@
+{
+  "_note": "State manifest for bidocean/project-tracker (Step 0a). Derived from frontendweb_react_tnlm apps/onebid/src/pages/ProjectTrackerUS, not from the rendered DOM. Capture is complete when every row is captured or waived.",
+  "page": "project-tracker",
+  "route": "/main/project-pipeline",
+  "source": "apps/onebid/src/pages/ProjectTrackerUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated kanban board, folders as columns (project-tracker-us-board-<folder>), header with sort dropdown + keyword filter."
+    },
+    {
+      "id": "sort-menu",
+      "category": "trigger",
+      "trigger": "[data-testid=\"project-tracker-us-sort-btn\"]",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Sort dropdown open. Opening a menu fires no mutation \u2014 classified read-only from widgets/header.tsx. NB: source master says -sort-dropdown, the deployed build renders -sort-btn \u2014 the capture wins."
+    },
+    {
+      "id": "tracker-folder-actions",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "tracker-folder-btn-<folder> (components/tracker-actions.tsx) MOVES a project into a tracker folder \u2014 this exact control mutated live production data when auto-fired on the dashboard (tracked cards fell 1263\u21921225\u21921187). NEVER fire automatically; only a human may arrange it knowingly."
+    },
+    {
+      "id": "drag-overlay",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "dnd-kit drag between columns (widgets/board.tsx useDraggable/useDroppable) \u2014 the drop mutates folder membership. The mid-drag overlay (board-overlay.tsx) cannot be held read-only."
+    },
+    {
+      "id": "keyword-filter-filled",
+      "category": "selection",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "project-tracker-keywords-input needs TYPED text, which the click-sequence trigger cannot arrange headless. Read-only (filter query); capture in a headed session if the filled state is ever needed."
+    },
+    {
+      "id": "empty",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "widgets/empty-projects.tsx renders only when the account has no tracked projects \u2014 needs an API stub; never manufacture by un-tracking real projects (that is a write)."
+    },
+    {
+      "id": "loading",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "components/card-loader.tsx skeleton \u2014 transient; needs a throttled/stubbed API to hold open."
+    },
+    {
+      "id": "hover-cards",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Pseudo states survive via full-CSSOM inlining into the baseline. Record in handoff.html."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}

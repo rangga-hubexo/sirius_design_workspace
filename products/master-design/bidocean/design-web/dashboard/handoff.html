@@ -210,12 +210,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "core"
     ]
   },
-  "version": "1.0.0",
-  "status": "approved",
+  "version": "1.1.0",
+  "status": "in-review",
   "ticket": "",
   "jira": null,
-  "branch": "seed/bidocean-dashboard",
-  "updated": "2026-08-05",
+  "branch": "sprint-08/NLM-637",
+  "updated": "2026-08-20",
   "contract_split": "This handoff owns placement, appearance, visual states, copy and the trigger graph between parts. Search semantics, saved-search persistence, tracker-folder mutations and alert delivery live in the Jira ticket's acceptance criteria, not here.",
   "resolve_from_ds": "design-system/antares — components in components/antares.css, token names and values in build/tokens.flat.json (107 entries). Never derive a CSS variable name by hand: css_var = \"--\" + key.",
   "translation_rules": [
@@ -576,18 +576,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "hero greeting",
       "classification": "NET-NEW",
       "component": null,
-      "change": "New. A full-bleed photographic banner carrying a time-of-day greeting and the search bar. Antares has no banner or hero component.",
+      "change": "New. A full-bleed photographic banner carrying a time-of-day greeting, the search bar AND (since the 2026-08 production update) the saved-search row, which now sits inside the hero's lower band. Antares has no banner or hero component.",
       "spec": [
         {
           "prop": "height",
-          "value": "196px",
+          "value": "340px",
           "token": null,
-          "note": "Measured from the capture. PROPOSED layout.hero-h — see token_delta."
+          "note": "Re-measured 2026-08-20 — the hero grew from 196px in the August production update. PROPOSED layout.hero-h — see token_delta."
         },
         {
           "prop": "greeting size",
-          "value": "22px",
-          "token": "font.size.x-large"
+          "value": "18px",
+          "token": "font.size.subtitle1",
+          "note": "MuiTypography-subtitle1; was 22px before the August update."
         },
         {
           "prop": "greeting weight",
@@ -606,8 +607,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "subline weight",
-          "value": "500",
-          "token": "font.weight.medium"
+          "value": "700",
+          "token": "font.weight.bold",
+          "note": "Was 500/medium before the August update."
         },
         {
           "prop": "image treatment",
@@ -641,11 +643,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "frames": [
           {
             "label": "evening — name resolved",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:120px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:22px;font-weight:700;color:#ffffff\">Good Evening, Anggi!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:150px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:18px;font-weight:700;color:#ffffff\">Good Evening, Anggi!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
           },
           {
             "label": "empty — no display name",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:120px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:22px;font-weight:700;color:#ffffff\">Good Evening!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:150px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:18px;font-weight:700;color:#ffffff\">Good Evening!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
           }
         ]
       }
@@ -919,7 +921,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "classification": "EXTENSION",
       "component": "antares/chip",
       "variant": "saved-search + add-placeholder",
-      "change": "New variant: a saved search renders as a solid chip with a bookmark icon; unused slots render as dashed add-placeholders of the same size.",
+      "change": "New variant: a saved search renders as a solid chip with a bookmark icon; unused slots render as dashed add-placeholders of the same size. Since the 2026-08 production update the row sits INSIDE the hero banner (overlapping its lower band), no longer below it.",
       "spec": [
         {
           "prop": "chip bg",
@@ -928,33 +930,45 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "chip border",
-          "value": "#E5E5E5",
-          "token": "color.grey.border"
+          "value": "#E8E8E8",
+          "token": "color.grey.light-gray",
+          "note": "Was #E5E5E5 color.grey.border before the August update."
         },
         {
           "prop": "chip radius",
-          "value": "4px",
-          "token": "radius.control"
+          "value": "8px",
+          "token": "radius.base",
+          "note": "Was 4px radius.control before the August update."
         },
         {
           "prop": "chip label",
-          "value": "16px",
-          "token": "font.size.subtitle2"
+          "value": "14px",
+          "token": "font.size.caption",
+          "note": "Was 16px subtitle2 before the August update."
+        },
+        {
+          "prop": "chip height",
+          "value": "48px",
+          "token": null,
+          "note": "Measured 2026-08-20."
+        },
+        {
+          "prop": "placeholder bg",
+          "value": "rgba(255,255,255,.6)",
+          "token": null,
+          "note": "Translucent white over the hero photo — same family as the proposed color.overlay.trough."
         },
         {
           "prop": "placeholder brdr",
-          "value": "dashed #D0D0D0",
-          "token": "color.grey.gray-d0"
-        },
-        {
-          "prop": "placeholder icon",
-          "value": "#ff0000",
-          "token": "color.red.bci"
+          "value": "dashed #C4C4C4",
+          "token": null,
+          "note": "Not in the antares build (was #D0D0D0, also unexported). Candidate for token_delta if the DS adopts it."
         },
         {
           "prop": "gap",
-          "value": "24px",
-          "token": "spacing.3"
+          "value": "16px",
+          "token": "spacing.2",
+          "note": "Was 24px spacing.3 before the August update."
         }
       ],
       "states": {
@@ -981,11 +995,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "frames": [
           {
             "label": "one saved search, two open slots",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:24px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid #E5E5E5;border-radius:4px;background:#ffffff;font-size:16px\"><span style=\"display:inline-flex;flex:none;width:16px;height:16px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 25\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.6 3.5C17.4 3.3 17.1 3.1 16.7 3.1L7.2 3.1C6.9 3.1 6.6 3.3 6.3 3.5C6 3.7 6 4.1 6 4.4L6 20.9L6 21L6.1 21.1C6.1 21.1 6.2 21.1 6.2 21.2L6.3 21.2L11.3 18.1C11.6 18 11.8 18 12 18C12.2 18 12.4 18.1 12.6 18.2L17.6 21.3C17.6 21.3 17.7 21.3 17.8 21.3C17.9 21.3 17.9 21.3 18 21.3L18.1 21.2C18.1 21.2 18.1 21.1 18.1 21L18.1 4.4C18 4.1 17.9 3.8 17.6 3.5Z\" fill=\"currentColor\"/></svg></span>Default Search - anggi</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:16px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid #E8E8E8;border-radius:8px;background:#ffffff;font-size:14px\"><span style=\"display:inline-flex;flex:none;width:16px;height:16px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 25\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.6 3.5C17.4 3.3 17.1 3.1 16.7 3.1L7.2 3.1C6.9 3.1 6.6 3.3 6.3 3.5C6 3.7 6 4.1 6 4.4L6 20.9L6 21L6.1 21.1C6.1 21.1 6.2 21.1 6.2 21.2L6.3 21.2L11.3 18.1C11.6 18 11.8 18 12 18C12.2 18 12.4 18.1 12.6 18.2L17.6 21.3C17.6 21.3 17.7 21.3 17.8 21.3C17.9 21.3 17.9 21.3 18 21.3L18.1 21.2C18.1 21.2 18.1 21.1 18.1 21L18.1 4.4C18 4.1 17.9 3.8 17.6 3.5Z\" fill=\"currentColor\"/></svg></span>Default Search - anggi</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
           },
           {
             "label": "empty — every slot a placeholder",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:24px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #D0D0D0;border-radius:4px;font-size:16px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
+            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:16px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
           }
         ]
       }
@@ -1190,13 +1204,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       }
     },
     {
-      "id": "stay-informed-tracker",
+      "id": "time-to-follow-up",
       "callout": 11,
-      "name": "stay informed tracker",
+      "name": "time to follow up",
       "classification": "EXTENSION",
       "component": "antares/card",
       "variant": "tracker-update",
-      "change": "New variant of the card with a four-action footer that moves a project into a tracker folder.",
+      "change": "Renamed by production in the 2026-08 update: 'Stay Informed' became 'Time to Follow Up?'. Still the card variant with the four-action footer that moves a project into a tracker folder; the cards now ride a swiper carousel inside a white rounded section.",
       "spec": [
         {
           "prop": "section bg",
@@ -1205,66 +1219,77 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "section radius",
+          "value": "16px",
+          "token": null,
+          "note": "No token at 16px — the proposed radius.lg (see token_delta) covers it."
+        },
+        {
+          "prop": "section shadow",
+          "value": "0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1)",
+          "token": "shadow.1"
+        },
+        {
+          "prop": "section padding",
+          "value": "16px",
+          "token": "spacing.2"
+        },
+        {
+          "prop": "heading size",
+          "value": "16px",
+          "token": "font.size.subtitle2",
+          "note": "One subtitle2 line: bold lead + regular subtext. Was an 18px subtitle1 heading before the August update."
+        },
+        {
+          "prop": "heading wt",
+          "value": "700 lead, 400 subtext",
+          "token": "font.weight.bold"
+        },
+        {
+          "prop": "heading colour",
+          "value": "#454550",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "card border",
+          "value": "#E5E5E5",
+          "token": "color.grey.border"
+        },
+        {
+          "prop": "card radius",
           "value": "8px",
           "token": "radius.base"
         },
         {
-          "prop": "heading size",
-          "value": "18px",
-          "token": "font.size.subtitle1"
-        },
-        {
-          "prop": "heading wt",
-          "value": "700",
-          "token": "font.weight.bold"
-        },
-        {
-          "prop": "card bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "card shadow",
-          "value": "2px 2px 10px rgba(0,0,0,.05)",
-          "token": "shadow.card"
-        },
-        {
-          "prop": "action size",
-          "value": "14px",
+          "prop": "card title",
+          "value": "14px / 700",
           "token": "font.size.caption"
-        },
-        {
-          "prop": "action brdr",
-          "value": "#E5E5E5",
-          "token": "color.grey.border"
         },
         {
           "prop": "chosen fill",
           "value": "#0da738",
           "token": "color.semantic.green",
-          "note": "Applies to Won only. Quoted and Lost keep the neutral treatment — captured as dashboard-tracker-quoted, -won, -lost."
+          "note": "From the 2026-07 tracker-won capture. The four actions WRITE, so those states were not re-captured in the 2026-08-20 sweep — see reference/bidocean/dashboard/states.json."
         }
       ],
       "states": {
-        "normal": "One card per tracked project with an update, four actions in the footer.",
-        "loading": "Card skeletons; the section keeps its height.",
-        "empty": "Nothing tracked has changed — the section states so rather than disappearing.",
-        "error": "Updates fail to load — the section shows the error and a retry.",
+        "normal": "One card per tracked bid older than two weeks, four actions in the footer; the cards ride a swiper carousel (322.667px slides, 16px gap).",
+        "loading": "Not re-verified against the new section.",
+        "empty": "Not captured against the new section — needs an account with no follow-ups or an API stub.",
+        "error": "Not re-verified against the new section.",
         "mid_action": "An action pressed moves the card to that folder and removes it from this list.",
         "focus": "Card first, then each of the four actions in order."
       },
       "copy": {
-        "heading": "Stay Informed",
-        "subheading": "Bid Opportunities that you're tracking have been updated.",
+        "heading": "Time to Follow Up?",
+        "subheading": "You started tracking these bids over 2 weeks ago.",
         "quoted": "Quoted",
         "won": "Won",
         "lost": "Lost",
         "hide": "Hide",
-        "empty_message": "Nothing new on the projects you're tracking.",
         "action_aria": "Move {title} to {folder}"
       },
       "relationships": {
-        "closes_to": "stay-informed-tracker"
+        "closes_to": "time-to-follow-up"
       },
       "fe_mapping": {
         "target": null,
@@ -1274,11 +1299,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "frames": [
           {
             "label": "default — four actions",
-            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"font-size:18px;margin-bottom:16px\"><b style=\"font-weight:700\">Stay Informed</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">Bid Opportunities that you&rsquo;re tracking have been updated.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
+            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:16px;box-shadow:0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1);\"><div style=\"padding:16px\"><div style=\"font-size:16px;margin-bottom:16px\"><b style=\"font-weight:700\">Time to Follow Up?</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">You started tracking these bids over 2 weeks ago.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:14px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
           },
           {
             "label": "mid action — Won chosen",
-            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"font-size:18px;margin-bottom:16px\"><b style=\"font-weight:700\">Stay Informed</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">Bid Opportunities that you&rsquo;re tracking have been updated.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#f9fafc;border:1px solid #0da738;color:#0da738\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#0da738\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
+            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:16px;box-shadow:0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1);\"><div style=\"padding:16px\"><div style=\"font-size:16px;margin-bottom:16px\"><b style=\"font-weight:700\">Time to Follow Up?</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">You started tracking these bids over 2 weeks ago.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:14px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#f9fafc;border:1px solid #0da738;color:#0da738\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#0da738\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
           }
         ]
       }
@@ -1293,9 +1318,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "name": "layout.hero-h",
-      "value": "196px",
+      "value": "340px",
       "status": "proposed",
-      "used_for": "Hero banner height. Measured from the capture; layout.* has only sidebar-w and topbar-h."
+      "used_for": "Hero banner height. Re-measured 2026-08-20 (the hero grew in the August production update); layout.* has only sidebar-w and topbar-h."
     },
     {
       "name": "radius.pill",
@@ -1330,6 +1355,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "tier_locks": [],
   "changelog": [
+    {
+      "version": "1.1.0",
+      "ticket": "",
+      "date": "2026-08-20",
+      "changes": [
+        "Re-seeded from the fresh production capture at reference/bidocean/dashboard (captured 2026-08-20, pixel-delta 0.73%): production had shipped a UI change and the 2026-07-29 reference had drifted 57.1% from live.",
+        "What changed in production: a taller hero with a new background photo and the saved-search chips moved inside it; the 'Stay Informed' section (Quoted/Won/Lost card actions) was replaced by 'Time to Follow Up?'.",
+        "All 11 popover/filter states re-captured headless and re-verified (0.73-0.76% delta); the scrolled state's pixel check fails by construction (inner-container scroll cannot be serialized into a static baseline) and is recorded in reference/bidocean/dashboard/states.json.",
+        "meta.tiers corrected to [core] only - the route table renders NotificationsUS for lite, so the previous [lite, core] claim was never evidenced.",
+        "Re-authored hero-greeting, saved-search-row and time-to-follow-up (renamed from stay-informed-tracker — production renamed the section) from the 2026-08-20 capture; every token re-verified against design-system/antares/build/tokens.flat.json. OPEN-RESEED-1 closed."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": "",

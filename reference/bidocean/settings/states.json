@@ -1,0 +1,48 @@
+{
+  "_note": "State manifest for bidocean/settings (Step 0a). Derived from frontendweb_react_tnlm apps/onebid/src/pages/SettingUS (index.tsx, widgets/profile.tsx, widgets/detail.tsx), not from the rendered DOM. Capture is complete when every row is captured or waived.",
+  "page": "settings",
+  "route": "/main/setting",
+  "source": "apps/onebid/src/pages/SettingUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated page, userData + userSubscriptions loaded. Left: Profile card. Right: 'Settings' heading + 'General Settings' group with 3 link rows."
+    },
+    {
+      "id": "loading-blank",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "SettingUS renders null until userData && userSubscriptions resolve — the branch is an empty page, not a skeleton. Nothing to capture; would need an API stub to hold it open."
+    },
+    {
+      "id": "hover-link-rows",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Pseudo states survive via full-CSSOM inlining into the baseline (agent doc Step 0a category 4). Record in handoff.html rather than as a separate capture."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "isTablet flips the layout to a single column. Deferred per Step 0a rule: viewport captures come after desktop is settled; add when a mobile/tablet master is requested."
+    },
+    {
+      "id": "flow-links",
+      "category": "flow",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "The 3 rows are react-router Links, not in-page states: setting-preferences-link -> /main/preference (settings-preferences), setting-default-email-link -> /main/change-email (settings-change-email), setting-change-password-link -> /main/change-password (settings-change-password). Each is its own sitemap page (all currently pending)."
+    }
+  ]
+}
