@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture gallery — bidocean</title>
+<style>
+  :root{
+    color-scheme: light;   /* light only — matches sitemap.html; thumbnails are light-UI screenshots */
+    --ink:#454550; --muted:#6a6a73; --faint:#808080;
+    --line:#e0e0e0; --line-soft:#eceef1;
+    --surface:#fff; --wash:#f5f7fa; --panel:#fbfcfe;
+    --link:#215d95; --ok:#0da738; --ok-soft:#e6f6eb;
+    --no:#d32f2f; --no-soft:#ffe8e8; --gate:#c47f00; --gate-soft:#fff4de;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--wash);color:var(--ink);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:34px 24px 80px}
+  h1{font-size:25px;margin:0 0 5px;letter-spacing:-.02em}
+  .lede{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .lede code{font:12px var(--mono)}
+  .nav{margin:0 0 22px;font-size:13px}
+  .nav a{color:var(--link)}
+  .stats{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 15px;min-width:118px}
+  .stat b{display:block;font-size:20px;letter-spacing:-.02em}
+  .stat span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700}
+  .group{margin:0 0 30px}
+  .group.empty{opacity:.72}
+  .ghead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 12px;
+    padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .ghead h2{font-size:16px;margin:0;font-family:var(--mono);letter-spacing:-.01em}
+  .ghead .route{font:11.5px var(--mono);color:var(--muted)}
+  .ghead .ct{font-size:11.5px;color:var(--faint)}
+  .ghead .acc{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);
+    border:1px solid var(--line);border-radius:20px;padding:2px 8px}
+  .ghead .ml{margin-left:auto;font-size:12px;color:var(--link);text-decoration:none}
+  .ghost{margin:0;font-size:13px;color:var(--muted)}
+  .ghost code{font:12px var(--mono)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:15px}
+  .card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;display:flex;flex-direction:column}
+  .card.root{border-color:#c9d3dd;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .shot{display:block;line-height:0;border-bottom:1px solid var(--line);background:var(--panel)}
+  .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;display:block}
+  .shot.none{aspect-ratio:16/10;display:grid;place-items:center;font-size:12px;color:var(--faint)}
+  figcaption{padding:11px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .nm{font:600 12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sub{margin:0;font-size:12px;color:var(--muted)}
+  .pill{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.no{background:var(--no-soft);color:var(--no)}
+  .pill.na,.pill.pg-pending{background:var(--wash);color:var(--faint);border:1px solid var(--line)}
+  .pill.pg-captured{background:var(--gate-soft);color:var(--gate)}
+  .pill.pg-approved{background:var(--ok-soft);color:var(--ok)}
+  dl{margin:1px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:11px}
+  dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line-soft);padding-bottom:2px}
+  dt{color:var(--faint)} dd{margin:0;font-family:var(--mono);font-size:10.5px}
+  .fails{margin:0;font-size:11.5px;color:var(--no)}
+  .open{margin-top:auto;font-size:11.5px;color:var(--link);text-decoration:none}
+  .open:hover{text-decoration:underline}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--faint)}
+  footer code{font:11.5px var(--mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Capture gallery — bidocean</h1>
+  <p class="lede">Origin <code>https://portal.bidocean.com</code> · sitemap updated 2026-08-18T08:23:44.468Z ·
+     gallery generated 2026-08-18T08:52:29.831Z</p>
+  <p class="nav"><a href="sitemap.html">&larr; sitemap</a> &nbsp;·&nbsp; <a href="SITEMAP.md">SITEMAP.md</a></p>
+
+  <div class="stats">
+    <div class="stat"><b>21</b><span>captures</span></div>
+    <div class="stat"><b>17/21</b><span>verified</span></div>
+    <div class="stat"><b>4</b><span>failed</span></div>
+    
+    <div class="stat"><b>5.024%</b><span>worst delta</span></div>
+    <div class="stat"><b>14</b><span>pages in sitemap</span></div>
+  </div>
+
+  <section class="group">
+    <div class="ghead">
+      <h2>dashboard</h2>
+      <span class="pill pg-approved">approved</span>
+      <code class="route">/main/dashboard</code>
+      <span class="ct">15 captures · 14 states</span>
+      <span class="acc">authenticated</span>
+      <a class="ml" href="../../products/master-design/bidocean/design-web/dashboard/index.html">master &rarr;</a>
+    </div>
+    <div class="grid">
+      <figure class="card root">
+        <a class="shot" href="dashboard/baseline.html"><img src="dashboard/screenshot.png" loading="lazy" alt="dashboard"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard</code><span class="pill ok">verified</span></div>
+          <p class="sub">default — full page</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.19%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1063</dd></div>
+            <div><dt>baseline</dt><dd>1816 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 10:50Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-avatar-menu/baseline.html"><img src="dashboard-avatar-menu/screenshot.png" loading="lazy" alt="dashboard-avatar-menu"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-avatar-menu</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · avatar-menu</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.545%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1298</dd></div>
+            <div><dt>baseline</dt><dd>1842 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:28Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-avatar-menu/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-bid-close-date/baseline.html"><img src="dashboard-bid-close-date/screenshot.png" loading="lazy" alt="dashboard-bid-close-date"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-bid-close-date</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · bid-close-date</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.602%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1219</dd></div>
+            <div><dt>baseline</dt><dd>1885 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 13:11Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-bid-close-date/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-filter-location/baseline.html"><img src="dashboard-filter-location/screenshot.png" loading="lazy" alt="dashboard-filter-location"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-filter-location</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · filter-location</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.582%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1201</dd></div>
+            <div><dt>baseline</dt><dd>1836 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 14:02Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-filter-location/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-filter-location-active/baseline.html"><img src="dashboard-filter-location-active/screenshot.png" loading="lazy" alt="dashboard-filter-location-active"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-filter-location-active</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · filter-location-active</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.531%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1417</dd></div>
+            <div><dt>baseline</dt><dd>1860 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 12:44Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-filter-location-active/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-filter-location-collapsed-selected/baseline.html"><img src="dashboard-filter-location-collapsed-selected/screenshot.png" loading="lazy" alt="dashboard-filter-location-collapsed-selected"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-filter-location-collapsed-selected</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · filter-location-collapsed-selected</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.585%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1203</dd></div>
+            <div><dt>baseline</dt><dd>1837 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 14:05Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-filter-location-collapsed-selected/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-filter-location-expanded/baseline.html"><img src="dashboard-filter-location-expanded/screenshot.png" loading="lazy" alt="dashboard-filter-location-expanded"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-filter-location-expanded</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · filter-location-expanded</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.496%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1415</dd></div>
+            <div><dt>baseline</dt><dd>1859 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 12:18Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-filter-location-expanded/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-filter-posting-type/baseline.html"><img src="dashboard-filter-posting-type/screenshot.png" loading="lazy" alt="dashboard-filter-posting-type"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-filter-posting-type</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · filter-posting-type</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.443%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1296</dd></div>
+            <div><dt>baseline</dt><dd>1844 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:31Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-filter-posting-type/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-filter-value/baseline.html"><img src="dashboard-filter-value/screenshot.png" loading="lazy" alt="dashboard-filter-value"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-filter-value</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · filter-value</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.498%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1283</dd></div>
+            <div><dt>baseline</dt><dd>1842 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:31Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-filter-value/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-keyword-info/baseline.html"><img src="dashboard-keyword-info/screenshot.png" loading="lazy" alt="dashboard-keyword-info"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-keyword-info</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · keyword-info</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.717%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1283</dd></div>
+            <div><dt>baseline</dt><dd>1838 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:31Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-keyword-info/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-scrolled/baseline.html"><img src="dashboard-scrolled/screenshot.png" loading="lazy" alt="dashboard-scrolled"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-scrolled</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · scrolled</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.444%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1259</dd></div>
+            <div><dt>baseline</dt><dd>1834 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:23Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-scrolled/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-slider-next/baseline.html"><img src="dashboard-slider-next/screenshot.png" loading="lazy" alt="dashboard-slider-next"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-slider-next</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · slider-next</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.381%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1259</dd></div>
+            <div><dt>baseline</dt><dd>1833 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:32Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-slider-next/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-tracker-lost/baseline.html"><img src="dashboard-tracker-lost/screenshot.png" loading="lazy" alt="dashboard-tracker-lost"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-tracker-lost</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · tracker-lost</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.702%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1225</dd></div>
+            <div><dt>baseline</dt><dd>1829 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:39Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-tracker-lost/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-tracker-quoted/baseline.html"><img src="dashboard-tracker-quoted/screenshot.png" loading="lazy" alt="dashboard-tracker-quoted"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-tracker-quoted</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · tracker-quoted</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.255%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1263</dd></div>
+            <div><dt>baseline</dt><dd>1834 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:32Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-tracker-quoted/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="dashboard-tracker-won/baseline.html"><img src="dashboard-tracker-won/screenshot.png" loading="lazy" alt="dashboard-tracker-won"></a>
+        <figcaption>
+          <div class="row"><code class="nm">dashboard-tracker-won</code><span class="pill ok">verified</span></div>
+          <p class="sub">state · tracker-won</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.296%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>1225</dd></div>
+            <div><dt>baseline</dt><dd>1831 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 11:32Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="dashboard-tracker-won/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>forgot-password</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/account/forgot-password</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">public</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/account/forgot-password</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>login</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/login</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">public</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/login</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>my-alerts</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/main/notification</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/main/notification</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>new-password</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/account/new-password</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">public</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/account/new-password</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group">
+    <div class="ghead">
+      <h2>project</h2>
+      <span class="pill pg-captured">captured</span>
+      <code class="route">/main/project/:id</code>
+      <span class="ct">1 capture</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+    <div class="grid">
+      <figure class="card root">
+        <a class="shot" href="project/baseline.html"><img src="project/screenshot.png" loading="lazy" alt="project"></a>
+        <figcaption>
+          <div class="row"><code class="nm">project</code><span class="pill no">failed</span></div>
+          <p class="sub">default — full page</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>3.079%</dd></div>
+            <div><dt>checks</dt><dd>6/7</dd></div>
+            <div><dt>elements</dt><dd>876</dd></div>
+            <div><dt>baseline</dt><dd>1428 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 05:28Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          <p class="fails">failed: pixel-delta</p>
+          <a class="open" href="project/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group">
+    <div class="ghead">
+      <h2>project-pipeline</h2>
+      <span class="pill pg-captured">captured</span>
+      <code class="route">/main/project-pipeline</code>
+      <span class="ct">1 capture</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+    <div class="grid">
+      <figure class="card root">
+        <a class="shot" href="project-pipeline/baseline.html"><img src="project-pipeline/screenshot.png" loading="lazy" alt="project-pipeline"></a>
+        <figcaption>
+          <div class="row"><code class="nm">project-pipeline</code><span class="pill ok">verified</span></div>
+          <p class="sub">default — full page</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>2.432%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>521</dd></div>
+            <div><dt>baseline</dt><dd>1789 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 05:31Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="project-pipeline/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group">
+    <div class="ghead">
+      <h2>search</h2>
+      <span class="pill pg-captured">captured</span>
+      <code class="route">/main/search</code>
+      <span class="ct">3 captures · 2 states</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+    <div class="grid">
+      <figure class="card root">
+        <a class="shot" href="search/baseline.html"><img src="search/screenshot.png" loading="lazy" alt="search"></a>
+        <figcaption>
+          <div class="row"><code class="nm">search</code><span class="pill no">failed</span></div>
+          <p class="sub">default — full page</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>3.711%</dd></div>
+            <div><dt>checks</dt><dd>6/7</dd></div>
+            <div><dt>elements</dt><dd>661</dd></div>
+            <div><dt>baseline</dt><dd>1794 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 13:30Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          <p class="fails">failed: pixel-delta</p>
+          <a class="open" href="search/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="search-row-hover/baseline.html"><img src="search-row-hover/screenshot.png" loading="lazy" alt="search-row-hover"></a>
+        <figcaption>
+          <div class="row"><code class="nm">search-row-hover</code><span class="pill no">failed</span></div>
+          <p class="sub">state · row-hover</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>4.949%</dd></div>
+            <div><dt>checks</dt><dd>6/7</dd></div>
+            <div><dt>elements</dt><dd>659</dd></div>
+            <div><dt>baseline</dt><dd>1378 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 13:36Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          <p class="fails">failed: pixel-delta</p>
+          <a class="open" href="search-row-hover/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+      <figure class="card state">
+        <a class="shot" href="search-sort-menu/baseline.html"><img src="search-sort-menu/screenshot.png" loading="lazy" alt="search-sort-menu"></a>
+        <figcaption>
+          <div class="row"><code class="nm">search-sort-menu</code><span class="pill no">failed</span></div>
+          <p class="sub">state · sort-menu</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>5.024%</dd></div>
+            <div><dt>checks</dt><dd>6/7</dd></div>
+            <div><dt>elements</dt><dd>689</dd></div>
+            <div><dt>baseline</dt><dd>1390 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-29 13:32Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          <p class="fails">failed: pixel-delta</p>
+          <a class="open" href="search-sort-menu/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group">
+    <div class="ghead">
+      <h2>setting</h2>
+      <span class="pill pg-captured">captured</span>
+      <code class="route">/main/setting</code>
+      <span class="ct">1 capture</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+    <div class="grid">
+      <figure class="card root">
+        <a class="shot" href="setting/baseline.html"><img src="setting/screenshot.png" loading="lazy" alt="setting"></a>
+        <figcaption>
+          <div class="row"><code class="nm">setting</code><span class="pill ok">verified</span></div>
+          <p class="sub">default — full page</p>
+          <dl>
+            <div><dt>pixel delta</dt><dd>0.818%</dd></div>
+            <div><dt>checks</dt><dd>7/7</dd></div>
+            <div><dt>elements</dt><dd>278</dd></div>
+            <div><dt>baseline</dt><dd>1754 KB</dd></div>
+            <div><dt>captured</dt><dd>2026-07-30 05:33Z</dd></div>
+            <div><dt>viewport</dt><dd>1440×900 @2x</dd></div>
+          </dl>
+          
+          <a class="open" href="setting/baseline.html">open offline baseline &rarr;</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>settings-change-email</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/main/change-email</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/main/change-email</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>settings-change-password</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/main/change-password</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/main/change-password</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>settings-preferences</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/main/preference</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">authenticated</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/main/preference</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>setup-password</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/account/setup-password</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">gate</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/account/setup-password</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+  <section class="group empty">
+    <div class="ghead">
+      <h2>subscription-not-ready</h2>
+      <span class="pill pg-pending">pending</span>
+      <code class="route">/account/subscription-not-ready</code>
+      <span class="ct">0 captures</span>
+      <span class="acc">gate</span>
+      
+    </div>
+      <p class="ghost">Not captured yet — <code>https://portal.bidocean.com/account/subscription-not-ready</code>. This row is the work-list: run <code>/design-capture</code> against it.</p>
+    </section>
+
+  <footer>
+    Generated by <code>scripts/capture-production/gallery.mjs</code> in the agents workspace from
+    <code>sitemap.json</code> + each capture's <code>capture-meta.json</code> and
+    <code>verify-report.json</code>. Screenshots are referenced in place — nothing is copied, and no
+    value on this page is typed by hand. Do not hand-edit: re-run the generator instead.
+    Worst pixel delta right now: <code>search-sort-menu</code> at 5.024% (threshold 3%).
+  </footer>
+</div>
+</body>
+</html>

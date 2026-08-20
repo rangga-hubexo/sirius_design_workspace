@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "ticket": "NLM-639",
+  "sprint": "sprint-08",
+  "branch": "sprint-08/NLM-637",
+  "jira": {
+    "url": "https://bcisuite.atlassian.net/browse/NLM-639",
+    "epic": "https://bcisuite.atlassian.net/browse/NLM-637",
+    "spec_version": "NLM-639 Detailed Specification (7 rows, id-0..id-6) + NLM-637 description & Spec Refiner (3 rows) read 2026-08-18",
+    "feedback_resolved": [
+      "OPEN-2 - null convention decided 2026-08-18 in favour of Spec Refiner id-2 (keep label, render '-')"
+    ]
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "bidocean/design-web/project-detail",
+      "path": "bidocean/design-web/project-detail",
+      "design_system": "antares",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "1.0.0",
+      "version_after": "1.1.0",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/bidocean/design-web/project-detail",
+        "ref": ""
+      },
+      "manifest_migrated_to_3_1": true
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "VIS-06",
+      "VIS-07",
+      "VIS-08",
+      "VIS-09",
+      "FUNC-01",
+      "FUNC-02"
+    ],
+    "total": 11,
+    "covered": 9,
+    "uncovered": [
+      "FUNC-01",
+      "FUNC-02"
+    ],
+    "_note": "FUNC ids belong to the Jira acceptance criteria and are listed, never verified here. All 9 VIS ids are now demonstrable on the page - VIS-05 and VIS-06 via the 'NLM-639 Contacts' demo toolbar group."
+  },
+  "classifications": {
+    "REUSE": 1,
+    "EXTENSION": 5,
+    "NET-NEW": 2,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [],
+    "tokens": [],
+    "_note": "Nothing proposed. The feature reuses the existing card shell unchanged per the ticket's Scope boundary."
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "blocking": false,
+      "owner": "design owner",
+      "label": "Added cards are titled by design_discipline while the existing Owner/Solicitor cards keep their contact-type title, and added panel rows drop the sub-line. Confirm the mixed result or schedule alignment."
+    },
+    {
+      "id": "OPEN-2",
+      "blocking": false,
+      "owner": "design owner",
+      "label": "DECIDED 2026-08-18 - follow the Spec Refiner. Contact details keep their label and render '-'; the 3 NLM-22 Overview rows keep hiding. Two null conventions coexist on this page by decision, recorded in deviations. Residual, non-blocking: schedule a page-wide alignment if review finds the mixed result confusing."
+    },
+    {
+      "id": "OPEN-3",
+      "blocking": false,
+      "owner": "Faisal Murkadi",
+      "label": "NLM-637 says no design artefact is linked, but parent epic HBXPILM-E-257 cites mockups shared 2026-07-30 - the exact captured_at of reference/bidocean/project. Confirm whether that capture is the artefact."
+    },
+    {
+      "id": "OPEN-4",
+      "blocking": false,
+      "owner": "design owner",
+      "label": "NLM-637 covers Lite and Core, but reference/bidocean/project is tier 'core' only. No Lite pixel truth exists for this page."
+    },
+    {
+      "id": "OPEN-5",
+      "blocking": false,
+      "owner": "design owner",
+      "label": ".co-card and .cp-card have byte-identical declarations. Consolidation deferred - out of scope for a ticket that adds cards without redesigning them."
+    },
+    {
+      "id": "OPEN-6",
+      "blocking": false,
+      "owner": "tech delivery (Spec Refiner author)",
+      "label": "Three behaviours were built to NLM-611's Spec Refiner and survive in the markup, but NLM-637's Spec Refiner does not carry them: (a) extra cards ordered alphabetically by role after Owner/Solicitor, (b) the Contacts panel listing roles in the same order as the cards, and (c) the 'street, city, STATE-zip' address format. Nothing in NLM-637 contradicts them, but they are no longer ticket-mandated. Confirm each, or drop it."
+    },
+    {
+      "id": "OPEN-7",
+      "blocking": false,
+      "owner": "tech delivery + design owner",
+      "label": "PR #13 (branch sprint-08/NLM-639) is an unrelated build of this same page and is still open. It reduces index.html from 982 to 384 lines, dropping the Overview, Description, Notices, Bid Result and Pre-Bid sections, the tab bar, NLM-22's toggleNullHiding/data-nullable behaviour and the demo state switcher, and its own body records npm run check as skipped and empties meta.json debt[]. It should be closed or reworked; this ticket did not touch it."
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "index.html carries token references only",
+      "reason": "The avatar keeps font-family var(--font-av) ('DM Sans', rejected 2026-08-04) and inline hex backgrounds. NLM-639's Scope boundary explicitly forbids redesigning the card, so reworking it here would exceed the ticket.",
+      "follow_up": "Raise a dedicated token-rework ticket for project-detail covering all 17 rejected page vars; the debt now spans every added card."
+    },
+    {
+      "rule": "one address format per page",
+      "reason": "The added cards render 'STATE-zip' (AL-36110) while the three pre-existing cards render 'STATE zip' (TX 78701). NLM-611 mandated the hyphenated form; NLM-637 does not specify an address format at all, so the added cards now follow a convention with no written basis.",
+      "follow_up": "OPEN-6 — confirm the format with Tech Delivery, or align the added cards with the existing ones."
+    },
+    {
+      "rule": "one titling convention per surface",
+      "reason": "Scenario 1 titles a card by design_discipline, but the existing Owner and Solicitor cards are titled by contact type. Aligning them would redesign cards the ticket puts out of scope.",
+      "follow_up": "OPEN-1 - design owner to confirm the mixed titling is acceptable or schedule alignment."
+    },
+    {
+      "rule": "panel rows are uniform",
+      "reason": "Added rows omit the .cp-role sub-line because the row label already is the role; pre-existing Solicitor rows keep theirs.",
+      "follow_up": "OPEN-1 - fold into the same titling decision."
+    },
+    {
+      "rule": "branch is sprint-<n>/<TICKET>",
+      "reason": "Keyed to NLM-639 but shipping on sprint-08/NLM-637, because sprint-08/NLM-639 already exists on origin carrying PR #13. Pushing the mandated name would overwrite that PR.",
+      "follow_up": "OPEN-7 - resolve PR #13, then rename the branch if still wanted."
+    },
+    {
+      "rule": "one null convention per page",
+      "reason": "Decided 2026-08-18 (OPEN-2): contacts render '-', Overview rows keep hiding.",
+      "follow_up": "OPEN-2 - page-wide alignment ticket if review asks for it."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "pass - npm run check, 67/67",
+    "registry_check": "pass - npm run build:registry --check, 14 pages, 0 errors",
+    "_note": "Written to products/ and sprints/ on branch sprint-08/NLM-637. reference/ untouched."
+  },
+  "readiness": {
+    "agent_ready": true,
+    "_note": "No blocking open item remains and fe_mapping.target is filled on all 8 parts from the NLM-637 Impact Analysis Report (Confluence 3623649312)."
+  }
+}

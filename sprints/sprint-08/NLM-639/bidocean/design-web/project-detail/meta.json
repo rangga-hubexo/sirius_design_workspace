@@ -1,0 +1,27 @@
+{
+  "product": "bidocean",
+  "platform": "design-web",
+  "page": "project-detail",
+  "status": "in-review",
+  "version": "1.1.0",
+  "ticket": "NLM-639",
+  "tiers": [
+    "lite",
+    "core"
+  ],
+  "design_system": null,
+  "updated_at": "2026-08-18",
+  "route": "/main/project/:projectId",
+  "notes": "NLM-639 ([UIX-01], the design child of epic NLM-637) adds one contact card per role beyond Owner/Solicitor, plus a matching row per role in the right-hand Contacts panel with a More Info anchor into the card. Card design reused unchanged per the ticket's Scope boundary. Two demo states cover the negative scenarios: 'Dual role' (VIS-05, one company holding two roles yields two cards, never de-duplicated) and 'No additional' (VIS-06, falls back to Owner + Solicitor with no empty state). OPEN-2 was decided on 2026-08-18 in favour of the Spec Refiner: contact details keep their label and render '-', while the three NLM-22 Overview rows keep hiding - two null conventions coexist on this page by decision, recorded in the handoff's deviations[]. Ships on branch sprint-08/NLM-637 because sprint-08/NLM-639 is already taken by the unrelated PR #13 on this same page; see the handoff deviation.",
+  "source": "design",
+  "reference": "reference/bidocean/project",
+  "access": "authenticated",
+  "reconciled_with_capture": false,
+  "debt": [
+    {
+      "rule": "index.html carries token references only",
+      "detail": "35 page-local vars in :root resolve nothing from antares. 18 match an antares value exactly and only need rewiring; 17 were rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json and each carries its own rework target; the avatar is still on DM Sans, rejected the same day. NLM-637 adds no new literal values but replicates the hardcoded avatar fills across every added card.",
+      "follow_up": "Raise a token-rework ticket for project-detail covering all 35 page-local :root vars (18 need rewiring only, 17 were rejected 2026-08-04 with per-var targets in design-system/antares/_proposed/tokens.project-detail.json). NOT YET RAISED - must exist before this page can move to approved."
+    }
+  ]
+}

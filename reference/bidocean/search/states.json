@@ -1,0 +1,48 @@
+{
+  "_note": "State manifest for bidocean/search (Step 0a). Re-capture 2026-08-20: the 2026-07-29 captures failed verification (3.7-5.0% pixel delta). Hover is arranged headless via the hover:<selector> trigger line.",
+  "page": "search",
+  "route": "/main/search",
+  "source": "apps/onebid/src/pages (SearchUS) @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated search results list (virtuoso), 10 rows visible, sort control + filters."
+    },
+    {
+      "id": "sort-menu",
+      "category": "trigger",
+      "trigger": "[data-testid=\"sort-btn\"]",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Sort By menu open \u2014 four items in production (Last Updated / Bid Close Date / Bid Value - Low to High / - High to Low)."
+    },
+    {
+      "id": "row-hover",
+      "category": "pseudo",
+      "trigger": "hover:[data-testid=\"virtuoso-item-list\"] > [data-index=\"0\"]",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Row highlight is CSS-in-JS injected on demand \u2014 the rule only exists while a row is hovered, so it must be captured as a state (grep finds no hover styles in the base)."
+    },
+    {
+      "id": "tracker-folder-actions",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "tracker-folder-btn-<folder> appears on every result row (10x each) \u2014 moves the project into a tracker folder. The documented production-mutation incident. NEVER fire automatically."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}

@@ -1,692 +1,1077 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Handoff — design manifest</title>
-<!--
-  TEMPLATE handoff.html — the single previewable handoff for a page.
-  The ONLY source of truth is the JSON island below (id="design-manifest").
-  Everything visible is rendered from it by the script at the bottom.
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Handoff — part manifest</title>
+<style>
+  :root{
+    --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ink:#15171C; --ink-2:#2C3138; --muted:#4A5058; --faint:#7C838C;
+    --paper:#E8E6E0; --panel:#FFFFFF; --panel-2:#FBFAF7; --panel-3:#F8F7F4;
+    --line:#E2E0DA; --line-soft:#EEEDE8; --line-strong:#D9D6CE;
+    --accent:#0E6E5C; --accent-deep:#0A5546; --accent-soft:#E3F0EC;
+    --amber-bg:#FDF0DC; --amber-ink:#8A4B08;
+    --green-bg:#DCF3E4; --green-ink:#146338;
+    --blue-bg:#E3E9F5;  --blue-ink:#2B4C8C;
+    --red-bg:#F8E4DF;   --red-ink:#A3341F;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 20px 56px;background:var(--paper);font-family:var(--sans);
+    font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  code,.ref{font-family:var(--mono);font-size:12.5px;background:#F2F1ED;padding:2px 7px;border-radius:4px;color:var(--ink)}
 
-  RULES (see AGENTS.md):
-    - Edit the JSON island ONLY. Never hand-edit the rendered markup or this script.
-    - Anatomy nodes: level (widget | section | component | atom), a fully-qualified
-      component ref (e.g. "antares/textfield"), classification (REUSE | EXTENSION | NET-NEW),
-      and tokens[] (names from the DS tokens.json — never raw hex).
-    - The component inventory and the CHANGED / NEW badges are DERIVED here from the
-      anatomy + the newest changelog entry — never written by hand.
-    - Changelog: newest entry first. To mark a node CHANGED/NEW, add it to the newest entry.
-    - variants[]: ONE page folder serves every tier and every state. Per-tier feature
-      locks, empty / error / loading / hover states and scroll behaviours are documented
-      here — never as separate files or folders. Each entry: kind (tier | state),
-      name, applies (tier values or "all"), and how it differs.
-    - deviations[]: documented, deliberate exceptions to the AGENTS.md rules, each with
-      a reason and the follow-up that closes it. An undocumented deviation is a bug.
--->
-<script type="application/json" id="design-manifest">
-{
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "project-detail",
-    "designSystem": "antares",
+  .err-banner{max-width:1080px;margin:0 auto 14px;background:var(--red-bg);color:var(--red-ink);
+    border:1px solid #EBD5CF;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600}
+  .err-banner code{background:rgba(255,255,255,.6)}
+  .warn-banner{max-width:1080px;margin:0 auto 14px;background:var(--amber-bg);color:var(--amber-ink);
+    border:1px solid #F3DDB8;border-radius:10px;padding:12px 18px;font-size:13.5px}
+
+  .sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:14px;overflow:clip;box-shadow:0 20px 50px -30px rgba(21,23,28,.35)}
+  .hd{padding:24px 28px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  /* The left column must be allowed to shrink: without min-width:0 its min-content
+     width plus an unshrinkable right column overflows the sheet, and .sheet uses
+     overflow:clip, so the version line gets cut off rather than wrapping. */
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px;flex-wrap:wrap}
+  .hd-top>div:first-child{flex:1 1 320px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hd h1{margin:6px 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word}
+  .product{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .product code{font-size:13px}
+  .hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;min-width:0;text-align:right}
+  .version{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:999px;background:currentColor}
+  .status-ready{background:var(--green-bg);color:var(--green-ink)}
+  .status-blocked{background:var(--amber-bg);color:var(--amber-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;padding:3px 9px;max-width:100%;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel-3)}
+  .chip b{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);flex:none}
+  .chip span{font-weight:500;overflow-wrap:anywhere}
+
+  /* A zero row gap made wrapped stat rows collide. */
+  .statline{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 28px;
+    border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px}
+  .statline .s{display:inline-flex;align-items:baseline;gap:7px}
+  .statline .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .statline .v{font-weight:600}
+  .statline .s.ok .v{color:var(--accent-deep)} .statline .s.warn .v{color:var(--amber-ink)} .statline .s.bad .v{color:var(--red-ink)}
+
+  .main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:28px;min-width:0}
+  h2{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  h2 small{font-size:13px;font-weight:400;color:var(--faint)}
+  .lede{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:78ch}
+
+  .table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tscroll{overflow-x:auto}
+  .trow{display:grid;border-bottom:1px solid var(--line-soft);align-items:start}
+  .trow:last-child{border-bottom:none}
+  .thead{background:var(--panel-3);border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .trow>span{padding:8px 12px;min-width:0;word-break:break-word}
+  .trow .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .trow .body{font-size:13.5px;color:var(--ink-2)}
+  .t-map{min-width:660px}.t-map .trow{grid-template-columns:44px minmax(0,1.1fr) 110px minmax(0,1.6fr)}
+  .t-req{min-width:640px}.t-req .trow{grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.4fr)}
+  .t-tok{min-width:640px}.t-tok .trow{grid-template-columns:minmax(0,1.2fr) 170px 118px minmax(0,1.4fr)}
+  .t-tier{min-width:720px}.t-tier .trow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .t-log{min-width:600px}.t-log .trow{grid-template-columns:88px 108px 104px minmax(0,2fr)}
+  .gap{border:1px solid #F3DDB8;background:var(--amber-bg);color:var(--amber-ink);
+    border-radius:8px;padding:11px 14px;font-size:13.5px}
+  .none{border:1px dashed var(--line-strong);border-radius:8px;padding:11px 14px;
+    font-size:13px;color:var(--faint);background:var(--panel-2)}
+  .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--amber-bg);color:var(--amber-ink)}
+
+  .co{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--accent);
+    color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;line-height:18px;justify-content:center;flex:none;vertical-align:text-bottom}
+  .cls{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap;display:inline-block}
+  .cls-REUSE{background:var(--accent-soft);color:var(--accent-deep)}
+  .cls-EXTENSION{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-NET-NEW{background:var(--amber-bg);color:var(--amber-ink)}
+  .cls-MOVED{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-REMOVED{background:var(--red-bg);color:var(--red-ink)}
+
+  .comp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .comp:last-child{margin-bottom:0}
+  .comp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .comp-hd h3{font-size:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .comp-hd .ref{min-width:0;overflow-wrap:anywhere}
+  .comp-hd .where{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .comp-bd{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .comp-note{font-size:13.5px;color:var(--ink-2);max-width:88ch;margin:0}
+
+  .panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+  .blk{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;min-width:0}
+  .blk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .kv{display:grid;gap:3px 18px;font-family:var(--mono);font-size:12px}
+  .kv .sp{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px;align-items:baseline}
+  .kv b{color:var(--faint);font-weight:400}
+  .kv i{font-style:normal;color:var(--ink-2)}
+  .copykv .sp b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .copykv .sp i{font-family:var(--sans);font-size:13px;color:var(--ink)}
+
+  .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .rel .r{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel-3);padding:3px 10px}
+  .rel .r b{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--faint)}
+
+  .femap{border:1px solid #BFDCD4;border-radius:8px;background:var(--accent-soft);padding:11px 14px}
+  .femap .blk-h{color:var(--accent-deep)}
+  .femap p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+
+  .gal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;padding:0 0 8px}
+  .gallery{display:flex;flex-wrap:wrap;gap:10px}
+  .specimen{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;max-width:100%}
+  .specimen .sp-l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .gal-cap{font-size:12.5px;color:var(--faint);margin:8px 0 0;max-width:88ch}
+
+  .devs{display:flex;flex-direction:column;gap:10px}
+  .dev{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dev.blocking{border-color:#EBD5CF;background:#FDF6F4}
+  .dev .tag{flex:none;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--amber-bg);color:var(--amber-ink)}
+  .dev.blocking .tag{background:var(--red-bg);color:var(--red-ink)}
+  .dev .dbody{display:flex;flex-direction:column;gap:3px}
+  .dev .drule{font-size:14px;font-weight:600}
+  .dev .reason{font-size:13.5px;color:var(--ink-2);max-width:88ch}
+  .dev .owner{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  .foot{padding:14px 28px 20px;border-top:1px solid var(--line);background:var(--panel-3);font-size:12.5px;color:var(--faint)}
+  .foot code{font-size:11.5px}
+
+  @media (max-width:1000px){
+    body{padding:14px 10px 40px}
+    .hd{padding:18px 16px 14px}.hd h1{font-size:23px}
+    .statline{padding:10px 16px}.main{padding:16px 16px 24px;gap:22px}
+    .comp-hd .where{margin-left:0;width:100%}
+  }
+  /* Once the right column has wrapped onto its own row, right-aligning it under the
+     title reads as a mistake rather than a choice. */
+  @media (max-width:700px){
+    .hd-right{align-items:flex-start;text-align:left;width:100%}
+  }
+  @media print{body{background:var(--panel);padding:0}.sheet{border:none;box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<noscript><div class="warn-banner">This handoff needs JavaScript to render. The data is still readable:
+view source and read the <code>#design-manifest</code> JSON island.</div></noscript>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DESIGN HANDOFF FORMAT · manifest 3.1 · kind: parts
+     Authors edit ONLY the JSON island below. The renderer projects it
+     into the page. Rules & field reference: developer-handoff.md
+     The island ships with a small instructional sample (2 parts) —
+     replace its content with your ticket's data, keep the structure.
+
+     `parts[]` is deliberately NOT called blocks[]: this same document carries
+     open[].blocking and readiness.blocked_by[], and the statline renders the two
+     side by side. It is not called sections[] either — Antares ships a governed
+     `section` component (.section / .section__title) and this page's own chapters
+     are sections, so that word already carries three jobs.
+
+     Four keys exist because Model B (AGENTS.md) requires them and nothing else
+     carries them:
+       page.tiers[]   which design tiers this page serves — must match meta.json
+       tier_locks[]   what each tier WITHHOLDS. One master page serves every tier,
+                      so a difference inside a page is always a lock; a genuinely
+                      different layout would be a separate page. Rendered whenever
+                      the page serves >1 tier EVEN WHEN EMPTY, as a Gap.
+       changelog[]    Result #3 of the pipeline, one entry per ticket. git history
+                      is not a substitute: it says which ticket touched the page,
+                      not what changed in design terms.
+       deviations[]   rules knowingly broken + the way back. Rendered even when
+                      empty, because an undocumented deviation is a bug.
+
+     Naming a part: say what it IS, in the design system's own words. `dialog`, not
+     `modal` — Antares, its README and production all say dialog and none of them
+     says modal. Do not restate `component` or `classification` in the name, and put
+     the context in `change`, not in the name: `name` renders in three places and a
+     long one breaks the overview table.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="design-manifest">{
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/project-detail",
+    "design_system": "antares",
     "tiers": [
       "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "1.0.0",
-    "ticket": "NLM-347"
+    ]
   },
-  "anatomy": {
-    "name": "Project detail",
-    "level": "widget",
-    "children": [
+  "title": "Project contacts - one card per role, panel lists every role",
+  "version": "1.1.0",
+  "status": "in-review",
+  "ticket": "NLM-639",
+  "jira": "https://bcisuite.atlassian.net/browse/NLM-639",
+  "branch": "sprint-08/NLM-637",
+  "updated": "2026-08-18",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Where the contacts come from (GET /api/v1/posting/{ebiddoc_number}/additional_contacts/), how membership scoping resolves upstream, and every field-level semantic live in NLM-637's acceptance criteria and its Spec Refiner block. An agent must read both - and the Spec Refiner block overrides the Product description above it wherever they conflict.",
+  "resolve_from_ds": "Everything not listed under parts resolves from the design system. Note that the contact card is NOT governed by antares - it is page-local CSS on project-detail. antares supplies no avatar and no contact card; its only avatar is .topbar__avatar, which is a different component. Reuse the page's existing classes, do not substitute an antares component.",
+  "translation_rules": [
+    "The part spec/states/copy/relationships fields are the contract. Preview frames are illustration, never implementation.",
+    "This feature ADDS cards. It does not redesign them - NLM-637's Scope boundary forbids changing the card design.",
+    "Where the Spec Refiner block and the Product description disagree, the Spec Refiner block wins. It overrides three acceptance criteria: blank role, missing detail, and membership scoping.",
+    "The relationships graph is interaction design, not business logic."
+  ],
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
+  "requirements": [
+    {
+      "id": "VIS-01",
+      "statement": "Every contact the project carries is visible, not just Owner and Solicitor.",
+      "acceptance": "One card per returned contact, after Owner/Solicitor, grouped by role and alphabetical by role (callout 1)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "A contact card carries the role, company, address, person and contact details.",
+      "acceptance": "Title, Company Role line, company name + full address, avatar + person, phone + email (callouts 1-4)."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The summary panel lists every role on the project.",
+      "acceptance": "One row per contact in the same order as the cards (callouts 6-7)."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "A panel row leads to its card.",
+      "acceptance": "More Info anchors to the matching card id (callouts 5, 7)."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "A company or person holding two roles appears twice.",
+      "acceptance": "Two cards and two panel rows for one company - demo toolbar 'NLM-639 Contacts' -> 'Dual role' shows Northgate Construction Group as both General Contractor and Construction Manager, identical but for the role."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "A project with no additional contacts is unchanged.",
+      "acceptance": "Demo toolbar 'NLM-639 Contacts' -> 'No additional' leaves exactly Owner + the two Solicitor cards; the panel still renders those three rows and shows no empty state or placeholder."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "A missing detail does not blank the card.",
+      "acceptance": "The row and its icon are kept and the value renders as '-' (callout 4)."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "A contact with no role is still shown.",
+      "acceptance": "Card title and Company Role line both read 'Undefined'; the panel lists it under the same title (callout 8)."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Addresses read consistently.",
+      "acceptance": "street, city, STATE-zip (callout 4)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Where the additional contacts come from.",
+      "acceptance": "see Jira NLM-637 ACs - out of scope for this handoff"
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Membership scoping is handled upstream and not built here.",
+      "acceptance": "see Jira NLM-637 Spec Refiner id-1 - out of scope for this handoff"
+    }
+  ],
+  "overview": {
+    "map": [
       {
-        "name": "App shell",
-        "level": "section",
-        "children": [
-          {
-            "name": "Left nav rail",
-            "level": "component",
-            "component": "antares/sidebar",
-            "classification": "EXTENSION",
-            "tokens": [
-              "layout.sidebar-w",
-              "color.grey.white",
-              "color.grey.light-gray",
-              "color.grey.text",
-              "radius.base"
-            ],
-            "children": []
-          },
-          {
-            "name": "Topbar",
-            "level": "component",
-            "component": "antares/topbar",
-            "classification": "EXTENSION",
-            "tokens": [
-              "layout.topbar-h",
-              "color.grey.white",
-              "shadow.card",
-              "font.size.subtitle1",
-              "font.weight.bold"
-            ],
-            "children": [
-              {
-                "name": "Notification bell",
-                "level": "atom",
-                "component": "antares/icon-button",
-                "classification": "REUSE",
-                "tokens": [
-                  "color.grey.text"
-                ],
-                "children": []
-              },
-              {
-                "name": "Bell count badge",
-                "level": "atom",
-                "component": "antares/badge",
-                "classification": "NET-NEW",
-                "tokens": [],
-                "children": []
-              },
-              {
-                "name": "Profile avatar",
-                "level": "atom",
-                "component": "antares/avatar",
-                "classification": "REUSE",
-                "tokens": [
-                  "color.red.light",
-                  "radius.control",
-                  "font.size.subtitle2"
-                ],
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Collapsed header bar",
-            "level": "component",
-            "component": "antares/collapsed-page-header",
-            "classification": "NET-NEW",
-            "tokens": [
-              "color.grey.white",
-              "shadow.card",
-              "color.red.light"
-            ],
-            "children": [
-              {
-                "name": "Bid close date callout",
-                "level": "atom",
-                "component": "antares/chip",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "color.red.light",
-                  "radius.base",
-                  "font.size.body1"
-                ],
-                "children": []
-              }
-            ]
-          }
-        ]
+        "part": "part-1",
+        "callout": 1,
+        "name": "Contact card",
+        "classification": "EXTENSION",
+        "trigger": "one per contact returned; contains part-2/3/4; targeted by part-7"
       },
       {
-        "name": "Main column",
-        "level": "section",
-        "children": [
-          {
-            "name": "Header card",
-            "level": "component",
-            "component": "antares/card",
-            "classification": "REUSE",
-            "tokens": [
-              "color.grey.white",
-              "color.grey.light-gray",
-              "radius.base",
-              "shadow.card",
-              "spacing.2"
-            ],
-            "children": [
-              {
-                "name": "Attribute badges row",
-                "level": "component",
-                "component": "antares/chip",
-                "classification": "REUSE",
-                "tokens": [
-                  "color.grey.background-blue",
-                  "color.grey.black",
-                  "radius.base",
-                  "font.size.body1"
-                ],
-                "children": []
-              },
-              {
-                "name": "Project title",
-                "level": "atom",
-                "component": "antares/typography",
-                "classification": "REUSE",
-                "tokens": [
-                  "font.size.xx-large",
-                  "font.weight.bold",
-                  "color.grey.black"
-                ],
-                "children": []
-              },
-              {
-                "name": "Location row",
-                "level": "atom",
-                "component": "antares/icon",
-                "classification": "REUSE",
-                "tokens": [
-                  "color.grey.black",
-                  "font.size.caption"
-                ],
-                "children": []
-              },
-              {
-                "name": "Dates row",
-                "level": "component",
-                "component": "antares/list-column",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "font.size.body1",
-                  "color.grey.text",
-                  "color.grey.black",
-                  "spacing.3"
-                ],
-                "children": [
-                  {
-                    "name": "Bid close date callout",
-                    "level": "atom",
-                    "component": "antares/chip",
-                    "classification": "EXTENSION",
-                    "tokens": [
-                      "color.red.light",
-                      "radius.base"
-                    ],
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "name": "Status alert bar",
-                "level": "component",
-                "component": "antares/alert",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "color.alert.info-bg",
-                  "color.alert.info-border",
-                  "color.semantic.bci-blue",
-                  "radius.base"
-                ],
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Tabs bar",
-            "level": "component",
-            "component": "antares/tabs",
-            "classification": "REUSE",
-            "tokens": [
-              "color.grey.white",
-              "color.red.bci",
-              "color.grey.black",
-              "font.size.caption"
-            ],
-            "children": [
-              {
-                "name": "Tab count badge",
-                "level": "atom",
-                "component": "antares/badge",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "color.grey.background-blue",
-                  "color.grey.text"
-                ],
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Bid Results tab panel",
-            "level": "component",
-            "component": "antares/table",
-            "classification": "REUSE",
-            "tokens": [
-              "color.grey.table-border",
-              "color.grey.table-stripped",
-              "color.grey.text",
-              "font.size.caption"
-            ],
-            "children": [
-              {
-                "name": "Tenderer row",
-                "level": "component",
-                "component": "antares/table-row",
-                "classification": "REUSE",
-                "tokens": [
-                  "color.grey.table-border",
-                  "color.semantic.blue"
-                ],
-                "children": []
-              },
-              {
-                "name": "Field rows (preview / expand)",
-                "level": "component",
-                "component": "antares/accordion",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "color.grey.text",
-                  "color.grey.black",
-                  "font.size.body2"
-                ],
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Overview tab panel",
-            "level": "component",
-            "component": "antares/section",
-            "classification": "REUSE",
-            "tokens": [
-              "color.grey.white",
-              "shadow.5",
-              "radius.base",
-              "spacing.2"
-            ],
-            "children": []
-          },
-          {
-            "name": "Pre-Bid tab panel",
-            "level": "component",
-            "component": "antares/section",
-            "classification": "REUSE",
-            "tokens": [
-              "color.semantic.bci-blue",
-              "color.grey.text"
-            ],
-            "children": []
-          },
-          {
-            "name": "Contacts tab panel",
-            "level": "component",
-            "component": "antares/card",
-            "classification": "EXTENSION",
-            "tokens": [
-              "color.grey.white",
-              "color.grey.light-gray",
-              "radius.base",
-              "font.size.body2"
-            ],
-            "children": [
-              {
-                "name": "Contact avatar",
-                "level": "atom",
-                "component": "antares/stacked-avatar",
-                "classification": "REUSE",
-                "tokens": [
-                  "color.red.light",
-                  "radius.full"
-                ],
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Description tab panel",
-            "level": "component",
-            "component": "antares/section",
-            "classification": "REUSE",
-            "tokens": [
-              "font.size.body2",
-              "color.grey.black",
-              "font.lineHeight.base"
-            ],
-            "children": []
-          },
-          {
-            "name": "Notices tab panel",
-            "level": "component",
-            "component": "antares/list-column",
-            "classification": "REUSE",
-            "tokens": [
-              "color.grey.light-gray",
-              "font.size.body2",
-              "color.grey.text"
-            ],
-            "children": []
-          },
-          {
-            "name": "Plan Holders tab panel",
-            "level": "component",
-            "component": "antares/table",
-            "classification": "REUSE",
-            "tokens": [
-              "color.grey.table-border",
-              "color.grey.table-stripped"
-            ],
-            "children": []
-          }
-        ]
+        "part": "part-2",
+        "callout": 2,
+        "name": "Contact avatar chip",
+        "classification": "REUSE",
+        "trigger": "child of part-1 - no interaction"
       },
       {
-        "name": "Right panel",
-        "level": "section",
-        "children": [
-          {
-            "name": "Project Files card",
-            "level": "component",
-            "component": "antares/card",
-            "classification": "NET-NEW",
-            "tokens": [
-              "color.grey.white",
-              "color.grey.light-gray",
-              "radius.base",
-              "shadow.card",
-              "spacing.2"
-            ],
-            "children": [
-              {
-                "name": "File count",
-                "level": "atom",
-                "component": "antares/badge",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "color.grey.background-blue",
-                  "color.grey.text"
-                ],
-                "children": []
-              },
-              {
-                "name": "File row",
-                "level": "component",
-                "component": "antares/list-column",
-                "classification": "EXTENSION",
-                "tokens": [
-                  "color.grey.light-gray",
-                  "font.size.body2",
-                  "color.grey.black"
-                ],
-                "children": [
-                  {
-                    "name": "File type icon",
-                    "level": "atom",
-                    "component": "antares/icon",
-                    "classification": "REUSE",
-                    "tokens": [
-                      "color.grey.text"
-                    ],
-                    "children": []
-                  },
-                  {
-                    "name": "Download button",
-                    "level": "atom",
-                    "component": "antares/icon-button",
-                    "classification": "REUSE",
-                    "tokens": [
-                      "color.semantic.bci-blue"
-                    ],
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "part": "part-3",
+        "callout": 3,
+        "name": "Company Role line",
+        "classification": "EXTENSION",
+        "trigger": "child of part-1 - reads 'Undefined' when design_discipline is blank"
+      },
+      {
+        "part": "part-4",
+        "callout": 4,
+        "name": "Contact detail footer",
+        "classification": "EXTENSION",
+        "trigger": "child of part-1 - renders '-' for a missing value"
+      },
+      {
+        "part": "part-5",
+        "callout": 5,
+        "name": "Contact card anchor",
+        "classification": "NET-NEW",
+        "trigger": "scroll target of part-7's More Info"
+      },
+      {
+        "part": "part-6",
+        "callout": 6,
+        "name": "Contacts summary panel",
+        "classification": "EXTENSION",
+        "trigger": "contains part-7, one row per contact"
+      },
+      {
+        "part": "part-7",
+        "callout": 7,
+        "name": "Contacts panel row",
+        "classification": "EXTENSION",
+        "trigger": "More Info navigates to part-5 on the matching card"
+      },
+      {
+        "part": "part-8",
+        "callout": 8,
+        "name": "Undefined role fallback",
+        "classification": "NET-NEW",
+        "trigger": "applies to part-1, part-3 and part-7 when design_discipline is blank"
+      }
+    ],
+    "frames": [
+      {
+        "label": "panel row -> card",
+        "html": "<div style=\"font:400 13px Roboto,sans-serif;color:#454550;display:flex;gap:10px;align-items:center\"><span style=\"border:1px solid #E8E8E8;border-radius:8px;padding:8px 12px\">Engineer<br><b>Apex Civil Engineering</b><br><span style=\"color:#0039FF\">More Info &#9656;</span></span><span>&rarr;</span><span style=\"border:1px solid #E8E8E8;border-radius:8px;padding:8px 12px\"><b>Engineer</b><br>Apex Civil Engineering</span></div>"
       }
     ]
   },
-  "variants": [
+  "parts": [
     {
-      "kind": "tier",
-      "name": "core (app tier grande)",
-      "applies": [
-        "core"
+      "id": "part-1",
+      "callout": 1,
+      "name": "Contact card",
+      "classification": "EXTENSION",
+      "component": "page-local .contact-section + .co-card",
+      "change": "The card was authored three times for a fixed Owner/Solicitor set. It now repeats once per contact the endpoint returns. Card design is reused unchanged per the ticket's Scope boundary - only the repetition and the title source change.",
+      "spec": [
+        {
+          "prop": "repetition",
+          "value": "one card per contact returned; never de-duplicated - the same company or person holding two roles yields two cards"
+        },
+        {
+          "prop": "order",
+          "value": "Owner and Solicitor first (unchanged), then additional contacts grouped by role and sorted alphabetically by role — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+        },
+        {
+          "prop": "title source",
+          "value": "design_discipline for added cards; the existing Owner/Solicitor cards keep their contact-type title (see deviations)"
+        },
+        {
+          "prop": "shell",
+          "value": "unchanged - background var(--card-bg), 1px var(--card-border), radius var(--r), padding 24px 16px, column gap 16px"
+        }
       ],
-      "differs": "Full sidebar \u2014 Dashboard \u00b7 Project Search \u00b7 Project Tracker. Page content is identical."
+      "states": {
+        "default": "as authored today",
+        "empty": "when no additional contacts are returned the page shows exactly the Owner and Solicitor cards it shows now"
+      },
+      "copy": {
+        "title": "the role value from design_discipline",
+        "role_label": "Company Role"
+      },
+      "relationships": {
+        "contains": [
+          "part-2",
+          "part-3",
+          "part-4"
+        ],
+        "targeted_by": [
+          "part-7"
+        ]
+      },
+      "fe_mapping": {
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx. The card itself is reused unchanged; TabContacts (tab-contacts.tsx) is what must iterate every row of the additional_contacts response instead of emitting only Owner/Solicitor. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      }
     },
     {
-      "kind": "tier",
-      "name": "lite (app tier tall)",
-      "applies": [
-        "lite"
+      "id": "part-2",
+      "callout": 2,
+      "name": "Contact avatar chip",
+      "classification": "REUSE",
+      "component": "page-local .av-row + .av-circle + .av-name",
+      "change": "Reused with no change. Carries known token debt into every added card - see deviations.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "32px circle, 2px #fff ring"
+        },
+        {
+          "prop": "initials",
+          "value": "two characters derived from the contact person"
+        },
+        {
+          "prop": "row",
+          "value": "background var(--chip-bg), radius var(--r), padding 8px 16px, gap 16px"
+        }
       ],
-      "differs": "Sidebar collapses to a single item (My Alerts); Project Search and Project Tracker are absent. The project-detail body itself is unchanged \u2014 this is a feature lock, not a different layout, so it stays one page folder."
+      "states": {
+        "default": "initials on a solid fill"
+      },
+      "copy": {
+        "person": "contact_name from the endpoint"
+      },
+      "relationships": {
+        "child_of": [
+          "part-1"
+        ]
+      },
+      "fe_mapping": {
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the avatar chip is internal to the card component, not a separate FE component. Initials and background follow the existing Owner/Solicitor treatment. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      }
     },
     {
-      "kind": "state",
-      "name": "Full header",
-      "applies": "all",
-      "differs": "Default on load. The header card shows badges, title, location, all four dates and the status alert. Demo toolbar button `Full header`."
+      "id": "part-3",
+      "callout": 3,
+      "name": "Company Role line",
+      "classification": "EXTENSION",
+      "component": "page-local .role-wrap",
+      "change": "Now carries the endpoint's design_discipline. When that field is blank it reads 'Undefined' rather than being omitted - this replaces the original acceptance criterion.",
+      "spec": [
+        {
+          "prop": "label",
+          "value": "'Company Role', var(--bci-gray) 14px"
+        },
+        {
+          "prop": "value",
+          "value": "design_discipline verbatim; 'Undefined' when blank",
+          "token": "Spec Refiner id-0"
+        }
+      ],
+      "states": {
+        "default": "role text",
+        "blank": "'Undefined' - the line is kept, never dropped"
+      },
+      "copy": {
+        "label": "Company Role",
+        "fallback": "Undefined"
+      },
+      "relationships": {
+        "child_of": [
+          "part-1"
+        ]
+      },
+      "fe_mapping": {
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the Company Role line renders design_discipline, or the verbatim 'Undefined' when it is blank (Spec Refiner id-0). Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "blank role -> Undefined",
+            "html": "<div style=\"font:400 14px Roboto,sans-serif;color:#6A6A73\">Company Role<div style=\"color:#454550;margin-top:2px\">Undefined</div></div>"
+          }
+        ]
+      }
     },
     {
-      "kind": "state",
-      "name": "Collapsed header",
-      "applies": "all",
-      "differs": "On scroll an IntersectionObserver on #header-sentinel pins a 62px bar carrying the project title and the bid-close-date callout. Demo toolbar button `Collapsed`."
+      "id": "part-4",
+      "callout": 4,
+      "name": "Contact detail footer",
+      "classification": "EXTENSION",
+      "component": "page-local .co-grid + .co-item",
+      "change": "Two-column phone/email footer. A missing value now renders a dash rather than being removed, which contradicts the null pattern already shipping on this page - raised as blocking OPEN-2.",
+      "spec": [
+        {
+          "prop": "layout",
+          "value": "2-column grid, gap 16px, padding 0 24px"
+        },
+        {
+          "prop": "missing value",
+          "value": "render '-' in place of the value, keep the row and its icon",
+          "token": "Spec Refiner id-2"
+        },
+        {
+          "prop": "address format",
+          "value": "street, city, STATE-zip (e.g. 1409 Coliseum Blvd, Montgomery, AL-36110) — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+        }
+      ],
+      "states": {
+        "default": "icon + value",
+        "missing": "icon + '-'"
+      },
+      "copy": {
+        "phone": "phone_number",
+        "email": "email_address"
+      },
+      "relationships": {
+        "child_of": [
+          "part-1"
+        ]
+      },
+      "fe_mapping": {
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the footer keeps each detail's icon-label and renders '-' for a missing value (Spec Refiner id-2). It must NOT reuse the page's data-nullable hide path. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "missing phone",
+            "html": "<div style=\"display:flex;align-items:center;gap:16px;font:400 14px Roboto,sans-serif;color:#333\"><span style=\"opacity:.7\">&#9742;</span>-</div>"
+          }
+        ]
+      }
     },
     {
-      "kind": "state",
-      "name": "Null hiding",
-      "applies": "all",
-      "differs": "Toggle #toggleNullHide. When on, date blocks and fields with no value are removed rather than rendered empty."
+      "id": "part-5",
+      "callout": 5,
+      "name": "Contact card anchor",
+      "classification": "NET-NEW",
+      "component": "page-local id on .contact-section",
+      "change": "Each card gains a stable id so the summary panel's More Info can jump to it. The page previously had one anchor for the whole Contacts section.",
+      "spec": [
+        {
+          "prop": "id pattern",
+          "value": "contact-<role-slug>; duplicated roles get a positional suffix so two cards never share an id"
+        },
+        {
+          "prop": "scroll offset",
+          "value": "scroll-margin-top clears the collapsed header"
+        }
+      ],
+      "states": {
+        "default": "not visible - structural only"
+      },
+      "copy": {},
+      "relationships": {
+        "targeted_by": [
+          "part-7"
+        ]
+      },
+      "fe_mapping": {
+        "target": "TabContacts",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contacts.tsx emits the stable per-card anchor id; SidebarContactCard (sidebar-contact-card.tsx) resolves it for the scroll. Both sides must agree on the id derivation. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      }
     },
     {
-      "kind": "state",
-      "name": "Description \u2014 Scope / Additional / Both / Empty",
-      "applies": "all",
-      "differs": "Four states of the Description tab, switched via #descScopeBlock / #descAdditionalBlock / #descEmptyBlock. Empty shows the br-empty title + description pair."
+      "id": "part-6",
+      "callout": 6,
+      "name": "Contacts summary panel",
+      "classification": "EXTENSION",
+      "component": "page-local .cp-hd + .cp-body",
+      "change": "The right-hand panel listed a fixed Owner/Solicitor set. It now lists every role on the project, in the same order as the cards.",
+      "spec": [
+        {
+          "prop": "contents",
+          "value": "one row per contact - existing and additional"
+        },
+        {
+          "prop": "order",
+          "value": "identical to the card order — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+        },
+        {
+          "prop": "empty",
+          "value": "panel still renders when there are no additional contacts, listing only Owner and Solicitor"
+        }
+      ],
+      "states": {
+        "default": "all roles listed",
+        "minimal": "Owner + Solicitor only"
+      },
+      "copy": {
+        "title": "Contacts"
+      },
+      "relationships": {
+        "contains": [
+          "part-7"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SidebarContacts",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "sidebar-contacts.tsx - the panel builder currently derives only owner/solicitor and must produce an entry per role. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      }
     },
     {
-      "kind": "state",
-      "name": "Bid Results \u2014 loading",
-      "applies": "all",
-      "differs": "`.br-loading` skeleton while results resolve."
+      "id": "part-7",
+      "callout": 7,
+      "name": "Contacts panel row",
+      "classification": "EXTENSION",
+      "component": "page-local .cp-card",
+      "change": "One row per role. More Info becomes a real in-page link to the matching card instead of inert text.",
+      "spec": [
+        {
+          "prop": "label",
+          "value": "the role"
+        },
+        {
+          "prop": "company",
+          "value": "company_name, 16px/700"
+        },
+        {
+          "prop": "link",
+          "value": "More Info anchors to the matching card id from part-5"
+        },
+        {
+          "prop": "sub-line",
+          "value": "omitted on added rows - the row label already IS the role; pre-existing Solicitor rows keep theirs (see deviations)"
+        }
+      ],
+      "states": {
+        "default": "label, company, More Info",
+        "hover": "governed link affordance"
+      },
+      "copy": {
+        "link": "More Info"
+      },
+      "relationships": {
+        "navigates_to": [
+          "part-5"
+        ],
+        "child_of": [
+          "part-6"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SidebarContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "sidebar-contact-card.tsx - one listing entry per role, carrying the company name and the More Info link. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      }
     },
     {
-      "kind": "state",
-      "name": "Bid Results \u2014 empty",
-      "applies": "all",
-      "differs": "`.br-empty` title + description when a project has no tender results."
-    },
-    {
-      "kind": "state",
-      "name": "Project Files \u2014 legacy vs new",
-      "applies": "all",
-      "differs": "#pfBodyLegacy is the pre-NLM-347 file list; the new #pfList replaces it. Kept side by side for review only \u2014 the legacy block goes away once NLM-347 is approved."
+      "id": "part-8",
+      "callout": 8,
+      "name": "Undefined role fallback",
+      "classification": "NET-NEW",
+      "component": "page-local - copy rule",
+      "change": "A contact returned with a blank design_discipline is still shown, titled 'Undefined', and listed in the panel under that same title. Nothing is dropped.",
+      "spec": [
+        {
+          "prop": "card title",
+          "value": "'Undefined'",
+          "token": "Spec Refiner id-0"
+        },
+        {
+          "prop": "role line",
+          "value": "'Undefined' - kept, not omitted"
+        },
+        {
+          "prop": "panel row",
+          "value": "listed under the same fallback title"
+        }
+      ],
+      "states": {
+        "default": "card and row both read 'Undefined'"
+      },
+      "copy": {
+        "fallback_title": "Undefined"
+      },
+      "relationships": {
+        "applies_to": [
+          "part-1",
+          "part-3",
+          "part-7"
+        ]
+      },
+      "fe_mapping": {
+        "target": "TabContactCard",
+        "repo": "frontendweb_react_tnlm",
+        "rules": "tab-contact-card.tsx - the blank-role fallback is a render branch inside the card, not a separate component; SidebarContactCard applies the same 'Undefined' title in the panel. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+      }
     }
   ],
-  "deviations": [
+  "token_delta": [],
+  "token_note": "No tokens proposed. The feature reuses the existing card shell, so it introduces no new values. The page's standing token debt - 17 page-local vars rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json, including the avatar's DM Sans - is NOT addressed here because the ticket's Scope boundary forbids redesigning the card. It is recorded in deviations and now replicates across every added card.",
+  "tier_locks": [
     {
-      "rule": "No raw hex or magic numbers \u2014 every visual value references a token from the page's DS tokens.json.",
-      "detail": "index.html was authored before Model B and carries its own inline :root token block (--bci-black, --page-bg, \u2026) plus scattered literal hex in rules. Every value in it is accounted for in Antares tokens.json, but the markup still references its local names rather than the generated Antares CSS vars. It was migrated byte-for-byte so the visual result is provably unchanged.",
-      "followUp": "New ticket: swap the inline :root for design-system/antares/components/antares.css and replace the local var names, verifying against reference/bidocean/project-detail/ once the capture agent has run. Page-local values with no production equivalent are parked in design-system/antares/_proposed/tokens.project-detail.json."
-    },
-    {
-      "rule": "No raw hex or magic numbers \u2014 every visual value references a token.",
-      "detail": "The pill radius on .tab-badge and .pf-count is a literal 10px with no equivalent in the Antares production palette, so those nodes carry no radius token. Antares defines base 8px, control 4px and full 50% only.",
-      "followUp": "Either promote radius.pill (10px) from design-system/antares/_proposed/tokens.project-detail.json, or restyle the two badges onto radius.base."
-    },
-    {
-      "rule": "Component references are fully-qualified and exist in the DS.",
-      "detail": "The antares/* refs in the anatomy above name the intended Antares components. design-system/antares/components/ currently holds the shared component layer (antares.css) and the gallery, not one spec file per component, so these refs are targets rather than resolvable specs.",
-      "followUp": "Split antares.css into per-component specs, or add a components/index.json manifest the Validator can resolve refs against."
-    },
-    {
-      "rule": "index.html is self-contained (no external hosts).",
-      "detail": "The page links Google Fonts for Roboto and DM Sans. Fine locally; blocked if the page is ever published as an artifact, which falls back to the system stack.",
-      "followUp": "Self-host or accept the fallback \u2014 same trade-off already noted in design-system/antares/README.md."
+      "surface": "Contact cards and Contacts panel",
+      "part": "part-1",
+      "core": "All roles shown.",
+      "lite": "All roles shown - identical. NLM-637 states no tier difference.",
+      "note": "product.json tierMap: core<->grande, lite<->tall. No Lite pixel truth exists for this page - reference/bidocean/project is tier 'core' only (OPEN-4)."
     }
   ],
   "changelog": [
     {
-      "version": "1.0.0",
-      "date": "2026-07-28",
-      "ticket": "NLM-347",
-      "author": "Maureen",
+      "version": "1.1.0",
+      "ticket": "NLM-639",
+      "date": "2026-08-18",
       "changes": [
-        {
-          "node": "Project detail",
-          "kind": "NEW",
-          "detail": "First master under Model B. Promoted from the legacy tree (BidOcean/Master-design/grande/project-detail/master-project detail-v2.html) into the four-file page anatomy; markup unchanged. Tier folders grande/tall collapsed into meta.json tiers [lite, core]."
-        },
-        {
-          "node": "Project detail \u203a Right panel \u203a Project Files card",
-          "kind": "NEW",
-          "detail": "Project Files panel (NLM-347) \u2014 file list with type icon, name and per-row download. Replaces the legacy #pfBodyLegacy block, which is kept visible for review only."
-        },
-        {
-          "node": "Project detail \u203a App shell \u203a Collapsed header bar",
-          "kind": "NEW",
-          "detail": "Collapsing-header geometry from NLM-4 \u2014 62px pinned bar with title and bid-close-date callout, driven by an IntersectionObserver sentinel."
-        }
+        "Contact card now repeats once per contact returned, ordered alphabetically by role after Owner and Solicitor.",
+        "Contacts summary panel lists every role in the same order.",
+        "More Info is now an in-page link to the matching card; each card gained a stable anchor id.",
+        "Blank design_discipline renders as 'Undefined' on both the card title and the Company Role line.",
+        "A missing phone, email or address part renders '-' instead of being removed.",
+        "Handoff island migrated from the pre-3.1 meta/anatomy/variants shape to manifest 3.1 (migrate-on-touch).",
+        "Re-keyed from NLM-611 to NLM-637. NLM-637's Spec Refiner carries 3 rows where NLM-611 carried 6 — the card/panel ordering rule, the panel-order rule and the address format are no longer specified. The behaviour is retained and recorded as OPEN-6.",
+        "Re-keyed from the epic NLM-637 to its [UIX-01] design child NLM-639, which owns the page change and carries the per-scenario spec.",
+        "OPEN-2 decided: contact details keep the label and render '-'; the NLM-22 Overview rows keep hiding. Both conventions now coexist by decision, recorded as a deviation.",
+        "fe_mapping.target filled on all 8 parts from the NLM-637 Impact Analysis Report (Confluence 3623649312).",
+        "VIS-05 and VIS-06 are now demonstrable on the page via the 'NLM-639 Contacts' demo toolbar group ('Dual role', 'No additional').",
+        "readiness.agent_ready flipped to true - no blocking open item and no unfilled fe_mapping.target remains."
       ]
     }
+  ],
+  "deviations": [
+    {
+      "rule": "index.html carries token references only",
+      "reason": "The avatar keeps font-family var(--font-av) ('DM Sans', rejected 2026-08-04) and inline hex backgrounds. NLM-637's Scope boundary explicitly forbids redesigning the card, so reworking it here would exceed the ticket.",
+      "follow_up": "Raise a dedicated token-rework ticket for project-detail covering all 17 rejected page vars; the debt now spans every added card."
+    },
+    {
+      "rule": "one address format per page",
+      "reason": "The added cards render 'STATE-zip' (AL-36110) while the three pre-existing cards render 'STATE zip' (TX 78701). NLM-611 mandated the hyphenated form; NLM-637 does not specify an address format at all, so the added cards now follow a convention with no written basis.",
+      "follow_up": "OPEN-6 — confirm the format with Tech Delivery, or align the added cards with the existing ones."
+    },
+    {
+      "rule": "one titling convention per surface",
+      "reason": "Scenario 1 titles a card by design_discipline, but the existing Owner and Solicitor cards are titled by contact type. Aligning them would redesign cards the ticket puts out of scope.",
+      "follow_up": "OPEN-1 - design owner to confirm the mixed titling is acceptable or schedule alignment."
+    },
+    {
+      "rule": "panel rows are uniform",
+      "reason": "Added rows omit the .cp-role sub-line because the row label already is the role; pre-existing Solicitor rows keep theirs.",
+      "follow_up": "OPEN-1 - fold into the same titling decision."
+    },
+    {
+      "rule": "one null convention per page",
+      "reason": "Decided 2026-08-18 (OPEN-2). Contact details keep their label and render '-' per Spec Refiner id-2, while the 3 Overview rows shipped by NLM-22 stay on the data-nullable hide path. Aligning Overview to the dash would change behaviour NLM-637/NLM-639 never asked to change and would edit another ticket's work.",
+      "follow_up": "OPEN-2 - raise a page-wide null-convention alignment ticket if review finds the mixed result confusing."
+    },
+    {
+      "rule": "branch is sprint-<n>/<TICKET>",
+      "reason": "This work is keyed to NLM-639 but ships on branch sprint-08/NLM-637. sprint-08/NLM-639 already exists on origin carrying PR #13, an unrelated build of this same page; pushing the mandated branch name would overwrite that PR.",
+      "follow_up": "Resolve PR #13 first (it drops 6 page sections, the tab bar and NLM-22's null hiding, and skipped npm run check), then rename this branch if still wanted."
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Added cards are titled by design_discipline while the existing Owner/Solicitor cards keep their contact-type title, and added panel rows drop the sub-line. Confirm the mixed result or schedule alignment.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "DECIDED 2026-08-18 - follow the Spec Refiner. Contact details keep their label and render '-' (NLM-637 Spec Refiner id-2, spelled out per-field in NLM-639 row id-5); the 3 NLM-22 Overview rows keep hiding via data-nullable/toggleNullHiding(). Two null conventions therefore coexist on this page by decision, recorded in deviations[]. Residual, non-blocking: schedule a page-wide null-convention alignment if the mixed result proves confusing in review. The card footer's label is its phone/mail icon - there is no text label to keep.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "NLM-637 says no design artefact is linked, but parent epic HBXPILM-E-257 cites mockups shared 2026-07-30 - the exact captured_at of reference/bidocean/project. Confirm whether that capture is the artefact.",
+      "owner": "Faisal Murkadi",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "NLM-637 covers Lite and Core, but reference/bidocean/project is tier 'core' only. No Lite pixel truth exists for this page.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": ".co-card and .cp-card have byte-identical declarations. Consolidation deferred - out of scope for a ticket that adds cards without redesigning them.",
+      "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "Three behaviours were built to NLM-611's Spec Refiner and survive in the markup, but NLM-637's Spec Refiner does not carry them: (a) extra cards ordered alphabetically by role after Owner/Solicitor, (b) the Contacts panel listing roles in the same order as the cards, and (c) the 'street, city, STATE-zip' address format. Nothing in NLM-637 contradicts them, but they are no longer ticket-mandated. Confirm each, or drop it.",
+      "owner": "tech delivery (Spec Refiner author)",
+      "blocking": false
+    }
   ]
-}
-</script>
-<style>
-  :root { --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; }
-  * { box-sizing: border-box; }
-  body { font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--fg); margin: 0; padding: 24px; max-width: 980px; }
-  h1 { font-size: 22px; margin: 0 0 8px; }
-  h2 { font-size: 16px; margin: 28px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  h2 small { color: var(--muted); font-weight: 400; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
-  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 9999px; background: #f9fafb; }
-  .status-draft { background: #f3f4f6; }
-  .status-in-review { background: #fef3c7; }
-  .status-approved { background: #dcfce7; }
-  .status-archived { background: #e5e7eb; color: var(--muted); }
-  iframe { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; }
-  ul.tree, ul.tree ul { list-style: none; margin: 0; padding-left: 18px; }
-  ul.tree > li { padding: 3px 0; }
-  .lvl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
-  .cls { font-size: 11px; padding: 1px 6px; border-radius: 4px; }
-  .cls.REUSE { background: #dcfce7; }
-  .cls.EXTENSION { background: #dbeafe; }
-  .cls\.NET-NEW, .cls[class~="NET-NEW"] { background: #fef3c7; }
-  .badge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
-  .badge.NEW { background: #dcfce7; color: #166534; }
-  .badge.CHANGED { background: #fde68a; color: #92400e; }
-  .toks { color: var(--muted); font-size: 12px; }
-  .invrow { padding: 6px 0; border-bottom: 1px dashed var(--line); }
-  .cl { padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .cl ul { margin: 6px 0 0; padding-left: 18px; }
-</style>
-</head>
-<body>
-  <header id="hd"></header>
-  <section>
-    <h2>Preview</h2>
-    <iframe src="index.html" title="design preview"></iframe>
-  </section>
-  <section>
-    <h2>Anatomy</h2>
-    <div id="tree"></div>
-  </section>
-  <section>
-    <h2>Component inventory <small>(derived)</small></h2>
-    <div id="inventory"></div>
-  </section>
-  <section>
-    <h2>Variants &amp; states <small>(one page folder serves all of them)</small></h2>
-    <div id="variants"></div>
-  </section>
-  <section>
-    <h2>Documented deviations</h2>
-    <div id="deviations"></div>
-  </section>
-  <section>
-    <h2>Changelog</h2>
-    <div id="changelog"></div>
-  </section>
+}</script>
+
+<div id="root"></div>
 
 <script>
-  const manifest = JSON.parse(document.getElementById('design-manifest').textContent);
-  const { meta = {}, anatomy = {}, variants = [], deviations = [], changelog = [] } = manifest;
-  const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-
-  document.getElementById('hd').innerHTML =
-    '<h1>' + (esc(meta.page) || '(unnamed page)') + ' — ' + (esc(meta.product) || '(product)') + '</h1>' +
-    '<p class="tags">' +
-      '<span class="chip">' + esc(meta.designSystem) + '</span>' +
-      '<span class="chip">' + esc(meta.platform) + '</span>' +
-      '<span class="chip">tiers: ' + ((meta.tiers || []).map(esc).join(', ') || '—') + '</span>' +
-      '<span class="chip status-' + esc(meta.status) + '">' + esc(meta.status) + '</span>' +
-      '<span class="chip">v' + esc(meta.version) + '</span>' +
-      (meta.ticket ? '<span class="chip">' + esc(meta.ticket) + '</span>' : '') +
-    '</p>';
-
-  // CHANGED / NEW badges are derived from the NEWEST changelog entry
-  const newest = changelog[0] || null;
-  const badgeByPath = {};
-  if (newest) (newest.changes || []).forEach(c => { badgeByPath[c.node] = c.kind; });
-
-  const path = (node, parent) => parent ? parent + ' › ' + node.name : node.name;
-  function renderNode(node, parent) {
-    const p = path(node, parent);
-    const badge = badgeByPath[p];
-    let h = '<li><span class="lvl">' + esc(node.level) + '</span> <b>' + esc(node.name) + '</b> ';
-    if (node.component) h += '<code>' + esc(node.component) + '</code> ';
-    if (node.classification) h += '<span class="cls ' + esc(node.classification) + '">' + esc(node.classification) + '</span> ';
-    if (badge) h += '<span class="badge ' + esc(badge) + '">' + esc(badge) + '</span> ';
-    if (node.tokens && node.tokens.length) h += '<span class="toks">' + node.tokens.map(esc).join(', ') + '</span>';
-    if (node.children && node.children.length) h += '<ul>' + node.children.map(ch => renderNode(ch, p)).join('') + '</ul>';
-    return h + '</li>';
+(function () {
+  "use strict";
+  var root = document.getElementById("root");
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
-  document.getElementById('tree').innerHTML = '<ul class="tree">' + renderNode(anatomy, '') + '</ul>';
+  function fail(msg) {
+    root.innerHTML = '<div class="err-banner">Handoff format error: ' + esc(msg) +
+      ' — fix the <code>#design-manifest</code> island. See developer-handoff.md.</div>';
+  }
 
-  // Inventory is derived: every node carrying a component ref, grouped by level
-  const inv = {};
-  (function walk(node) {
-    if (node.component) {
-      const lvl = node.level || 'component';
-      inv[lvl] = inv[lvl] || { REUSE: 0, EXTENSION: 0, 'NET-NEW': 0, items: [] };
-      if (node.classification) inv[lvl][node.classification] = (inv[lvl][node.classification] || 0) + 1;
-      inv[lvl].items.push(node.component + (node.classification ? ' (' + node.classification + ')' : ''));
+  try {
+    var el = document.getElementById("design-manifest");
+    if (!el) { fail("the #design-manifest island is missing"); return; }
+    var M;
+    try { M = JSON.parse(el.textContent); }
+    catch (e) { fail("the island is not valid JSON (" + e.message + ")"); return; }
+
+    var TOP = ["manifest_version","kind","page","version","status","ticket","contract_split",
+               "resolve_from_ds","translation_rules","readiness","requirements","overview",
+               "parts","token_delta","tier_locks","changelog","deviations","open"];
+    for (var i = 0; i < TOP.length; i++) {
+      if (!(TOP[i] in M)) { fail("required field missing: " + TOP[i]); return; }
     }
-    (node.children || []).forEach(walk);
-  })(anatomy);
-  const invKeys = Object.keys(inv);
-  document.getElementById('inventory').innerHTML = invKeys.length
-    ? invKeys.map(lvl => {
-        const d = inv[lvl];
-        return '<div class="invrow"><b>' + esc(lvl) + '</b>: REUSE ' + d.REUSE + ' · EXTENSION ' + d.EXTENSION + ' · NET-NEW ' + d['NET-NEW'] +
-               '<br><small>' + d.items.map(esc).join(', ') + '</small></div>';
-      }).join('')
-    : '<p>No components with a fully-qualified reference yet.</p>';
+    if (!M.page || !M.page.id || !M.page.design_system) { fail("page.id and page.design_system are required"); return; }
+    if (!(M.page.tiers instanceof Array) || !M.page.tiers.length) {
+      fail("page.tiers[] is required and must be a non-empty array of lite | core — it must match meta.json"); return;
+    }
+    var LEGAL_TIERS = ["lite","core"];
+    for (var t = 0; t < M.page.tiers.length; t++) {
+      if (LEGAL_TIERS.indexOf(M.page.tiers[t]) === -1) {
+        fail("page.tiers[" + t + "] is \"" + M.page.tiers[t] + "\" — legal design tiers are lite | core (runtime names resolve via product.json -> tierMap)"); return;
+      }
+    }
 
-  document.getElementById('variants').innerHTML = variants.length
-    ? variants.map(v =>
-        '<div class="invrow"><span class="chip">' + esc(v.kind) + '</span> <b>' + esc(v.name) + '</b> ' +
-        '<span class="toks">applies: ' + (Array.isArray(v.applies) ? v.applies.map(esc).join(', ') : esc(v.applies)) + '</span>' +
-        '<br><small>' + esc(v.differs) + '</small></div>'
-      ).join('')
-    : '<p>No tier or state variants documented.</p>';
+    if (!M.readiness || typeof M.readiness !== "object" || M.readiness instanceof Array) { fail("readiness must be an object"); return; }
+    if (!(M.requirements instanceof Array)) { fail("requirements must be an array"); return; }
+    if (!M.overview || typeof M.overview !== "object" || M.overview instanceof Array || !(M.overview.map instanceof Array)) {
+      fail("overview.map must be an array"); return;
+    }
+    if ("frames" in M.overview && !(M.overview.frames instanceof Array)) { fail("overview.frames must be an array"); return; }
 
-  document.getElementById('deviations').innerHTML = deviations.length
-    ? deviations.map(d =>
-        '<div class="invrow"><b>' + esc(d.rule) + '</b>' +
-        '<br><small>' + esc(d.detail) + '</small>' +
-        (d.followUp ? '<br><small class="toks">follow-up: ' + esc(d.followUp) + '</small>' : '') + '</div>'
-      ).join('')
-    : '<p>None — the page follows every AGENTS.md rule.</p>';
+    if (!(M.parts instanceof Array) || M.parts.length === 0) { fail("parts[] must be a non-empty array"); return; }
+    if (!(M.token_delta instanceof Array)) { fail("token_delta must be an array"); return; }
+    if (!(M.open instanceof Array)) { fail("open must be an array"); return; }
+    if (!(M.tier_locks instanceof Array)) { fail("tier_locks must be an array (empty is fine on a single-tier page)"); return; }
+    if (!(M.deviations instanceof Array)) { fail("deviations must be an array (empty is fine — and is rendered, because an undocumented deviation is a bug)"); return; }
+    if (!(M.changelog instanceof Array) || !M.changelog.length) {
+      fail("changelog[] must be a non-empty array — one entry per ticket. This is Result #3 of the pipeline; git history is not a substitute"); return;
+    }
+    for (var c = 0; c < M.changelog.length; c++) {
+      var CL = ["version","ticket","date","changes"];
+      for (var q = 0; q < CL.length; q++) {
+        if (!(CL[q] in M.changelog[c])) { fail("required field missing: changelog[" + c + "]." + CL[q]); return; }
+      }
+      if (!(M.changelog[c].changes instanceof Array)) { fail("changelog[" + c + "].changes must be an array of strings"); return; }
+    }
+    if (M.changelog[0].version !== M.version) {
+      fail("changelog[0].version is " + M.changelog[0].version + " but the manifest says " + M.version +
+           " — the newest entry must be this version, and both must match meta.json and registry.json"); return;
+    }
+    if (M.changelog[0].ticket !== M.ticket) {
+      fail("changelog[0].ticket is " + M.changelog[0].ticket + " but the manifest says " + M.ticket +
+           " — one changelog entry per ticket"); return;
+    }
+    for (var d = 0; d < M.deviations.length; d++) {
+      var DV = ["rule","reason","follow_up"];
+      for (var e2 = 0; e2 < DV.length; e2++) {
+        if (!(DV[e2] in M.deviations[d])) { fail("required field missing: deviations[" + d + "]." + DV[e2]); return; }
+      }
+    }
 
-  document.getElementById('changelog').innerHTML = changelog.length
-    ? changelog.map(e =>
-        '<div class="cl"><b>v' + esc(e.version) + '</b> · ' + (esc(e.date) || '—') + ' · ' + (esc(e.ticket) || '—') + ' · ' + (esc(e.author) || '—') +
-        '<ul>' + (e.changes || []).map(c =>
-          '<li><span class="badge ' + esc(c.kind) + '">' + esc(c.kind) + '</span> <code>' + esc(c.node) + '</code> — ' + esc(c.detail) + '</li>'
-        ).join('') + '</ul></div>'
-      ).join('')
-    : '<p>No changelog entries.</p>';
+    var PART = ["id","callout","name","classification","component","change","spec","states","copy","relationships","fe_mapping"];
+    var CLASSES = ["REUSE","EXTENSION","NET-NEW","MOVED","REMOVED"];
+    for (var b = 0; b < M.parts.length; b++) {
+      var blk = M.parts[b], where = "parts[" + b + "]";
+      for (var f = 0; f < PART.length; f++) {
+        if (!(PART[f] in blk)) { fail("required field missing: " + where + "." + PART[f]); return; }
+      }
+      if (CLASSES.indexOf(blk.classification) === -1) {
+        fail(where + ".classification must be one of " + CLASSES.join(" | ")); return;
+      }
+      if (!(blk.spec instanceof Array)) { fail(where + ".spec must be an array of {prop, value} entries"); return; }
+      if (!blk.states || typeof blk.states !== "object" || blk.states instanceof Array) { fail(where + ".states must be an object"); return; }
+      if (!blk.copy || typeof blk.copy !== "object" || blk.copy instanceof Array) { fail(where + ".copy must be an object"); return; }
+      if (!blk.relationships || typeof blk.relationships !== "object" || blk.relationships instanceof Array) { fail(where + ".relationships must be an object"); return; }
+      if (!blk.fe_mapping || typeof blk.fe_mapping !== "object" || blk.fe_mapping instanceof Array) { fail(where + ".fe_mapping must be an object"); return; }
+      if (typeof blk.callout !== "number") { fail(where + ".callout must be a number"); return; }
+    }
+
+    var r = M.readiness;
+    if (r.agent_ready) {
+      var unfilled = M.parts.filter(function (x) { return !x.fe_mapping || !x.fe_mapping.target; });
+      var blocking = (M.open || []).filter(function (o) { return o.blocking; });
+      if (unfilled.length) { fail("readiness.agent_ready is true but " + unfilled[0].id + ".fe_mapping.target is empty"); return; }
+      if (blocking.length) { fail("readiness.agent_ready is true but " + blocking[0].id + " is a blocking open item"); return; }
+    }
+
+    var warnings = [];
+    if (M.manifest_version !== "3.1") {
+      warnings.push("This shell renders manifest 3.1 · kind: parts; the island declares " +
+        esc(M.manifest_version) + ". Rendering anyway — sections it does not know are ignored.");
+    }
+
+    function kvRows(entries) {
+      return entries.map(function (s) {
+        var v = esc(s.value) + (s.token ? " — <span style=\"color:var(--amber-ink)\">" + esc(s.token) + "</span>" : "") +
+                (s.note ? " · " + esc(s.note) : "");
+        return '<div class="sp"><b>' + esc(s.prop) + '</b><i>' + v + '</i></div>';
+      }).join("");
+    }
+    function mapRows(obj) {
+      return Object.keys(obj).map(function (k) {
+        return '<div class="sp"><b>' + esc(k) + '</b><i>' + esc(obj[k]) + '</i></div>';
+      }).join("");
+    }
+    function relStrip(rel) {
+      var out = [];
+      (rel.opened_by || []).forEach(function (x) { out.push('<span class="r"><b>opened by</b> ' + esc(x) + '</span>'); });
+      (rel.opens || []).forEach(function (x) { out.push('<span class="r"><b>opens</b> ' + esc(x) + '</span>'); });
+      if (rel.closes_to) out.push('<span class="r"><b>closes to</b> ' + esc(rel.closes_to) + '</span>');
+      return out.join("");
+    }
+    function frames(list, caption) {
+      if (!list || !list.length) return "";
+      return '<div class="gal"><span class="lbl">Preview — rendered frames (illustration, never implementation)</span>' +
+        '<div class="gallery">' + list.map(function (fr) {
+          return '<div class="specimen"><span class="sp-l">' + esc(fr.label) + '</span>' + fr.html + '</div>';
+        }).join("") + '</div>' + (caption ? '<p class="gal-cap">' + esc(caption) + '</p>' : "") + '</div>';
+    }
+
+    function render() {
+      var counts = {};
+      M.parts.forEach(function (b) { counts[b.classification] = (counts[b.classification] || 0) + 1; });
+      var countStr = M.parts.length + " — " + Object.keys(counts).map(function (k) {
+        return counts[k] + " " + k.toLowerCase(); }).join(" · ");
+
+      var ready = M.readiness.agent_ready;
+
+      var h = warnings.map(function (w) { return '<div class="warn-banner">' + w + '</div>'; }).join("");
+
+      h += '<div class="sheet"><header class="hd"><div class="hd-top"><div>' +
+        '<div class="eyebrow">Design handoff · part manifest</div>' +
+        '<h1>' + esc(M.title || M.ticket) + '</h1>' +
+        '<div class="product"><code>' + esc(M.page.id) + '</code> · design system <code>' +
+        esc(M.page.design_system) + '</code> · ' + M.parts.length + ' parts</div></div>' +
+        '<div class="hd-right"><span class="status ' + (ready ? "status-ready" : "status-blocked") + '">' +
+        '<span class="dot"></span>' + esc(M.status) + '</span>' +
+        '<span class="version">v' + esc(M.version) + ' · manifest ' + esc(M.manifest_version) + '</span></div></div>' +
+        '<div class="chips">' +
+        (M.jira ? '<a class="chip" href="' + esc(M.jira) + '"><b>ticket</b><span>' + esc(M.ticket) + '</span></a>'
+                : '<span class="chip"><b>ticket</b><span>' + esc(M.ticket) + '</span></span>') +
+        '<span class="chip"><b>functional acs</b><span>Jira ' + esc(M.ticket) + ' — not in this file</span></span>' +
+        (M.branch ? '<span class="chip"><b>branch</b><span>' + esc(M.branch) + '</span></span>' : "") +
+        (M.updated ? '<span class="chip"><b>updated</b><span>' + esc(M.updated) + '</span></span>' : "") +
+        '</div></header>';
+
+      h += '<div class="statline">' +
+        '<span class="s"><span class="k">parts</span><span class="v">' + esc(countStr) + '</span></span>' +
+        '<span class="s ' + (M.token_delta.length ? "warn" : "ok") + '"><span class="k">new tokens</span><span class="v">' +
+        M.token_delta.length + '</span></span>' +
+        '<span class="s ' + (M.page.tiers.length > 1 && !M.tier_locks.length ? "bad" : "ok") + '"><span class="k">tiers</span><span class="v">' +
+        esc(M.page.tiers.join(" + ")) + (M.page.tiers.length > 1
+          ? " · " + (M.tier_locks.length ? M.tier_locks.length + " locked" : "no locks documented")
+          : " · single tier") + '</span></span>' +
+        '<span class="s ' + (ready ? "ok" : "bad") + '"><span class="k">readiness</span><span class="v">' +
+        (ready ? "agent-ready ✓" : "blocked") + '</span></span></div>';
+
+      h += '<div class="main"><section><h2>What this is</h2><p class="lede">' +
+        esc(M.contract_split) + '</p><p class="lede">' + esc(M.resolve_from_ds) + '</p></section>';
+
+      h += '<section><h2>Overview <small>— the full picture, then the parts</small></h2>' +
+        frames(M.overview.frames) +
+        '<div style="height:14px"></div><div class="tscroll"><div class="table t-map">' +
+        '<div class="trow thead"><span>#</span><span>Part</span><span>Class</span><span>Trigger graph</span></div>' +
+        M.overview.map.map(function (m) {
+          return '<div class="trow"><span><span class="co">' + m.callout + '</span></span>' +
+            '<span class="body"><b>' + esc(m.name) + '</b></span>' +
+            '<span><span class="cls cls-' + esc(m.classification) + '">' + esc(m.classification) + '</span></span>' +
+            '<span class="body">' + esc(m.trigger) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Requirements <small>— visual acceptance; functional ACs live in the ticket</small></h2>' +
+        '<div class="tscroll"><div class="table t-req">' +
+        '<div class="trow thead"><span>ID</span><span>Statement</span><span>Acceptance</span></div>' +
+        M.requirements.map(function (q) {
+          return '<div class="trow"><span class="mono">' + esc(q.id) + '</span>' +
+            '<span class="body">' + esc(q.statement) + '</span><span class="body">' + esc(q.acceptance) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Parts</h2>' + M.parts.map(function (b) {
+        return '<div class="comp"><div class="comp-hd"><span class="co">' + b.callout + '</span>' +
+          '<span class="cls cls-' + esc(b.classification) + '">' + esc(b.classification) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3><span class="ref">' +
+          esc(b.component || "no governed component") +
+          (b.variant ? " · " + esc(b.variant) : "") + '</span></div>' +
+          '<div class="comp-bd"><p class="comp-note">' + esc(b.change) + '</p>' +
+          '<div class="panes"><div class="blk"><div class="blk-h">Spec</div><div class="kv">' + kvRows(b.spec) + '</div></div>' +
+          '<div class="blk"><div class="blk-h">States &amp; copy</div><div class="kv copykv">' +
+          mapRows(b.copy) + mapRows(b.states) + '</div></div></div>' +
+          '<div class="rel">' + relStrip(b.relationships) + '</div>' +
+          '<div class="femap"><div class="blk-h">FE mapping</div><p><strong>' +
+          esc(b.fe_mapping.target || "— unfilled: FE lead names the target at handoff review") +
+          '</strong>' + (b.fe_mapping.rules ? " — " + esc(b.fe_mapping.rules) : "") + '</p></div>' +
+          frames(b.preview && b.preview.frames) + '</div></div>';
+      }).join("") + '</section>';
+
+      h += '<section><h2>Token delta <small>— what the DS build cannot resolve today</small></h2>';
+      if (M.token_delta.length) {
+        h += '<div class="tscroll"><div class="table t-tok">' +
+          '<div class="trow thead"><span>Token</span><span>Value</span><span>Status</span><span>Used for</span></div>' +
+          M.token_delta.map(function (t) {
+            return '<div class="trow"><span class="mono">' + esc(t.name) + '</span><span class="mono">' + esc(t.value) +
+              '</span><span class="mono">' + esc(t.status) + '</span><span class="body">' + esc(t.used_for) + '</span></div>';
+          }).join("") + '</div></div>';
+      } else {
+        h += '<p class="lede">' + esc(M.token_note || "None — every value resolves from governed tokens.") + '</p>';
+      }
+      h += '</section>';
+
+      /* Tier locks — one master page serves every tier, so a difference INSIDE a page is always a
+         lock; a genuinely different layout would be a separate page. Shown whenever the page serves
+         more than one tier EVEN WITH NO ROWS: there, an empty table is a missing spec, not a clean
+         bill of health. */
+      var TL = M.tier_locks, tiers = M.page.tiers;
+      if (TL.length || tiers.length > 1) {
+        h += '<section><h2>Tier locks <small>— what each design tier withholds</small></h2>';
+        if (TL.length) {
+          h += '<div class="tscroll"><div class="table t-tier">' +
+            '<div class="trow thead"><span>Surface</span><span>Part</span><span>core</span><span>lite</span><span>Note</span></div>' +
+            TL.map(function (t) {
+              var cell = function (v) {
+                var s = esc(v == null ? '—' : v);
+                return /^LOCKED/.test(String(v)) ? '<span class="lock">LOCKED</span> ' + s.replace(/^LOCKED\s*—?\s*/, '') : s;
+              };
+              return '<div class="trow"><span class="body"><b>' + esc(t.surface) + '</b></span>' +
+                '<span class="mono">' + esc(t.part || '—') + '</span>' +
+                '<span class="body">' + cell(t.core) + '</span><span class="body">' + cell(t.lite) + '</span>' +
+                '<span class="body">' + esc(t.note || '') + '</span></div>';
+            }).join('') + '</div></div>';
+        } else {
+          h += '<div class="gap"><strong>Gap.</strong> This page serves ' + esc(tiers.join(' + ')) +
+            ' but documents no tier locks. Either every surface is identical across tiers — then say so in a row — ' +
+            'or the per-tier differences are missing and a developer will have to guess them.</div>';
+        }
+        h += '</section>';
+      }
+
+      /* deviations[], changelog[] and open[] are NOT rendered here.
+         They stay REQUIRED in the island — the validator still enforces every rule on them,
+         including changelog[0] matching this manifest's version and ticket — because the island
+         remains their single source of truth. What changed is where a human reads them: the
+         design-creation agent posts them as a comment on the ticket when it finishes.
+         Do not re-render them here and do not delete them from the island: the first would
+         duplicate the ticket comment, the second would leave the comment with nothing to say. */
+
+      h += '</div>';
+
+      h += '<div class="foot">Source of truth: the <code>#design-manifest</code> JSON island — this page is a projection of it. ' +
+        'Design-only contract: this file owns placement, appearance, visual states, copy, and the trigger graph; ' +
+        'business logic lives in the Jira ticket. Deviations, change log and open items are posted as a ticket comment ' +
+        'by the design-creation agent, not rendered here. Readiness: <code>agent_ready: ' + ready + '</code>.</div></div>';
+
+      root.innerHTML = h;
+    }
+    render();
+  } catch (e) {
+    fail("unexpected error while rendering — " + e.message);
+  }
+})();
 </script>
 </body>
 </html>
