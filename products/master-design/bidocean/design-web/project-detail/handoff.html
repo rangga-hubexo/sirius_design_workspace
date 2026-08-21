@@ -457,11 +457,34 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "value": "#FB912D on #FEEED3, border #FB912D",
           "token": null,
           "note": "Measured from project-detail-tracker-interested-active (captured 2026-08-21, authorized write: track -> capture -> untrack, account verified clean). Neither colour is in the antares build - candidates in token_delta."
+        },
+        {
+          "prop": "active (quoted)",
+          "value": "#AE3CCA on rgba(174,60,202,.1), border #AE3CCA",
+          "token": "color.brand.purple-bright"
+        },
+        {
+          "prop": "active (won)",
+          "value": "#00C853 on rgba(0,200,83,.1), border #00C853",
+          "token": null,
+          "note": "NOT in the antares build - proposed in token_delta. Corrects the earlier islands' #0da738 claim (that value came from the July dashboard capture; this page measures #00C853)."
+        },
+        {
+          "prop": "active (lost)",
+          "value": "#546E7A on #EAECEF, border stays #E8E8E8",
+          "token": null,
+          "note": "Neither colour in the antares build - proposed in token_delta."
+        },
+        {
+          "prop": "state transition",
+          "value": "all 0.3s",
+          "token": null,
+          "note": "From the captured CSS - the colour change animates."
         }
       ],
       "states": {
         "normal": "All four idle (this account does not track project 5666415).",
-        "mid_action": "Clicking the star toggles tracked: idle grey -> amber (#FB912D / #FEEED3), captured as its own state and wired in the prototype (both the header and sticky-bar instances stay in sync). Quoted/Won/Lost stay static: their states move the project between tracker folders and were not captured.",
+        "mid_action": "All four folders toggle in the prototype, exclusively (a project lives in ONE folder; clicking the active one untracks) - every active style measured from its own authorized capture, both instances (header + sticky bar) stay in sync. Production also fires a 2s confetti burst on Won activation (react-confetti-explosion) - a JS-library visual, deliberately NOT reproduced in the static prototype.",
         "hover": "Lives in the captured CSSOM.",
         "loading": "n/a.",
         "empty": "n/a.",
@@ -826,6 +849,24 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "value": "#FEEED3",
       "status": "proposed",
       "used_for": "The tracked/interested active state's button fill. Measured 2026-08-21; not in the antares build."
+    },
+    {
+      "name": "color.semantic.green-bright",
+      "value": "#00C853",
+      "status": "proposed",
+      "used_for": "The Won folder active state (icon, border; fill at 10% alpha). Measured 2026-08-21; not in the antares build - and differs from color.semantic.green #0da738, which the July dashboard capture used."
+    },
+    {
+      "name": "color.grey.slate",
+      "value": "#546E7A",
+      "status": "proposed",
+      "used_for": "The Lost folder active state's icon colour. Measured 2026-08-21; not in the antares build."
+    },
+    {
+      "name": "color.grey.slate-bg",
+      "value": "#EAECEF",
+      "status": "proposed",
+      "used_for": "The Lost folder active state's button fill. Measured 2026-08-21; not in the antares build."
     }
   ],
   "token_note": "No tokens proposed. The feature reuses the existing card shell, so it introduces no new values. The page's standing token debt - 17 page-local vars rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json, including the avatar's DM Sans - is NOT addressed here because the ticket's Scope boundary forbids redesigning the card. It is recorded in deviations and now replicates across every added card.",
@@ -847,7 +888,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "Master re-baselined to PORTAL TRUTH on Maureen's decision: index.html replaced with the interactive prototype built 1:1 from the verified 2026-08-20 production capture (anchor tabs + scrollspy, scroll-mounted sticky collapsed bar with its captured 300ms entrance transition, tracker icons static pending a follow-up PR for their write-gated active state).",
         "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1.",
         "Parts re-authored against the 2026-08-20 capture (9 surfaces, every value measured and mapped to design-system/antares/build/tokens.flat.json; unresolvable values carry token:null with the measurement). The NLM-639-era parts, opens and deviations retired with that design — all recoverable from the v1.1.0 island in git history. OPEN-REBASE-1 closed; OPEN-TRACKER-ACTIVE and DEV-CAPTURE-1 (token debt NLM-693) recorded.",
-        "tracker star active state captured (authorized write, track -> capture -> untrack, account verified clean) and wired as a synced toggle on both instances; OPEN-TRACKER-ACTIVE closed; #FB912D/#FEEED3 proposed in token_delta."
+        "tracker star active state captured (authorized write, track -> capture -> untrack, account verified clean) and wired as a synced toggle on both instances; OPEN-TRACKER-ACTIVE closed; #FB912D/#FEEED3 proposed in token_delta.",
+        "Quoted/Won/Lost folder states captured in one authorized cycle (quoted->won->lost->untrack, cleanup verified clean) and wired as an EXCLUSIVE toggle group matching production's one-folder-at-a-time rule; quoted resolves to color.brand.purple-bright, won/lost colours proposed in token_delta; Won's confetti burst recorded as not-reproduced."
       ]
     },
     {
