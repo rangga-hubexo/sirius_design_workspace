@@ -3,17 +3,17 @@
   "platform": "design-web",
   "page": "project-detail",
   "status": "in-review",
-  "version": "1.1.0",
-  "ticket": "NLM-639",
+  "version": "1.2.0",
+  "ticket": null,
   "tiers": [
     "lite",
     "core"
   ],
   "design_system": null,
-  "updated_at": "2026-08-18",
+  "updated_at": "2026-08-21T07:58:47.787Z",
   "route": "/main/project/:projectId",
-  "notes": "NLM-639 ([UIX-01], the design child of epic NLM-637) adds one contact card per role beyond Owner/Solicitor, plus a matching row per role in the right-hand Contacts panel with a More Info anchor into the card. Card design reused unchanged per the ticket's Scope boundary. Two demo states cover the negative scenarios: 'Dual role' (VIS-05, one company holding two roles yields two cards, never de-duplicated) and 'No additional' (VIS-06, falls back to Owner + Solicitor with no empty state). OPEN-2 was decided on 2026-08-18 in favour of the Spec Refiner: contact details keep their label and render '-', while the three NLM-22 Overview rows keep hiding - two null conventions coexist on this page by decision, recorded in the handoff's deviations[]. Ships on branch sprint-08/NLM-637 because sprint-08/NLM-639 is already taken by the unrelated PR #13 on this same page; see the handoff deviation.",
-  "source": "design",
+  "notes": "RE-BASELINED TO PORTAL TRUTH on Maureen's decision (2026-08-21): index.html is now the interactive prototype built 1:1 from the verified 2026-08-20 production capture — anchor tabs with scrollspy, the scroll-mounted sticky collapsed bar (captured entrance transition), tracker icons deliberately static (their active state is a WRITE and is deferred to a follow-up PR). The previous v1.1.0 design master carried NLM-639 ([UIX-01], one contact card per role beyond Owner/Solicitor + VIS-05/VIS-06 demo states); that design survives in git history (v1.1.0), in sprints/sprint-08/NLM-639/, and in the handoff island, which still describes it — see the island's blocking open item. NLM-639's uncommitted WIP at replacement time was backed up to design-capture-staging/backup-nlm639/.",
+  "source": "capture",
   "reference": "reference/bidocean/project-detail",
   "access": "authenticated",
   "reconciled_with_capture": false,
@@ -23,5 +23,16 @@
       "detail": "35 page-local vars in :root resolve nothing from antares. 18 match an antares value exactly and only need rewiring; 17 were rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json and each carries its own rework target; the avatar is still on DM Sans, rejected the same day. NLM-637 adds no new literal values but replicates the hardcoded avatar fills across every added card.",
       "follow_up": "Raise a token-rework ticket for project-detail covering all 35 page-local :root vars (18 need rewiring only, 17 were rejected 2026-08-04 with per-var targets in design-system/antares/_proposed/tokens.project-detail.json). NOT YET RAISED - must exist before this page can move to approved."
     }
-  ]
+  ],
+  "tokenized": false,
+  "seeded_from_capture": {
+    "reference": "reference/bidocean/project-detail",
+    "source_url": "https://portal.bidocean.com/main/project/5666415",
+    "captured_at": "2026-08-20T10:05:37.909Z",
+    "verified": true,
+    "pr_gate_rules_not_yet_met": [
+      "no raw hex — every value references a token in the DS tokens.json",
+      "shared Tailwind utilities only — no custom CSS"
+    ]
+  }
 }
