@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   WORKING PROTOTYPE — built by scripts/capture-production/build-prototype.mjs (agents workspace).
-  Rebuilt from reference/bidocean/ on 2026-08-21T10:06:32.853Z. Do not hand-edit: re-run the build.
+  Rebuilt from reference/bidocean/ on 2026-08-21T10:32:00.533Z. Do not hand-edit: re-run the build.
 
   Captured truth  : the page markup and every [data-proto-panel] fragment come from production.
   Added by us     : only the [data-proto-behavior] script — show/hide, scroll, carousel, tabs.
@@ -2400,21 +2400,28 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
   // mechanism keeps every instance in sync, exactly as production does.
   if (SPEC.toggles) {
     var applyToggle = function (t, on) {
-      document.querySelectorAll(t.trigger).forEach(function (el) {
-        var targets = [el].concat(t.childSelector ? [].slice.call(el.querySelectorAll(t.childSelector)) : []);
-        targets.forEach(function (n) {
-          Object.keys(t.activeStyles).forEach(function (prop) {
-            if (!on) {
-              var orig = n.getAttribute('data-proto-orig-' + prop);
-              n.style.setProperty(prop, orig === null || orig === '' ? '' : orig);
-            } else {
-              if (n.getAttribute('data-proto-orig-' + prop) === null) {
-                n.setAttribute('data-proto-orig-' + prop, n.style.getPropertyValue(prop) || '');
-              }
-              n.style.setProperty(prop, t.activeStyles[prop]);
+      // The child (icon glyph) gets ONLY the colour: applying the full activeStyles gave the
+      // icon its own translucent fill and it stacked over the button's (10% + 10% = a darker
+      // square tile behind the glyph that production never shows). t.childStyles overrides.
+      var childStyles = t.childStyles || (t.activeStyles.color ? { color: t.activeStyles.color } : {});
+      var apply = function (n, styles) {
+        Object.keys(styles).forEach(function (prop) {
+          if (!on) {
+            var orig = n.getAttribute('data-proto-orig-' + prop);
+            n.style.setProperty(prop, orig === null || orig === '' ? '' : orig);
+          } else {
+            if (n.getAttribute('data-proto-orig-' + prop) === null) {
+              n.setAttribute('data-proto-orig-' + prop, n.style.getPropertyValue(prop) || '');
             }
-          });
+            n.style.setProperty(prop, styles[prop]);
+          }
         });
+      };
+      document.querySelectorAll(t.trigger).forEach(function (el) {
+        apply(el, t.activeStyles);
+        if (t.childSelector) {
+          el.querySelectorAll(t.childSelector).forEach(function (c) { apply(c, childStyles); });
+        }
         el.setAttribute('data-proto-toggled', on ? '1' : '0');
       });
     };
