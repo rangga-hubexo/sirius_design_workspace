@@ -30,12 +30,20 @@
       "notes": "Captured 2026-08-20. The bar is position:sticky top:60px z-index:101 in production (measured from this capture's render); wired into the prototype as a scroll-toggled fragment with the fixed-position equivalent. Same static-baseline pixel-check limitation as dashboard-scrolled."
     },
     {
-      "id": "tracker-actions",
+      "id": "tracker-folder-actions",
       "category": "trigger",
       "trigger": "manual",
       "safety": "write",
       "status": "waived",
-      "waived_reason": "Any tracker-folder / become-planholder control mutates the account (plan-holders-sidebar-become-planholder-btn is a real business action). NEVER fire automatically."
+      "waived_reason": "Quoted/Won/Lost move the project between tracker folders and become-planholder is a real business action - NEVER fire automatically. The INTERESTED (star) toggle was captured separately on 2026-08-21 with Maureen's explicit authorization - see tracker-interested-active."
+    },
+    {
+      "id": "tracker-interested-active",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"tracker-folder-btn-interested\"] (WRITE - authorized by Maureen 2026-08-21)",
+      "safety": "write",
+      "status": "captured",
+      "notes": "The tracked/interested state: button turns amber (#FB912D on #FEEED3, border #FB912D - neither in the antares build). Sequence: track -> capture -> untrack; the cleanup capture verified the account returned to the exact base styles. Verified 0.778% delta. Wired as an inline-style toggle so the header and sticky-bar instances stay in sync."
     },
     {
       "id": "outside-subscription",

@@ -451,11 +451,17 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "value": "18.67px, rgba(106,106,115,.5)",
           "token": "color.grey.text",
           "note": "at 50% alpha — the alpha itself is not a token."
+        },
+        {
+          "prop": "active (tracked)",
+          "value": "#FB912D on #FEEED3, border #FB912D",
+          "token": null,
+          "note": "Measured from project-detail-tracker-interested-active (captured 2026-08-21, authorized write: track -> capture -> untrack, account verified clean). Neither colour is in the antares build - candidates in token_delta."
         }
       ],
       "states": {
         "normal": "All four idle (this account does not track project 5666415).",
-        "mid_action": "NOT CAPTURED: the active/filled state requires clicking a WRITE control on production (tracks the project). Deferred — see the follow-up noted in meta/changelog.",
+        "mid_action": "Clicking the star toggles tracked: idle grey -> amber (#FB912D / #FEEED3), captured as its own state and wired in the prototype (both the header and sticky-bar instances stay in sync). Quoted/Won/Lost stay static: their states move the project between tracker folders and were not captured.",
         "hover": "Lives in the captured CSSOM.",
         "loading": "n/a.",
         "empty": "n/a.",
@@ -808,7 +814,20 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       }
     }
   ],
-  "token_delta": [],
+  "token_delta": [
+    {
+      "name": "color.semantic.amber",
+      "value": "#FB912D",
+      "status": "proposed",
+      "used_for": "The tracked/interested active state on the tracker star (icon, border). Measured 2026-08-21; not in the antares build."
+    },
+    {
+      "name": "color.semantic.amber-bg",
+      "value": "#FEEED3",
+      "status": "proposed",
+      "used_for": "The tracked/interested active state's button fill. Measured 2026-08-21; not in the antares build."
+    }
+  ],
   "token_note": "No tokens proposed. The feature reuses the existing card shell, so it introduces no new values. The page's standing token debt - 17 page-local vars rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json, including the avatar's DM Sans - is NOT addressed here because the ticket's Scope boundary forbids redesigning the card. It is recorded in deviations and now replicates across every added card.",
   "tier_locks": [
     {
@@ -827,7 +846,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "changes": [
         "Master re-baselined to PORTAL TRUTH on Maureen's decision: index.html replaced with the interactive prototype built 1:1 from the verified 2026-08-20 production capture (anchor tabs + scrollspy, scroll-mounted sticky collapsed bar with its captured 300ms entrance transition, tracker icons static pending a follow-up PR for their write-gated active state).",
         "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1.",
-        "Parts re-authored against the 2026-08-20 capture (9 surfaces, every value measured and mapped to design-system/antares/build/tokens.flat.json; unresolvable values carry token:null with the measurement). The NLM-639-era parts, opens and deviations retired with that design — all recoverable from the v1.1.0 island in git history. OPEN-REBASE-1 closed; OPEN-TRACKER-ACTIVE and DEV-CAPTURE-1 (token debt NLM-693) recorded."
+        "Parts re-authored against the 2026-08-20 capture (9 surfaces, every value measured and mapped to design-system/antares/build/tokens.flat.json; unresolvable values carry token:null with the measurement). The NLM-639-era parts, opens and deviations retired with that design — all recoverable from the v1.1.0 island in git history. OPEN-REBASE-1 closed; OPEN-TRACKER-ACTIVE and DEV-CAPTURE-1 (token debt NLM-693) recorded.",
+        "tracker star active state captured (authorized write, track -> capture -> untrack, account verified clean) and wired as a synced toggle on both instances; OPEN-TRACKER-ACTIVE closed; #FB912D/#FEEED3 proposed in token_delta."
       ]
     },
     {
@@ -856,13 +876,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "note": "1:1 production seed: index.html carries production CSS and raw hex by construction (meta tokenized:false). Token rework is ticketed as NLM-693."
     }
   ],
-  "open": [
-    {
-      "id": "OPEN-TRACKER-ACTIVE",
-      "blocking": false,
-      "note": "tracker-actions mid_action (the filled/active icon) is not captured: producing it clicks a WRITE control on production. Deferred to a follow-up PR with Maureen's explicit authorization; the permission classifier also blocks firing it automatically."
-    }
-  ]
+  "open": []
 }
 </script>
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   WORKING PROTOTYPE — built by scripts/capture-production/build-prototype.mjs (agents workspace).
-  Rebuilt from reference/bidocean/ on 2026-08-21T07:03:56.258Z. Do not hand-edit: re-run the build.
+  Rebuilt from reference/bidocean/ on 2026-08-21T09:27:13.533Z. Do not hand-edit: re-run the build.
 
   Captured truth  : the page markup and every [data-proto-panel] fragment come from production.
   Added by us     : only the [data-proto-behavior] script — show/hide, scroll, carousel, tabs.
@@ -2131,6 +2131,18 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
     "_scrollMarginNote": "scrollIntoView aligns to the SCROLLPORT (starts y=60): 95 + 60 + row gap lands a clicked heading at ~170px, just below the tabs row (116-165).",
     "_spyLineNote": "Just below the anchor landing (~170) so a freshly clicked section counts as current; low enough that manual scrolling switches tabs when a section passes under the sticky stack."
   },
+  "toggles": [
+    {
+      "trigger": "[data-testid=\"tracker-folder-btn-interested\"]",
+      "childSelector": "i",
+      "activeStyles": {
+        "color": "rgb(251, 145, 45)",
+        "background-color": "rgb(254, 238, 211)",
+        "border-color": "rgb(251, 145, 45)"
+      },
+      "_note": "The tracked/interested state, MEASURED from reference/bidocean/project-detail-tracker-interested-active (captured 2026-08-21 with Maureen's explicit authorization: track -> capture -> untrack, account verified clean afterwards). #FB912D / #FEEED3 are NOT in the antares build - candidate tokens, recorded in the handoff island. Applied inline so the header instance (class-styled) and the sticky-bar instance (baked fragment) stay in sync, as production does. Quoted/Won/Lost stay static: their states move the project between tracker folders and were not captured."
+    }
+  ],
   "pageTransitions": [],
   "anchors": {}
 };
@@ -2350,6 +2362,37 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
     if (nxt) nxt.addEventListener('click', function (e) { e.preventDefault(); shift(1); });
     if (prv) prv.addEventListener('click', function (e) { e.preventDefault(); shift(-1); });
   }
+
+  // --- style toggles: a control whose CLICKED state was captured as its own state ---
+  // (the tracker star: idle grey -> tracked amber, values measured in the state capture).
+  // Inline styles are used on purpose: the same control appears both in the page (class-styled)
+  // and inside an extracted fragment (baked inline styles) — inline wins in both, so one
+  // mechanism keeps every instance in sync, exactly as production does.
+  if (SPEC.toggles) SPEC.toggles.forEach(function (t) {
+    document.addEventListener('click', function (e) {
+      var hit = e.target.closest(t.trigger);
+      if (!hit) return;
+      e.preventDefault(); e.stopPropagation();
+      var on = hit.getAttribute('data-proto-toggled') === '1';
+      document.querySelectorAll(t.trigger).forEach(function (el) {
+        var targets = [el].concat(t.childSelector ? [].slice.call(el.querySelectorAll(t.childSelector)) : []);
+        targets.forEach(function (n) {
+          Object.keys(t.activeStyles).forEach(function (prop) {
+            if (on) {
+              var orig = n.getAttribute('data-proto-orig-' + prop);
+              n.style.setProperty(prop, orig === null ? '' : orig);
+            } else {
+              if (n.getAttribute('data-proto-orig-' + prop) === null) {
+                n.setAttribute('data-proto-orig-' + prop, n.style.getPropertyValue(prop) || '');
+              }
+              n.style.setProperty(prop, t.activeStyles[prop]);
+            }
+          });
+        });
+        el.setAttribute('data-proto-toggled', on ? '0' : '1');
+      });
+    }, true);
+  });
 
   // --- anchor tabs: production renders EVERY section stacked and the tabs only scroll ---
   // (project-detail's "mock-tabs": all content is already in the base capture, so there is
