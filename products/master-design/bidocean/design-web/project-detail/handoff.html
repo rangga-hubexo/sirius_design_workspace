@@ -355,342 +355,456 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   },
   "parts": [
     {
-      "id": "part-1",
+      "id": "top-details",
       "callout": 1,
-      "name": "Contact card",
-      "classification": "EXTENSION",
-      "component": "page-local .contact-section + .co-card",
-      "change": "The card was authored three times for a fixed Owner/Solicitor set. It now repeats once per contact the endpoint returns. Card design is reused unchanged per the ticket's Scope boundary - only the repetition and the title source change.",
+      "name": "top details block",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "The page header: project title, value/type chips, the four date columns with the highlighted Bid Close Date, and the tracker action row. No antares component covers a page header block.",
       "spec": [
         {
-          "prop": "repetition",
-          "value": "one card per contact returned; never de-duplicated - the same company or person holding two roles yields two cards"
+          "prop": "title",
+          "value": "18px / 700",
+          "token": "font.size.subtitle1",
+          "note": "color color.grey.black #454550"
         },
         {
-          "prop": "order",
-          "value": "Owner and Solicitor first (unchanged), then additional contacts grouped by role and sorted alphabetically by role — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
+          "prop": "chip bg",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
         },
         {
-          "prop": "title source",
-          "value": "design_discipline for added cards; the existing Owner/Solicitor cards keep their contact-type title (see deviations)"
+          "prop": "chip radius",
+          "value": "8px",
+          "token": "radius.base"
         },
         {
-          "prop": "shell",
-          "value": "unchanged - background var(--card-bg), 1px var(--card-border), radius var(--r), padding 24px 16px, column gap 16px"
+          "prop": "chip label",
+          "value": "14px / 400",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "date label",
+          "value": "14px / 400 #808080",
+          "token": "color.grey.cool-bci"
+        },
+        {
+          "prop": "bid-close bg",
+          "value": "#FFEBED",
+          "token": "color.red.light-magenta",
+          "note": "radius.base, padding 0 12px"
+        },
+        {
+          "prop": "bid-close value",
+          "value": "14px / 800",
+          "token": "font.weight.extrabold"
         }
       ],
       "states": {
-        "default": "as authored today",
-        "empty": "when no additional contacts are returned the page shows exactly the Owner and Solicitor cards it shows now"
+        "normal": "Title, chips, four date columns, Bid Close Date highlighted.",
+        "empty": "A missing date renders '-' with its label kept (production convention on this page).",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
       },
       "copy": {
-        "title": "the role value from design_discipline",
-        "role_label": "Company Role"
+        "bid_close_label": "Bid Close Date",
+        "first_posted": "First Posted",
+        "last_update": "Last Update",
+        "pre_bid": "Pre-Bid Date"
       },
       "relationships": {
-        "contains": [
-          "part-2",
-          "part-3",
-          "part-4"
-        ],
-        "targeted_by": [
-          "part-7"
-        ]
+        "closes_to": "top-details"
       },
       "fe_mapping": {
-        "target": "TabContactCard",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "tab-contact-card.tsx. The card itself is reused unchanged; TabContacts (tab-contacts.tsx) is what must iterate every row of the additional_contacts response instead of emitting only Owner/Solicitor. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+        "target": null,
+        "rules": "FE fills at handoff review."
       }
     },
     {
-      "id": "part-2",
+      "id": "tracker-actions",
       "callout": 2,
-      "name": "Contact avatar chip",
-      "classification": "REUSE",
-      "component": "page-local .av-row + .av-circle + .av-name",
-      "change": "Reused with no change. Carries known token debt into every added card - see deviations.",
+      "name": "tracker action row",
+      "classification": "EXTENSION",
+      "component": "antares/btn",
+      "change": "Four outlined icon buttons (interested / quoted / won / lost) on the header. Variant: square icon-only outlined button.",
       "spec": [
         {
           "prop": "size",
-          "value": "32px circle, 2px #fff ring"
+          "value": "36.66px square",
+          "token": null,
+          "note": "Measured; no antares size token at this value."
         },
         {
-          "prop": "initials",
-          "value": "two characters derived from the contact person"
+          "prop": "border",
+          "value": "1px solid #E8E8E8",
+          "token": "color.grey.light-gray"
         },
         {
-          "prop": "row",
-          "value": "background var(--chip-bg), radius var(--r), padding 8px 16px, gap 16px"
+          "prop": "radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "icon",
+          "value": "18.67px, rgba(106,106,115,.5)",
+          "token": "color.grey.text",
+          "note": "at 50% alpha — the alpha itself is not a token."
         }
       ],
       "states": {
-        "default": "initials on a solid fill"
+        "normal": "All four idle (this account does not track project 5666415).",
+        "mid_action": "NOT CAPTURED: the active/filled state requires clicking a WRITE control on production (tracks the project). Deferred — see the follow-up noted in meta/changelog.",
+        "hover": "Lives in the captured CSSOM.",
+        "loading": "n/a.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "focus": "Browser default."
       },
       "copy": {
-        "person": "contact_name from the endpoint"
+        "interested_aria": "Track project",
+        "quoted": "Quoted",
+        "won": "Won",
+        "lost": "Lost"
       },
       "relationships": {
-        "child_of": [
-          "part-1"
-        ]
+        "closes_to": "tracker-actions"
       },
       "fe_mapping": {
-        "target": "TabContactCard",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "tab-contact-card.tsx - the avatar chip is internal to the card component, not a separate FE component. Initials and background follow the existing Owner/Solicitor treatment. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
-      }
+        "target": null,
+        "rules": "FE fills at handoff review."
+      },
+      "variant": "icon-only outlined"
     },
     {
-      "id": "part-3",
+      "id": "status-banner",
       "callout": 3,
-      "name": "Company Role line",
+      "name": "status banner",
       "classification": "EXTENSION",
-      "component": "page-local .role-wrap",
-      "change": "Now carries the endpoint's design_discipline. When that field is blank it reads 'Undefined' rather than being omitted - this replaces the original acceptance criterion.",
+      "component": "antares/alert",
+      "change": "The 'Status: Projects out to bid' strip under the header. alert--info flavour with bottom-only rounding.",
       "spec": [
         {
-          "prop": "label",
-          "value": "'Company Role', var(--bci-gray) 14px"
+          "prop": "bg",
+          "value": "#F2F5FF",
+          "token": "color.semantic.light-blue-status"
         },
         {
-          "prop": "value",
-          "value": "design_discipline verbatim; 'Undefined' when blank",
-          "token": "Spec Refiner id-0"
+          "prop": "radius",
+          "value": "0 0 8px 8px",
+          "token": "radius.base",
+          "note": "bottom corners only"
+        },
+        {
+          "prop": "text",
+          "value": "14px / 400",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "padding",
+          "value": "10px",
+          "token": null,
+          "note": "Measured; between spacing.1 (8) and spacing.15 (12)."
         }
       ],
       "states": {
-        "default": "role text",
-        "blank": "'Undefined' - the line is kept, never dropped"
+        "normal": "Status text with a leading icon.",
+        "empty": "Not captured.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
       },
       "copy": {
-        "label": "Company Role",
-        "fallback": "Undefined"
+        "prefix": "Status:",
+        "value": "Projects out to bid"
       },
       "relationships": {
-        "child_of": [
-          "part-1"
-        ]
+        "closes_to": "status-banner"
       },
       "fe_mapping": {
-        "target": "TabContactCard",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "tab-contact-card.tsx - the Company Role line renders design_discipline, or the verbatim 'Undefined' when it is blank (Spec Refiner id-0). Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "blank role -> Undefined",
-            "html": "<div style=\"font:400 14px Roboto,sans-serif;color:#6A6A73\">Company Role<div style=\"color:#454550;margin-top:2px\">Undefined</div></div>"
-          }
-        ]
+        "target": null,
+        "rules": "FE fills at handoff review."
       }
     },
     {
-      "id": "part-4",
+      "id": "anchor-tabs",
       "callout": 4,
-      "name": "Contact detail footer",
-      "classification": "EXTENSION",
-      "component": "page-local .co-grid + .co-item",
-      "change": "Two-column phone/email footer. A missing value now renders a dash rather than being removed, which contradicts the null pattern already shipping on this page - raised as blocking OPEN-2.",
-      "spec": [
-        {
-          "prop": "layout",
-          "value": "2-column grid, gap 16px, padding 0 24px"
-        },
-        {
-          "prop": "missing value",
-          "value": "render '-' in place of the value, keep the row and its icon",
-          "token": "Spec Refiner id-2"
-        },
-        {
-          "prop": "address format",
-          "value": "street, city, STATE-zip (e.g. 1409 Coliseum Blvd, Montgomery, AL-36110) — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
-        }
-      ],
-      "states": {
-        "default": "icon + value",
-        "missing": "icon + '-'"
-      },
-      "copy": {
-        "phone": "phone_number",
-        "email": "email_address"
-      },
-      "relationships": {
-        "child_of": [
-          "part-1"
-        ]
-      },
-      "fe_mapping": {
-        "target": "TabContactCard",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "tab-contact-card.tsx - the footer keeps each detail's icon-label and renders '-' for a missing value (Spec Refiner id-2). It must NOT reuse the page's data-nullable hide path. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "missing phone",
-            "html": "<div style=\"display:flex;align-items:center;gap:16px;font:400 14px Roboto,sans-serif;color:#333\"><span style=\"opacity:.7\">&#9742;</span>-</div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "part-5",
-      "callout": 5,
-      "name": "Contact card anchor",
+      "name": "anchor tabs",
       "classification": "NET-NEW",
-      "component": "page-local id on .contact-section",
-      "change": "Each card gains a stable id so the summary panel's More Info can jump to it. The page previously had one anchor for the whole Contacts section.",
-      "spec": [
-        {
-          "prop": "id pattern",
-          "value": "contact-<role-slug>; duplicated roles get a positional suffix so two cards never share an id"
-        },
-        {
-          "prop": "scroll offset",
-          "value": "scroll-margin-top clears the collapsed header"
-        }
-      ],
-      "states": {
-        "default": "not visible - structural only"
-      },
-      "copy": {},
-      "relationships": {
-        "targeted_by": [
-          "part-7"
-        ]
-      },
-      "fe_mapping": {
-        "target": "TabContacts",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "tab-contacts.tsx emits the stable per-card anchor id; SidebarContactCard (sidebar-contact-card.tsx) resolves it for the scroll. Both sides must agree on the id derivation. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
-      }
-    },
-    {
-      "id": "part-6",
-      "callout": 6,
-      "name": "Contacts summary panel",
-      "classification": "EXTENSION",
-      "component": "page-local .cp-hd + .cp-body",
-      "change": "The right-hand panel listed a fixed Owner/Solicitor set. It now lists every role on the project, in the same order as the cards.",
-      "spec": [
-        {
-          "prop": "contents",
-          "value": "one row per contact - existing and additional"
-        },
-        {
-          "prop": "order",
-          "value": "identical to the card order — retained from NLM-611; NLM-637 does not specify this (OPEN-6)"
-        },
-        {
-          "prop": "empty",
-          "value": "panel still renders when there are no additional contacts, listing only Owner and Solicitor"
-        }
-      ],
-      "states": {
-        "default": "all roles listed",
-        "minimal": "Owner + Solicitor only"
-      },
-      "copy": {
-        "title": "Contacts"
-      },
-      "relationships": {
-        "contains": [
-          "part-7"
-        ]
-      },
-      "fe_mapping": {
-        "target": "SidebarContacts",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "sidebar-contacts.tsx - the panel builder currently derives only owner/solicitor and must produce an entry per role. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
-      }
-    },
-    {
-      "id": "part-7",
-      "callout": 7,
-      "name": "Contacts panel row",
-      "classification": "EXTENSION",
-      "component": "page-local .cp-card",
-      "change": "One row per role. More Info becomes a real in-page link to the matching card instead of inert text.",
+      "component": null,
+      "change": "Six tabs (Overview / Description / Notices / Pre-Bid / Contacts / Plan Holders) that SCROLL to stacked sections — production renders every section in one page; the tablist is a scrollspy, not a panel switcher. Sticky under the collapsed bar when scrolled. antares ships .tab/.tabs but not this scroll-anchor behaviour.",
       "spec": [
         {
           "prop": "label",
-          "value": "the role"
+          "value": "16px / 700",
+          "token": "font.size.subtitle2"
         },
         {
-          "prop": "company",
-          "value": "company_name, 16px/700"
+          "prop": "selected",
+          "value": "#FF0000",
+          "token": "color.red.bci"
         },
         {
-          "prop": "link",
-          "value": "More Info anchors to the matching card id from part-5"
+          "prop": "unselected",
+          "value": "#454550",
+          "token": "color.grey.black"
         },
         {
-          "prop": "sub-line",
-          "value": "omitted on added rows - the row label already IS the role; pre-existing Solicitor rows keep theirs (see deviations)"
+          "prop": "indicator",
+          "value": "2px #FF0000",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "strip bg",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue",
+          "note": "opaque — covers content scrolling beneath when stuck"
         }
       ],
       "states": {
-        "default": "label, company, More Info",
-        "hover": "governed link affordance"
+        "normal": "Overview selected at load.",
+        "mid_action": "Click scrolls to the section (landing below the sticky stack); scrollspy moves the selection while scrolling; bottom of page hands selection to the last tab.",
+        "loading": "n/a.",
+        "empty": "Tab count is per-project: sections without data (e.g. Pre-Bid) do not render, production showed 5 tabs on a project without Pre-Bid.",
+        "error": "n/a.",
+        "focus": "Browser default."
       },
       "copy": {
-        "link": "More Info"
+        "tabs": "Overview · Description · Notices · Pre-Bid · Contacts · Plan Holders"
       },
       "relationships": {
-        "navigates_to": [
-          "part-5"
-        ],
-        "child_of": [
-          "part-6"
-        ]
+        "closes_to": "anchor-tabs"
       },
       "fe_mapping": {
-        "target": "SidebarContactCard",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "sidebar-contact-card.tsx - one listing entry per role, carrying the company name and the More Info link. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+        "target": null,
+        "rules": "FE fills at handoff review."
       }
     },
     {
-      "id": "part-8",
-      "callout": 8,
-      "name": "Undefined role fallback",
-      "classification": "NET-NEW",
-      "component": "page-local - copy rule",
-      "change": "A contact returned with a blank design_discipline is still shown, titled 'Undefined', and listed in the panel under that same title. Nothing is dropped.",
+      "id": "content-section-card",
+      "callout": 5,
+      "name": "content section card",
+      "classification": "EXTENSION",
+      "component": "antares/content-card",
+      "change": "Every stacked section (Overview through Plan Holders) is the same white card: bold heading, divider, label/value rows or section-specific content.",
       "spec": [
         {
-          "prop": "card title",
-          "value": "'Undefined'",
-          "token": "Spec Refiner id-0"
+          "prop": "bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
         },
         {
-          "prop": "role line",
-          "value": "'Undefined' - kept, not omitted"
+          "prop": "radius",
+          "value": "8px",
+          "token": "radius.base"
         },
         {
-          "prop": "panel row",
-          "value": "listed under the same fallback title"
+          "prop": "shadow",
+          "value": "0 2px 5px rgba(0,0,0,.08)",
+          "token": "shadow.5"
+        },
+        {
+          "prop": "heading",
+          "value": "16px / 700",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "row label",
+          "value": "14px / 400 #808080",
+          "token": "color.grey.cool-bci"
+        },
+        {
+          "prop": "row value",
+          "value": "16px / 500 #393939",
+          "token": "color.grey.ultra-dark-gray"
         }
       ],
       "states": {
-        "default": "card and row both read 'Undefined'"
+        "normal": "One card per section, all stacked.",
+        "empty": "Sections without data do not render (no empty card).",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
       },
       "copy": {
-        "fallback_title": "Undefined"
+        "sections": "Overview · Description · Notices · Pre-Bid · Contacts · Plan Holders"
       },
       "relationships": {
-        "applies_to": [
-          "part-1",
-          "part-3",
-          "part-7"
-        ]
+        "closes_to": "content-section-card"
       },
       "fe_mapping": {
-        "target": "TabContactCard",
-        "repo": "frontendweb_react_tnlm",
-        "rules": "tab-contact-card.tsx - the blank-role fallback is a render branch inside the card, not a separate component; SidebarContactCard applies the same 'Undefined' title in the panel. Source: Impact Analysis Report for NLM-637 (Confluence 3623649312), Code section."
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "collapsed-bar",
+      "callout": 6,
+      "name": "sticky collapsed bar",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "The sticky summary bar (title / location / Bid Close Date / the four tracker actions) that MOUNTS on scroll and slides in. Captured as its own state.",
+      "spec": [
+        {
+          "prop": "position",
+          "value": "sticky top 60px, z-index 101",
+          "token": null,
+          "note": "Measured from the scrolled capture render."
+        },
+        {
+          "prop": "height",
+          "value": "56px",
+          "token": null
+        },
+        {
+          "prop": "entrance",
+          "value": "transform 300ms cubic-bezier(0,0,0.2,1)",
+          "token": null,
+          "note": "Captured on the wrapper — the bar slides, it does not pop."
+        },
+        {
+          "prop": "bg",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "bid close",
+          "value": "one line, nowrap",
+          "token": null,
+          "note": "Production sizes the block by content; a frozen width wrapped it — see the spec's panelAdjust."
+        }
+      ],
+      "states": {
+        "normal": "Hidden at page top; slides in once the tabs bar reaches the topbar.",
+        "mid_action": "Carries the same four tracker actions (see tracker-actions).",
+        "loading": "n/a.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "content": "title · location · Bid Close Date · tracker actions"
+      },
+      "relationships": {
+        "closes_to": "collapsed-bar"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "sidebar-files",
+      "callout": 7,
+      "name": "project files panel",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "change": "Right-hand Project Files card: heading with a count badge, one download row per file.",
+      "spec": [
+        {
+          "prop": "heading",
+          "value": "16px / 700",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "card",
+          "value": "white, radius 8px",
+          "token": "radius.base"
+        }
+      ],
+      "states": {
+        "normal": "One row per file with a download icon.",
+        "empty": "Not captured (this project has 2 files).",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "Download starts on click (native).",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "heading": "Project Files"
+      },
+      "relationships": {
+        "closes_to": "sidebar-files"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "sidebar-contact-card",
+      "callout": 8,
+      "name": "contacts summary panel",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "change": "Right-hand Contacts card: one inner card per role the endpoint returns (this capture: Owner and Solicitor) with a More Info link.",
+      "spec": [
+        {
+          "prop": "inner card",
+          "value": "white, 1px solid #E8E8E8, radius 8px",
+          "token": "color.grey.light-gray"
+        },
+        {
+          "prop": "padding",
+          "value": "16px",
+          "token": "spacing.2"
+        }
+      ],
+      "states": {
+        "normal": "Owner + Solicitor for this capture — the card count is data, not design.",
+        "empty": "Not captured.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "More Info navigates within the page.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "heading": "Contacts",
+        "more_info": "More Info"
+      },
+      "relationships": {
+        "closes_to": "sidebar-contact-card"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "sidebar-plan-holders",
+      "callout": 9,
+      "name": "plan holders panel",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "change": "Right-hand Plan Holders card: a Total Holders count row.",
+      "spec": [
+        {
+          "prop": "label",
+          "value": "16px / 500 #333333",
+          "token": "color.grey.text-primary"
+        }
+      ],
+      "states": {
+        "normal": "Total Holders with the count.",
+        "empty": "Not captured.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "heading": "Plan Holders",
+        "label": "Total Holders"
+      },
+      "relationships": {
+        "closes_to": "sidebar-plan-holders"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
       }
     }
   ],
@@ -712,7 +826,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "date": "2026-08-21",
       "changes": [
         "Master re-baselined to PORTAL TRUTH on Maureen's decision: index.html replaced with the interactive prototype built 1:1 from the verified 2026-08-20 production capture (anchor tabs + scrollspy, scroll-mounted sticky collapsed bar with its captured 300ms entrance transition, tracker icons static pending a follow-up PR for their write-gated active state).",
-        "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1."
+        "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1.",
+        "Parts re-authored against the 2026-08-20 capture (9 surfaces, every value measured and mapped to design-system/antares/build/tokens.flat.json; unresolvable values carry token:null with the measurement). The NLM-639-era parts, opens and deviations retired with that design — all recoverable from the v1.1.0 island in git history. OPEN-REBASE-1 closed; OPEN-TRACKER-ACTIVE and DEV-CAPTURE-1 (token debt NLM-693) recorded."
       ]
     },
     {
@@ -737,77 +852,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "deviations": [
     {
-      "rule": "index.html carries token references only",
-      "reason": "The avatar keeps font-family var(--font-av) ('DM Sans', rejected 2026-08-04) and inline hex backgrounds. NLM-637's Scope boundary explicitly forbids redesigning the card, so reworking it here would exceed the ticket.",
-      "follow_up": "Raise a dedicated token-rework ticket for project-detail covering all 17 rejected page vars; the debt now spans every added card."
-    },
-    {
-      "rule": "one address format per page",
-      "reason": "The added cards render 'STATE-zip' (AL-36110) while the three pre-existing cards render 'STATE zip' (TX 78701). NLM-611 mandated the hyphenated form; NLM-637 does not specify an address format at all, so the added cards now follow a convention with no written basis.",
-      "follow_up": "OPEN-6 — confirm the format with Tech Delivery, or align the added cards with the existing ones."
-    },
-    {
-      "rule": "one titling convention per surface",
-      "reason": "Scenario 1 titles a card by design_discipline, but the existing Owner and Solicitor cards are titled by contact type. Aligning them would redesign cards the ticket puts out of scope.",
-      "follow_up": "OPEN-1 - design owner to confirm the mixed titling is acceptable or schedule alignment."
-    },
-    {
-      "rule": "panel rows are uniform",
-      "reason": "Added rows omit the .cp-role sub-line because the row label already is the role; pre-existing Solicitor rows keep theirs.",
-      "follow_up": "OPEN-1 - fold into the same titling decision."
-    },
-    {
-      "rule": "one null convention per page",
-      "reason": "Decided 2026-08-18 (OPEN-2). Contact details keep their label and render '-' per Spec Refiner id-2, while the 3 Overview rows shipped by NLM-22 stay on the data-nullable hide path. Aligning Overview to the dash would change behaviour NLM-637/NLM-639 never asked to change and would edit another ticket's work.",
-      "follow_up": "OPEN-2 - raise a page-wide null-convention alignment ticket if review finds the mixed result confusing."
-    },
-    {
-      "rule": "branch is sprint-<n>/<TICKET>",
-      "reason": "This work is keyed to NLM-639 but ships on branch sprint-08/NLM-637. sprint-08/NLM-639 already exists on origin carrying PR #13, an unrelated build of this same page; pushing the mandated branch name would overwrite that PR.",
-      "follow_up": "Resolve PR #13 first (it drops 6 page sections, the tab bar and NLM-22's null hiding, and skipped npm run check), then rename this branch if still wanted."
+      "id": "DEV-CAPTURE-1",
+      "note": "1:1 production seed: index.html carries production CSS and raw hex by construction (meta tokenized:false). Token rework is ticketed as NLM-693."
     }
   ],
   "open": [
     {
-      "id": "OPEN-REBASE-1",
-      "blocking": true,
-      "note": "The parts[] in this island describe the NLM-639 design (per-role contact cards), but index.html was re-baselined to the production capture on 2026-08-21 — the island and the page no longer agree. Either re-author the parts against the capture, or restore them when NLM-639's design returns to the master."
-    },
-    {
-      "id": "OPEN-1",
-      "label": "Added cards are titled by design_discipline while the existing Owner/Solicitor cards keep their contact-type title, and added panel rows drop the sub-line. Confirm the mixed result or schedule alignment.",
-      "owner": "design owner",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-2",
-      "label": "DECIDED 2026-08-18 - follow the Spec Refiner. Contact details keep their label and render '-' (NLM-637 Spec Refiner id-2, spelled out per-field in NLM-639 row id-5); the 3 NLM-22 Overview rows keep hiding via data-nullable/toggleNullHiding(). Two null conventions therefore coexist on this page by decision, recorded in deviations[]. Residual, non-blocking: schedule a page-wide null-convention alignment if the mixed result proves confusing in review. The card footer's label is its phone/mail icon - there is no text label to keep.",
-      "owner": "design owner",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-3",
-      "label": "NLM-637 says no design artefact is linked, but parent epic HBXPILM-E-257 cites mockups shared 2026-07-30 - the exact captured_at of reference/bidocean/project. Confirm whether that capture is the artefact.",
-      "owner": "Faisal Murkadi",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-4",
-      "label": "NLM-637 covers Lite and Core, but reference/bidocean/project is tier 'core' only. No Lite pixel truth exists for this page.",
-      "owner": "design owner",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-5",
-      "label": ".co-card and .cp-card have byte-identical declarations. Consolidation deferred - out of scope for a ticket that adds cards without redesigning them.",
-      "owner": "design owner",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-6",
-      "label": "Three behaviours were built to NLM-611's Spec Refiner and survive in the markup, but NLM-637's Spec Refiner does not carry them: (a) extra cards ordered alphabetically by role after Owner/Solicitor, (b) the Contacts panel listing roles in the same order as the cards, and (c) the 'street, city, STATE-zip' address format. Nothing in NLM-637 contradicts them, but they are no longer ticket-mandated. Confirm each, or drop it.",
-      "owner": "tech delivery (Spec Refiner author)",
-      "blocking": false
+      "id": "OPEN-TRACKER-ACTIVE",
+      "blocking": false,
+      "note": "tracker-actions mid_action (the filled/active icon) is not captured: producing it clicks a WRITE control on production. Deferred to a follow-up PR with Maureen's explicit authorization; the permission classifier also blocks firing it automatically."
     }
   ]
 }
