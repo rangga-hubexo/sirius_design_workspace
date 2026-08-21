@@ -198,7 +198,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
      the context in `change`, not in the name: `name` renders in three places and a
      long one breaks the overview table.
      ═══════════════════════════════════════════════════════════════════ -->
-<script type="application/json" id="design-manifest">{
+<script type="application/json" id="design-manifest">
+{
   "manifest_version": "3.1",
   "kind": "parts",
   "page": {
@@ -210,12 +211,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Project contacts - one card per role, panel lists every role",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "in-review",
   "ticket": "NLM-639",
   "jira": "https://bcisuite.atlassian.net/browse/NLM-639",
   "branch": "sprint-08/NLM-637",
-  "updated": "2026-08-18",
+  "updated": "2026-08-21",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Where the contacts come from (GET /api/v1/posting/{ebiddoc_number}/additional_contacts/), how membership scoping resolves upstream, and every field-level semantic live in NLM-637's acceptance criteria and its Spec Refiner block. An agent must read both - and the Spec Refiner block overrides the Product description above it wherever they conflict.",
   "resolve_from_ds": "Everything not listed under parts resolves from the design system. Note that the contact card is NOT governed by antares - it is page-local CSS on project-detail. antares supplies no avatar and no contact card; its only avatar is .topbar__avatar, which is a different component. Reuse the page's existing classes, do not substitute an antares component.",
   "translation_rules": [
@@ -225,7 +226,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "The relationships graph is interaction design, not business logic."
   ],
   "readiness": {
-    "agent_ready": true,
+    "agent_ready": false,
     "blocked_by": [],
     "unfilled_slots": []
   },
@@ -706,6 +707,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
+      "version": "1.2.0",
+      "ticket": "",
+      "date": "2026-08-21",
+      "changes": [
+        "Master re-baselined to PORTAL TRUTH on Maureen's decision: index.html replaced with the interactive prototype built 1:1 from the verified 2026-08-20 production capture (anchor tabs + scrollspy, scroll-mounted sticky collapsed bar with its captured 300ms entrance transition, tracker icons static pending a follow-up PR for their write-gated active state).",
+        "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1."
+      ]
+    },
+    {
       "version": "1.1.0",
       "ticket": "NLM-639",
       "date": "2026-08-18",
@@ -759,6 +769,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "open": [
     {
+      "id": "OPEN-REBASE-1",
+      "blocking": true,
+      "note": "The parts[] in this island describe the NLM-639 design (per-role contact cards), but index.html was re-baselined to the production capture on 2026-08-21 — the island and the page no longer agree. Either re-author the parts against the capture, or restore them when NLM-639's design returns to the master."
+    },
+    {
       "id": "OPEN-1",
       "label": "Added cards are titled by design_discipline while the existing Owner/Solicitor cards keep their contact-type title, and added panel rows drop the sub-line. Confirm the mixed result or schedule alignment.",
       "owner": "design owner",
@@ -795,7 +810,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "blocking": false
     }
   ]
-}</script>
+}
+</script>
 
 <div id="root"></div>
 
