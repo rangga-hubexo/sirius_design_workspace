@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   WORKING PROTOTYPE — built by scripts/capture-production/build-prototype.mjs (agents workspace).
-  Rebuilt from reference/bidocean/ on 2026-08-21T10:32:00.533Z. Do not hand-edit: re-run the build.
+  Rebuilt from reference/bidocean/ on 2026-08-21T11:13:14.788Z. Do not hand-edit: re-run the build.
 
   Captured truth  : the page markup and every [data-proto-panel] fragment come from production.
   Added by us     : only the [data-proto-behavior] script — show/hide, scroll, carousel, tabs.
@@ -2095,7 +2095,15 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
     ],
     "_panelAdjustNote": "The bid-close-date block's baked 295px freeze wraps '10:00 am CST' to a second line that production (one flex row, content-sized) never shows — width auto + nowrap restores the production single line.",
     "animation": "transform 300ms cubic-bezier(0, 0, 0.2, 1)",
-    "_animationNote": "MEASURED from the capture: the bar wrapper carries transition: transform 300ms cubic-bezier(0,0,0.2,1) in production — the bar slides in/out, it does not pop."
+    "_animationNote": "MEASURED from the capture: the bar wrapper carries transition: transform 300ms cubic-bezier(0,0,0.2,1) in production — the bar slides in/out, it does not pop.",
+    "showAdjust": [
+      {
+        "selector": ".css-1a7gnea",
+        "prop": "margin-top",
+        "value": "56px",
+        "_note": "The RIGHT COLUMN root only (x=961 w=423). MEASURED: its top moves 76 -> 132 (+56 = the bar height) when the bar mounts in flow in production. Deliberately NOT the shared wrapper (.css-shkzzn): that contains the #tab-details sentinel, and pushing it moves the sentinel past the show threshold - a feedback loop that oscillates the bar every scroll event (observed)."
+      }
+    ]
   },
   "slider": null,
   "tabs": null,
@@ -2171,6 +2179,16 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
         "background-color": "rgb(234, 236, 239)",
         "border-color": "rgb(232, 232, 232)"
       }
+    }
+  ],
+  "anchorLinks": [
+    {
+      "trigger": "[data-testid=\"sidebar-contact-card\"]",
+      "targets": [
+        "tab-contact-card-owner",
+        "tab-contact-card-solicitor"
+      ],
+      "_note": "Production (components/contacts/sidebar-contact-card.tsx): clicking a sidebar contact card scrolls the LEFT content scroller to tab-contact-card-<contactType>, offset by the sticky tabs height. Index-mapped because production ships the same data-testid on both cards. The scrollspy then lights the Contacts tab, as production's own scroll does."
     }
   ],
   "pageTransitions": [],
@@ -2370,10 +2388,33 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
       (SPEC.scrolled.panelAdjust || []).forEach(function (a) {
         scrollPanel.querySelectorAll(a.selector).forEach(function (el) { el.style.setProperty(a.prop, a.value); });
       });
+      // showAdjust: layout corrections that hold ONLY while the bar is shown. In production the
+      // bar is sticky IN FLOW and pushes both columns down when it mounts (measured: the right
+      // column's top moves 84 -> 116, flush with the bar's bottom); the injected bar is fixed and
+      // pushes nothing, so the same push is applied here and reverted when the bar hides.
+      var showAdjusted = false;
+      var applyShowAdjust = function (on) {
+        if (on === showAdjusted) return;
+        showAdjusted = on;
+        (SPEC.scrolled.showAdjust || []).forEach(function (a) {
+          document.querySelectorAll(a.selector).forEach(function (el) {
+            if (on) {
+              if (el.getAttribute('data-proto-orig-' + a.prop) === null) {
+                el.setAttribute('data-proto-orig-' + a.prop, el.style.getPropertyValue(a.prop) || '');
+              }
+              el.style.setProperty(a.prop, a.value);
+            } else {
+              var orig = el.getAttribute('data-proto-orig-' + a.prop);
+              el.style.setProperty(a.prop, orig === null || orig === '' ? '' : orig);
+            }
+          });
+        });
+      };
       document.addEventListener('scroll', function () {
         var show = sentinel.getBoundingClientRect().top < (SPEC.scrolled.after || 8);
         if (animated) scrollPanel.style.transform = show ? 'translateY(0)' : hiddenY;
         else scrollPanel.style.display = show ? 'block' : 'none';
+        applyShowAdjust(show);
       }, true);
     }
   }
@@ -2482,6 +2523,9 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
           sec.style.scrollMarginTop = (SPEC.anchorTabs.scrollMargin || 0) + 'px';
           sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+        // A click carries INTENT: hold the scrollspy through the smooth scroll, or a border-case
+        // landing (e.g. near the page bottom) re-decides the tab the user just chose.
+        spyHoldUntil = Date.now() + 1600;
         activateTab(btn);
         return;
       }
@@ -2490,7 +2534,9 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
     // the scrolled capture: Description is the red tab while its section is at the top). The
     // current section = the LAST one whose top edge has passed the spy line.
     var spyAt = SPEC.anchorTabs.spyLine || 180;
+    var spyHoldUntil = 0;
     document.addEventListener('scroll', function () {
+      if (Date.now() < spyHoldUntil) return;
       var current = null;
       for (var i = 0; i < SPEC.anchorTabs.items.length; i++) {
         var sec = document.getElementById(SPEC.anchorTabs.items[i].target);
@@ -2505,6 +2551,36 @@ html.hs-messages-widget-open.hs-messages-mobile body { height: 100% !important; 
       var btn = document.querySelector(current.trigger);
       if (btn) activateTab(btn);
     }, true);
+
+    // --- anchor links: page elements that scroll to an in-page target and activate its tab ---
+    // (the sidebar contact cards: production scrolls the LEFT content scroller to the matching
+    // card inside the Contacts section, offset by the sticky stack). targets[] is index-mapped:
+    // production ships the same data-testid on every card, so the clicked instance's position
+    // among its siblings picks the target id.
+    if (SPEC.anchorLinks) SPEC.anchorLinks.forEach(function (t) {
+      document.querySelectorAll(t.trigger).forEach(function (el) { el.style.cursor = 'pointer'; });
+      document.addEventListener('click', function (e) {
+        var hit = e.target.closest(t.trigger);
+        if (!hit) return;
+        var all = [].slice.call(document.querySelectorAll(t.trigger));
+        var id = t.targets[all.indexOf(hit)];
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        target.style.scrollMarginTop = (t.scrollMargin || SPEC.anchorTabs.scrollMargin || 0) + 'px';
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        spyHoldUntil = Date.now() + 1600;
+        // the tab whose section CONTAINS the target carries the click's intent
+        for (var i = 0; i < SPEC.anchorTabs.items.length; i++) {
+          var sec = document.getElementById(SPEC.anchorTabs.items[i].target);
+          if (sec && sec.contains(target)) {
+            var tabBtn = document.querySelector(SPEC.anchorTabs.items[i].trigger);
+            if (tabBtn) activateTab(tabBtn);
+            break;
+          }
+        }
+      }, true);
+    });
   }
 
   // --- tracker tabs: each tab's content is a separate capture, swapped in whole ---
