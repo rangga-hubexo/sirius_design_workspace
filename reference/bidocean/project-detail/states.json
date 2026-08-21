@@ -1,0 +1,57 @@
+{
+  "_note": "State manifest for bidocean/project-detail (Step 0a). Re-captured 2026-08-20 from production at Maureen's request: the prototype carries the PORTAL UI as-is, never the NLM-639 design additions. IMPORTANT FINDING: the page's tabs are SCROLL ANCHORS, not panels — production renders every section stacked (ids tab-overview .. tab-plan-holders) and the 'mock-tabs' tablist only scrolls. Verified: five tab-click captures came back byte-identical to the scrolled base, so tabs need NO state captures; they are wired as anchorTabs in specs/bidocean-project-detail.json.",
+  "page": "project-detail",
+  "route": "/main/project/:id",
+  "example_url": "https://portal.bidocean.com/main/project/5666415",
+  "source": "apps/onebid/src/pages/ProjectUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Overview tab, authenticated, project 5666415 fully rendered. 878 elements, verify 7/7, pixel delta 0.778%."
+    },
+    {
+      "id": "tabs-are-anchors",
+      "category": "flow",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "The six tabs (Overview / Description / Notices / Pre-Bid / Contacts / Plan Holders) scroll to stacked sections that all exist in the BASE capture — nothing to capture per tab. Wired as anchorTabs (scroll + selected-state swap using the two captured label classes)."
+    },
+    {
+      "id": "scrolled-collapsed-bar",
+      "category": "trigger",
+      "trigger": "scroll:1200",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Captured 2026-08-20. The bar is position:sticky top:60px z-index:101 in production (measured from this capture's render); wired into the prototype as a scroll-toggled fragment with the fixed-position equivalent. Same static-baseline pixel-check limitation as dashboard-scrolled."
+    },
+    {
+      "id": "tracker-actions",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "Any tracker-folder / become-planholder control mutates the account (plan-holders-sidebar-become-planholder-btn is a real business action). NEVER fire automatically."
+    },
+    {
+      "id": "outside-subscription",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "components/OutsideSubscription.tsx renders only for a project outside the plan — needs an out-of-plan project id; never manufacture by changing the subscription."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}
