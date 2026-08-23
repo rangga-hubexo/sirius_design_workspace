@@ -1,0 +1,17 @@
+{
+  "_note": "NOT CAPTURED - and this file records why, so the next run does not rediscover it. Attempted 2026-08-24 as a declared public route (no credentials sent). Production REDIRECTED /account/setup-password to /login: the capture came back with 94 elements and a password field, i.e. the login page, and captured_from was https://portal.bidocean.com/login. The login-page trap refused to write it - correctly: a login page in this folder would be a lie about setup-password. No baseline exists here.",
+  "page": "setup-password",
+  "route": "/account/setup-password",
+  "access": "gate",
+  "source": "apps/onebid/src/routes/routes.us.tsx + apps/onebid/src/app/app-us.tsx (auth guard)",
+  "states": [
+    {
+      "id": "base",
+      "category": "flow",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Reaching this page needs an invite/activation token in the URL (the flow is entered from an invitation email). Until that condition can be arranged (a throwaway invite, or a staging account in that state), the page cannot be captured - and capturing the /login redirect instead would poison the reference vault. Keep capture_progress pending in the sitemap."
+    }
+  ]
+}

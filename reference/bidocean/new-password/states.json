@@ -1,0 +1,49 @@
+{
+  "_note": "State manifest for bidocean/new-password (Step 0a). Declared-public capture: capture.config.json -> products.bidocean.publicRoutes means no login is attempted and no credentials are sent; the trap keeps only the small element floor (publicTrapMinElements 40). Captured 2026-08-24, headless.",
+  "page": "new-password",
+  "route": "/account/new-password",
+  "access": "public",
+  "source": "apps/onebid/src/routes/routes.us.tsx + apps/onebid/src/pages/AuthUS",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Set-a-new-password form reached from a reset link: the new-password and confirmation fields with their show/hide toggles, and submit. 76 elements, verify 7/7."
+    },
+    {
+      "id": "token-valid-variant",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "This capture is the NO-TOKEN rendering (the route was opened directly, and production still renders the form). The with-valid-token variant needs a live reset link from a real reset email - out of reach without sending one. Note in the handoff that the captured form may differ from the tokened one."
+    },
+    {
+      "id": "submit-write",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "Submitting SETS an account password. Never fire."
+    },
+    {
+      "id": "pseudo",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "hover/focus/disabled survive via full-CSSOM inlining into the baseline."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule; cheap for a public route when wanted."
+    }
+  ]
+}

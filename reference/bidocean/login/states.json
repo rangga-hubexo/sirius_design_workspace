@@ -1,0 +1,57 @@
+{
+  "_note": "State manifest for bidocean/login (Step 0a). The FIRST declared-public capture: capture.config.json -> products.bidocean.publicRoutes tells the agent this route is a real design target, so no login is attempted and no credentials are sent. The login-page trap keeps only a smaller element floor (defaults.verify.publicTrapMinElements = 40) — the page measures 94 live / 61 offline, both legitimately under the 150 authenticated floor.",
+  "page": "login",
+  "route": "/login",
+  "access": "public",
+  "source": "apps/onebid/src/app/app-us.tsx (auth guard) + apps/onebid/src/pages/AuthUS",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Login to Your Account: login-form-email-input, the password field with its tnlm-input-password-toggle-btn eye, login-form-submit-btn, and the Forget password? link. 94 elements, verify 7/7, pixel delta 0.283%."
+    },
+    {
+      "id": "password-visible",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"tnlm-input-password-toggle-btn\"]",
+      "safety": "read-only",
+      "status": "pending",
+      "notes": "The eye toggle flips the field type password->text. Read-only, reversible, no credentials needed — a --session run can capture it whenever the login page's states are wanted."
+    },
+    {
+      "id": "validation-error",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "The 'wrong credentials' error state needs a real failed login attempt. That is a write against the auth system (failed-attempt counters, and on many products a lockout) and it would burn attempts on the capture account — the same account whose throttling already cost this session several retries. Capture only against a throwaway account or a stubbed API."
+    },
+    {
+      "id": "empty-submit",
+      "category": "selection",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "pending",
+      "notes": "Client-side required-field validation: click submit with both fields empty. Read-only (no request leaves the browser) — capturable in a --session run, worth doing when the login page's design is picked up."
+    },
+    {
+      "id": "pseudo",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "hover/focus/disabled survive via full-CSSOM inlining into the baseline."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled. Cheap here — no login is needed for a public route."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_note": "State manifest for bidocean/forgot-password (Step 0a). Declared-public capture: capture.config.json -> products.bidocean.publicRoutes means no login is attempted and no credentials are sent; the trap keeps only the small element floor (publicTrapMinElements 40). Captured 2026-08-24, headless.",
+  "page": "forgot-password",
+  "route": "/account/forgot-password",
+  "access": "public",
+  "source": "apps/onebid/src/routes/routes.us.tsx + apps/onebid/src/pages/AuthUS",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Forgot-password form: the email field and the submit that sends the reset link. 83 elements, verify 7/7."
+    },
+    {
+      "id": "link-sent-confirmation",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "The confirmation state needs a real submit, which SENDS a password-reset email to whatever address is entered - a side effect outside the browser, on a real mailbox. Never fire; capture against a throwaway address with a stubbed API if the state is ever needed."
+    },
+    {
+      "id": "pseudo",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "hover/focus/disabled survive via full-CSSOM inlining into the baseline."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule; cheap for a public route when wanted."
+    }
+  ]
+}

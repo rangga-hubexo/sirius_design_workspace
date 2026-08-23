@@ -1,0 +1,17 @@
+{
+  "_note": "NOT CAPTURED - and this file records why, so the next run does not rediscover it. Attempted 2026-08-24 as a declared public route (no credentials sent). Production REDIRECTED /account/subscription-not-ready to /login: the capture came back with 92 elements and a password field, i.e. the login page, and captured_from was https://portal.bidocean.com/login. The login-page trap refused to write it - correctly: a login page in this folder would be a lie about subscription-not-ready. No baseline exists here.",
+  "page": "subscription-not-ready",
+  "route": "/account/subscription-not-ready",
+  "access": "gate",
+  "source": "apps/onebid/src/routes/routes.us.tsx + apps/onebid/src/app/app-us.tsx (auth guard)",
+  "states": [
+    {
+      "id": "base",
+      "category": "flow",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Reaching this page needs an account whose subscription is in the not-ready state (the guard sends everyone else away). Until that condition can be arranged (a throwaway invite, or a staging account in that state), the page cannot be captured - and capturing the /login redirect instead would poison the reference vault. Keep capture_progress pending in the sitemap."
+    }
+  ]
+}
