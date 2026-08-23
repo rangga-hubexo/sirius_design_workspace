@@ -1,0 +1,64 @@
+{
+  "_note": "State manifest for bidocean/settings-preferences (Step 0a). Derived from frontendweb_react_tnlm apps/onebid/src/pages/PreferencesUS, not from the rendered DOM. Captured 2026-08-24, headless.",
+  "page": "settings-preferences",
+  "route": "/main/preference",
+  "source": "apps/onebid/src/pages/PreferencesUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated My Preferences form: timezone select, default-languages select, Save/Cancel. 250 elements, verify 7/7, pixel delta 0.77%."
+    },
+    {
+      "id": "timezone-select-open",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"preference-timezone-select\"]",
+      "safety": "read-only",
+      "status": "pending",
+      "notes": "MUI select menu — opening it is read-only (classified from source: the write is preference-save-btn). Needs a --session run; the base was captured in a single-shot run."
+    },
+    {
+      "id": "languages-select-open",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"preference-default-languages-select\"]",
+      "safety": "read-only",
+      "status": "pending",
+      "notes": "Same as timezone-select-open: read-only menu, needs a --session run."
+    },
+    {
+      "id": "save-snackbar",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "preference-save-btn PERSISTS the account's preferences (timezone/languages) and raises one of the page's 9 Snackbar variants. A write with a lasting effect on the user's own account settings - never fire automatically; capture only with explicit authorization and a restore plan."
+    },
+    {
+      "id": "loading",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Transient form-load state; needs a throttled/stubbed API to hold open. No stub primitive in the capture tooling yet."
+    },
+    {
+      "id": "pseudo",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "hover/focus/disabled survive via full-CSSOM inlining into the baseline. Record in handoff.html rather than capturing."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}

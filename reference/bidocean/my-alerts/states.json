@@ -1,0 +1,64 @@
+{
+  "_note": "State manifest for bidocean/my-alerts (Step 0a). Derived from frontendweb_react_tnlm apps/onebid/src/pages/NotificationsUS, not from the rendered DOM. Captured 2026-08-24, headless. NOTE on tiers: the route table renders THIS component for /main/dashboard on the lite tier — the lite 'dashboard' is this page, which is why the core dashboard master is tiers [core] only.",
+  "page": "my-alerts",
+  "route": "/main/notification",
+  "source": "apps/onebid/src/pages/NotificationsUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated My Alerts / Daily Bulletin: greeting, saved-search heading, and the alerts table (virtuoso-item-list, notifications-table-view-cell-0..6: Posting Name / Bid Close Date / State / Report No / Owner). 515 elements, verify 7/7, pixel delta 0.323%."
+    },
+    {
+      "id": "row-hover",
+      "category": "pseudo",
+      "trigger": "hover:[data-testid=\"notifications-table-view-cell-0\"]",
+      "safety": "read-only",
+      "status": "pending",
+      "notes": "Worth capturing only if a grep of this baseline finds no hover rule for the table rows — the search page needed it because CSS-in-JS injects the row highlight on demand. Needs a --session run."
+    },
+    {
+      "id": "not-found-popup",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "notification-not-found-popup renders when an alert's project no longer resolves — needs a stale alert id or a stubbed API; never manufacture by deleting data."
+    },
+    {
+      "id": "empty",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "No alerts for the account — would require clearing the account's saved searches. Needs the planned API-stub primitive."
+    },
+    {
+      "id": "loading",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Transient; needs a throttled/stubbed API to hold open."
+    },
+    {
+      "id": "lite-tier",
+      "category": "viewport",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Not a viewport at all but a TIER fact worth recording here: tallRoutes serves this same component at /main/dashboard, so a lite-tier user meets this page as their dashboard. No separate capture is needed — the component is identical; only the route differs."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}

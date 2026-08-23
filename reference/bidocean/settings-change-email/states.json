@@ -1,0 +1,48 @@
+{
+  "_note": "State manifest for bidocean/settings-change-email (Step 0a). Derived from frontendweb_react_tnlm apps/onebid/src/pages/ChangeEmailUS, not from the rendered DOM. Captured 2026-08-24, headless.",
+  "page": "settings-change-email",
+  "route": "/main/change-email",
+  "source": "apps/onebid/src/pages/ChangeEmailUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated Change Default Email form: current-email-input (prefilled), new-email-input, confirmation-new-email-input, Save/Cancel. 259 elements, verify 7/7, pixel delta 0.278%."
+    },
+    {
+      "id": "filled-and-validation",
+      "category": "selection",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "The typed/validation states (mismatched confirmation, malformed address) need a TYPING primitive the session trigger does not have yet — planned as type:<selector>:<text>. Read-only in itself: validation runs client-side before save."
+    },
+    {
+      "id": "save-write",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "save-btn CHANGES THE ACCOUNT'S LOGIN EMAIL — the most destructive control captured on any page so far, and not reversible from the prototype's own UI. Never fire, with or without authorization, on a live account; capture the success/error states only against a throwaway account or a stubbed API."
+    },
+    {
+      "id": "pseudo",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "hover/focus/disabled survive via full-CSSOM inlining into the baseline."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}

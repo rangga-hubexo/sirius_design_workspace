@@ -1,0 +1,56 @@
+{
+  "_note": "State manifest for bidocean/settings-change-password (Step 0a). Derived from frontendweb_react_tnlm apps/onebid/src/pages/ChangePasswordUS, not from the rendered DOM. Captured 2026-08-24, headless. NOTE: this page exposed a real flaw in the capture tooling — it renders three input[type=password] fields BEHIND auth, and both the headless login check and the login-page trap treated 'has a password field' as 'is the login page'. Both now judge by PATH first (fixed 2026-08-24); this capture is the proof.",
+  "page": "settings-change-password",
+  "route": "/main/change-password",
+  "source": "apps/onebid/src/pages/ChangePasswordUS @ master",
+  "states": [
+    {
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Authenticated Change Password form: current-password-input, new-password-input, confirmation-new-password-input (each with a show/hide toggle), Save/Cancel, plus the cross-product warning line. 275 elements, verify 7/7, pixel delta 0.283%."
+    },
+    {
+      "id": "password-visible",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"tnlm-input-password-toggle-btn\"]",
+      "safety": "read-only",
+      "status": "pending",
+      "notes": "The show/hide eye toggle flips input type password->text. Read-only and reversible; needs a --session run (the base was a single-shot). Selector confirmed present on the login page capture; verify the index on this page before firing."
+    },
+    {
+      "id": "filled-and-validation",
+      "category": "selection",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Typed/validation states (weak password, mismatched confirmation) need the planned type:<selector>:<text> session primitive."
+    },
+    {
+      "id": "save-write",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
+      "waived_reason": "save-btn CHANGES THE ACCOUNT PASSWORD — and the page's own copy says it affects login to every other Hubexo product. Never fire, with or without authorization: it would lock the capture credentials in .env out of production. Capture success/error states only against a throwaway account or a stubbed API."
+    },
+    {
+      "id": "pseudo",
+      "category": "pseudo",
+      "trigger": "n/a",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "hover/focus/disabled survive via full-CSSOM inlining into the baseline."
+    },
+    {
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
+      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
+    }
+  ]
+}
