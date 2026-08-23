@@ -26,45 +26,251 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "my-alerts",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/my-alerts",
+    "design_system": "antares",
     "tiers": [
       "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "my-alerts",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. The alerts list is a virtuoso-windowed table of page-local rows, not an antares table component.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "TIER FACT: tallRoutes serves this same component at /main/dashboard, so a lite user meets this page as their dashboard. Same component, different route — no separate design.",
+    "This table has NO row-hover treatment. That was measured, not assumed: a hover state was captured and came back with the same 41 hover rules and none targeting rows."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/notification) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/my-alerts/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "Each bulletin is dated and separated from the next.",
+      "acceptance": "One dated group per bulletin, newest first (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "An alert's projects are scannable as a table with stable columns.",
+      "acceptance": "Posting Name / Bid Close Date / State / Report No / Owner (callout 3)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Which saved searches generate bulletins, and their schedule, are owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3"
+      },
+      {
+        "part": "bulletin-group",
+        "callout": 2,
+        "name": "bulletin group",
+        "classification": "NET-NEW",
+        "trigger": "contains 3"
+      },
+      {
+        "part": "alerts-table",
+        "callout": 3,
+        "name": "alerts table",
+        "classification": "EXTENSION",
+        "trigger": "rows link to project-detail"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "title": "My Alerts"
+      },
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "bulletin-group",
+      "callout": 2,
+      "name": "bulletin group",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "A dated section per daily bulletin: date, a 'Daily Bulletin' heading, the saved-search name and a lead line. antares has no bulletin component.",
+      "spec": [
+        {
+          "prop": "card",
+          "value": "#ffffff, radius 8px, shadow.1",
+          "token": "shadow.1"
+        },
+        {
+          "prop": "date",
+          "value": "14px / 400 #454550",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "bulletin heading",
+          "value": "14px / 700 #454550",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "saved-search name",
+          "value": "14px / 600",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "lead line",
+          "value": "14px / 400 #454550",
+          "token": "font.size.caption"
+        }
+      ],
+      "states": {
+        "normal": "One group per bulletin, most recent first.",
+        "empty": "No bulletins — not captured (would need an account with no saved searches).",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "heading": "Daily Bulletin",
+        "lead": "Fresh bid opportunities are available in your subscription.",
+        "saved_search": "Default Search - anggi"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "contains": "part-3"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "alerts-table",
+      "callout": 3,
+      "name": "alerts table",
+      "classification": "EXTENSION",
+      "component": "antares/table",
+      "change": "Windowed rows (virtuoso) with five columns. Extends the antares table with virtualisation and per-row project links.",
+      "spec": [
+        {
+          "prop": "columns",
+          "value": "Posting Name · Bid Close Date · State · Report No · Owner",
+          "token": null,
+          "note": "Cells carry notifications-table-view-cell-0..6 in the deployed build."
+        },
+        {
+          "prop": "row text",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "windowing",
+          "value": "virtuoso-item-list",
+          "token": null,
+          "note": "Only the visible rows exist in the DOM — a capture records the window, not the whole list."
+        }
+      ],
+      "states": {
+        "normal": "Rows for the bulletin's projects.",
+        "mid_action": "A row opens the project (see bidocean/design-web/project-detail).",
+        "hover": "NONE. Measured: this table ships no row-hover rule, unlike the search results table. Do not add one without a design decision.",
+        "empty": "Not captured.",
+        "loading": "Not captured.",
+        "error": "notification-not-found-popup renders when an alert's project no longer resolves — not captured (needs a stale id)."
+      },
+      "copy": {
+        "col_1": "Posting Name",
+        "col_2": "Bid Close Date",
+        "col_3": "State",
+        "col_4": "Report No",
+        "col_5": "Owner"
+      },
+      "relationships": {
+        "inside": "part-2",
+        "navigates_to": "bidocean/design-web/project-detail"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "my-alerts",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (515 elements, 0.323% delta); every value measured and mapped against the antares build.",
+        "Records two facts a reader would otherwise get wrong: the lite tier meets this page as its dashboard, and this table has no row-hover."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-ALERTS-1",
+      "blocking": false,
+      "note": "Empty, loading and not-found states have no pixel truth: each needs an API stub, which the capture tooling does not have yet. They are the same gap on every page in this product."
     }
   ]
 }

@@ -26,45 +26,278 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "forgot-password",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/forgot-password",
+    "design_system": "antares",
     "tiers": [
-      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "forgot-password",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Same auth shell as login — see bidocean/design-web/login part-1. Only the card's contents differ.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "This page reuses login's shell, field and submit; only copy and the back-link differ.",
+    "The link-sent confirmation is NOT captured: submitting sends a real reset email."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/account/forgot-password) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/forgot-password/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "The recovery page explains what will happen before asking for the address.",
+      "acceptance": "Heading plus a 13px explanation line above the field (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "A visitor can get back to login without the browser back button.",
+      "acceptance": "'Back to login page' link below the submit (callout 4)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Whether an address exists, and the mail itself, are owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "auth-shell",
+        "callout": 1,
+        "name": "auth shell",
+        "classification": "REUSE",
+        "trigger": "contains 2/3/4"
+      },
+      {
+        "part": "heading-block",
+        "callout": 2,
+        "name": "heading + explanation",
+        "classification": "EXTENSION",
+        "trigger": "static"
+      },
+      {
+        "part": "email-field",
+        "callout": 3,
+        "name": "email field",
+        "classification": "REUSE",
+        "trigger": "feeds 4"
+      },
+      {
+        "part": "submit-and-back",
+        "callout": 4,
+        "name": "submit + back link",
+        "classification": "EXTENSION",
+        "trigger": "sends the link · back to login"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "auth-shell",
+      "callout": 1,
+      "name": "auth shell",
+      "classification": "REUSE",
+      "component": "bidocean/login#auth-shell",
+      "change": "Reused unchanged from login.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "card ground",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "content width",
+          "value": "306px",
+          "token": null,
+          "note": "Measured — identical to login."
+        }
+      ],
+      "states": {
+        "normal": "Card centred.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {},
+      "relationships": {
+        "reuses": "bidocean/design-web/login part-1"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "heading-block",
+      "callout": 2,
+      "name": "heading + explanation",
+      "classification": "EXTENSION",
+      "component": "antares/typography",
+      "change": "Adds an explanation line under the heading — login has heading only.",
+      "spec": [
+        {
+          "prop": "heading",
+          "value": "18px / 700 #454550",
+          "token": "font.size.subtitle1"
+        },
+        {
+          "prop": "explanation",
+          "value": "13px / 400 #454550",
+          "token": "font.size.body2"
+        }
+      ],
+      "states": {
+        "normal": "Static.",
+        "loading": "n/a.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "heading": "Trouble Logging in?",
+        "explanation": "We'll send a link to your email to reset your password."
+      },
+      "relationships": {
+        "inside": "part-1"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "email-field",
+      "callout": 3,
+      "name": "email field",
+      "classification": "REUSE",
+      "component": "antares/field",
+      "change": "Reused from login without the eye (no password here).",
+      "spec": [
+        {
+          "prop": "control height",
+          "value": "44px",
+          "token": null,
+          "note": "Measured — identical to login."
+        },
+        {
+          "prop": "control radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "control ground",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        }
+      ],
+      "states": {
+        "normal": "Empty.",
+        "error": "Required/format message below the control — not captured on this page (login's equivalent is).",
+        "loading": "n/a.",
+        "empty": "The normal state IS empty.",
+        "mid_action": "n/a.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {},
+      "relationships": {
+        "inside": "part-1",
+        "feeds": "part-4"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "submit-and-back",
+      "callout": 4,
+      "name": "submit + back link",
+      "classification": "EXTENSION",
+      "component": "antares/btn",
+      "change": "Primary submit plus a text back-link underneath — login puts its secondary link beside the field instead.",
+      "spec": [
+        {
+          "prop": "submit ground",
+          "value": "#FF0000",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "submit size",
+          "value": "306 x 41",
+          "token": null,
+          "note": "Measured; full content width."
+        },
+        {
+          "prop": "back link",
+          "value": "13px / 700 #454550",
+          "token": "font.size.body2"
+        }
+      ],
+      "states": {
+        "normal": "Enabled.",
+        "mid_action": "Submitting SENDS a real reset email — the confirmation state is not captured for that reason.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "empty": "n/a.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "submit": "Send Recovery Link",
+        "back": "Back to login page"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "navigates_to": "bidocean/design-web/login"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "forgot-password",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (83 elements); every value measured and mapped against the antares build.",
+        "Records that this page reuses login's shell, field and submit rather than restating them."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows below carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-FORGOT-1",
+      "blocking": false,
+      "note": "The link-sent confirmation has no pixel truth: submitting sends a real reset email to whatever address is entered. Capture against a throwaway mailbox or a stubbed API."
     }
   ]
 }

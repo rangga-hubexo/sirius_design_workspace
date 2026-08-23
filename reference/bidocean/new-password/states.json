@@ -1,5 +1,5 @@
 {
-  "_note": "State manifest for bidocean/new-password (Step 0a). Declared-public capture: capture.config.json -> products.bidocean.publicRoutes means no login is attempted and no credentials are sent; the trap keeps only the small element floor (publicTrapMinElements 40). Captured 2026-08-24, headless.",
+  "_note": "State manifest for bidocean/new-password (Step 0a). Declared-public capture, 2026-08-24, headless. CORRECTION (2026-08-24, after measuring): this capture is NOT the set-password form. Opened without a reset token, production renders the 'This link isn't valid' page - and it is a DIFFERENT SHELL entirely: a split layout with the Bid Ocean brand mark on the left and an error card on the right, styled off the antares design system (#2D1B3D heading, #E53935 button, a blue 'Back to login' link, 21px heading). An earlier note in this file claimed production still rendered the form; that was wrong and is corrected here.",
   "page": "new-password",
   "route": "/account/new-password",
   "access": "public",
@@ -11,7 +11,7 @@
       "trigger": "manual",
       "safety": "read-only",
       "status": "captured",
-      "notes": "Set-a-new-password form reached from a reset link: the new-password and confirmation fields with their show/hide toggles, and submit. 76 elements, verify 7/7."
+      "notes": "The INVALID-LINK state, not the form: warning glyph, 'This link isn't valid', the reason line, 'Request a new link' and 'Back to login'. 76 elements, verified."
     },
     {
       "id": "token-valid-variant",
@@ -19,7 +19,7 @@
       "trigger": "manual",
       "safety": "read-only",
       "status": "waived",
-      "waived_reason": "This capture is the NO-TOKEN rendering (the route was opened directly, and production still renders the form). The with-valid-token variant needs a live reset link from a real reset email - out of reach without sending one. Note in the handoff that the captured form may differ from the tokened one."
+      "waived_reason": "The actual set-password FORM needs a live token from a real reset email - out of reach without sending one. What is captured here is the no-token error page, so the form's own design is NOT covered by this page's pixel truth. Capture it when a throwaway reset link can be generated."
     },
     {
       "id": "submit-write",

@@ -26,45 +26,323 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "login",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/login",
+    "design_system": "antares",
     "tiers": [
-      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "login",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed under parts resolves from antares. This page uses no app chrome at all — no sidebar, no topbar — so the shell itself is the only net-new surface.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract; the captured baseline is the pixel truth behind them.",
+    "Two captured states carry values the base cannot: login-password-visible (the reveal) and login-empty-submit (the required-field messages).",
+    "The wrong-credentials error state is deliberately absent — capturing it means a real failed login attempt."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/login) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/login/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "An unauthenticated visitor gets a centred login card with no app chrome.",
+      "acceptance": "Ground #F5F7FA, white card, 306px content column (callout 1)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "The password can be revealed.",
+      "acceptance": "The eye flips the input to plain text — both inputs read type=text in login-password-visible (callout 3)."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Submitting an empty form explains what is missing without contacting the server.",
+      "acceptance": "'Email is required' and 'Password is required' appear; zod rejects before any request (callout 3/4)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Credential validation, lockout and session creation are owned by the Jira acceptance criteria, not this handoff.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "auth-shell",
+        "callout": 1,
+        "name": "auth shell",
+        "classification": "NET-NEW",
+        "trigger": "contains 2/3/4"
+      },
+      {
+        "part": "heading",
+        "callout": 2,
+        "name": "form heading",
+        "classification": "REUSE",
+        "trigger": "static"
+      },
+      {
+        "part": "credential-field",
+        "callout": 3,
+        "name": "credential field",
+        "classification": "EXTENSION",
+        "trigger": "eye reveals · validation renders below"
+      },
+      {
+        "part": "submit",
+        "callout": 4,
+        "name": "submit button",
+        "classification": "REUSE",
+        "trigger": "validates, then logs in"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "auth-shell",
+      "callout": 1,
+      "name": "auth shell",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "The unauthenticated shell: a centred card on the app's blue-grey ground, with no sidebar and no topbar. antares has no auth-shell component.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "card ground",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "card radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "content width",
+          "value": "306px",
+          "token": null,
+          "note": "Measured: the field and the submit share this width, so it is the card's content column."
+        }
+      ],
+      "states": {
+        "normal": "Card centred on the ground.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a — errors render inside the form, see part-3.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {},
+      "relationships": {
+        "contains": "part-2, part-3, part-4"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "heading",
+      "callout": 2,
+      "name": "form heading",
+      "classification": "REUSE",
+      "component": "antares/typography",
+      "change": "Reused unchanged.",
+      "spec": [
+        {
+          "prop": "size / weight",
+          "value": "18px / 700",
+          "token": "font.size.subtitle1"
+        },
+        {
+          "prop": "colour",
+          "value": "#454550",
+          "token": "color.grey.black"
+        }
+      ],
+      "states": {
+        "normal": "Static.",
+        "loading": "n/a.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "heading": "Login to Your Account"
+      },
+      "relationships": {
+        "inside": "part-1"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "credential-field",
+      "callout": 3,
+      "name": "credential field",
+      "classification": "EXTENSION",
+      "component": "antares/field",
+      "change": "The email and password fields: label above a white 44px control. The password control adds a show/hide eye that flips the input's TYPE (captured as login-password-visible — both inputs read type=text there, so the reveal is real).",
+      "spec": [
+        {
+          "prop": "label",
+          "value": "12px / 700 #454550",
+          "token": "font.size.body1"
+        },
+        {
+          "prop": "control height",
+          "value": "44px",
+          "token": null,
+          "note": "Measured; antares has no control-height token."
+        },
+        {
+          "prop": "control ground",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "control radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "value text",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "eye button",
+          "value": "44x44, radius 50%",
+          "token": "radius.full"
+        }
+      ],
+      "states": {
+        "normal": "Empty control with its label above.",
+        "focus": "From the inlined CSSOM — not re-specified here.",
+        "mid_action": "The eye toggles the password between dots and plain text (state capture login-password-visible).",
+        "error": "Required-field message below the control, red (state capture login-empty-submit): 'Email is required' / 'Password is required'.",
+        "loading": "Not captured.",
+        "empty": "The normal state IS empty — there is no separate empty rendering."
+      },
+      "copy": {
+        "email_label": "Email",
+        "password_label": "Password"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "validated_by": "part-4"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "submit",
+      "callout": 4,
+      "name": "submit button",
+      "classification": "REUSE",
+      "component": "antares/btn",
+      "change": "Reused: primary, full content width.",
+      "spec": [
+        {
+          "prop": "ground",
+          "value": "#FF0000",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "label",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "radius",
+          "value": "4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "size",
+          "value": "306 x 41",
+          "token": null,
+          "note": "Measured; full content width."
+        }
+      ],
+      "states": {
+        "normal": "Enabled.",
+        "mid_action": "Client validation runs FIRST: login.tsx uses handleSubmit(doLogin) with zodResolver(loginSchema), so an empty submit never reaches the server (captured as login-empty-submit).",
+        "loading": "The button is disabled while the request is pending (isPending in source); not captured.",
+        "error": "The wrong-credentials state is NOT captured — it needs a real failed attempt against the auth system.",
+        "empty": "n/a.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "submit": "Login",
+        "recover": "Forget password?"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "navigates_to": "bidocean/design-web/forgot-password"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "layout.auth-card-w",
+      "value": "306px",
+      "status": "proposed",
+      "used_for": "The auth content column (field + submit width). Measured 2026-08-24; layout.* has only sidebar-w and topbar-h."
+    },
+    {
+      "name": "size.control-h",
+      "value": "44px",
+      "status": "proposed",
+      "used_for": "The field control height, shared by every auth and settings form measured so far. Not in the antares build."
+    }
+  ],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "login",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (94 elements, 0.283% delta) plus its two captured states; every value measured and mapped against the antares build.",
+        "Recorded that this page is the first DECLARED PUBLIC capture: no credentials are sent for it and the login-page trap keeps only a small element floor."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows below carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-LOGIN-1",
+      "blocking": false,
+      "note": "The wrong-credentials error state has no pixel truth: producing it burns failed-attempt counters on the capture account. Capture against a throwaway account or a stubbed API before FE builds that branch."
     }
   ]
 }

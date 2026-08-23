@@ -26,45 +26,320 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "settings-preferences",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/settings-preferences",
+    "design_system": "antares",
     "tiers": [
       "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "settings-preferences",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. Both selects are MUI comboboxes with no data-testid in the deployed build — the source's preference-*-select attributes do not exist in production, so they are addressed by role=combobox and index (0 = Default Language, 1 = Time Zone).",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "Both select menus have captured states and ARE wired in the prototype.",
+    "The Time Zone menu's pixel check fails by construction: MUI scrolls an open Select to the selected option and scrollTop is runtime state a static baseline cannot carry."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/preference) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/settings-preferences/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "The current language and time zone are visible before either is changed.",
+      "acceptance": "Two labelled selects showing 'English' and '(UTC -6) Central Standard Time' (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Opening a select shows its options over the form.",
+      "acceptance": "Captured menus: language +38 nodes, time zone +954 nodes (callout 3)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Which options exist, and what persisting them changes, are owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3/4"
+      },
+      {
+        "part": "preference-rows",
+        "callout": 2,
+        "name": "preference rows",
+        "classification": "EXTENSION",
+        "trigger": "each opens 3"
+      },
+      {
+        "part": "select-menu",
+        "callout": 3,
+        "name": "select menu",
+        "classification": "REUSE",
+        "trigger": "opened by a row in 2"
+      },
+      {
+        "part": "form-actions",
+        "callout": 4,
+        "name": "form actions",
+        "classification": "REUSE",
+        "trigger": "Save writes · Cancel returns"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the 60px icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {},
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "preference-rows",
+      "callout": 2,
+      "name": "preference rows",
+      "classification": "EXTENSION",
+      "component": "antares/field",
+      "change": "Two label+select rows in one white panel.",
+      "spec": [
+        {
+          "prop": "panel",
+          "value": "#ffffff, radius 8px, shadow.1",
+          "token": "shadow.1"
+        },
+        {
+          "prop": "section heading",
+          "value": "22px / 700 #454550",
+          "token": "font.size.x-large"
+        },
+        {
+          "prop": "row label",
+          "value": "14px / 700",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "control",
+          "value": "641 x 35, radius 4px",
+          "token": "radius.control",
+          "note": "35px — the third distinct control height in this family; see token_delta."
+        },
+        {
+          "prop": "value text",
+          "value": "12px",
+          "token": "font.size.body1"
+        }
+      ],
+      "states": {
+        "normal": "Both selects show the account's current values.",
+        "mid_action": "Clicking a row opens its menu (part-3).",
+        "empty": "Not captured.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "heading": "My Preferences",
+        "row_1": "Default Language",
+        "row_2": "Time Zone",
+        "value_1": "English",
+        "value_2": "(UTC -6) Central Standard Time"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "opens": "part-3"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "select-menu",
+      "callout": 3,
+      "name": "select menu",
+      "classification": "REUSE",
+      "component": "antares/select",
+      "change": "Reused MUI select menu, captured open for both rows.",
+      "spec": [
+        {
+          "prop": "language menu",
+          "value": "+38 nodes over the base",
+          "token": null,
+          "note": "Captured as settings-preferences-languages-select-open."
+        },
+        {
+          "prop": "time zone menu",
+          "value": "+954 nodes — the full tz list",
+          "token": null,
+          "note": "Captured as settings-preferences-timezone-select-open."
+        },
+        {
+          "prop": "surface",
+          "value": "white paper over a click-away backdrop",
+          "token": "color.grey.white"
+        }
+      ],
+      "states": {
+        "normal": "Closed.",
+        "mid_action": "Open, scrolled to the selected option (MUI behaviour).",
+        "empty": "n/a.",
+        "loading": "Not captured.",
+        "error": "n/a.",
+        "focus": "The selected option carries Mui-selected."
+      },
+      "copy": {},
+      "relationships": {
+        "opened_by": "part-2"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "form-actions",
+      "callout": 4,
+      "name": "form actions",
+      "classification": "REUSE",
+      "component": "antares/btn",
+      "change": "Reused: outlined Cancel beside a primary Save — note both are taller here (45px) than on the sibling pages (35-39px).",
+      "spec": [
+        {
+          "prop": "primary",
+          "value": "#FF0000 ground, white label, 85 x 45",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "secondary",
+          "value": "#ffffff ground, #454550 label, 100 x 45",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "radius",
+          "value": "4px",
+          "token": "radius.control"
+        }
+      ],
+      "states": {
+        "normal": "Both enabled.",
+        "mid_action": "Save PERSISTS the account's language and time zone and raises one of the page's snackbars — a write; not captured.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "empty": "n/a.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "primary": "Save",
+        "secondary": "Cancel"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "returns_to": "bidocean/design-web/settings"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "size.control-h",
+      "value": "36px / 40px / 44px",
+      "status": "proposed",
+      "used_for": "Form control heights measured across the settings children (change-email 36, change-password 40, preferences 35) and the auth pages (44). Four different heights for one control is the finding; antares has no control-height token to align them to."
+    },
+    {
+      "name": "size.action-h",
+      "value": "45px",
+      "status": "proposed",
+      "used_for": "The action buttons on this page are 45px while change-email uses 39px and change-password 35px. Three heights for the same Save/Cancel pair across one settings family — the inconsistency is the finding."
+    }
+  ],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "settings-preferences",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (250 elements, 0.77% delta) plus both captured select menus; every value measured and mapped against the antares build.",
+        "Records the missing test ids and the three different control/action heights across this settings family."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    },
+    {
+      "rule": "selectors come from the page's own source",
+      "reason": "Production ships NO data-testid on either select: the source's preference-timezone-select and preference-default-languages-select do not exist in the deployed build. Both are addressed by role=combobox + index, read from the capture.",
+      "follow_up": "OPEN-PREF-1"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-PREF-1",
+      "blocking": false,
+      "note": "Ask the front-end team for stable test ids on both selects: the source's preference-*-select never reach production, so any automation (including this agent) must address them positionally. It breaks their own tests too."
+    },
+    {
+      "id": "OPEN-PREF-2",
+      "blocking": false,
+      "note": "The Save success/error snackbars have no pixel truth — the write persists the account's own preferences. Capture with explicit authorization and a restore plan, or against a stub."
     }
   ]
 }

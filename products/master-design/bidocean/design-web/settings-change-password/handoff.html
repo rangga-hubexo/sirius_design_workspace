@@ -26,45 +26,253 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "settings-change-password",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/settings-change-password",
+    "design_system": "antares",
     "tiers": [
-      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "settings-change-password",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. The eye toggle is the page's only captured interaction.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "The captured password-visible state flips an input's TYPE attribute; the prototype does not reproduce it because no build-prototype mechanism does that without inventing UI. The pixel truth is in reference/.",
+    "The page's own copy warns the change affects every other Hubexo product — that line is part of the design, not a note."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/change-password) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/settings-change-password/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "The blast radius of the change is stated before the fields.",
+      "acceptance": "The cross-product warning line under the heading (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Each password field can be revealed independently.",
+      "acceptance": "Three 44px eye buttons, one per row; revealing the first leaves the others masked (state capture password-visible, callout 2)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Strength rules, history checks and re-authentication are owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3"
+      },
+      {
+        "part": "password-rows",
+        "callout": 2,
+        "name": "password form rows",
+        "classification": "EXTENSION",
+        "trigger": "eye reveals · feeds 3"
+      },
+      {
+        "part": "form-actions",
+        "callout": 3,
+        "name": "form actions",
+        "classification": "REUSE",
+        "trigger": "Save writes · Cancel returns"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the 60px icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {},
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "password-rows",
+      "callout": 2,
+      "name": "password form rows",
+      "classification": "EXTENSION",
+      "component": "antares/field",
+      "change": "Three label+control rows, each control carrying a show/hide eye. Adds the warning line above the rows.",
+      "spec": [
+        {
+          "prop": "section heading",
+          "value": "22px / 700 #454550",
+          "token": "font.size.x-large"
+        },
+        {
+          "prop": "warning line",
+          "value": "14px / 400 #454550",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "control",
+          "value": "641 x 40, radius 4px, #ffffff",
+          "token": "radius.control",
+          "note": "40px here vs 36px on change-email — see token_delta size.control-h."
+        },
+        {
+          "prop": "control text",
+          "value": "12px",
+          "token": "font.size.body1"
+        },
+        {
+          "prop": "eye button",
+          "value": "44 x 44, radius 50%",
+          "token": "radius.full"
+        }
+      ],
+      "states": {
+        "normal": "Three masked controls.",
+        "empty": "The normal state IS empty for the new-value rows.",
+        "error": "Client validation renders under the control — not captured (needs a typing primitive).",
+        "loading": "Not captured.",
+        "mid_action": "The eye flips its own control between dots and plain text — captured as password-visible, where the base has ZERO input[type=text] and the state has exactly one, so the reveal is real and per-field.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "heading": "Change Password",
+        "warning": "Changing your password will also impact your login to any other Hubexo Product",
+        "row_1": "Current Password",
+        "row_2": "New Password",
+        "row_3": "Confirm New Password"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "feeds": "part-3"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "form-actions",
+      "callout": 3,
+      "name": "form actions",
+      "classification": "REUSE",
+      "component": "antares/btn",
+      "change": "Reused: text Cancel beside a primary Save.",
+      "spec": [
+        {
+          "prop": "primary",
+          "value": "#FF0000 ground, white label",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "secondary",
+          "value": "transparent, #454550 label, 77 x 35",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "radius",
+          "value": "4px",
+          "token": "radius.control"
+        }
+      ],
+      "states": {
+        "normal": "Both enabled.",
+        "mid_action": "Save CHANGES THE ACCOUNT PASSWORD — and per the page's own warning, the login to every other Hubexo product. It is never fired during capture: it would lock the capture credentials out of production.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "empty": "n/a.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "primary": "Save",
+        "secondary": "Cancel"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "returns_to": "bidocean/design-web/settings"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "size.control-h",
+      "value": "36px / 40px / 44px",
+      "status": "proposed",
+      "used_for": "Form control heights measured across the settings children (change-email 36, change-password 40, preferences 35) and the auth pages (44). Four different heights for one control is the finding; antares has no control-height token to align them to."
+    }
+  ],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "settings-change-password",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (275 elements, 0.283% delta) plus the password-visible state; every value measured and mapped against the antares build.",
+        "Records that the reveal is per-field, proven by element measurement rather than assumed."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-CP-1",
+      "blocking": false,
+      "note": "Success and error states have no pixel truth and must not be produced on the capture account. Note also that this page is the regression case for two tooling fixes: 'has a password field' is no longer read as 'is the login page' by either the headless login check or the capture trap."
     }
   ]
 }

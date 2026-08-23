@@ -26,45 +26,268 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "new-password",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/new-password",
+    "design_system": "antares",
     "tiers": [
-      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "new-password",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Nothing on this page resolves from antares. It is a SEPARATE auth shell — a split brand/card layout with its own palette and type scale — not the app shell the rest of the product uses. Treat every value here as page-local until the design system decides whether to adopt or replace it.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "IMPORTANT: what is captured is the INVALID-LINK state, not the set-password form. Opened without a reset token, production renders this error page.",
+    "This shell is off-DS by measurement, not by opinion: none of its colours or its 21px heading exist in the antares build."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/account/new-password) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/new-password/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "A used or mismatched reset link explains itself and offers a way forward.",
+      "acceptance": "Warning glyph, heading, reason line, 'Request a new link', 'Back to login' (callouts 1-3)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "The page carries the product identity while unauthenticated.",
+      "acceptance": "Bid Ocean mark and 'A Hubexo Product' fill the left half (callout 1)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Token validity, expiry and re-issue are owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "brand-split",
+        "callout": 1,
+        "name": "brand split shell",
+        "classification": "NET-NEW",
+        "trigger": "contains 2/3"
+      },
+      {
+        "part": "notice-card",
+        "callout": 2,
+        "name": "notice card",
+        "classification": "NET-NEW",
+        "trigger": "holds the message and actions"
+      },
+      {
+        "part": "notice-actions",
+        "callout": 3,
+        "name": "notice actions",
+        "classification": "NET-NEW",
+        "trigger": "request a new link · back to login"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "brand-split",
+      "callout": 1,
+      "name": "brand split shell",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "A white full-bleed split: brand mark and product line on the left, a bordered card on the right. Neither antares nor the app shell has this layout.",
+      "spec": [
+        {
+          "prop": "ground",
+          "value": "#ffffff",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "brand wordmark",
+          "value": "very large, weight 700, #2D1B3D",
+          "token": null,
+          "note": "Measured. #2D1B3D is NOT in the antares build — see token_delta."
+        },
+        {
+          "prop": "product line",
+          "value": "'A Hubexo Product'",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Split layout.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "This page IS the error surface.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "product_line": "A Hubexo Product"
+      },
+      "relationships": {
+        "contains": "part-2"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "notice-card",
+      "callout": 2,
+      "name": "notice card",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "Bordered card with a circular grey warning glyph, heading and reason line. Not an antares card: its radius, border and type scale differ.",
+      "spec": [
+        {
+          "prop": "heading",
+          "value": "21px / 700 #2D1B3D",
+          "token": null,
+          "note": "Measured. 21px is not on the antares scale (18 then 22) and #2D1B3D is not in the build."
+        },
+        {
+          "prop": "reason line",
+          "value": "12px / 400 #666666",
+          "token": null,
+          "note": "#666666 is not in the antares build; the nearest governed grey is color.grey.text #6A6A73."
+        },
+        {
+          "prop": "glyph",
+          "value": "circular grey field with a warning triangle",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Message shown.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "This IS the error state.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "heading": "This link isn't valid",
+        "reason": "The link you used has already been used, or doesn't match the account on file. Request a new link to set your password."
+      },
+      "relationships": {
+        "inside": "part-1",
+        "contains": "part-3"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "notice-actions",
+      "callout": 3,
+      "name": "notice actions",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "A filled primary and a plain text link — both off-palette: the primary is #E53935, not the product red, and the link is blue, a colour the app does not otherwise use.",
+      "spec": [
+        {
+          "prop": "primary ground",
+          "value": "#E53935",
+          "token": null,
+          "note": "NOT the product red (#FF0000 color.red.bci). Measured; not in the antares build."
+        },
+        {
+          "prop": "primary size",
+          "value": "157 x 49, radius 4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "text link",
+          "value": "blue, weight 700",
+          "token": null,
+          "note": "The app has no blue link colour in the antares build."
+        }
+      ],
+      "states": {
+        "normal": "Both actions enabled.",
+        "mid_action": "'Request a new link' restarts the reset flow (a write — not captured).",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "primary": "Request a new link",
+        "secondary": "Back to login"
+      },
+      "relationships": {
+        "inside": "part-2",
+        "navigates_to": "bidocean/design-web/login"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "color.brand.plum",
+      "value": "#2D1B3D",
+      "status": "proposed",
+      "used_for": "The brand wordmark and heading on this off-DS auth shell. Measured 2026-08-24; not in the antares build."
+    },
+    {
+      "name": "color.semantic.red-error",
+      "value": "#E53935",
+      "status": "proposed",
+      "used_for": "The primary action on this shell — deliberately NOT the product red. Measured; not in the build."
+    },
+    {
+      "name": "font.size.heading-21",
+      "value": "21px",
+      "status": "proposed",
+      "used_for": "This shell's card heading. The antares scale jumps 18 -> 22, so 21px belongs to nothing."
+    }
+  ],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "new-password",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (76 elements). CORRECTS an earlier assumption: this page is the invalid-link state, not the set-password form.",
+        "Every value measured; the three off-DS colours and the 21px heading are proposed in token_delta rather than silently mapped to near neighbours."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows below carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    },
+    {
+      "rule": "components come from the page's own DS",
+      "reason": "Nothing on this page is an antares component: the split shell, the notice card and both actions are page-local, and three of their colours plus the 21px heading are absent from the build. This is a measurement, not a preference.",
+      "follow_up": "OPEN-NEWPW-2"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-NEWPW-1",
+      "blocking": true,
+      "note": "The set-password FORM — the page's actual purpose — has no pixel truth. This capture is the no-token error state. A valid reset link is needed before FE can build the form; until then this handoff covers only the error surface."
+    },
+    {
+      "id": "OPEN-NEWPW-2",
+      "blocking": false,
+      "note": "Decide whether this off-DS auth shell is adopted into antares (promote the three proposed tokens) or replaced with the antares auth shell that login and forgot-password already use. FE should not copy these values into a governed component before that decision."
     }
   ]
 }
