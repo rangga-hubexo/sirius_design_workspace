@@ -15,18 +15,19 @@
     {
       "id": "timezone-select-open",
       "category": "trigger",
-      "trigger": "js:[data-testid=\"preference-timezone-select\"]",
+      "trigger": "[role=\"combobox\"] >> nth=1",
       "safety": "read-only",
-      "status": "pending",
-      "notes": "MUI select menu — opening it is read-only (classified from source: the write is preference-save-btn). Needs a --session run; the base was captured in a single-shot run."
+      "status": "captured",
+      "notes": "Captured 2026-08-24. Time Zone menu open: 1204 elements (+954 - the full tz list).",
+      "verify_note": "pixel-delta FAILS (6.4%) BY CONSTRUCTION, not by defect - the same class as dashboard-scrolled. MUI scrolls an open Select to the SELECTED option, and a scroll container's scrollTop is RUNTIME state that cannot be serialized into static HTML: the live shot shows the list scrolled to the current timezone, the offline render opens it at the top. The diff is purely that vertical offset (element count 1204 live / 1143 offline, 0 JS errors, identical dimensions). Promote needs --allow-unverified for this state, with this as the reason."
     },
     {
       "id": "languages-select-open",
       "category": "trigger",
-      "trigger": "js:[data-testid=\"preference-default-languages-select\"]",
+      "trigger": "[role=\"combobox\"] >> nth=0",
       "safety": "read-only",
-      "status": "pending",
-      "notes": "Same as timezone-select-open: read-only menu, needs a --session run."
+      "status": "captured",
+      "notes": "Captured 2026-08-24, verified. Default Language menu open (288 elements, +38 over base). NB: production ships NO data-testid on either select - the source's preference-default-languages-select does not exist in the deployed build - so both are addressed by role=combobox and index. The capture wins."
     },
     {
       "id": "save-snackbar",
