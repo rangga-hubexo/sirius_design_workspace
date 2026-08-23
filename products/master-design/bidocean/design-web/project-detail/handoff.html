@@ -704,6 +704,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "value": "one line, nowrap",
           "token": null,
           "note": "Production sizes the block by content; a frozen width wrapped it — see the spec's panelAdjust."
+        },
+        {
+          "prop": "flow push",
+          "value": "+56px on the right column while shown",
+          "token": null,
+          "note": "MEASURED: in production the in-flow sticky bar pushes the right column root from top 76 to 132; the injected fixed bar emulates it with a margin applied only while shown. Scoped to the right column - pushing the shared wrapper moves the tabs sentinel and oscillates the bar."
         }
       ],
       "states": {
@@ -787,7 +793,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "empty": "Not captured.",
         "loading": "Not captured.",
         "error": "Not captured.",
-        "mid_action": "More Info navigates within the page.",
+        "mid_action": "Clicking a card scrolls the LEFT content scroller to its matching card inside the Contacts section (production: tab-contact-card-<contactType>, offset by the sticky stack) and the Contacts tab lights up. Wired in the prototype as index-mapped anchor links (production ships the same data-testid on both cards).",
         "focus": "Browser default."
       },
       "copy": {
@@ -889,7 +895,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1.",
         "Parts re-authored against the 2026-08-20 capture (9 surfaces, every value measured and mapped to design-system/antares/build/tokens.flat.json; unresolvable values carry token:null with the measurement). The NLM-639-era parts, opens and deviations retired with that design — all recoverable from the v1.1.0 island in git history. OPEN-REBASE-1 closed; OPEN-TRACKER-ACTIVE and DEV-CAPTURE-1 (token debt NLM-693) recorded.",
         "tracker star active state captured (authorized write, track -> capture -> untrack, account verified clean) and wired as a synced toggle on both instances; OPEN-TRACKER-ACTIVE closed; #FB912D/#FEEED3 proposed in token_delta.",
-        "Quoted/Won/Lost folder states captured in one authorized cycle (quoted->won->lost->untrack, cleanup verified clean) and wired as an EXCLUSIVE toggle group matching production's one-folder-at-a-time rule; quoted resolves to color.brand.purple-bright, won/lost colours proposed in token_delta; Won's confetti burst recorded as not-reproduced."
+        "Quoted/Won/Lost folder states captured in one authorized cycle (quoted->won->lost->untrack, cleanup verified clean) and wired as an EXCLUSIVE toggle group matching production's one-folder-at-a-time rule; quoted resolves to color.brand.purple-bright, won/lost colours proposed in token_delta; Won's confetti burst recorded as not-reproduced.",
+        "Right column now pushes down 56px while the sticky bar is shown (measured flow behaviour, fixes the Project Files/Contacts heading hiding under the bar), and the sidebar contact cards jump to their card in the Contacts section with the Contacts tab lit - click intent holds the scrollspy through the smooth scroll."
       ]
     },
     {
