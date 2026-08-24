@@ -26,53 +26,316 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "project-tracker",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/project-tracker",
+    "design_system": "antares",
     "tiers": [
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "project-tracker",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. The board columns and the project card are page-local compositions; the sort menu is governed. Not present on lite — the route table gives tallRoutes no project-pipeline entry.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "The board is drag-and-drop in production (dnd-kit). The drop MUTATES folder membership, so neither the drag overlay nor the drop result is captured, and the prototype does not fake them.",
+    "The sort control's test id in production is project-tracker-us-sort-btn; the source master says -sort-dropdown, which does not exist in the deployed build. The capture wins."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [
+  "requirements": [
     {
-      "kind": "tier",
-      "name": "core only",
-      "applies": [
-        "core"
+      "id": "VIS-01",
+      "statement": "Every tracker folder is a column with its own count.",
+      "acceptance": "Interested / Quoted / Won / Lost, each with an icon, a label and a count (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "A tracked project reads as a card without opening it.",
+      "acceptance": "Bid date chip, title, location and the tracked-since date (callout 3)."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The board can be re-sorted without leaving it.",
+      "acceptance": "The sort menu with Move To Folder / Bid Date / Bid Value (callout 4)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "What a drop does to folder membership, and who may do it, are owned by the ticket.",
+      "acceptance": "See the ticket."
+    }
+  ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3/4"
+      },
+      {
+        "part": "board-column",
+        "callout": 2,
+        "name": "board column",
+        "classification": "NET-NEW",
+        "trigger": "contains 3; a drop target"
+      },
+      {
+        "part": "project-card",
+        "callout": 3,
+        "name": "project card",
+        "classification": "EXTENSION",
+        "trigger": "draggable; opens project-detail"
+      },
+      {
+        "part": "sort-menu",
+        "callout": 4,
+        "name": "sort menu",
+        "classification": "REUSE",
+        "trigger": "opened from the toolbar"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
       ],
-      "differs": "Absent on lite \u2014 the route is not registered and the sidebar item is not rendered."
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "title": "Project Tracker"
+      },
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "board-column",
+      "callout": 2,
+      "name": "board column",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "One column per tracker folder: tinted glyph, folder name, count, then its cards. antares has no board or column component.",
+      "spec": [
+        {
+          "prop": "folder name",
+          "value": "16px / 600 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "count",
+          "value": "14px / 400",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "glyph field",
+          "value": "tinted rounded square per folder",
+          "token": null,
+          "note": "Each folder has its own tint; the four active colours are in token_delta."
+        },
+        {
+          "prop": "test id",
+          "value": "project-tracker-us-board-<Folder>",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Four columns with their counts.",
+        "empty": "A folder with no projects renders its header and an empty body; the whole-board empty state (empty-projects) is not captured — it needs an account with nothing tracked.",
+        "mid_action": "A column is a dnd-kit drop target (isOver). The mid-drag appearance is NOT captured: a drop moves the project between folders, which is a write.",
+        "loading": "Card skeletons (card-loader); not captured.",
+        "error": "Not captured.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "col_1": "Interested",
+        "col_2": "Quoted",
+        "col_3": "Won",
+        "col_4": "Lost"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "contains": "part-3"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "project-card",
+      "callout": 3,
+      "name": "project card",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "change": "New variant: a draggable board card — bid-date chip, title, location, tracked-since date.",
+      "spec": [
+        {
+          "prop": "card",
+          "value": "#ffffff, radius 8px, shadow.1, 318 x 218",
+          "token": "shadow.1"
+        },
+        {
+          "prop": "title",
+          "value": "14px / 700 #454550",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "location",
+          "value": "14px / 400",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "bid chip",
+          "value": "'Bid: <date> <time> CST'",
+          "token": null,
+          "note": "The chip carries the full bid close date and time, unlike the search table which splits them into columns."
+        }
+      ],
+      "states": {
+        "normal": "Card at rest in its column.",
+        "mid_action": "Draggable (dnd-kit useDraggable). The drag overlay is not captured — the drop is a write.",
+        "empty": "n/a.",
+        "loading": "Skeleton; not captured.",
+        "error": "Not captured.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "bid_prefix": "Bid:"
+      },
+      "relationships": {
+        "inside": "part-2",
+        "navigates_to": "bidocean/design-web/project-detail"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "sort-menu",
+      "callout": 4,
+      "name": "sort menu",
+      "classification": "REUSE",
+      "component": "antares/menu",
+      "change": "Reused menu, captured open.",
+      "spec": [
+        {
+          "prop": "items",
+          "value": "Move To Folder (active) · Bid Date · Bid Value",
+          "token": null
+        },
+        {
+          "prop": "heading",
+          "value": "'Sort By' with a close (x)",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "trigger",
+          "value": "project-tracker-us-sort-btn",
+          "token": null,
+          "note": "The deployed test id. The source master's -sort-dropdown does not exist in production."
+        }
+      ],
+      "states": {
+        "normal": "Closed.",
+        "mid_action": "Open; a click-away closes it.",
+        "empty": "n/a.",
+        "loading": "n/a.",
+        "error": "n/a.",
+        "focus": "The active item carries Mui-selected."
+      },
+      "copy": {
+        "heading": "Sort By",
+        "item_1": "Move To Folder",
+        "item_2": "Bid Date",
+        "item_3": "Bid Value"
+      },
+      "relationships": {
+        "inside": "part-1"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [],
+  "tier_locks": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
+      "changes": [
+        "Authored from the verified 2026-08-19 capture (515 elements, 0.778% delta) plus its sort-menu state; every value measured and mapped against the antares build.",
+        "Records the deployed-vs-source test id discrepancy on the sort control, and why drag states are absent."
+      ]
     }
   ],
   "deviations": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/project-pipeline) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/project-tracker/, then promote its clean index.html here as v1.0.0."
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    },
+    {
+      "rule": "never fire a write control to produce a screenshot",
+      "reason": "The tracker-folder controls on this page move a project between folders. On 2026-07 they were fired automatically on the dashboard and mutated live production data (tracked cards fell 1263 -> 1187). Their captured states here come only from an authorized, reversed cycle on project-detail.",
+      "follow_up": "OPEN-TRACKER-STATES"
     }
   ],
-  "changelog": [
+  "open": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
-      "changes": [
-        {
-          "node": "project-tracker",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"core\"]."
-        }
-      ]
+      "id": "OPEN-TRACKER-1",
+      "blocking": false,
+      "note": "The drag overlay, the drop result and the whole-board empty state have no pixel truth. Drag and drop mutate folder membership (not reversible with one click, unlike the folder toggles), and the empty state needs an account with nothing tracked or an API stub."
+    },
+    {
+      "id": "OPEN-TRACKER-STATES",
+      "blocking": false,
+      "note": "The per-folder active colours quoted in search's island were measured on project-detail; this page's own cards were not re-captured in each folder state."
     }
   ]
 }

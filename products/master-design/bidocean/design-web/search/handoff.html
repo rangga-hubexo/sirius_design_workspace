@@ -26,53 +26,454 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "search",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/search",
+    "design_system": "antares",
     "tiers": [
+      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "search",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. The results table and its per-row tracker actions are page-local compositions; the sort menu is a governed MUI/antares menu.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "Unlike my-alerts, this table DOES have a row-hover treatment, and it is CSS-in-JS injected on demand — captured as search-row-hover because the base CSSOM does not contain it.",
+    "The per-row tracker buttons are write controls. Their idle appearance is captured here; their active states come from the authorized project-detail cycle."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [
+  "requirements": [
     {
-      "kind": "tier",
-      "name": "core only",
-      "applies": [
-        "core"
+      "id": "VIS-01",
+      "statement": "The result count states both what is shown and what the plan allows.",
+      "acceptance": "'Displaying 133,214 of 435,179 projects accessible in your plan.' (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Results are a scannable table with a per-row action cluster.",
+      "acceptance": "Action / Project Name / Location / Trades / Bid Value / Bid Close Date, with four tracker buttons per row (callouts 3, 4)."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The hovered row is distinguishable.",
+      "acceptance": "The row highlight from search-row-hover — a rule that exists only while hovered (callout 3)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Filter semantics, sort behaviour and plan limits are owned by the ticket.",
+      "acceptance": "See the ticket."
+    }
+  ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3/4/5"
+      },
+      {
+        "part": "results-toolbar",
+        "callout": 2,
+        "name": "results toolbar",
+        "classification": "EXTENSION",
+        "trigger": "sort opens 5"
+      },
+      {
+        "part": "results-table",
+        "callout": 3,
+        "name": "results table",
+        "classification": "EXTENSION",
+        "trigger": "rows link to project-detail"
+      },
+      {
+        "part": "tracker-actions",
+        "callout": 4,
+        "name": "tracker folder actions",
+        "classification": "EXTENSION",
+        "trigger": "one per row"
+      },
+      {
+        "part": "sort-menu",
+        "callout": 5,
+        "name": "sort menu",
+        "classification": "REUSE",
+        "trigger": "opened by 2"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
       ],
-      "differs": "Absent on lite \u2014 the route is not registered and the sidebar item is not rendered."
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "title": "Project Search"
+      },
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "results-toolbar",
+      "callout": 2,
+      "name": "results toolbar",
+      "classification": "EXTENSION",
+      "component": "antares/btn",
+      "change": "Filter, sort and Save-this-Search controls beside the result count.",
+      "spec": [
+        {
+          "prop": "control ground",
+          "value": "#ffffff, radius 4px",
+          "token": "radius.control"
+        },
+        {
+          "prop": "control height",
+          "value": "42px",
+          "token": null,
+          "note": "Measured; taller than the settings controls."
+        },
+        {
+          "prop": "label",
+          "value": "14px / 700",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "count line",
+          "value": "12px / 400 #454550",
+          "token": "font.size.body1"
+        },
+        {
+          "prop": "sort dot",
+          "value": "red dot when a non-default sort is active",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "Filter, sort, Save this Search, count.",
+        "mid_action": "The sort control opens part-5.",
+        "empty": "Not captured.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "filter": "Filter",
+        "save": "Save this Search",
+        "count": "Displaying 133,214 of 435,179 projects accessible in your plan."
+      },
+      "relationships": {
+        "inside": "part-1",
+        "opens": "part-5"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "results-table",
+      "callout": 3,
+      "name": "results table",
+      "classification": "EXTENSION",
+      "component": "antares/table",
+      "change": "Windowed result rows with six columns and a leading action cluster. Adds virtualisation and the injected row highlight.",
+      "spec": [
+        {
+          "prop": "columns",
+          "value": "Action · Project Name · Location · Trades · Bid Value · Bid Close Date",
+          "token": null
+        },
+        {
+          "prop": "project name",
+          "value": "14px / 700 #454550",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "secondary text",
+          "value": "12px / 400",
+          "token": "font.size.body1"
+        },
+        {
+          "prop": "windowing",
+          "value": "virtuoso-item-list, data-index per row",
+          "token": null
+        },
+        {
+          "prop": "row highlight",
+          "value": "CSS-in-JS, injected only while hovered",
+          "token": null,
+          "note": "Captured as search-row-hover — a grep of the base finds no such rule."
+        }
+      ],
+      "states": {
+        "normal": "Ten rows visible at 1440x900.",
+        "hover": "The injected row highlight (state capture search-row-hover).",
+        "mid_action": "A row opens the project.",
+        "empty": "No-results is NOT captured — needs an API stub.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "col_1": "Action",
+        "col_2": "Project Name",
+        "col_3": "Location",
+        "col_4": "Trades",
+        "col_5": "Bid Value",
+        "col_6": "Bid Close Date"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "contains": "part-4",
+        "navigates_to": "bidocean/design-web/project-detail"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "tracker-actions",
+      "callout": 4,
+      "name": "tracker folder actions",
+      "classification": "EXTENSION",
+      "component": "antares/btn",
+      "variant": "icon-only outlined, exclusive group",
+      "change": "Four square icon buttons — Interested, Quoted, Won, Lost — that move a project between tracker folders. Exclusive: a project lives in ONE folder, and clicking the active one removes it.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "36.66px square",
+          "token": null,
+          "note": "Measured; antares has no size token at this value."
+        },
+        {
+          "prop": "idle border",
+          "value": "1px solid #E8E8E8",
+          "token": "color.grey.light-gray"
+        },
+        {
+          "prop": "idle icon",
+          "value": "rgba(106,106,115,.5)",
+          "token": "color.grey.text",
+          "note": "at 50% alpha; the alpha is not a token."
+        },
+        {
+          "prop": "radius",
+          "value": "8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "active — interested",
+          "value": "#FB912D on #FEEED3",
+          "token": null,
+          "note": "Measured on project-detail; not in the antares build."
+        },
+        {
+          "prop": "active — quoted",
+          "value": "#AE3CCA on 10% alpha",
+          "token": "color.brand.purple-bright"
+        },
+        {
+          "prop": "active — won",
+          "value": "#00C853 on 10% alpha",
+          "token": null,
+          "note": "Not in the build; differs from color.semantic.green #0da738."
+        },
+        {
+          "prop": "active — lost",
+          "value": "#546E7A on #EAECEF",
+          "token": null,
+          "note": "Neither colour in the build."
+        },
+        {
+          "prop": "transition",
+          "value": "all 0.3s",
+          "token": null,
+          "note": "From the captured CSS — the colour change animates."
+        }
+      ],
+      "states": {
+        "normal": "All four idle.",
+        "mid_action": "One active at a time; clicking the active one untracks. Production also fires a 2s confetti burst on Won (react-confetti-explosion) — a JS-library visual, not reproduced in a static prototype.",
+        "empty": "n/a.",
+        "loading": "Skeletons in place of the buttons (source: card-loader); not captured.",
+        "error": "Not captured.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "interested_aria": "Track project",
+        "quoted": "Quoted",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "relationships": {
+        "one_of": "exclusive group — see the four active states"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "sort-menu",
+      "callout": 5,
+      "name": "sort menu",
+      "classification": "REUSE",
+      "component": "antares/menu",
+      "change": "Reused menu, captured open.",
+      "spec": [
+        {
+          "prop": "items",
+          "value": "Last Updated (active) · Bid Close Date · Bid Value - Low to High · Bid Value - High to Low",
+          "token": null,
+          "note": "FOUR items in production. A 2026 proposal split Bid Close Date into Soonest/Latest; that has never shipped and is absent here by construction."
+        },
+        {
+          "prop": "surface",
+          "value": "white paper over a click-away backdrop",
+          "token": "color.grey.white"
+        },
+        {
+          "prop": "active item",
+          "value": "carries Mui-selected",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Closed.",
+        "mid_action": "Open; a click-away closes it, exactly as production does.",
+        "empty": "n/a.",
+        "loading": "n/a.",
+        "error": "n/a.",
+        "focus": "The active item is focus-visible on open."
+      },
+      "copy": {
+        "item_1": "Last Updated",
+        "item_2": "Bid Close Date",
+        "item_3": "Bid Value - Low to High",
+        "item_4": "Bid Value - High to Low"
+      },
+      "relationships": {
+        "opened_by": "part-2"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "color.semantic.green-bright",
+      "value": "#00C853",
+      "status": "proposed",
+      "used_for": "The Won folder active state. Measured on project-detail 2026-08-21; not in the build, and different from color.semantic.green #0da738."
+    },
+    {
+      "name": "color.grey.slate",
+      "value": "#546E7A",
+      "status": "proposed",
+      "used_for": "The Lost folder active icon."
+    },
+    {
+      "name": "color.grey.slate-bg",
+      "value": "#EAECEF",
+      "status": "proposed",
+      "used_for": "The Lost folder active fill."
+    },
+    {
+      "name": "color.semantic.amber",
+      "value": "#FB912D",
+      "status": "proposed",
+      "used_for": "The Interested (tracked) active icon and border."
+    },
+    {
+      "name": "color.semantic.amber-bg",
+      "value": "#FEEED3",
+      "status": "proposed",
+      "used_for": "The Interested active fill."
+    }
+  ],
+  "tier_locks": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
+      "changes": [
+        "Authored from the verified 2026-08-24 re-capture (659 elements, 1.514% delta) plus its sort-menu and row-hover states; every value measured and mapped against the antares build.",
+        "Records the contrast with my-alerts: this table's row highlight is injected on demand and had to be captured, while my-alerts has none at all."
+      ]
     }
   ],
   "deviations": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/search) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/search/, then promote its clean index.html here as v1.0.0."
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    },
+    {
+      "rule": "never fire a write control to produce a screenshot",
+      "reason": "The tracker-folder controls on this page move a project between folders. On 2026-07 they were fired automatically on the dashboard and mutated live production data (tracked cards fell 1263 -> 1187). Their captured states here come only from an authorized, reversed cycle on project-detail.",
+      "follow_up": "OPEN-TRACKER-STATES"
     }
   ],
-  "changelog": [
+  "open": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
-      "changes": [
-        {
-          "node": "search",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"core\"]."
-        }
-      ]
+      "id": "OPEN-SEARCH-1",
+      "blocking": false,
+      "note": "No-results, loading and error states have no pixel truth — each needs an API stub the capture tooling does not have yet."
+    },
+    {
+      "id": "OPEN-TRACKER-STATES",
+      "blocking": false,
+      "note": "The four tracker active states shown here were measured on project-detail under explicit authorization (track -> capture -> untrack, cleanup verified clean). They were NOT re-captured per row on this page, where each control repeats ten times. If a row-level difference is suspected, capture it the same authorized way."
     }
   ]
 }

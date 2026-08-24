@@ -26,47 +26,258 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "settings",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/settings",
+    "design_system": "antares",
     "tiers": [
       "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "settings",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. The profile card and the link rows are page-local compositions of governed primitives (card, badge, typography, icon) rather than antares components in their own right.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "This page is a HUB: its three rows are react-router links to the settings children, not in-page states.",
+    "Both tiers are served by the same component (SettingUS), so there is no tier lock to record."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/setting) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/settings/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "The account's identity and plan are visible without opening anything.",
+      "acceptance": "Profile card with initials, name, renewal date, support contact and the tier badge (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Each settings area is one row with an affordance that it leads somewhere.",
+      "acceptance": "Icon in a tinted circle, label, right chevron; three rows under 'General Settings' (callout 3)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Which areas a plan exposes is owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3"
+      },
+      {
+        "part": "profile-card",
+        "callout": 2,
+        "name": "profile card",
+        "classification": "NET-NEW",
+        "trigger": "static"
+      },
+      {
+        "part": "settings-row",
+        "callout": 3,
+        "name": "settings link row",
+        "classification": "EXTENSION",
+        "trigger": "navigates to a child page"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the 60px icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {},
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "profile-card",
+      "callout": 2,
+      "name": "profile card",
+      "classification": "NET-NEW",
+      "component": null,
+      "change": "Left-hand card: large initials block, name, then labelled facts and the plan badge. antares has no profile-card component.",
+      "spec": [
+        {
+          "prop": "card",
+          "value": "#ffffff, radius 8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "card shadow",
+          "value": "0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1)",
+          "token": "shadow.1"
+        },
+        {
+          "prop": "card size",
+          "value": "338 x 344",
+          "token": null,
+          "note": "Measured at 1440."
+        },
+        {
+          "prop": "initials",
+          "value": "40px / 400 #FF0000",
+          "token": "color.red.bci",
+          "note": "40px = font.size.xxxx-large."
+        },
+        {
+          "prop": "name",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "fact label",
+          "value": "14px / 700",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "tier badge",
+          "value": "'Core', filled red",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "All facts present.",
+        "empty": "Support Contact renders '-' when unset — the label is kept (production convention on this page).",
+        "loading": "SettingUS renders NOTHING until userData and userSubscriptions resolve, so there is no skeleton to capture.",
+        "error": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "n/a."
+      },
+      "copy": {
+        "renewal_label": "Renewal Date",
+        "support_label": "Support Contact",
+        "tier_badge": "Core"
+      },
+      "relationships": {
+        "inside": "part-1"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "settings-row",
+      "callout": 3,
+      "name": "settings link row",
+      "classification": "EXTENSION",
+      "component": "antares/card",
+      "change": "New variant: a full-width row — tinted circular icon, label, right chevron — used once per settings area.",
+      "spec": [
+        {
+          "prop": "row label",
+          "value": "14px",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "icon field",
+          "value": "circular tint behind a red glyph",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "chevron",
+          "value": "right arrow, #454550",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "divider",
+          "value": "hairline between rows",
+          "token": "color.grey.light-gray"
+        }
+      ],
+      "states": {
+        "normal": "Three rows: My Preferences, Change Default Email, Change Password.",
+        "mid_action": "A row navigates to its child page (react-router Link) — it is not an in-page state.",
+        "empty": "A row whose area the plan does not expose is not rendered (source: SETTING_LIST[].show).",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "group": "General Settings",
+        "row_1": "My Preferences",
+        "row_2": "Change Default Email",
+        "row_3": "Change Password"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "navigates_to": "bidocean/design-web/settings-preferences · settings-change-email · settings-change-password"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "settings",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-19 capture (266 elements, 0.282% delta); every value measured and mapped against the antares build.",
+        "Records the hub's real nature: the three rows are navigations, not states — the reference manifest reaches the same conclusion from the route table."
       ]
     }
-  ]
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "open": []
 }
 </script>
 <style>

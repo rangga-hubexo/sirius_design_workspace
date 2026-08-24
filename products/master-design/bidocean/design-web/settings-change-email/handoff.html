@@ -26,45 +26,252 @@
 -->
 <script type="application/json" id="design-manifest">
 {
-  "meta": {
-    "product": "bidocean",
-    "platform": "design-web",
-    "page": "settings-change-email",
-    "designSystem": "antares",
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/settings-change-email",
+    "design_system": "antares",
     "tiers": [
-      "lite",
       "core"
-    ],
-    "status": "draft",
-    "version": "0.1.0",
-    "ticket": ""
+    ]
   },
-  "anatomy": {
-    "name": "settings-change-email",
-    "level": "widget",
-    "children": []
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed resolves from antares. The form rows are label+control compositions, not antares components.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract.",
+    "The submit is labelled 'Update', not 'Save' — measured from the capture, and it differs from the sibling pages.",
+    "Filled and validation states are absent by design: they need a typing primitive the capture tooling does not have yet."
+  ],
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "fe_mapping.target on every part — FE fills at handoff review"
+    ]
   },
-  "variants": [],
-  "deviations": [
+  "requirements": [
     {
-      "rule": "A page folder holds a real design.",
-      "detail": "This folder is a scaffold: the route is confirmed against apps/onebid/src/routes/routes.us.tsx (/main/change-email) but index.html is still the blank template, so the anatomy and component inventory are empty.",
-      "followUp": "Run the design-capture agent to write reference/bidocean/settings-change-email/, then promote its clean index.html here as v1.0.0."
+      "id": "VIS-01",
+      "statement": "The current address is shown before a new one is asked for.",
+      "acceptance": "A read-only current-email row above the two new-value rows (callout 2)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "The change must be confirmed twice before it can be submitted.",
+      "acceptance": "New Email Address and Confirm Email Address rows (callout 2)."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Match validation, uniqueness and the confirmation mail are owned by the ticket.",
+      "acceptance": "See the ticket."
     }
   ],
+  "overview": {
+    "map": [
+      {
+        "part": "app-chrome",
+        "callout": 1,
+        "name": "app chrome",
+        "classification": "REUSE",
+        "trigger": "contains 2/3"
+      },
+      {
+        "part": "form-rows",
+        "callout": 2,
+        "name": "email form rows",
+        "classification": "EXTENSION",
+        "trigger": "feeds 3"
+      },
+      {
+        "part": "form-actions",
+        "callout": 3,
+        "name": "form actions",
+        "classification": "REUSE",
+        "trigger": "Update writes · Cancel returns"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "app-chrome",
+      "callout": 1,
+      "name": "app chrome",
+      "classification": "REUSE",
+      "component": "antares/app-shell",
+      "change": "Reused unchanged: the 60px icon rail, the topbar with page title, bell and avatar, on the blue-grey ground.",
+      "spec": [
+        {
+          "prop": "page ground",
+          "value": "#F5F7FA",
+          "token": "color.grey.background-blue"
+        },
+        {
+          "prop": "page title",
+          "value": "16px / 700 #454550",
+          "token": "font.size.subtitle2"
+        },
+        {
+          "prop": "avatar initials",
+          "value": "20px / 400 #FF0000",
+          "token": "color.red.bci"
+        }
+      ],
+      "states": {
+        "normal": "Rail, topbar, content.",
+        "loading": "Not captured.",
+        "empty": "n/a.",
+        "error": "n/a.",
+        "mid_action": "The avatar opens the account menu — captured on the dashboard, not re-specified here.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {},
+      "relationships": {
+        "contains": "the page content"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "form-rows",
+      "callout": 2,
+      "name": "email form rows",
+      "classification": "EXTENSION",
+      "component": "antares/field",
+      "change": "Three stacked label+control rows inside one white panel; the first is the read-only current address.",
+      "spec": [
+        {
+          "prop": "panel",
+          "value": "#ffffff, radius 8px",
+          "token": "radius.base"
+        },
+        {
+          "prop": "section heading",
+          "value": "22px / 700 #454550",
+          "token": "font.size.x-large"
+        },
+        {
+          "prop": "row label",
+          "value": "14px / 700",
+          "token": "font.size.caption"
+        },
+        {
+          "prop": "control",
+          "value": "641 x 36, radius 4px, #ffffff",
+          "token": "radius.control",
+          "note": "36px is the shortest control measured on any page — see token_delta size.control-h."
+        },
+        {
+          "prop": "control text",
+          "value": "12px",
+          "token": "font.size.body1"
+        }
+      ],
+      "states": {
+        "normal": "Current address filled and read-only; both new-value rows empty.",
+        "empty": "The normal state IS empty for the new-value rows.",
+        "error": "Client validation renders under the control — not captured (needs a typing primitive).",
+        "loading": "Not captured.",
+        "mid_action": "n/a.",
+        "focus": "From the inlined CSSOM."
+      },
+      "copy": {
+        "heading": "Change Default Email",
+        "row_1": "Current Email Address",
+        "row_2": "New Email Address",
+        "row_3": "Confirm Email Address"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "feeds": "part-3"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    },
+    {
+      "id": "form-actions",
+      "callout": 3,
+      "name": "form actions",
+      "classification": "REUSE",
+      "component": "antares/btn",
+      "change": "Reused: a text Cancel beside a primary Update.",
+      "spec": [
+        {
+          "prop": "primary",
+          "value": "#FF0000 ground, white label, 79 x 39",
+          "token": "color.red.bci"
+        },
+        {
+          "prop": "secondary",
+          "value": "transparent, #454550 label, 85 x 39",
+          "token": "color.grey.black"
+        },
+        {
+          "prop": "radius",
+          "value": "4px",
+          "token": "radius.control"
+        }
+      ],
+      "states": {
+        "normal": "Both enabled.",
+        "mid_action": "Update REWRITES THE ACCOUNT'S LOGIN EMAIL. No pixel truth exists for its success or error state and none should be produced on a live account.",
+        "loading": "Not captured.",
+        "error": "Not captured.",
+        "empty": "n/a.",
+        "focus": "Browser default."
+      },
+      "copy": {
+        "primary": "Update",
+        "secondary": "Cancel"
+      },
+      "relationships": {
+        "inside": "part-1",
+        "returns_to": "bidocean/design-web/settings"
+      },
+      "fe_mapping": {
+        "target": null,
+        "rules": "FE fills at handoff review."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "name": "size.control-h",
+      "value": "36px / 40px / 44px",
+      "status": "proposed",
+      "used_for": "Form control heights measured across the settings children (change-email 36, change-password 40, preferences 35) and the auth pages (44). Four different heights for one control is the finding; antares has no control-height token to align them to."
+    }
+  ],
+  "tier_locks": [],
   "changelog": [
     {
-      "version": "0.1.0",
-      "date": "2026-07-28",
-      "ticket": "",
-      "author": "Maureen",
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-24",
       "changes": [
-        {
-          "node": "settings-change-email",
-          "kind": "NEW",
-          "detail": "Scaffolded under Model B. Migrated from the legacy route skeleton; the tier folder (grande / tall / _auth / _gates) collapsed into meta.json tiers [\"lite\", \"core\"]."
-        }
+        "Authored from the verified 2026-08-24 capture (259 elements, 0.278% delta); every value measured and mapped against the antares build.",
+        "Records the measured copy 'Update' — the sibling settings pages say 'Save', so the label is per-page, not shared."
       ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "This master is a 1:1 production capture (meta.source: capture, tokenized: false), so index.html carries production CSS and raw hex by construction. The spec[] rows carry the token mapping the CSS does not.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-CE-1",
+      "blocking": false,
+      "note": "Filled, mismatch and success states have no pixel truth: the first two need a typing primitive, the third needs a write that rewrites the account's login email. Capture against a throwaway account or a stub."
     }
   ]
 }
