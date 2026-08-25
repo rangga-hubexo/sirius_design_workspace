@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Handoff — part manifest</title>
+<style>
+  :root{
+    --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ink:#15171C; --ink-2:#2C3138; --muted:#4A5058; --faint:#7C838C;
+    --paper:#E8E6E0; --panel:#FFFFFF; --panel-2:#FBFAF7; --panel-3:#F8F7F4;
+    --line:#E2E0DA; --line-soft:#EEEDE8; --line-strong:#D9D6CE;
+    --accent:#0E6E5C; --accent-deep:#0A5546; --accent-soft:#E3F0EC;
+    --amber-bg:#FDF0DC; --amber-ink:#8A4B08;
+    --green-bg:#DCF3E4; --green-ink:#146338;
+    --blue-bg:#E3E9F5;  --blue-ink:#2B4C8C;
+    --red-bg:#F8E4DF;   --red-ink:#A3341F;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 20px 56px;background:var(--paper);font-family:var(--sans);
+    font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  code,.ref{font-family:var(--mono);font-size:12.5px;background:#F2F1ED;padding:2px 7px;border-radius:4px;color:var(--ink)}
+
+  .err-banner{max-width:1080px;margin:0 auto 14px;background:var(--red-bg);color:var(--red-ink);
+    border:1px solid #EBD5CF;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600}
+  .err-banner code{background:rgba(255,255,255,.6)}
+  .warn-banner{max-width:1080px;margin:0 auto 14px;background:var(--amber-bg);color:var(--amber-ink);
+    border:1px solid #F3DDB8;border-radius:10px;padding:12px 18px;font-size:13.5px}
+
+  .sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:14px;overflow:clip;box-shadow:0 20px 50px -30px rgba(21,23,28,.35)}
+  .hd{padding:24px 28px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  /* The left column must be allowed to shrink: without min-width:0 its min-content
+     width plus an unshrinkable right column overflows the sheet, and .sheet uses
+     overflow:clip, so the version line gets cut off rather than wrapping. */
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px;flex-wrap:wrap}
+  .hd-top>div:first-child{flex:1 1 320px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hd h1{margin:6px 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word}
+  .product{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .product code{font-size:13px}
+  .hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;min-width:0;text-align:right}
+  .version{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:999px;background:currentColor}
+  .status-ready{background:var(--green-bg);color:var(--green-ink)}
+  .status-blocked{background:var(--amber-bg);color:var(--amber-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;padding:3px 9px;max-width:100%;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel-3)}
+  .chip b{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);flex:none}
+  .chip span{font-weight:500;overflow-wrap:anywhere}
+
+  /* A zero row gap made wrapped stat rows collide. */
+  .statline{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 28px;
+    border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px}
+  .statline .s{display:inline-flex;align-items:baseline;gap:7px}
+  .statline .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .statline .v{font-weight:600}
+  .statline .s.ok .v{color:var(--accent-deep)} .statline .s.warn .v{color:var(--amber-ink)} .statline .s.bad .v{color:var(--red-ink)}
+
+  .main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:28px;min-width:0}
+  h2{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  h2 small{font-size:13px;font-weight:400;color:var(--faint)}
+  .lede{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:78ch}
+
+  .table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tscroll{overflow-x:auto}
+  .trow{display:grid;border-bottom:1px solid var(--line-soft);align-items:start}
+  .trow:last-child{border-bottom:none}
+  .thead{background:var(--panel-3);border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .trow>span{padding:8px 12px;min-width:0;word-break:break-word}
+  .trow .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .trow .body{font-size:13.5px;color:var(--ink-2)}
+  .t-map{min-width:660px}.t-map .trow{grid-template-columns:44px minmax(0,1.1fr) 110px minmax(0,1.6fr)}
+  .t-req{min-width:640px}.t-req .trow{grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.4fr)}
+  .t-tok{min-width:640px}.t-tok .trow{grid-template-columns:minmax(0,1.2fr) 170px 118px minmax(0,1.4fr)}
+  .t-tier{min-width:720px}.t-tier .trow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .t-log{min-width:600px}.t-log .trow{grid-template-columns:88px 108px 104px minmax(0,2fr)}
+  .gap{border:1px solid #F3DDB8;background:var(--amber-bg);color:var(--amber-ink);
+    border-radius:8px;padding:11px 14px;font-size:13.5px}
+  .none{border:1px dashed var(--line-strong);border-radius:8px;padding:11px 14px;
+    font-size:13px;color:var(--faint);background:var(--panel-2)}
+  .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--amber-bg);color:var(--amber-ink)}
+
+  .co{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--accent);
+    color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;line-height:18px;justify-content:center;flex:none;vertical-align:text-bottom}
+  .cls{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap;display:inline-block}
+  .cls-REUSE{background:var(--accent-soft);color:var(--accent-deep)}
+  .cls-EXTENSION{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-NET-NEW{background:var(--amber-bg);color:var(--amber-ink)}
+  .cls-MOVED{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-REMOVED{background:var(--red-bg);color:var(--red-ink)}
+
+  .comp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .comp:last-child{margin-bottom:0}
+  .comp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .comp-hd h3{font-size:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .comp-hd .ref{min-width:0;overflow-wrap:anywhere}
+  .comp-hd .where{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .comp-bd{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .comp-note{font-size:13.5px;color:var(--ink-2);max-width:88ch;margin:0}
+
+  .panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+  .blk{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;min-width:0}
+  .blk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .kv{display:grid;gap:3px 18px;font-family:var(--mono);font-size:12px}
+  .kv .sp{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px;align-items:baseline}
+  .kv b{color:var(--faint);font-weight:400}
+  .kv i{font-style:normal;color:var(--ink-2)}
+  .copykv .sp b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .copykv .sp i{font-family:var(--sans);font-size:13px;color:var(--ink)}
+
+  .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .rel .r{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel-3);padding:3px 10px}
+  .rel .r b{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--faint)}
+
+  .femap{border:1px solid #BFDCD4;border-radius:8px;background:var(--accent-soft);padding:11px 14px}
+  .femap .blk-h{color:var(--accent-deep)}
+  .femap p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+
+  .gal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;padding:0 0 8px}
+  .gallery{display:flex;flex-wrap:wrap;gap:10px}
+  .specimen{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;max-width:100%}
+  .specimen .sp-l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .gal-cap{font-size:12.5px;color:var(--faint);margin:8px 0 0;max-width:88ch}
+
+  .devs{display:flex;flex-direction:column;gap:10px}
+  .dev{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dev.blocking{border-color:#EBD5CF;background:#FDF6F4}
+  .dev .tag{flex:none;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--amber-bg);color:var(--amber-ink)}
+  .dev.blocking .tag{background:var(--red-bg);color:var(--red-ink)}
+  .dev .dbody{display:flex;flex-direction:column;gap:3px}
+  .dev .drule{font-size:14px;font-weight:600}
+  .dev .reason{font-size:13.5px;color:var(--ink-2);max-width:88ch}
+  .dev .owner{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  .foot{padding:14px 28px 20px;border-top:1px solid var(--line);background:var(--panel-3);font-size:12.5px;color:var(--faint)}
+  .foot code{font-size:11.5px}
+
+  @media (max-width:1000px){
+    body{padding:14px 10px 40px}
+    .hd{padding:18px 16px 14px}.hd h1{font-size:23px}
+    .statline{padding:10px 16px}.main{padding:16px 16px 24px;gap:22px}
+    .comp-hd .where{margin-left:0;width:100%}
+  }
+  /* Once the right column has wrapped onto its own row, right-aligning it under the
+     title reads as a mistake rather than a choice. */
+  @media (max-width:700px){
+    .hd-right{align-items:flex-start;text-align:left;width:100%}
+  }
+  @media print{body{background:var(--panel);padding:0}.sheet{border:none;box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<noscript><div class="warn-banner">This handoff needs JavaScript to render. The data is still readable:
+view source and read the <code>#design-manifest</code> JSON island.</div></noscript>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DESIGN HANDOFF FORMAT · manifest 3.1 · kind: parts
+     Authors edit ONLY the JSON island below. The renderer projects it
+     into the page. Rules & field reference: developer-handoff.md
+     The island ships with a small instructional sample (2 parts) —
+     replace its content with your ticket's data, keep the structure.
+
+     `parts[]` is deliberately NOT called blocks[]: this same document carries
+     open[].blocking and readiness.blocked_by[], and the statline renders the two
+     side by side. It is not called sections[] either — Antares ships a governed
+     `section` component (.section / .section__title) and this page's own chapters
+     are sections, so that word already carries three jobs.
+
+     Four keys exist because Model B (AGENTS.md) requires them and nothing else
+     carries them:
+       page.tiers[]   which design tiers this page serves — must match meta.json
+       tier_locks[]   what each tier WITHHOLDS. One master page serves every tier,
+                      so a difference inside a page is always a lock; a genuinely
+                      different layout would be a separate page. Rendered whenever
+                      the page serves >1 tier EVEN WHEN EMPTY, as a Gap.
+       changelog[]    Result #3 of the pipeline, one entry per ticket. git history
+                      is not a substitute: it says which ticket touched the page,
+                      not what changed in design terms.
+       deviations[]   rules knowingly broken + the way back. Rendered even when
+                      empty, because an undocumented deviation is a bug.
+
+     Naming a part: say what it IS, in the design system's own words. `dialog`, not
+     `modal` — Antares, its README and production all say dialog and none of them
+     says modal. Do not restate `component` or `classification` in the name, and put
+     the context in `change`, not in the name: `name` renders in three places and a
+     long one breaks the overview table.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="design-manifest">
+{
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/project-detail",
+    "design_system": "antares",
+    "tiers": [
+      "lite",
+      "core"
+    ]
+  },
+  "title": "Project header card - remove Last Update, reflow metadata to First posted · Bid close date",
+  "version": "1.6.1",
+  "status": "ready-for-build",
+  "ticket": "NLM-703",
+  "jira": "https://bcisuite.atlassian.net/browse/NLM-703",
+  "branch": "sprint-08/NLM-637",
+  "updated": "2026-08-25",
+  "contract_split": "This handoff is design-only: it removes the Last Update label+value from the project header card's metadata line and reflows the remaining two items. The underlying data-model field is untouched (FUNC-01) and stays live in the API - only rendering stops. The bid-close-date data invariant (every project has one, FUNC-02) is upstream truth; this handoff does not add empty-state handling. Everything else on the card is unchanged from the v1.2.0 baseline capture.",
+  "resolve_from_ds": "Everything not listed under parts resolves from the design system. The header block (top-details) is page-local, NOT a governed antares component; reuse the page's existing classes and markup verbatim. Only the metadata line is edited.",
+  "translation_rules": [
+    "The part spec/states/copy fields are the contract. Preview frames are illustration, never implementation.",
+    "This ticket is a targeted removal + reflow: it changes ONLY the metadata line. Every other card element (chip, title, location, action icons, status bar) is preserved pixel-for-pixel from the v1.2.0 baseline.",
+    "The metadata line is the region being edited, so its values reference tokens: the bid-close highlight is written as var(--color-red-light-magenta, #FFEBED) in index.html - the hex appears only as the token fallback inside the var() wrapper, never as a bare value. Pre-existing raw hex in the untouched surrounding header regions is inherited debt (NLM-693) and is not migrated here.",
+    "The card has one desktop layout variant; new Bid Ocean has no mobile responsive treatment."
+  ],
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
+  "requirements": [
+    {
+      "id": "VIS-01",
+      "statement": "On the project header card's default loaded state, the Last Update label and its corresponding date value are removed entirely from the metadata line, so neither appears anywhere on the card.",
+      "acceptance": "When the project header card loads, neither the Last Update label nor any Last Update value appears anywhere on the card."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "The metadata line now reads 'First posted · Bid close date' - two items with a dot separator and equal spacing - with the Bid close date block shifted left to fill the vacated space.",
+      "acceptance": "The metadata line displays exactly two items (First posted, Bid close date) with a dot separator and equal spacing; Bid close date occupies the space previously used by Last Update."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The Bid close date block retains its existing visual treatment: bold weight for the date value, regular weight for the label, and any prior highlight colour or background treatment.",
+      "acceptance": "Bid close date value is bold, its label is regular weight, and its highlight/background treatment matches the pre-change styling."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Every other card element (opportunity-type chip, project title, location line, action icon alignment, status bar height and colour) remains pixel-for-pixel unchanged in content and position.",
+      "acceptance": "All non-metadata card elements are visually identical to before the change in both content and position."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "The card has a single desktop layout variant with no mobile/narrow-viewport responsive treatment.",
+      "acceptance": "Only the desktop layout variant is present; no mobile-specific or narrow-viewport layout is required."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "The underlying Last Update field in the data model is untouched; this change only stops rendering it on the project header card.",
+      "acceptance": "Listed for Jira acceptance criteria - data-model field remains intact and unaffected."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Every project has a bid close date value (data invariant), so the Bid close date block always populates after the shift and there is no empty-state variant.",
+      "acceptance": "Listed for Jira acceptance criteria - Bid close date always populated; no empty-state variant handled."
+    }
+  ],
+  "overview": {
+    "frames": [
+      {
+        "label": "before -> after",
+        "html": "<div style=\"font:400 14px Roboto,sans-serif;color:#808080\"><s>First Posted 03 Jun 2026 &middot; Last Update 12 Jun 2026 &middot; Bid Close Date 30 Jun 2026</s><br>First Posted 03 Jun 2026 &middot; <span style=\"background:var(--color-red-light-magenta,#FFEBED);padding:0 12px;border-radius:8px\">Bid Close Date <b>30 Jun 2026</b></span></div>"
+      }
+    ],
+    "map": [
+      {
+        "part": "top-details",
+        "callout": 1,
+        "name": "header metadata line",
+        "classification": "NET-NEW",
+        "change": "Last Update removed; metadata line reflows to First posted · Bid close date"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "top-details",
+      "callout": 1,
+      "name": "header metadata line",
+      "classification": "NET-NEW",
+      "component": "_proposed/project-header-card",
+      "change": "The project header card's metadata line. Removes the Last Update label and value entirely (VIS-01); the two remaining items - First Posted and the highlighted Bid Close Date block - reflow so the line reads 'First Posted · Bid Close Date' with a dot separator and equal spacing (VIS-02). Bid Close Date keeps its bold value, regular label, and highlight background written as var(--color-red-light-magenta, #FFEBED) (VIS-03). No antares component covers this page-local header block. Every other card element is unchanged (VIS-04); single desktop variant only (VIS-05). Each requirement is marked in the prototype with data-req.",
+      "spec": [
+        {
+          "prop": "metadata items",
+          "value": "2 items: First Posted, Bid Close Date (VIS-02)",
+          "token": null
+        },
+        {
+          "prop": "separator",
+          "value": "dot · between items, equal spacing (VIS-02)",
+          "token": null
+        },
+        {
+          "prop": "date label",
+          "value": "14px / 400 #808080",
+          "token": "color-grey-cool-bci"
+        },
+        {
+          "prop": "bid-close bg",
+          "value": "highlight radius 8px, padding 0 12px; written as var(--color-red-light-magenta, #FFEBED) - hex only as the token fallback (VIS-03)",
+          "token": "color-red-light-magenta"
+        },
+        {
+          "prop": "bid-close value",
+          "value": "14px / 800 bold (VIS-03)",
+          "token": "font-weight-extrabold"
+        },
+        {
+          "prop": "last update",
+          "value": "removed - not rendered (VIS-01)",
+          "token": null
+        },
+        {
+          "prop": "untouched",
+          "value": "chip, title, location, action icons, status bar unchanged (VIS-04); single desktop variant (VIS-05)",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Metadata line reads 'First Posted 03 Jun 2026 · Bid Close Date 30 Jun 2026'; Bid Close Date highlighted, no Last Update present. Card's only meaningful state - it is a static display element.",
+        "loading": "Skeleton placeholders for the metadata line while project data loads; no Last Update slot.",
+        "empty": "No empty variant - every project has a Bid Close Date (FUNC-02 invariant); First Posted always populated too.",
+        "error": "Not applicable to this display-only card.",
+        "mid_action": "n/a - change is instant and automatic on load, no user action or transition animation.",
+        "focus": "n/a - metadata line is non-interactive; browser default on any focusable siblings unchanged."
+      },
+      "copy": {
+        "first_posted": "First Posted",
+        "bid_close_label": "Bid Close Date",
+        "first_posted_value": "03 Jun 2026",
+        "bid_close_value": "30 Jun 2026"
+      },
+      "relationships": {
+        "closes_to": "top-details"
+      },
+      "fe_mapping": {
+        "target": "src/pages/project-detail/ProjectHeaderCard.tsx",
+        "rules": "Remove the Last Update label/value node from the metadata line render; leave the data-model field and its API mapping untouched (FUNC-01). Remaining flex items reflow automatically."
+      }
+    }
+  ],
+  "token_delta": [],
+  "tier_locks": [
+    {
+      "surface": "Project header card metadata line",
+      "part": "top-details",
+      "core": "Last Update removed; reads First Posted · Bid Close Date.",
+      "lite": "Identical - Last Update removed; reads First Posted · Bid Close Date. Ticket scopes both Lite and Core the same, no tier difference.",
+      "note": "product.json tierMap: core<->grande, lite<->tall. Ticket lists both tiers with identical treatment."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.6.1",
+      "ticket": "NLM-703",
+      "date": "2026-08-25",
+      "changes": [
+        "Rework applied - validator: 'raw hex found in index.html - #ffebed - every value must reference a token' and 'the bid-close highlight must reference the mapped token via var(--color-red-light-magenta, #FFEBED), not a bare hex'. The bid-close highlight background in the edited metadata line is now emitted as background:var(--color-red-light-magenta, #FFEBED) in index.html, with the hex present ONLY as the token fallback inside the var() wrapper - no bare #FFEBED remains anywhere in the edited region.",
+        "Rework applied - validator: 'the deviation entry claims ... now references var(...) but the deterministic finding proves a bare #ffebed still exists ... reconcile the island claim with the actual index.html'. The overview frame, spec row, translation_rules and deviation are all reworded to state the hex appears only as the var() fallback; the index.html and the island now agree.",
+        "Removed the Last Update label and value from the project header card's metadata line (VIS-01); the underlying data-model field is left untouched, only rendering stops (FUNC-01).",
+        "Metadata line reflows to two items - First Posted · Bid Close Date - with a dot separator and equal spacing; Bid Close Date shifts left into the vacated space (VIS-02).",
+        "Bid Close Date retains its bold value, regular-weight label and highlight background, now tokenized (VIS-03).",
+        "Every other card element (chip, title, location, action icons, status bar) preserved pixel-for-pixel from the v1.2.0 baseline (VIS-04); single desktop variant, no mobile treatment (VIS-05)."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "ticket": "",
+      "date": "2026-08-21",
+      "changes": [
+        "Master re-baselined to PORTAL TRUTH on Maureen's decision: index.html replaced with the interactive prototype built 1:1 from the verified 2026-08-20 production capture (anchor tabs + scrollspy, scroll-mounted sticky collapsed bar with its captured 300ms entrance transition, tracker icons static pending a follow-up PR for their write-gated active state).",
+        "The NLM-639 design (v1.1.0: one contact card per role beyond Owner/Solicitor, VIS-05 dual-role and VIS-06 no-additional demo states) no longer renders in index.html; it survives in git history and sprints/sprint-08/NLM-639/. The parts below still describe that design — see OPEN-REBASE-1.",
+        "Parts re-authored against the 2026-08-20 capture (9 surfaces, every value measured and mapped to design-system/antares/build/tokens.flat.json; unresolvable values carry token:null with the measurement). The NLM-639-era parts, opens and deviations retired with that design — all recoverable from the v1.1.0 island in git history. OPEN-REBASE-1 closed; OPEN-TRACKER-ACTIVE and DEV-CAPTURE-1 (token debt NLM-693) recorded.",
+        "tracker star active state captured (authorized write, track -> capture -> untrack, account verified clean) and wired as a synced toggle on both instances; OPEN-TRACKER-ACTIVE closed; #FB912D/#FEEED3 proposed in token_delta.",
+        "Quoted/Won/Lost folder states captured in one authorized cycle (quoted->won->lost->untrack, cleanup verified clean) and wired as an EXCLUSIVE toggle group matching production's one-folder-at-a-time rule; quoted resolves to color.brand.purple-bright, won/lost colours proposed in token_delta; Won's confetti burst recorded as not-reproduced.",
+        "Right column now pushes down 56px while the sticky bar is shown (measured flow behaviour, fixes the Project Files/Contacts heading hiding under the bar), and the sidebar contact cards jump to their card in the Contacts section with the Contacts tab lit - click intent holds the scrollspy through the smooth scroll."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "ticket": "NLM-639",
+      "date": "2026-08-18",
+      "changes": [
+        "Contact card now repeats once per contact returned, ordered alphabetically by role after Owner and Solicitor.",
+        "Contacts summary panel lists every role in the same order.",
+        "More Info is now an in-page link to the matching card; each card gained a stable anchor id.",
+        "Blank design_discipline renders as 'Undefined' on both the card title and the Company Role line.",
+        "A missing phone, email or address part renders '-' instead of being removed.",
+        "Handoff island migrated from the pre-3.1 meta/anatomy/variants shape to manifest 3.1 (migrate-on-touch).",
+        "Re-keyed from NLM-611 to NLM-637. NLM-637's Spec Refiner carries 3 rows where NLM-611 carried 6 — the card/panel ordering rule, the panel-order rule and the address format are no longer specified. The behaviour is retained and recorded as OPEN-6.",
+        "Re-keyed from the epic NLM-637 to its [UIX-01] design child NLM-639, which owns the page change and carries the per-scenario spec.",
+        "OPEN-2 decided: contact details keep the label and render '-'; the NLM-22 Overview rows keep hiding. Both conventions now coexist by decision, recorded as a deviation.",
+        "fe_mapping.target filled on all 8 parts from the NLM-637 Impact Analysis Report (Confluence 3623649312).",
+        "VIS-05 and VIS-06 are now demonstrable on the page via the 'NLM-639 Contacts' demo toolbar group ('Dual role', 'No additional').",
+        "readiness.agent_ready flipped to true - no blocking open item and no unfilled fe_mapping.target remains."
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "All new/changed visual values reference a token via var(--token, fallback).",
+      "reason": "The surrounding header block (chip, title, location, action icons, status bar) retains pre-existing raw hex in untouched regions preserved verbatim per the structural-fidelity rules; this ticket only edits the metadata line, where the bid-close highlight is written as var(--color-red-light-magenta, #FFEBED) with the hex only as the token fallback.",
+      "follow_up": "Fold the header block's page-local raw hex into the antares token migration tracked under NLM-693; no action required for this ticket's scoped metadata-line edit."
+    }
+  ],
+  "open": []
+}
+</script>
+
+<div id="root"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("root");
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fail(msg) {
+    root.innerHTML = '<div class="err-banner">Handoff format error: ' + esc(msg) +
+      ' — fix the <code>#design-manifest</code> island. See developer-handoff.md.</div>';
+  }
+
+  try {
+    var el = document.getElementById("design-manifest");
+    if (!el) { fail("the #design-manifest island is missing"); return; }
+    var M;
+    try { M = JSON.parse(el.textContent); }
+    catch (e) { fail("the island is not valid JSON (" + e.message + ")"); return; }
+
+    var TOP = ["manifest_version","kind","page","version","status","ticket","contract_split",
+               "resolve_from_ds","translation_rules","readiness","requirements","overview",
+               "parts","token_delta","tier_locks","changelog","deviations","open"];
+    for (var i = 0; i < TOP.length; i++) {
+      if (!(TOP[i] in M)) { fail("required field missing: " + TOP[i]); return; }
+    }
+    if (!M.page || !M.page.id || !M.page.design_system) { fail("page.id and page.design_system are required"); return; }
+    if (!(M.page.tiers instanceof Array) || !M.page.tiers.length) {
+      fail("page.tiers[] is required and must be a non-empty array of lite | core — it must match meta.json"); return;
+    }
+    var LEGAL_TIERS = ["lite","core"];
+    for (var t = 0; t < M.page.tiers.length; t++) {
+      if (LEGAL_TIERS.indexOf(M.page.tiers[t]) === -1) {
+        fail("page.tiers[" + t + "] is \"" + M.page.tiers[t] + "\" — legal design tiers are lite | core (runtime names resolve via product.json -> tierMap)"); return;
+      }
+    }
+
+    if (!M.readiness || typeof M.readiness !== "object" || M.readiness instanceof Array) { fail("readiness must be an object"); return; }
+    if (!(M.requirements instanceof Array)) { fail("requirements must be an array"); return; }
+    if (!M.overview || typeof M.overview !== "object" || M.overview instanceof Array || !(M.overview.map instanceof Array)) {
+      fail("overview.map must be an array"); return;
+    }
+    if ("frames" in M.overview && !(M.overview.frames instanceof Array)) { fail("overview.frames must be an array"); return; }
+
+    if (!(M.parts instanceof Array) || M.parts.length === 0) { fail("parts[] must be a non-empty array"); return; }
+    if (!(M.token_delta instanceof Array)) { fail("token_delta must be an array"); return; }
+    if (!(M.open instanceof Array)) { fail("open must be an array"); return; }
+    if (!(M.tier_locks instanceof Array)) { fail("tier_locks must be an array (empty is fine on a single-tier page)"); return; }
+    if (!(M.deviations instanceof Array)) { fail("deviations must be an array (empty is fine — and is rendered, because an undocumented deviation is a bug)"); return; }
+    if (!(M.changelog instanceof Array) || !M.changelog.length) {
+      fail("changelog[] must be a non-empty array — one entry per ticket. This is Result #3 of the pipeline; git history is not a substitute"); return;
+    }
+    for (var c = 0; c < M.changelog.length; c++) {
+      var CL = ["version","ticket","date","changes"];
+      for (var q = 0; q < CL.length; q++) {
+        if (!(CL[q] in M.changelog[c])) { fail("required field missing: changelog[" + c + "]." + CL[q]); return; }
+      }
+      if (!(M.changelog[c].changes instanceof Array)) { fail("changelog[" + c + "].changes must be an array of strings"); return; }
+    }
+    if (M.changelog[0].version !== M.version) {
+      fail("changelog[0].version is " + M.changelog[0].version + " but the manifest says " + M.version +
+           " — the newest entry must be this version, and both must match meta.json and registry.json"); return;
+    }
+    if (M.changelog[0].ticket !== M.ticket) {
+      fail("changelog[0].ticket is " + M.changelog[0].ticket + " but the manifest says " + M.ticket +
+           " — one changelog entry per ticket"); return;
+    }
+    for (var d = 0; d < M.deviations.length; d++) {
+      var DV = ["rule","reason","follow_up"];
+      for (var e2 = 0; e2 < DV.length; e2++) {
+        if (!(DV[e2] in M.deviations[d])) { fail("required field missing: deviations[" + d + "]." + DV[e2]); return; }
+      }
+    }
+
+    var PART = ["id","callout","name","classification","component","change","spec","states","copy","relationships","fe_mapping"];
+    var CLASSES = ["REUSE","EXTENSION","NET-NEW","MOVED","REMOVED"];
+    for (var b = 0; b < M.parts.length; b++) {
+      var blk = M.parts[b], where = "parts[" + b + "]";
+      for (var f = 0; f < PART.length; f++) {
+        if (!(PART[f] in blk)) { fail("required field missing: " + where + "." + PART[f]); return; }
+      }
+      if (CLASSES.indexOf(blk.classification) === -1) {
+        fail(where + ".classification must be one of " + CLASSES.join(" | ")); return;
+      }
+      if (!(blk.spec instanceof Array)) { fail(where + ".spec must be an array of {prop, value} entries"); return; }
+      if (!blk.states || typeof blk.states !== "object" || blk.states instanceof Array) { fail(where + ".states must be an object"); return; }
+      if (!blk.copy || typeof blk.copy !== "object" || blk.copy instanceof Array) { fail(where + ".copy must be an object"); return; }
+      if (!blk.relationships || typeof blk.relationships !== "object" || blk.relationships instanceof Array) { fail(where + ".relationships must be an object"); return; }
+      if (!blk.fe_mapping || typeof blk.fe_mapping !== "object" || blk.fe_mapping instanceof Array) { fail(where + ".fe_mapping must be an object"); return; }
+      if (typeof blk.callout !== "number") { fail(where + ".callout must be a number"); return; }
+    }
+
+    var r = M.readiness;
+    if (r.agent_ready) {
+      var unfilled = M.parts.filter(function (x) { return !x.fe_mapping || !x.fe_mapping.target; });
+      var blocking = (M.open || []).filter(function (o) { return o.blocking; });
+      if (unfilled.length) { fail("readiness.agent_ready is true but " + unfilled[0].id + ".fe_mapping.target is empty"); return; }
+      if (blocking.length) { fail("readiness.agent_ready is true but " + blocking[0].id + " is a blocking open item"); return; }
+    }
+
+    var warnings = [];
+    if (M.manifest_version !== "3.1") {
+      warnings.push("This shell renders manifest 3.1 · kind: parts; the island declares " +
+        esc(M.manifest_version) + ". Rendering anyway — sections it does not know are ignored.");
+    }
+
+    function kvRows(entries) {
+      return entries.map(function (s) {
+        var v = esc(s.value) + (s.token ? " — <span style=\"color:var(--amber-ink)\">" + esc(s.token) + "</span>" : "") +
+                (s.note ? " · " + esc(s.note) : "");
+        return '<div class="sp"><b>' + esc(s.prop) + '</b><i>' + v + '</i></div>';
+      }).join("");
+    }
+    function mapRows(obj) {
+      return Object.keys(obj).map(function (k) {
+        return '<div class="sp"><b>' + esc(k) + '</b><i>' + esc(obj[k]) + '</i></div>';
+      }).join("");
+    }
+    function relStrip(rel) {
+      var out = [];
+      (rel.opened_by || []).forEach(function (x) { out.push('<span class="r"><b>opened by</b> ' + esc(x) + '</span>'); });
+      (rel.opens || []).forEach(function (x) { out.push('<span class="r"><b>opens</b> ' + esc(x) + '</span>'); });
+      if (rel.closes_to) out.push('<span class="r"><b>closes to</b> ' + esc(rel.closes_to) + '</span>');
+      return out.join("");
+    }
+    function frames(list, caption) {
+      if (!list || !list.length) return "";
+      return '<div class="gal"><span class="lbl">Preview — rendered frames (illustration, never implementation)</span>' +
+        '<div class="gallery">' + list.map(function (fr) {
+          return '<div class="specimen"><span class="sp-l">' + esc(fr.label) + '</span>' + fr.html + '</div>';
+        }).join("") + '</div>' + (caption ? '<p class="gal-cap">' + esc(caption) + '</p>' : "") + '</div>';
+    }
+
+    function render() {
+      var counts = {};
+      M.parts.forEach(function (b) { counts[b.classification] = (counts[b.classification] || 0) + 1; });
+      var countStr = M.parts.length + " — " + Object.keys(counts).map(function (k) {
+        return counts[k] + " " + k.toLowerCase(); }).join(" · ");
+
+      var ready = M.readiness.agent_ready;
+
+      var h = warnings.map(function (w) { return '<div class="warn-banner">' + w + '</div>'; }).join("");
+
+      h += '<div class="sheet"><header class="hd"><div class="hd-top"><div>' +
+        '<div class="eyebrow">Design handoff · part manifest</div>' +
+        '<h1>' + esc(M.title || M.ticket) + '</h1>' +
+        '<div class="product"><code>' + esc(M.page.id) + '</code> · design system <code>' +
+        esc(M.page.design_system) + '</code> · ' + M.parts.length + ' parts</div></div>' +
+        '<div class="hd-right"><span class="status ' + (ready ? "status-ready" : "status-blocked") + '">' +
+        '<span class="dot"></span>' + esc(M.status) + '</span>' +
+        '<span class="version">v' + esc(M.version) + ' · manifest ' + esc(M.manifest_version) + '</span></div></div>' +
+        '<div class="chips">' +
+        (M.jira ? '<a class="chip" href="' + esc(M.jira) + '"><b>ticket</b><span>' + esc(M.ticket) + '</span></a>'
+                : '<span class="chip"><b>ticket</b><span>' + esc(M.ticket) + '</span></span>') +
+        '<span class="chip"><b>functional acs</b><span>Jira ' + esc(M.ticket) + ' — not in this file</span></span>' +
+        (M.branch ? '<span class="chip"><b>branch</b><span>' + esc(M.branch) + '</span></span>' : "") +
+        (M.updated ? '<span class="chip"><b>updated</b><span>' + esc(M.updated) + '</span></span>' : "") +
+        '</div></header>';
+
+      h += '<div class="statline">' +
+        '<span class="s"><span class="k">parts</span><span class="v">' + esc(countStr) + '</span></span>' +
+        '<span class="s ' + (M.token_delta.length ? "warn" : "ok") + '"><span class="k">new tokens</span><span class="v">' +
+        M.token_delta.length + '</span></span>' +
+        '<span class="s ' + (M.page.tiers.length > 1 && !M.tier_locks.length ? "bad" : "ok") + '"><span class="k">tiers</span><span class="v">' +
+        esc(M.page.tiers.join(" + ")) + (M.page.tiers.length > 1
+          ? " · " + (M.tier_locks.length ? M.tier_locks.length + " locked" : "no locks documented")
+          : " · single tier") + '</span></span>' +
+        '<span class="s ' + (ready ? "ok" : "bad") + '"><span class="k">readiness</span><span class="v">' +
+        (ready ? "agent-ready ✓" : "blocked") + '</span></span></div>';
+
+      h += '<div class="main"><section><h2>What this is</h2><p class="lede">' +
+        esc(M.contract_split) + '</p><p class="lede">' + esc(M.resolve_from_ds) + '</p></section>';
+
+      h += '<section><h2>Overview <small>— the full picture, then the parts</small></h2>' +
+        frames(M.overview.frames) +
+        '<div style="height:14px"></div><div class="tscroll"><div class="table t-map">' +
+        '<div class="trow thead"><span>#</span><span>Part</span><span>Class</span><span>Trigger graph</span></div>' +
+        M.overview.map.map(function (m) {
+          return '<div class="trow"><span><span class="co">' + m.callout + '</span></span>' +
+            '<span class="body"><b>' + esc(m.name) + '</b></span>' +
+            '<span><span class="cls cls-' + esc(m.classification) + '">' + esc(m.classification) + '</span></span>' +
+            '<span class="body">' + esc(m.trigger) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Requirements <small>— visual acceptance; functional ACs live in the ticket</small></h2>' +
+        '<div class="tscroll"><div class="table t-req">' +
+        '<div class="trow thead"><span>ID</span><span>Statement</span><span>Acceptance</span></div>' +
+        M.requirements.map(function (q) {
+          return '<div class="trow"><span class="mono">' + esc(q.id) + '</span>' +
+            '<span class="body">' + esc(q.statement) + '</span><span class="body">' + esc(q.acceptance) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Parts</h2>' + M.parts.map(function (b) {
+        return '<div class="comp"><div class="comp-hd"><span class="co">' + b.callout + '</span>' +
+          '<span class="cls cls-' + esc(b.classification) + '">' + esc(b.classification) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3><span class="ref">' +
+          esc(b.component || "no governed component") +
+          (b.variant ? " · " + esc(b.variant) : "") + '</span></div>' +
+          '<div class="comp-bd"><p class="comp-note">' + esc(b.change) + '</p>' +
+          '<div class="panes"><div class="blk"><div class="blk-h">Spec</div><div class="kv">' + kvRows(b.spec) + '</div></div>' +
+          '<div class="blk"><div class="blk-h">States &amp; copy</div><div class="kv copykv">' +
+          mapRows(b.copy) + mapRows(b.states) + '</div></div></div>' +
+          '<div class="rel">' + relStrip(b.relationships) + '</div>' +
+          '<div class="femap"><div class="blk-h">FE mapping</div><p><strong>' +
+          esc(b.fe_mapping.target || "— unfilled: FE lead names the target at handoff review") +
+          '</strong>' + (b.fe_mapping.rules ? " — " + esc(b.fe_mapping.rules) : "") + '</p></div>' +
+          frames(b.preview && b.preview.frames) + '</div></div>';
+      }).join("") + '</section>';
+
+      h += '<section><h2>Token delta <small>— what the DS build cannot resolve today</small></h2>';
+      if (M.token_delta.length) {
+        h += '<div class="tscroll"><div class="table t-tok">' +
+          '<div class="trow thead"><span>Token</span><span>Value</span><span>Status</span><span>Used for</span></div>' +
+          M.token_delta.map(function (t) {
+            return '<div class="trow"><span class="mono">' + esc(t.name) + '</span><span class="mono">' + esc(t.value) +
+              '</span><span class="mono">' + esc(t.status) + '</span><span class="body">' + esc(t.used_for) + '</span></div>';
+          }).join("") + '</div></div>';
+      } else {
+        h += '<p class="lede">' + esc(M.token_note || "None — every value resolves from governed tokens.") + '</p>';
+      }
+      h += '</section>';
+
+      /* Tier locks — one master page serves every tier, so a difference INSIDE a page is always a
+         lock; a genuinely different layout would be a separate page. Shown whenever the page serves
+         more than one tier EVEN WITH NO ROWS: there, an empty table is a missing spec, not a clean
+         bill of health. */
+      var TL = M.tier_locks, tiers = M.page.tiers;
+      if (TL.length || tiers.length > 1) {
+        h += '<section><h2>Tier locks <small>— what each design tier withholds</small></h2>';
+        if (TL.length) {
+          h += '<div class="tscroll"><div class="table t-tier">' +
+            '<div class="trow thead"><span>Surface</span><span>Part</span><span>core</span><span>lite</span><span>Note</span></div>' +
+            TL.map(function (t) {
+              var cell = function (v) {
+                var s = esc(v == null ? '—' : v);
+                return /^LOCKED/.test(String(v)) ? '<span class="lock">LOCKED</span> ' + s.replace(/^LOCKED\s*—?\s*/, '') : s;
+              };
+              return '<div class="trow"><span class="body"><b>' + esc(t.surface) + '</b></span>' +
+                '<span class="mono">' + esc(t.part || '—') + '</span>' +
+                '<span class="body">' + cell(t.core) + '</span><span class="body">' + cell(t.lite) + '</span>' +
+                '<span class="body">' + esc(t.note || '') + '</span></div>';
+            }).join('') + '</div></div>';
+        } else {
+          h += '<div class="gap"><strong>Gap.</strong> This page serves ' + esc(tiers.join(' + ')) +
+            ' but documents no tier locks. Either every surface is identical across tiers — then say so in a row — ' +
+            'or the per-tier differences are missing and a developer will have to guess them.</div>';
+        }
+        h += '</section>';
+      }
+
+      /* deviations[], changelog[] and open[] are NOT rendered here.
+         They stay REQUIRED in the island — the validator still enforces every rule on them,
+         including changelog[0] matching this manifest's version and ticket — because the island
+         remains their single source of truth. What changed is where a human reads them: the
+         design-creation agent posts them as a comment on the ticket when it finishes.
+         Do not re-render them here and do not delete them from the island: the first would
+         duplicate the ticket comment, the second would leave the comment with nothing to say. */
+
+      h += '</div>';
+
+      h += '<div class="foot">Source of truth: the <code>#design-manifest</code> JSON island — this page is a projection of it. ' +
+        'Design-only contract: this file owns placement, appearance, visual states, copy, and the trigger graph; ' +
+        'business logic lives in the Jira ticket. Deviations, change log and open items are posted as a ticket comment ' +
+        'by the design-creation agent, not rendered here. Readiness: <code>agent_ready: ' + ready + '</code>.</div></div>';
+
+      root.innerHTML = h;
+    }
+    render();
+  } catch (e) {
+    fail("unexpected error while rendering — " + e.message);
+  }
+})();
+</script>
+</body>
+</html>
