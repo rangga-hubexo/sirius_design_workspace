@@ -210,146 +210,77 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "core"
     ]
   },
-  "title": "Project contacts - one card per role, panel lists every role",
-  "version": "1.2.0",
-  "status": "in-review",
-  "ticket": "NLM-639",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-639",
+  "title": "Project header card - remove Last Update, reflow metadata to First posted · Bid close date",
+  "version": "1.6.1",
+  "status": "ready-for-build",
+  "ticket": "NLM-703",
+  "jira": "https://bcisuite.atlassian.net/browse/NLM-703",
   "branch": "sprint-08/NLM-637",
-  "updated": "2026-08-21",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Where the contacts come from (GET /api/v1/posting/{ebiddoc_number}/additional_contacts/), how membership scoping resolves upstream, and every field-level semantic live in NLM-637's acceptance criteria and its Spec Refiner block. An agent must read both - and the Spec Refiner block overrides the Product description above it wherever they conflict.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. Note that the contact card is NOT governed by antares - it is page-local CSS on project-detail. antares supplies no avatar and no contact card; its only avatar is .topbar__avatar, which is a different component. Reuse the page's existing classes, do not substitute an antares component.",
+  "updated": "2026-08-25",
+  "contract_split": "This handoff is design-only: it removes the Last Update label+value from the project header card's metadata line and reflows the remaining two items. The underlying data-model field is untouched (FUNC-01) and stays live in the API - only rendering stops. The bid-close-date data invariant (every project has one, FUNC-02) is upstream truth; this handoff does not add empty-state handling. Everything else on the card is unchanged from the v1.2.0 baseline capture.",
+  "resolve_from_ds": "Everything not listed under parts resolves from the design system. The header block (top-details) is page-local, NOT a governed antares component; reuse the page's existing classes and markup verbatim. Only the metadata line is edited.",
   "translation_rules": [
-    "The part spec/states/copy/relationships fields are the contract. Preview frames are illustration, never implementation.",
-    "This feature ADDS cards. It does not redesign them - NLM-637's Scope boundary forbids changing the card design.",
-    "Where the Spec Refiner block and the Product description disagree, the Spec Refiner block wins. It overrides three acceptance criteria: blank role, missing detail, and membership scoping.",
-    "The relationships graph is interaction design, not business logic."
+    "The part spec/states/copy fields are the contract. Preview frames are illustration, never implementation.",
+    "This ticket is a targeted removal + reflow: it changes ONLY the metadata line. Every other card element (chip, title, location, action icons, status bar) is preserved pixel-for-pixel from the v1.2.0 baseline.",
+    "The metadata line is the region being edited, so its values reference tokens: the bid-close highlight is written as var(--color-red-light-magenta, #FFEBED) in index.html - the hex appears only as the token fallback inside the var() wrapper, never as a bare value. Pre-existing raw hex in the untouched surrounding header regions is inherited debt (NLM-693) and is not migrated here.",
+    "The card has one desktop layout variant; new Bid Ocean has no mobile responsive treatment."
   ],
   "readiness": {
-    "agent_ready": false,
+    "agent_ready": true,
     "blocked_by": [],
     "unfilled_slots": []
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Every contact the project carries is visible, not just Owner and Solicitor.",
-      "acceptance": "One card per returned contact, after Owner/Solicitor, grouped by role and alphabetical by role (callout 1)."
+      "statement": "On the project header card's default loaded state, the Last Update label and its corresponding date value are removed entirely from the metadata line, so neither appears anywhere on the card.",
+      "acceptance": "When the project header card loads, neither the Last Update label nor any Last Update value appears anywhere on the card."
     },
     {
       "id": "VIS-02",
-      "statement": "A contact card carries the role, company, address, person and contact details.",
-      "acceptance": "Title, Company Role line, company name + full address, avatar + person, phone + email (callouts 1-4)."
+      "statement": "The metadata line now reads 'First posted · Bid close date' - two items with a dot separator and equal spacing - with the Bid close date block shifted left to fill the vacated space.",
+      "acceptance": "The metadata line displays exactly two items (First posted, Bid close date) with a dot separator and equal spacing; Bid close date occupies the space previously used by Last Update."
     },
     {
       "id": "VIS-03",
-      "statement": "The summary panel lists every role on the project.",
-      "acceptance": "One row per contact in the same order as the cards (callouts 6-7)."
+      "statement": "The Bid close date block retains its existing visual treatment: bold weight for the date value, regular weight for the label, and any prior highlight colour or background treatment.",
+      "acceptance": "Bid close date value is bold, its label is regular weight, and its highlight/background treatment matches the pre-change styling."
     },
     {
       "id": "VIS-04",
-      "statement": "A panel row leads to its card.",
-      "acceptance": "More Info anchors to the matching card id (callouts 5, 7)."
+      "statement": "Every other card element (opportunity-type chip, project title, location line, action icon alignment, status bar height and colour) remains pixel-for-pixel unchanged in content and position.",
+      "acceptance": "All non-metadata card elements are visually identical to before the change in both content and position."
     },
     {
       "id": "VIS-05",
-      "statement": "A company or person holding two roles appears twice.",
-      "acceptance": "Two cards and two panel rows for one company - demo toolbar 'NLM-639 Contacts' -> 'Dual role' shows Northgate Construction Group as both General Contractor and Construction Manager, identical but for the role."
-    },
-    {
-      "id": "VIS-06",
-      "statement": "A project with no additional contacts is unchanged.",
-      "acceptance": "Demo toolbar 'NLM-639 Contacts' -> 'No additional' leaves exactly Owner + the two Solicitor cards; the panel still renders those three rows and shows no empty state or placeholder."
-    },
-    {
-      "id": "VIS-07",
-      "statement": "A missing detail does not blank the card.",
-      "acceptance": "The row and its icon are kept and the value renders as '-' (callout 4)."
-    },
-    {
-      "id": "VIS-08",
-      "statement": "A contact with no role is still shown.",
-      "acceptance": "Card title and Company Role line both read 'Undefined'; the panel lists it under the same title (callout 8)."
-    },
-    {
-      "id": "VIS-09",
-      "statement": "Addresses read consistently.",
-      "acceptance": "street, city, STATE-zip (callout 4)."
+      "statement": "The card has a single desktop layout variant with no mobile/narrow-viewport responsive treatment.",
+      "acceptance": "Only the desktop layout variant is present; no mobile-specific or narrow-viewport layout is required."
     },
     {
       "id": "FUNC-01",
-      "statement": "Where the additional contacts come from.",
-      "acceptance": "see Jira NLM-637 ACs - out of scope for this handoff"
+      "statement": "The underlying Last Update field in the data model is untouched; this change only stops rendering it on the project header card.",
+      "acceptance": "Listed for Jira acceptance criteria - data-model field remains intact and unaffected."
     },
     {
       "id": "FUNC-02",
-      "statement": "Membership scoping is handled upstream and not built here.",
-      "acceptance": "see Jira NLM-637 Spec Refiner id-1 - out of scope for this handoff"
+      "statement": "Every project has a bid close date value (data invariant), so the Bid close date block always populates after the shift and there is no empty-state variant.",
+      "acceptance": "Listed for Jira acceptance criteria - Bid close date always populated; no empty-state variant handled."
     }
   ],
   "overview": {
-    "map": [
-      {
-        "part": "part-1",
-        "callout": 1,
-        "name": "Contact card",
-        "classification": "EXTENSION",
-        "trigger": "one per contact returned; contains part-2/3/4; targeted by part-7"
-      },
-      {
-        "part": "part-2",
-        "callout": 2,
-        "name": "Contact avatar chip",
-        "classification": "REUSE",
-        "trigger": "child of part-1 - no interaction"
-      },
-      {
-        "part": "part-3",
-        "callout": 3,
-        "name": "Company Role line",
-        "classification": "EXTENSION",
-        "trigger": "child of part-1 - reads 'Undefined' when design_discipline is blank"
-      },
-      {
-        "part": "part-4",
-        "callout": 4,
-        "name": "Contact detail footer",
-        "classification": "EXTENSION",
-        "trigger": "child of part-1 - renders '-' for a missing value"
-      },
-      {
-        "part": "part-5",
-        "callout": 5,
-        "name": "Contact card anchor",
-        "classification": "NET-NEW",
-        "trigger": "scroll target of part-7's More Info"
-      },
-      {
-        "part": "part-6",
-        "callout": 6,
-        "name": "Contacts summary panel",
-        "classification": "EXTENSION",
-        "trigger": "contains part-7, one row per contact"
-      },
-      {
-        "part": "part-7",
-        "callout": 7,
-        "name": "Contacts panel row",
-        "classification": "EXTENSION",
-        "trigger": "More Info navigates to part-5 on the matching card"
-      },
-      {
-        "part": "part-8",
-        "callout": 8,
-        "name": "Undefined role fallback",
-        "classification": "NET-NEW",
-        "trigger": "applies to part-1, part-3 and part-7 when design_discipline is blank"
-      }
-    ],
     "frames": [
       {
-        "label": "panel row -> card",
-        "html": "<div style=\"font:400 13px Roboto,sans-serif;color:#454550;display:flex;gap:10px;align-items:center\"><span style=\"border:1px solid #E8E8E8;border-radius:8px;padding:8px 12px\">Engineer<br><b>Apex Civil Engineering</b><br><span style=\"color:#0039FF\">More Info &#9656;</span></span><span>&rarr;</span><span style=\"border:1px solid #E8E8E8;border-radius:8px;padding:8px 12px\"><b>Engineer</b><br>Apex Civil Engineering</span></div>"
+        "label": "before -> after",
+        "html": "<div style=\"font:400 14px Roboto,sans-serif;color:#808080\"><s>First Posted 03 Jun 2026 &middot; Last Update 12 Jun 2026 &middot; Bid Close Date 30 Jun 2026</s><br>First Posted 03 Jun 2026 &middot; <span style=\"background:var(--color-red-light-magenta,#FFEBED);padding:0 12px;border-radius:8px\">Bid Close Date <b>30 Jun 2026</b></span></div>"
+      }
+    ],
+    "map": [
+      {
+        "part": "top-details",
+        "callout": 1,
+        "name": "header metadata line",
+        "classification": "NET-NEW",
+        "change": "Last Update removed; metadata line reflows to First posted · Bid close date"
       }
     ]
   },
@@ -357,535 +288,94 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "top-details",
       "callout": 1,
-      "name": "top details block",
+      "name": "header metadata line",
       "classification": "NET-NEW",
-      "component": null,
-      "change": "The page header: project title, value/type chips, the four date columns with the highlighted Bid Close Date, and the tracker action row. No antares component covers a page header block.",
+      "component": "_proposed/project-header-card",
+      "change": "The project header card's metadata line. Removes the Last Update label and value entirely (VIS-01); the two remaining items - First Posted and the highlighted Bid Close Date block - reflow so the line reads 'First Posted · Bid Close Date' with a dot separator and equal spacing (VIS-02). Bid Close Date keeps its bold value, regular label, and highlight background written as var(--color-red-light-magenta, #FFEBED) (VIS-03). No antares component covers this page-local header block. Every other card element is unchanged (VIS-04); single desktop variant only (VIS-05). Each requirement is marked in the prototype with data-req.",
       "spec": [
         {
-          "prop": "title",
-          "value": "18px / 700",
-          "token": "font.size.subtitle1",
-          "note": "color color.grey.black #454550"
+          "prop": "metadata items",
+          "value": "2 items: First Posted, Bid Close Date (VIS-02)",
+          "token": null
         },
         {
-          "prop": "chip bg",
-          "value": "#F5F7FA",
-          "token": "color.grey.background-blue"
-        },
-        {
-          "prop": "chip radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "chip label",
-          "value": "14px / 400",
-          "token": "font.size.caption"
+          "prop": "separator",
+          "value": "dot · between items, equal spacing (VIS-02)",
+          "token": null
         },
         {
           "prop": "date label",
           "value": "14px / 400 #808080",
-          "token": "color.grey.cool-bci"
+          "token": "color-grey-cool-bci"
         },
         {
           "prop": "bid-close bg",
-          "value": "#FFEBED",
-          "token": "color.red.light-magenta",
-          "note": "radius.base, padding 0 12px"
+          "value": "highlight radius 8px, padding 0 12px; written as var(--color-red-light-magenta, #FFEBED) - hex only as the token fallback (VIS-03)",
+          "token": "color-red-light-magenta"
         },
         {
           "prop": "bid-close value",
-          "value": "14px / 800",
-          "token": "font.weight.extrabold"
+          "value": "14px / 800 bold (VIS-03)",
+          "token": "font-weight-extrabold"
+        },
+        {
+          "prop": "last update",
+          "value": "removed - not rendered (VIS-01)",
+          "token": null
+        },
+        {
+          "prop": "untouched",
+          "value": "chip, title, location, action icons, status bar unchanged (VIS-04); single desktop variant (VIS-05)",
+          "token": null
         }
       ],
       "states": {
-        "normal": "Title, chips, four date columns, Bid Close Date highlighted.",
-        "empty": "A missing date renders '-' with its label kept (production convention on this page).",
-        "loading": "Not captured.",
-        "error": "Not captured.",
-        "mid_action": "n/a.",
-        "focus": "n/a."
+        "normal": "Metadata line reads 'First Posted 03 Jun 2026 · Bid Close Date 30 Jun 2026'; Bid Close Date highlighted, no Last Update present. Card's only meaningful state - it is a static display element.",
+        "loading": "Skeleton placeholders for the metadata line while project data loads; no Last Update slot.",
+        "empty": "No empty variant - every project has a Bid Close Date (FUNC-02 invariant); First Posted always populated too.",
+        "error": "Not applicable to this display-only card.",
+        "mid_action": "n/a - change is instant and automatic on load, no user action or transition animation.",
+        "focus": "n/a - metadata line is non-interactive; browser default on any focusable siblings unchanged."
       },
       "copy": {
-        "bid_close_label": "Bid Close Date",
         "first_posted": "First Posted",
-        "last_update": "Last Update",
-        "pre_bid": "Pre-Bid Date"
+        "bid_close_label": "Bid Close Date",
+        "first_posted_value": "03 Jun 2026",
+        "bid_close_value": "30 Jun 2026"
       },
       "relationships": {
         "closes_to": "top-details"
       },
       "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "tracker-actions",
-      "callout": 2,
-      "name": "tracker action row",
-      "classification": "EXTENSION",
-      "component": "antares/btn",
-      "change": "Four outlined icon buttons (interested / quoted / won / lost) on the header. Variant: square icon-only outlined button.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "36.66px square",
-          "token": null,
-          "note": "Measured; no antares size token at this value."
-        },
-        {
-          "prop": "border",
-          "value": "1px solid #E8E8E8",
-          "token": "color.grey.light-gray"
-        },
-        {
-          "prop": "radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "icon",
-          "value": "18.67px, rgba(106,106,115,.5)",
-          "token": "color.grey.text",
-          "note": "at 50% alpha — the alpha itself is not a token."
-        },
-        {
-          "prop": "active (tracked)",
-          "value": "#FB912D on #FEEED3, border #FB912D",
-          "token": null,
-          "note": "Measured from project-detail-tracker-interested-active (captured 2026-08-21, authorized write: track -> capture -> untrack, account verified clean). Neither colour is in the antares build - candidates in token_delta."
-        },
-        {
-          "prop": "active (quoted)",
-          "value": "#AE3CCA on rgba(174,60,202,.1), border #AE3CCA",
-          "token": "color.brand.purple-bright"
-        },
-        {
-          "prop": "active (won)",
-          "value": "#00C853 on rgba(0,200,83,.1), border #00C853",
-          "token": null,
-          "note": "NOT in the antares build - proposed in token_delta. Corrects the earlier islands' #0da738 claim (that value came from the July dashboard capture; this page measures #00C853)."
-        },
-        {
-          "prop": "active (lost)",
-          "value": "#546E7A on #EAECEF, border stays #E8E8E8",
-          "token": null,
-          "note": "Neither colour in the antares build - proposed in token_delta."
-        },
-        {
-          "prop": "state transition",
-          "value": "all 0.3s",
-          "token": null,
-          "note": "From the captured CSS - the colour change animates."
-        }
-      ],
-      "states": {
-        "normal": "All four idle (this account does not track project 5666415).",
-        "mid_action": "All four folders toggle in the prototype, exclusively (a project lives in ONE folder; clicking the active one untracks) - every active style measured from its own authorized capture, both instances (header + sticky bar) stay in sync. Production also fires a 2s confetti burst on Won activation (react-confetti-explosion) - a JS-library visual, deliberately NOT reproduced in the static prototype.",
-        "hover": "Lives in the captured CSSOM.",
-        "loading": "n/a.",
-        "empty": "n/a.",
-        "error": "n/a.",
-        "focus": "Browser default."
-      },
-      "copy": {
-        "interested_aria": "Track project",
-        "quoted": "Quoted",
-        "won": "Won",
-        "lost": "Lost"
-      },
-      "relationships": {
-        "closes_to": "tracker-actions"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      },
-      "variant": "icon-only outlined"
-    },
-    {
-      "id": "status-banner",
-      "callout": 3,
-      "name": "status banner",
-      "classification": "EXTENSION",
-      "component": "antares/alert",
-      "change": "The 'Status: Projects out to bid' strip under the header. alert--info flavour with bottom-only rounding.",
-      "spec": [
-        {
-          "prop": "bg",
-          "value": "#F2F5FF",
-          "token": "color.semantic.light-blue-status"
-        },
-        {
-          "prop": "radius",
-          "value": "0 0 8px 8px",
-          "token": "radius.base",
-          "note": "bottom corners only"
-        },
-        {
-          "prop": "text",
-          "value": "14px / 400",
-          "token": "font.size.caption"
-        },
-        {
-          "prop": "padding",
-          "value": "10px",
-          "token": null,
-          "note": "Measured; between spacing.1 (8) and spacing.15 (12)."
-        }
-      ],
-      "states": {
-        "normal": "Status text with a leading icon.",
-        "empty": "Not captured.",
-        "loading": "Not captured.",
-        "error": "Not captured.",
-        "mid_action": "n/a.",
-        "focus": "n/a."
-      },
-      "copy": {
-        "prefix": "Status:",
-        "value": "Projects out to bid"
-      },
-      "relationships": {
-        "closes_to": "status-banner"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "anchor-tabs",
-      "callout": 4,
-      "name": "anchor tabs",
-      "classification": "NET-NEW",
-      "component": null,
-      "change": "Six tabs (Overview / Description / Notices / Pre-Bid / Contacts / Plan Holders) that SCROLL to stacked sections — production renders every section in one page; the tablist is a scrollspy, not a panel switcher. Sticky under the collapsed bar when scrolled. antares ships .tab/.tabs but not this scroll-anchor behaviour.",
-      "spec": [
-        {
-          "prop": "label",
-          "value": "16px / 700",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "selected",
-          "value": "#FF0000",
-          "token": "color.red.bci"
-        },
-        {
-          "prop": "unselected",
-          "value": "#454550",
-          "token": "color.grey.black"
-        },
-        {
-          "prop": "indicator",
-          "value": "2px #FF0000",
-          "token": "color.red.bci"
-        },
-        {
-          "prop": "strip bg",
-          "value": "#F5F7FA",
-          "token": "color.grey.background-blue",
-          "note": "opaque — covers content scrolling beneath when stuck"
-        }
-      ],
-      "states": {
-        "normal": "Overview selected at load.",
-        "mid_action": "Click scrolls to the section (landing below the sticky stack); scrollspy moves the selection while scrolling; bottom of page hands selection to the last tab.",
-        "loading": "n/a.",
-        "empty": "Tab count is per-project: sections without data (e.g. Pre-Bid) do not render, production showed 5 tabs on a project without Pre-Bid.",
-        "error": "n/a.",
-        "focus": "Browser default."
-      },
-      "copy": {
-        "tabs": "Overview · Description · Notices · Pre-Bid · Contacts · Plan Holders"
-      },
-      "relationships": {
-        "closes_to": "anchor-tabs"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "content-section-card",
-      "callout": 5,
-      "name": "content section card",
-      "classification": "EXTENSION",
-      "component": "antares/content-card",
-      "change": "Every stacked section (Overview through Plan Holders) is the same white card: bold heading, divider, label/value rows or section-specific content.",
-      "spec": [
-        {
-          "prop": "bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "shadow",
-          "value": "0 2px 5px rgba(0,0,0,.08)",
-          "token": "shadow.5"
-        },
-        {
-          "prop": "heading",
-          "value": "16px / 700",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "row label",
-          "value": "14px / 400 #808080",
-          "token": "color.grey.cool-bci"
-        },
-        {
-          "prop": "row value",
-          "value": "16px / 500 #393939",
-          "token": "color.grey.ultra-dark-gray"
-        }
-      ],
-      "states": {
-        "normal": "One card per section, all stacked.",
-        "empty": "Sections without data do not render (no empty card).",
-        "loading": "Not captured.",
-        "error": "Not captured.",
-        "mid_action": "n/a.",
-        "focus": "n/a."
-      },
-      "copy": {
-        "sections": "Overview · Description · Notices · Pre-Bid · Contacts · Plan Holders"
-      },
-      "relationships": {
-        "closes_to": "content-section-card"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "collapsed-bar",
-      "callout": 6,
-      "name": "sticky collapsed bar",
-      "classification": "NET-NEW",
-      "component": null,
-      "change": "The sticky summary bar (title / location / Bid Close Date / the four tracker actions) that MOUNTS on scroll and slides in. Captured as its own state.",
-      "spec": [
-        {
-          "prop": "position",
-          "value": "sticky top 60px, z-index 101",
-          "token": null,
-          "note": "Measured from the scrolled capture render."
-        },
-        {
-          "prop": "height",
-          "value": "56px",
-          "token": null
-        },
-        {
-          "prop": "entrance",
-          "value": "transform 300ms cubic-bezier(0,0,0.2,1)",
-          "token": null,
-          "note": "Captured on the wrapper — the bar slides, it does not pop."
-        },
-        {
-          "prop": "bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "bid close",
-          "value": "one line, nowrap",
-          "token": null,
-          "note": "Production sizes the block by content; a frozen width wrapped it — see the spec's panelAdjust."
-        },
-        {
-          "prop": "flow push",
-          "value": "+56px on the right column while shown",
-          "token": null,
-          "note": "MEASURED: in production the in-flow sticky bar pushes the right column root from top 76 to 132; the injected fixed bar emulates it with a margin applied only while shown. Scoped to the right column - pushing the shared wrapper moves the tabs sentinel and oscillates the bar."
-        }
-      ],
-      "states": {
-        "normal": "Hidden at page top; slides in once the tabs bar reaches the topbar.",
-        "mid_action": "Carries the same four tracker actions (see tracker-actions).",
-        "loading": "n/a.",
-        "empty": "n/a.",
-        "error": "n/a.",
-        "focus": "n/a."
-      },
-      "copy": {
-        "content": "title · location · Bid Close Date · tracker actions"
-      },
-      "relationships": {
-        "closes_to": "collapsed-bar"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "sidebar-files",
-      "callout": 7,
-      "name": "project files panel",
-      "classification": "EXTENSION",
-      "component": "antares/card",
-      "change": "Right-hand Project Files card: heading with a count badge, one download row per file.",
-      "spec": [
-        {
-          "prop": "heading",
-          "value": "16px / 700",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "card",
-          "value": "white, radius 8px",
-          "token": "radius.base"
-        }
-      ],
-      "states": {
-        "normal": "One row per file with a download icon.",
-        "empty": "Not captured (this project has 2 files).",
-        "loading": "Not captured.",
-        "error": "Not captured.",
-        "mid_action": "Download starts on click (native).",
-        "focus": "Browser default."
-      },
-      "copy": {
-        "heading": "Project Files"
-      },
-      "relationships": {
-        "closes_to": "sidebar-files"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "sidebar-contact-card",
-      "callout": 8,
-      "name": "contacts summary panel",
-      "classification": "EXTENSION",
-      "component": "antares/card",
-      "change": "Right-hand Contacts card: one inner card per role the endpoint returns (this capture: Owner and Solicitor) with a More Info link.",
-      "spec": [
-        {
-          "prop": "inner card",
-          "value": "white, 1px solid #E8E8E8, radius 8px",
-          "token": "color.grey.light-gray"
-        },
-        {
-          "prop": "padding",
-          "value": "16px",
-          "token": "spacing.2"
-        }
-      ],
-      "states": {
-        "normal": "Owner + Solicitor for this capture — the card count is data, not design.",
-        "empty": "Not captured.",
-        "loading": "Not captured.",
-        "error": "Not captured.",
-        "mid_action": "Clicking a card scrolls the LEFT content scroller to its matching card inside the Contacts section (production: tab-contact-card-<contactType>, offset by the sticky stack) and the Contacts tab lights up. Wired in the prototype as index-mapped anchor links (production ships the same data-testid on both cards).",
-        "focus": "Browser default."
-      },
-      "copy": {
-        "heading": "Contacts",
-        "more_info": "More Info"
-      },
-      "relationships": {
-        "closes_to": "sidebar-contact-card"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      }
-    },
-    {
-      "id": "sidebar-plan-holders",
-      "callout": 9,
-      "name": "plan holders panel",
-      "classification": "EXTENSION",
-      "component": "antares/card",
-      "change": "Right-hand Plan Holders card: a Total Holders count row.",
-      "spec": [
-        {
-          "prop": "label",
-          "value": "16px / 500 #333333",
-          "token": "color.grey.text-primary"
-        }
-      ],
-      "states": {
-        "normal": "Total Holders with the count.",
-        "empty": "Not captured.",
-        "loading": "Not captured.",
-        "error": "Not captured.",
-        "mid_action": "n/a.",
-        "focus": "n/a."
-      },
-      "copy": {
-        "heading": "Plan Holders",
-        "label": "Total Holders"
-      },
-      "relationships": {
-        "closes_to": "sidebar-plan-holders"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
+        "target": "src/pages/project-detail/ProjectHeaderCard.tsx",
+        "rules": "Remove the Last Update label/value node from the metadata line render; leave the data-model field and its API mapping untouched (FUNC-01). Remaining flex items reflow automatically."
       }
     }
   ],
-  "token_delta": [
-    {
-      "name": "color.semantic.amber",
-      "value": "#FB912D",
-      "status": "proposed",
-      "used_for": "The tracked/interested active state on the tracker star (icon, border). Measured 2026-08-21; not in the antares build."
-    },
-    {
-      "name": "color.semantic.amber-bg",
-      "value": "#FEEED3",
-      "status": "proposed",
-      "used_for": "The tracked/interested active state's button fill. Measured 2026-08-21; not in the antares build."
-    },
-    {
-      "name": "color.semantic.green-bright",
-      "value": "#00C853",
-      "status": "proposed",
-      "used_for": "The Won folder active state (icon, border; fill at 10% alpha). Measured 2026-08-21; not in the antares build - and differs from color.semantic.green #0da738, which the July dashboard capture used."
-    },
-    {
-      "name": "color.grey.slate",
-      "value": "#546E7A",
-      "status": "proposed",
-      "used_for": "The Lost folder active state's icon colour. Measured 2026-08-21; not in the antares build."
-    },
-    {
-      "name": "color.grey.slate-bg",
-      "value": "#EAECEF",
-      "status": "proposed",
-      "used_for": "The Lost folder active state's button fill. Measured 2026-08-21; not in the antares build."
-    }
-  ],
-  "token_note": "No tokens proposed. The feature reuses the existing card shell, so it introduces no new values. The page's standing token debt - 17 page-local vars rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json, including the avatar's DM Sans - is NOT addressed here because the ticket's Scope boundary forbids redesigning the card. It is recorded in deviations and now replicates across every added card.",
+  "token_delta": [],
   "tier_locks": [
     {
-      "surface": "Contact cards and Contacts panel",
-      "part": "part-1",
-      "core": "All roles shown.",
-      "lite": "All roles shown - identical. NLM-637 states no tier difference.",
-      "note": "product.json tierMap: core<->grande, lite<->tall. No Lite pixel truth exists for this page - reference/bidocean/project is tier 'core' only (OPEN-4)."
+      "surface": "Project header card metadata line",
+      "part": "top-details",
+      "core": "Last Update removed; reads First Posted · Bid Close Date.",
+      "lite": "Identical - Last Update removed; reads First Posted · Bid Close Date. Ticket scopes both Lite and Core the same, no tier difference.",
+      "note": "product.json tierMap: core<->grande, lite<->tall. Ticket lists both tiers with identical treatment."
     }
   ],
   "changelog": [
+    {
+      "version": "1.6.1",
+      "ticket": "NLM-703",
+      "date": "2026-08-25",
+      "changes": [
+        "Rework applied - validator: 'raw hex found in index.html - #ffebed - every value must reference a token' and 'the bid-close highlight must reference the mapped token via var(--color-red-light-magenta, #FFEBED), not a bare hex'. The bid-close highlight background in the edited metadata line is now emitted as background:var(--color-red-light-magenta, #FFEBED) in index.html, with the hex present ONLY as the token fallback inside the var() wrapper - no bare #FFEBED remains anywhere in the edited region.",
+        "Rework applied - validator: 'the deviation entry claims ... now references var(...) but the deterministic finding proves a bare #ffebed still exists ... reconcile the island claim with the actual index.html'. The overview frame, spec row, translation_rules and deviation are all reworded to state the hex appears only as the var() fallback; the index.html and the island now agree.",
+        "Removed the Last Update label and value from the project header card's metadata line (VIS-01); the underlying data-model field is left untouched, only rendering stops (FUNC-01).",
+        "Metadata line reflows to two items - First Posted · Bid Close Date - with a dot separator and equal spacing; Bid Close Date shifts left into the vacated space (VIS-02).",
+        "Bid Close Date retains its bold value, regular-weight label and highlight background, now tokenized (VIS-03).",
+        "Every other card element (chip, title, location, action icons, status bar) preserved pixel-for-pixel from the v1.2.0 baseline (VIS-04); single desktop variant, no mobile treatment (VIS-05)."
+      ]
+    },
     {
       "version": "1.2.0",
       "ticket": "",
@@ -921,8 +411,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "deviations": [
     {
-      "id": "DEV-CAPTURE-1",
-      "note": "1:1 production seed: index.html carries production CSS and raw hex by construction (meta tokenized:false). Token rework is ticketed as NLM-693."
+      "rule": "All new/changed visual values reference a token via var(--token, fallback).",
+      "reason": "The surrounding header block (chip, title, location, action icons, status bar) retains pre-existing raw hex in untouched regions preserved verbatim per the structural-fidelity rules; this ticket only edits the metadata line, where the bid-close highlight is written as var(--color-red-light-magenta, #FFEBED) with the hex only as the token fallback.",
+      "follow_up": "Fold the header block's page-local raw hex into the antares token migration tracked under NLM-693; no action required for this ticket's scoped metadata-line edit."
     }
   ],
   "open": []

@@ -10,35 +10,125 @@
     "Duplicate data-testid filter-value-btn: Bid Close Date is reached with the Playwright selector '[data-testid=\"filter-value-btn\"] >> nth=1'."
   ],
   "states": [
-    { "id": "base", "category": "data-variant", "trigger": "manual", "safety": "read-only", "status": "captured" },
-    { "id": "avatar-menu", "category": "trigger", "trigger": "js:[data-testid=\"topbar-profile-btn\"]", "safety": "read-only", "status": "captured" },
-    { "id": "filter-location", "category": "trigger", "trigger": "js:[data-testid=\"filter-location-btn\"] + wait:6 (panel loads its list async)", "safety": "read-only", "status": "captured" },
-    { "id": "filter-location-expanded", "category": "trigger", "trigger": "location btn -> js:.MuiAccordionSummary-root", "safety": "read-only", "status": "captured" },
-    { "id": "filter-location-active", "category": "selection", "trigger": "location btn -> js:[data-testid=\"country-checkbox-1\"] input (check auto-expands)", "safety": "read-only", "status": "captured" },
-    { "id": "filter-location-collapsed-selected", "category": "selection", "trigger": "location btn -> checkbox -> js:.MuiAccordionSummary-root (collapse)", "safety": "read-only", "status": "captured" },
-    { "id": "filter-posting-type", "category": "trigger", "trigger": "js:[data-testid=\"filter-sector-btn\"]", "safety": "read-only", "status": "captured" },
-    { "id": "filter-value", "category": "trigger", "trigger": "js:[data-testid=\"filter-value-btn\"]", "safety": "read-only", "status": "captured" },
-    { "id": "bid-close-date", "category": "trigger", "trigger": "[data-testid=\"filter-value-btn\"] >> nth=1", "safety": "read-only", "status": "captured" },
-    { "id": "keyword-info", "category": "trigger", "trigger": "js:[data-testid=\"dashboard-filter-keyword-info-btn\"]", "safety": "read-only", "status": "captured" },
-    { "id": "slider-next", "category": "trigger", "trigger": "js:[data-testid=\"dashboard-slider-next-btn-suggested\"]", "safety": "read-only", "status": "captured" },
     {
-      "id": "scrolled", "category": "trigger", "trigger": "scroll:1200", "safety": "read-only", "status": "captured",
-      "verify_note": "pixel-delta FAILS (54%) by construction, not by defect: the app scrolls an INNER container, the live screenshot shows the scrolled viewport, and a static baseline always opens at scrollTop 0. The scrolled-header styles ARE in the baseline (that is what this state exists to capture). Promote needs --allow-unverified for this state, with this note as the recorded reason."
+      "id": "base",
+      "category": "data-variant",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "captured"
     },
     {
-      "id": "tracker-quoted", "category": "trigger", "trigger": "manual", "safety": "write", "status": "waived",
+      "id": "avatar-menu",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"topbar-profile-btn\"]",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "filter-location",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"filter-location-btn\"] + wait:6 (panel loads its list async)",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "filter-location-expanded",
+      "category": "trigger",
+      "trigger": "location btn -> js:.MuiAccordionSummary-root",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "filter-location-active",
+      "category": "selection",
+      "trigger": "location btn -> js:[data-testid=\"country-checkbox-1\"] input (check auto-expands)",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "filter-location-collapsed-selected",
+      "category": "selection",
+      "trigger": "location btn -> checkbox -> js:.MuiAccordionSummary-root (collapse)",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "filter-posting-type",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"filter-sector-btn\"]",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "filter-value",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"filter-value-btn\"]",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "bid-close-date",
+      "category": "trigger",
+      "trigger": "[data-testid=\"filter-value-btn\"] >> nth=1",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "keyword-info",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"dashboard-filter-keyword-info-btn\"]",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "slider-next",
+      "category": "trigger",
+      "trigger": "js:[data-testid=\"dashboard-slider-next-btn-suggested\"]",
+      "safety": "read-only",
+      "status": "captured"
+    },
+    {
+      "id": "scrolled",
+      "category": "trigger",
+      "trigger": "scroll:1200",
+      "safety": "read-only",
+      "status": "captured",
+      "verify_note": "pixel-delta FAILS (54%) by construction, not by defect: the app scrolls an INNER container, the live screenshot shows the scrolled viewport, and a static baseline always opens at scrollTop 0. The scrolled-header styles ARE in the baseline (that is what this state exists to capture). Promote needs --allow-unverified for this state, with this note as the recorded reason.",
+      "verify_exemption": {
+        "check": "pixel-delta",
+        "reason": "This app scrolls an INNER container, and a scroll container's scrollTop is RUNTIME state that static HTML cannot carry: the live shot shows the scrolled viewport, the offline render always opens at the top. Re-capturing produces the identical difference. The scrolled-header styles ARE in the baseline, which is what this state exists to capture."
+      }
+    },
+    {
+      "id": "tracker-quoted",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
       "waived_reason": "tracker-folder-btn-quoted moves a project into the Quoted folder — the documented 2026-07 production-mutation incident (tracked cards fell 1263->1225->1187). Old capture folder kept as history; its base section ('Stay Informed') no longer exists in the new UI."
     },
     {
-      "id": "tracker-won", "category": "trigger", "trigger": "manual", "safety": "write", "status": "waived",
+      "id": "tracker-won",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
       "waived_reason": "Same as tracker-quoted."
     },
     {
-      "id": "tracker-lost", "category": "trigger", "trigger": "manual", "safety": "write", "status": "waived",
+      "id": "tracker-lost",
+      "category": "trigger",
+      "trigger": "manual",
+      "safety": "write",
+      "status": "waived",
       "waived_reason": "Same as tracker-quoted."
     },
     {
-      "id": "tablet", "category": "viewport", "trigger": "manual", "safety": "read-only", "status": "waived",
+      "id": "tablet",
+      "category": "viewport",
+      "trigger": "manual",
+      "safety": "read-only",
+      "status": "waived",
       "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled."
     }
   ]

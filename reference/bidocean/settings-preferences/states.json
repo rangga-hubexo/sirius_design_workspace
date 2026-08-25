@@ -19,7 +19,11 @@
       "safety": "read-only",
       "status": "captured",
       "notes": "Captured 2026-08-24. Time Zone menu open: 1204 elements (+954 - the full tz list).",
-      "verify_note": "pixel-delta FAILS (6.4%) BY CONSTRUCTION, not by defect - the same class as dashboard-scrolled. MUI scrolls an open Select to the SELECTED option, and a scroll container's scrollTop is RUNTIME state that cannot be serialized into static HTML: the live shot shows the list scrolled to the current timezone, the offline render opens it at the top. The diff is purely that vertical offset (element count 1204 live / 1143 offline, 0 JS errors, identical dimensions). Promote needs --allow-unverified for this state, with this as the reason."
+      "verify_note": "pixel-delta FAILS (6.4%) BY CONSTRUCTION, not by defect - the same class as dashboard-scrolled. MUI scrolls an open Select to the SELECTED option, and a scroll container's scrollTop is RUNTIME state that cannot be serialized into static HTML: the live shot shows the list scrolled to the current timezone, the offline render opens it at the top. The diff is purely that vertical offset (element count 1204 live / 1143 offline, 0 JS errors, identical dimensions). Promote needs --allow-unverified for this state, with this as the reason.",
+      "verify_exemption": {
+        "check": "pixel-delta",
+        "reason": "MUI scrolls an open Select to its SELECTED option, and scrollTop is RUNTIME state static HTML cannot carry: the live shot shows the list scrolled to the current timezone, the offline render opens it at the top. Element counts (1204 live / 1143 offline), JS errors and dimensions all agree — the diff is purely that vertical offset."
+      }
     },
     {
       "id": "languages-select-open",

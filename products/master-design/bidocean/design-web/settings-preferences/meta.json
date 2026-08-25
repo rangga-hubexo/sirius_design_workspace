@@ -24,8 +24,14 @@
     "captured_at": "2026-08-23T17:10:39.191Z",
     "verified": true,
     "pr_gate_rules_not_yet_met": [
-      "no raw hex — every value references a token in the DS tokens.json",
-      "shared Tailwind utilities only — no custom CSS"
-    ]
+      "no raw hex — NARROWED 2026-08-24: every colour variable now resolves from the antares build. What remains is third-party Swiper CSS, one theme-color meta tag, and two color=\"#808080\" Divider attributes.",
+      "shared Tailwind utilities only — no custom CSS (a 1:1 capture is all custom CSS; wholly unmet)"
+    ],
+    "tokenisation": {
+      "date": "2026-08-24",
+      "aliased_colour_vars": 26,
+      "how": "The antares token layer (design-system/antares/build/tokens.css) is injected into index.html and the page's OWN colour variables now alias it (--redBci: var(--color-red-bci)). Production's variable names are kept so the CSS keeps the shape it was captured with; only the source of each value changed. Verified pixel-identical: 0% delta between the master before and after.",
+      "still_literal": "Third-party Swiper CSS (--swiper-theme-color #007aff, --swiper-pagination-bullet-inactive-color #d9d9d9, and its preloader/progressbar defaults) — no governed equivalent exists, which is why they are the 3 unmatched colours the console reports. Plus a <meta name=theme-color> tag and two color=\"#808080\" attributes on MUI Dividers (#808080 = color.grey.cool-bci) — HTML attributes in captured markup, not CSS."
+    }
   }
 }

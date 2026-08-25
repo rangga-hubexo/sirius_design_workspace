@@ -1,0 +1,44 @@
+{
+  "product": "bidocean",
+  "platform": "design-web",
+  "page": "project-detail",
+  "status": "in-review",
+  "version": "1.6.1",
+  "ticket": "NLM-703",
+  "tiers": [
+    "lite",
+    "core"
+  ],
+  "design_system": null,
+  "updated_at": "2026-08-25T07:15:21.980Z",
+  "route": "/main/project/:projectId",
+  "notes": "RE-BASELINED TO PORTAL TRUTH on Maureen's decision (2026-08-21): index.html is now the interactive prototype built 1:1 from the verified 2026-08-20 production capture — anchor tabs with scrollspy, the scroll-mounted sticky collapsed bar (captured entrance transition), tracker star wired as a working toggle from the tracker-interested-active capture (authorized write 2026-08-21, track -> capture -> untrack, account verified clean); Quoted/Won/Lost stay static. The previous v1.1.0 design master carried NLM-639 ([UIX-01], one contact card per role beyond Owner/Solicitor + VIS-05/VIS-06 demo states); that design survives in git history (v1.1.0), in sprints/sprint-08/NLM-639/, and in the handoff island, which still describes it — see the island's blocking open item. NLM-639's uncommitted WIP at replacement time was backed up to design-capture-staging/backup-nlm639/.",
+  "source": "design",
+  "reference": "reference/bidocean/project-detail",
+  "access": "authenticated",
+  "reconciled_with_capture": false,
+  "debt": [
+    {
+      "rule": "index.html carries token references only",
+      "detail": "35 page-local vars in :root resolve nothing from antares. 18 match an antares value exactly and only need rewiring; 17 were rejected on 2026-08-04 in design-system/antares/_proposed/tokens.project-detail.json and each carries its own rework target; the avatar is still on DM Sans, rejected the same day. NLM-637 adds no new literal values but replicates the hardcoded avatar fills across every added card. Ticketed 2026-08-21 as NLM-693: 18 vars need rewiring only, 17 were rejected 2026-08-04 with per-var targets in design-system/antares/_proposed/tokens.project-detail.json; the debt clears when NLM-693 lands.",
+      "follow_up": "NLM-693"
+    }
+  ],
+  "tokenized": false,
+  "seeded_from_capture": {
+    "reference": "reference/bidocean/project-detail",
+    "source_url": "https://portal.bidocean.com/main/project/5666415",
+    "captured_at": "2026-08-20T10:05:37.909Z",
+    "verified": true,
+    "pr_gate_rules_not_yet_met": [
+      "no raw hex — NARROWED 2026-08-24: every colour variable now resolves from the antares build. What remains is third-party Swiper CSS, one theme-color meta tag, and two color=\"#808080\" Divider attributes.",
+      "shared Tailwind utilities only — no custom CSS (a 1:1 capture is all custom CSS; wholly unmet)"
+    ],
+    "tokenisation": {
+      "date": "2026-08-24",
+      "aliased_colour_vars": 26,
+      "how": "The antares token layer (design-system/antares/build/tokens.css) is injected into index.html and the page's OWN colour variables now alias it (--redBci: var(--color-red-bci)). Production's variable names are kept so the CSS keeps the shape it was captured with; only the source of each value changed. Verified pixel-identical: 0% delta between the master before and after.",
+      "still_literal": "Third-party Swiper CSS (--swiper-theme-color #007aff, --swiper-pagination-bullet-inactive-color #d9d9d9, and its preloader/progressbar defaults) — no governed equivalent exists, which is why they are the 3 unmatched colours the console reports. Plus a <meta name=theme-color> tag and two color=\"#808080\" attributes on MUI Dividers (#808080 = color.grey.cool-bci) — HTML attributes in captured markup, not CSS."
+    }
+  }
+}
