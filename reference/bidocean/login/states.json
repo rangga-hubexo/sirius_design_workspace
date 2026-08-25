@@ -48,10 +48,19 @@
     {
       "id": "tablet",
       "category": "viewport",
-      "trigger": "manual",
+      "trigger": "viewport:768x1024 (session primitive)",
       "safety": "read-only",
-      "status": "waived",
-      "waived_reason": "Deferred per Step 0a rule: viewport captures come after desktop is settled. Cheap here — no login is needed for a public route."
+      "status": "captured",
+      "notes": "Captured 2026-08-24 at 768x1024 — inside [600,900), so the tablet branch renders and the mobile one does not. Verified."
+    },
+    {
+      "id": "mobile",
+      "category": "viewport",
+      "trigger": "viewport:390x844 (session primitive)",
+      "safety": "read-only",
+      "status": "captured",
+      "notes": "Captured 2026-08-24 at 390x844 — under the 600px sm breakpoint, so isMobile AND isTablet are both true here. Same DOM as desktop (element count identical); the layout differs entirely, which is what makes this its own pixel truth."
     }
-  ]
+  ],
+  "_viewports": "Widths come from production's own theme, not device names: apps/onebid/src/layout/theme/MainThemeMUI5.ts sets sm=600 md=900, and use-layout-theme.ts derives isMobile = down('sm') (<600) and isTablet = down('md') (<900). NOTE isTablet is ALSO true at mobile widths, so the mobile capture exercises both branches."
 }
