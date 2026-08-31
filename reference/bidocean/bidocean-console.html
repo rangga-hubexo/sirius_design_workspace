@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Capture Console — bidocean</title>
+<script>/* apply the saved theme before first paint — no flash */
+(function () { var t = localStorage.getItem('dc-theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+<style>
+  /* V2 shell — MUI-inspired: white surface, 1px borders, shadow only on overlays,
+     blue primary, one family, even type scale 12/14/16/20/24/32/48.
+     Theme: light tokens on :root; dark overrides apply when the user picked dark
+     (data-theme="dark") or the system is dark and no explicit choice was made. */
+  :root{
+    color-scheme: light;
+    --ink:#1c2025; --ink2:#495567; --ink3:#6b7280; --ink4:#9aa6b2;
+    --bg:#fff; --paper:#fff; --alt:#f9fafb; --hair:#e5eaf2; --hair2:#f0f3f8;
+    --bar:rgba(255,255,255,.9); --dtoff:#d4dbe3;
+    --pri:#0072e5; --pri-d:#0059b2; --pri-s:#ebf5ff;
+    --ok:#1aa251; --ok-s:#eaf6ec; --warn:#ab6800; --warn-s:#fff9eb;
+    --bad:#d32f2f; --bad-s:#fdecea;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --r:8px; --r2:12px;
+    --sh-menu:0 4px 20px rgba(61,71,82,.16);
+    --sh-hover:0 2px 8px rgba(61,71,82,.10);
+  }
+  /* dark palette, applied twice: explicit choice, then system preference */
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+    --bg:#0a1929; --paper:#102a43; --alt:#0e2236; --hair:#1c2f45; --hair2:#132840;
+    --bar:rgba(10,25,41,.88); --dtoff:#33465c;
+    --pri:#3399ff; --pri-d:#66b2ff; --pri-s:rgba(51,153,255,.14);
+    --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+    --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+    --sh-menu:0 4px 20px rgba(0,0,0,.5);
+    --sh-hover:0 2px 8px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+      --bg:#0a1929; --paper:#102a43; --alt:#0e2236; --hair:#1c2f45; --hair2:#132840;
+      --bar:rgba(10,25,41,.88); --dtoff:#33465c;
+      --pri:#3399ff; --pri-d:#66b2ff; --pri-s:rgba(51,153,255,.14);
+      --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+      --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+      --sh-menu:0 4px 20px rgba(0,0,0,.5);
+      --sh-hover:0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-size:12px}
+  h1,h2,h3{letter-spacing:-.02em;margin:0}
+  a{color:var(--pri);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .bar{position:sticky;top:0;z-index:40;height:64px;background:var(--bar);
+    backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--hair)}
+  .barin{max-width:1360px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;white-space:nowrap}
+  .glyph{width:28px;height:28px;border-radius:var(--r);background:var(--pri);
+    display:grid;place-items:center;color:#fff;font-size:12px}
+  nav.top{display:flex;gap:4px}
+  .menu{position:relative}
+  .mtop{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink2);
+    padding:8px 12px;border-radius:var(--r);text-decoration:none}
+  .mtop svg{width:12px;height:12px;color:var(--ink4);transition:transform .18s}
+  .mtop:hover,.menu:hover .mtop,.menu:focus-within .mtop{color:var(--ink);background:var(--hair2);text-decoration:none}
+  .menu:hover .mtop svg,.menu:focus-within .mtop svg{transform:rotate(180deg)}
+  .mpanel{position:absolute;top:calc(100% + 6px);left:0;min-width:300px;background:var(--paper);
+    border:1px solid var(--hair);border-radius:var(--r2);box-shadow:var(--sh-menu);padding:8px;
+    opacity:0;visibility:hidden;transform:translateY(-4px);transition:.18s;z-index:70}
+  .mpanel::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+  .menu:hover .mpanel,.menu:focus-within .mpanel{opacity:1;visibility:visible;transform:translateY(0)}
+  .mitem{display:block;padding:10px 12px;border-radius:var(--r);text-decoration:none}
+  .mitem:hover{background:var(--pri-s);text-decoration:none}
+  .mitem b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+  .mitem:hover b{color:var(--pri)}
+  .mitem span{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+  .barmeta{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--ink3)}
+  .prod{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);color:var(--ink2);
+    border:1px solid var(--hair);border-radius:999px;padding:4px 12px;background:var(--paper)}
+  .prod i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .tbtn{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--hair);
+    border-radius:var(--r);background:var(--paper);color:var(--ink2);cursor:pointer;padding:0}
+  .tbtn:hover{border-color:var(--pri);color:var(--pri)}
+  .tbtn svg{width:18px;height:18px}
+  /* icon shows the mode a click switches TO: moon in light, sun in dark */
+  .tbtn .sun{display:none}
+  :root[data-theme="dark"] .tbtn .sun{display:block}
+  :root[data-theme="dark"] .tbtn .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tbtn .sun{display:block}
+    :root:not([data-theme="light"]) .tbtn .moon{display:none}
+  }
+  :root[data-theme="light"] .tbtn .sun{display:none}
+  :root[data-theme="light"] .tbtn .moon{display:block}
+
+  .shell{max-width:1360px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+  @media(max-width:1080px){.shell{grid-template-columns:1fr}.rail{display:none}}
+
+  .rail{position:sticky;top:88px;align-self:start;height:calc(100vh - 112px);overflow:auto;padding:32px 0}
+  .rgroup{margin-bottom:24px}
+  .rgroup>b{display:block;font:700 12px var(--sans);color:var(--ink);margin-bottom:4px;padding:0 12px}
+  .rail a{display:block;font-size:14px;color:var(--ink3);padding:6px 12px;border-left:2px solid var(--hair);
+    border-radius:0 var(--r) var(--r) 0}
+  .rail a:hover{color:var(--ink);background:var(--hair2);text-decoration:none}
+  .rail a.on{color:var(--pri);border-left-color:var(--pri);background:var(--pri-s);font-weight:600}
+
+  main{padding:48px 0 96px;max-width:980px}
+  section.blk{margin-top:72px;scroll-margin-top:88px}
+  section.blk:first-child{margin-top:0}
+  .over{display:block;font:700 12px var(--sans);letter-spacing:.02em;color:var(--pri);margin-bottom:8px}
+  .shead h2{font-size:24px;font-weight:700;margin-bottom:6px}
+  .shead p{margin:0 0 20px;color:var(--ink3);font-size:14px;max-width:76ch}
+
+  h1{font-size:48px;line-height:1.1;font-weight:800;margin:0 0 16px;max-width:20ch}
+  h1 em{font-style:normal;color:var(--pri)}
+  .lede{margin:0 0 24px;color:var(--ink2);font-size:16px;max-width:64ch}
+  .ctas{display:flex;gap:12px;margin-bottom:40px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);border-radius:var(--r);
+    padding:10px 20px;cursor:pointer;text-decoration:none;border:1px solid transparent}
+  .btn:hover{text-decoration:none}
+  .btn.pri{background:var(--pri);color:#fff}
+  .btn.pri:hover{background:var(--pri-d)}
+  .btn.out{border-color:var(--pri);color:var(--pri);background:var(--paper)}
+  .btn.out:hover{background:var(--pri-s)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--hair);border-radius:var(--r2);padding:20px;background:var(--paper);
+    transition:border-color .16s,box-shadow .16s}
+  .stat:hover{border-color:var(--pri);box-shadow:var(--sh-hover)}
+  .stat b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font:600 12px var(--sans);color:var(--ink3)}
+  .stat .d{display:inline-flex;margin-top:8px;font:600 12px var(--sans);border-radius:999px;padding:2px 10px}
+  .d.ok{background:var(--ok-s);color:var(--ok)} .d.bad{background:var(--bad-s);color:var(--bad)}
+  .d.warn{background:var(--warn-s);color:var(--warn)} .d.off{background:var(--hair2);color:var(--ink3)}
+
+  .stepper{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--hair);
+    border-radius:var(--r2);padding:24px 16px 20px;background:var(--paper);position:relative}
+  @media(max-width:900px){.stepper{grid-template-columns:repeat(4,1fr);row-gap:24px}}
+  .step{position:relative;text-align:center;padding:0 8px}
+  .step b{display:block;font-size:24px;font-weight:800}
+  .step.zero b{color:var(--ink4)}
+  .sdot{display:block;width:12px;height:12px;border-radius:50%;background:var(--pri);margin:10px auto;position:relative;z-index:1}
+  .step.zero .sdot{background:var(--hair)}
+  .step:not(:last-child) .sdot::after{content:"";position:absolute;left:12px;top:5px;width:calc(100% * 7 + 60px);height:2px;background:var(--hair);z-index:-1}
+  .step .sdot::after{width:calc(980px / 7)}
+  .slabel{display:block;font:600 12px var(--sans);color:var(--ink);line-height:1.4}
+  .snote{display:block;font-size:12px;color:var(--ink4);margin-top:2px;line-height:1.4}
+  .sdrop{position:absolute;top:34px;right:-14px;font:700 12px var(--sans);color:var(--bad);
+    background:var(--paper);padding:0 4px;z-index:2}
+
+  .mlegend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 16px;
+    font:600 12px var(--sans);color:var(--ink2)}
+  .mlegend span{display:inline-flex;align-items:center;gap:6px}
+  .mlegend .lsep{width:1px;height:14px;background:var(--hair);padding:0}
+  .mlegend .lhint{font-weight:400;color:var(--ink4)}
+
+  /* segmented pill tabs — selected = solid pill (approved model) */
+  .seg{display:inline-flex;background:var(--paper);border:1px solid var(--hair);border-radius:var(--r2);
+    padding:4px;gap:4px;margin-bottom:16px}
+  .seg button{border:0;background:none;font:600 14px var(--sans);color:var(--ink2);padding:8px 16px;
+    border-radius:var(--r);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+  .seg button:hover{background:var(--hair2);color:var(--ink)}
+  .seg button.on{background:var(--pri);color:#fff}
+  .tablecard{border:1px solid var(--hair);border-radius:var(--r2);overflow:hidden;background:var(--paper)}
+  .tscroll{overflow-x:auto}
+  table.matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:1020px}
+  /* NOT sticky: the table lives in an overflow-x container, where a viewport-sticky
+     header detaches and floats over the rows mid-scroll. 14 rows don't need one. */
+  table.matrix thead th{text-align:left;padding:12px;background:var(--alt);font:600 12px var(--sans);
+    color:var(--ink3);border-bottom:1px solid var(--hair);white-space:nowrap}
+  table.matrix tbody th.pgcell{text-align:left;white-space:nowrap;padding:10px 12px;
+    border-bottom:1px solid var(--hair2)}
+  .pgname{font:600 14px var(--sans);color:var(--ink)}
+  table.matrix td{padding:10px 12px;border-bottom:1px solid var(--hair2)}
+  tr.row{cursor:pointer}
+  tr.row:hover th.pgcell,tr.row:hover td{background:var(--alt)}
+  .tog{border:1px solid var(--hair);background:var(--paper);color:var(--ink3);width:22px;height:22px;border-radius:6px;
+    cursor:pointer;font-size:10px;margin-right:10px;line-height:1;padding:0;transition:transform .15s}
+  tr.row:hover .tog{border-color:var(--pri);color:var(--pri)}
+  tr.row.open .tog{transform:rotate(90deg);border-color:var(--pri);color:var(--pri)}
+  td.c{text-align:left;white-space:nowrap}
+  .cv{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--ink2)}
+  .dt{width:8px;height:8px;border-radius:50%;flex:none}
+  .dt.ok{background:var(--ok)} .dt.warn{background:#f4a814} .dt.bad{background:var(--bad)} .dt.off{background:var(--dtoff)}
+  .scorecell{white-space:nowrap;text-align:right}
+  .sbar{display:inline-block;width:56px;height:4px;border-radius:999px;background:var(--hair2);
+    overflow:hidden;vertical-align:middle;margin-right:8px}
+  .sbar i{display:block;height:100%;background:var(--pri)}
+  .scorecell b{font:600 12px var(--sans);color:var(--ink2)}
+
+  tr.detail>td{padding:0;border-bottom:1px solid var(--hair)}
+  .dgrid{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:20px 24px 24px;background:var(--paper)}
+  @media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+  .dshot{display:block;border:1px solid var(--hair);border-radius:var(--r);overflow:hidden;line-height:0}
+  .dshot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;display:block}
+  .noshot{aspect-ratio:16/10;border:1px dashed var(--hair);border-radius:var(--r);display:grid;
+    place-items:center;color:var(--ink4);font-size:12px;background:var(--alt)}
+  dl.dfacts{margin:0}
+  dl.dfacts>div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--hair2)}
+  dl.dfacts>div:last-child{border-bottom:0}
+  dl.dfacts dt{font:600 12px var(--sans);color:var(--ink3);padding-top:2px}
+  dl.dfacts dd{margin:0;font-size:14px;color:var(--ink2)}
+  dl.dfacts b.bad{color:var(--bad)}
+  /* action row: real buttons, not link soup */
+  .dlinks{display:flex;flex-wrap:wrap;gap:8px}
+  .dlinks a{display:inline-flex;align-items:center;font:600 12px var(--sans);color:var(--pri);
+    border:1px solid var(--pri);border-radius:var(--r);padding:6px 12px;background:var(--paper)}
+  .dlinks a:hover{background:var(--pri-s);text-decoration:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  /* Parts are baseline documentation — classification only matters when a ticket lands,
+     so every part wears the same neutral capsule (no traffic-light noise). */
+  .chip{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--hair2);color:var(--ink2)}
+  code.st{font-size:12px;background:var(--hair2);padding:2px 8px;border-radius:6px}
+
+  .compgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .ccard{border:1px solid var(--hair);border-radius:var(--r2);padding:16px;background:var(--paper);
+    transition:border-color .16s,box-shadow .16s}
+  .ccard:hover{border-color:var(--pri);box-shadow:var(--sh-hover)}
+  .ccard header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .cname{font-size:12px;font-weight:600;word-break:break-word;color:var(--ink)}
+  .kchip{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);color:var(--ink2);white-space:nowrap}
+  ul.uselist{list-style:none;margin:0;padding:0}
+  ul.uselist li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:6px 0;
+    border-top:1px solid var(--hair2);font-size:12px;color:var(--ink2);align-items:baseline}
+  ul.uselist i{font-style:normal;font-weight:600;font-size:10px;letter-spacing:.04em;color:var(--ink4)}
+  .more{margin:6px 0 0;font-size:12px;color:var(--ink4)}
+
+  .tokrow{display:grid;grid-template-columns:auto 1fr;gap:32px;border:1px solid var(--hair);
+    border-radius:var(--r2);padding:24px;background:var(--paper);align-items:center}
+  @media(max-width:820px){.tokrow{grid-template-columns:1fr}}
+  .tokbig b{display:block;font-size:48px;font-weight:800;line-height:1.1;color:var(--ok)}
+  .tokbig span{font:600 12px var(--sans);color:var(--ink3)}
+  .tokdet p{margin:0 0 12px;font-size:14px;color:var(--ink2);max-width:60ch}
+  .swx{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair);border-radius:999px;
+    padding:4px 12px 4px 6px;font:12px var(--mono);background:var(--paper);margin:0 6px 6px 0}
+  .swx i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+
+  ol.next{list-style:none;margin:0;padding:0;border:1px solid var(--hair);border-radius:var(--r2);background:var(--paper)}
+  ol.next li{display:grid;grid-template-columns:44px 1fr auto;gap:16px;padding:16px 20px;
+    border-bottom:1px solid var(--hair2);align-items:start}
+  ol.next li:last-child{border-bottom:0}
+  .wn{font:700 14px var(--sans);color:var(--ink4);padding-top:2px}
+  ol.next b{display:block;font-size:14px;font-weight:600}
+  .wd{display:block;margin:4px 0;color:var(--ink3);word-break:break-word}
+  ol.next li>div>span{display:block;font-size:12px;color:var(--ink3)}
+  .sev{font:700 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;border-radius:999px;
+    padding:4px 10px;white-space:nowrap}
+  .sev.bad{background:var(--bad-s);color:var(--bad)} .sev.warn{background:var(--warn-s);color:var(--warn)}
+  .sev.pri{background:var(--pri-s);color:var(--pri)} .sev.off{background:var(--hair2);color:var(--ink3)}
+
+  footer.foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--hair);
+    font-size:12px;color:var(--ink3);line-height:1.7}
+  footer.foot b{color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="barin">
+    <span class="brand"><span class="glyph">◆</span> Design Capture Console</span>
+    <nav class="top">
+      <div class="menu">
+        <a class="mtop" href="#overview">Pipeline<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+        <div class="mpanel">
+          <a class="mitem" href="#overview"><b>Overview</b><span>The headline numbers at a glance</span></a>
+          <a class="mitem" href="#pipeline"><b>Where It Stops</b><span>Seven stages, losses in between</span></a>
+        </div>
+      </div>
+      <div class="menu">
+        <a class="mtop" href="#matrix">Coverage<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+        <div class="mpanel">
+          <a class="mitem" href="#matrix"><b>Coverage Matrix</b><span>14 routes, every column a decision</span></a>
+          <a class="mitem" href="captures.html"><b>Capture Inspector</b><span>Every capture JSON, visualized</span></a>
+          <a class="mitem" href="gallery/dashboard.html"><b>Parts Gallery · dashboard</b><span>11 parts from the island</span></a>
+          <a class="mitem" href="gallery/forgot-password.html"><b>Parts Gallery · forgot-password</b><span>4 parts from the island</span></a>
+          <a class="mitem" href="gallery/login.html"><b>Parts Gallery · login</b><span>4 parts from the island</span></a>
+          <a class="mitem" href="gallery/my-alerts.html"><b>Parts Gallery · my-alerts</b><span>3 parts from the island</span></a>
+          <a class="mitem" href="gallery/new-password.html"><b>Parts Gallery · new-password</b><span>3 parts from the island</span></a>
+          <a class="mitem" href="gallery/project-detail.html"><b>Parts Gallery · project-detail</b><span>1 parts from the island</span></a>
+          <a class="mitem" href="gallery/project-tracker.html"><b>Parts Gallery · project-tracker</b><span>4 parts from the island</span></a>
+          <a class="mitem" href="gallery/search.html"><b>Parts Gallery · search</b><span>5 parts from the island</span></a>
+          <a class="mitem" href="gallery/settings.html"><b>Parts Gallery · settings</b><span>3 parts from the island</span></a>
+          <a class="mitem" href="gallery/settings-change-email.html"><b>Parts Gallery · settings-change-email</b><span>3 parts from the island</span></a>
+          <a class="mitem" href="gallery/settings-change-password.html"><b>Parts Gallery · settings-change-password</b><span>3 parts from the island</span></a>
+          <a class="mitem" href="gallery/settings-preferences.html"><b>Parts Gallery · settings-preferences</b><span>4 parts from the island</span></a>
+        </div>
+      </div>
+      <div class="menu">
+        <a class="mtop" href="#components">Design System<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+        <div class="mpanel">
+          <a class="mitem" href="#components"><b>Components</b><span>Every reference across all handoffs</span></a>
+          <a class="mitem" href="#tokens"><b>Tokens</b><span>Captured values vs the antares build</span></a>
+        </div>
+      </div>
+      <div class="menu">
+        <a class="mtop" href="#next">Action<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+        <div class="mpanel">
+          <a class="mitem" href="#next"><b>Next Steps</b><span>Ordered by what it unblocks</span></a>
+        </div>
+      </div>
+    </nav>
+    <span class="barmeta"><span class="prod"><i></i>bidocean</span>Sitemap 2026-08-24
+      <button class="tbtn" id="theme" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+        <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7 7 0 0 1 8.5 3 7 7 0 1 0 17 11.5z"/></svg>
+        <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+      </button>
+    </span>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rgroup"><b>Overview</b>
+      <a href="#overview">Overview</a>
+      <a href="#pipeline">Where It Stops</a>
+    </div>
+    <div class="rgroup"><b>Coverage</b>
+      <a href="#matrix">Coverage Matrix</a>
+      <a href="captures.html">Capture Inspector ↗</a>
+      <a href="gallery/dashboard.html">Gallery · dashboard ↗</a>
+      <a href="gallery/forgot-password.html">Gallery · forgot-password ↗</a>
+      <a href="gallery/login.html">Gallery · login ↗</a>
+      <a href="gallery/my-alerts.html">Gallery · my-alerts ↗</a>
+      <a href="gallery/new-password.html">Gallery · new-password ↗</a>
+      <a href="gallery/project-detail.html">Gallery · project-detail ↗</a>
+      <a href="gallery/project-tracker.html">Gallery · project-tracker ↗</a>
+      <a href="gallery/search.html">Gallery · search ↗</a>
+      <a href="gallery/settings.html">Gallery · settings ↗</a>
+      <a href="gallery/settings-change-email.html">Gallery · settings-change-email ↗</a>
+      <a href="gallery/settings-change-password.html">Gallery · settings-change-password ↗</a>
+      <a href="gallery/settings-preferences.html">Gallery · settings-preferences ↗</a>
+    </div>
+    <div class="rgroup"><b>Design System</b>
+      <a href="#components">Components</a>
+      <a href="#tokens">Tokens</a>
+    </div>
+    <div class="rgroup"><b>Action</b>
+      <a href="#next">Next Steps</a>
+    </div>
+  </aside>
+
+  <main>
+  <section class="blk" id="overview">
+    <span class="over">Design Knowledge Ontology</span>
+    <h1>OneBid <em>(BidOcean)</em></h1>
+    <p class="lede">Every panel is built from files the pipeline already writes, arranged around one
+      question — where does the material stop moving? Red numbers are losses, not decoration.</p>
+    <div class="ctas">
+      <a class="btn pri" href="captures.html">Open Capture Inspector</a>
+      <a class="btn out" href="#matrix">Jump To Coverage</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>45</b><span>Captures On Disk</span><br><span class="d ok">45 verified · 0 failing</span></div>
+      <div class="stat"><b>12/14</b><span>Masters That Are Real</span><br><span class="d bad">2 blank scaffolds</span></div>
+      <div class="stat"><b>48</b><span>Parts Documented</span><br><span class="d off">across 12 pages on 3.1</span></div>
+      <div class="stat"><b>26/29</b><span>Colours Already Governed</span><br><span class="d ok">palette is antares-ready</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="pipeline">
+    <div class="shead">
+      <span class="over">Pipeline</span>
+      <h2>Where It Stops</h2>
+      <p>The same material, stage by stage. Each red number is work that exists but has not travelled:
+         a capture nobody promoted, a master nobody documented, an island nobody tokenised.</p>
+    </div>
+    <div class="stepper">
+<div class="step">
+    <b>45</b>
+    <span class="sdot"></span>
+    <span class="slabel">Captures On Disk</span>
+    <span class="snote">every baseline.html under reference/</span>
+    
+  </div>
+<div class="step">
+    <b>45</b>
+    <span class="sdot"></span>
+    <span class="slabel">Passed Verification</span>
+    <span class="snote">verify-report.json → passed</span>
+    <span class="sdrop">−33</span>
+  </div>
+<div class="step">
+    <b>12</b>
+    <span class="sdot"></span>
+    <span class="slabel">Routes With A Reference</span>
+    <span class="snote">of 14 routes in the sitemap</span>
+    
+  </div>
+<div class="step">
+    <b>12</b>
+    <span class="sdot"></span>
+    <span class="slabel">Masters That Are Real</span>
+    <span class="snote">meta.source ≠ &quot;template&quot;</span>
+    
+  </div>
+<div class="step">
+    <b>12</b>
+    <span class="sdot"></span>
+    <span class="slabel">Handoffs On Manifest 3.1</span>
+    <span class="snote">kind: parts</span>
+    <span class="sdrop">−11</span>
+  </div>
+<div class="step">
+    <b>1</b>
+    <span class="sdot"></span>
+    <span class="slabel">Agent-Ready Handoffs</span>
+    <span class="snote">readiness.agent_ready</span>
+    <span class="sdrop">−1</span>
+  </div>
+<div class="step zero">
+    <b>0</b>
+    <span class="sdot"></span>
+    <span class="slabel">Pages Tokenised</span>
+    <span class="snote">no page has cleared its debt</span>
+    
+  </div>
+    </div>
+  </section>
+
+  <section class="blk" id="matrix">
+    <div class="shead">
+      <span class="over">Coverage</span>
+      <h2>Coverage Matrix</h2>
+      <p>14 routes — how far each page has travelled through the pipeline.</p>
+    </div>
+    <div class="mlegend">
+      <span><i class="dt ok"></i>Covered</span>
+      <span><i class="dt warn"></i>Started / Admitted Hole</span>
+      <span><i class="dt off"></i>Absent</span>
+      <span class="lsep"></span>
+      <span class="lhint">Hover a cell for its meaning</span>
+      <span class="lhint">Click a row to open the evidence</span>
+      <span class="lhint">Score counts all 10 dimensions</span>
+    </div>
+    <div class="seg" id="mfilter">
+      <button class="on" data-f="all">All 14</button>
+      <button data-f="score">Weakest First</button>
+      <button data-f="failed">Failing Verification</button>
+      <button data-f="pending">Never Captured</button>
+      <button data-f="real">Real Masters</button>
+    </div>
+    <div class="tablecard">
+      <div class="tscroll">
+        <table class="matrix">
+          <thead><tr>
+            <th>Page</th>
+            <th title="Captures How many capture folders exist for this route — the default page plus every extra UI state. n green, all of them verified · n amber, at least one fails · — nothing captured. Source: sitemap.json → pages[].states[] joined to each folder's capture-meta.json .">Captures <span style="color:var(--ink4)">12/14</span></th>
+            <th title="Verified Passed / total. Seven checks run per capture: element count, not-a-login-page, captured-from-target, offline re-render, no JS errors, same dimensions, pixel delta under 3%. Green all pass · amber some fail · — nothing to verify. Per AGENTS.md a master may only be promoted from a capture that passed.">Verified <span style="color:var(--ink4)">12/14</span></th>
+            <th title="Master Source What meta.source says the master page was built from. capture green, seeded from verified production · design green, drawn by hand · scaffold grey, still the 27-line blank template — the page exists but was never designed.">Master Source <span style="color:var(--ink4)">12/14</span></th>
+            <th title="">Handoff <span style="color:var(--ink4)">1/14</span></th>
+            <th title="The app calls this tier &quot;tall&quot;. Lite · tall The lite design tier, which the app calls tall . n green, captures exist at this tier — it is evidenced · 0 amber, the tier is in meta.tiers but was never captured, so every value the handoff states for it is a guess · gap amber, meta.coverage_gaps admits the tier is uncovered — a declared hole, not out of scope · n/a grey italic, this master does not serve the tier, so the dimension is dropped from the score's denominator rather than counted as a failure — a core-only page scores out of 9, not 10.">Lite <span style="color:var(--ink4)">0/6</span></th>
+            <th title="The app calls this tier &quot;grande&quot;. Core · grande The core design tier, which the app calls grande . Same four states as Lite. A page serving both tiers must document each difference as a tier_locks[] entry — never as a second page. Open a row to see its lock count.">Core <span style="color:var(--ink4)">12/14</span></th>
+            <th title="Tokenised Whether the master's CSS resolves through antares tokens or writes literal values. clean green, a real master with no open debt · amber names the debt ( raw hex , 1 debt , 2 debts ) — hover the cell for the rule, open the row for the follow-up ticket · — grey, still a scaffold so there is nothing to tokenise yet.">Tokenised <span style="color:var(--ink4)">10/14</span></th>
+            <th title="">Last Update</th>
+            <th style="text-align:right">Score</th>
+          </tr></thead>
+          <tbody>
+    <tr class="row open" data-page="dashboard" data-score="60" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Dashboard</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>15 total · 14 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>15/15</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="meta.coverage_gaps declares tier:lite uncovered by this master — an admitted hole, not out of scope"><span class="cv"><i class="dt warn"></i>gap</span></td><td class="c" title="15 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>15</span></td><td class="c" title="open debt: no-raw-hex · tailwind-utilities-only"><span class="cv"><i class="dt warn"></i>2 debts</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:60%"></i></span><b>6/10</b></td>
+    </tr>
+    <tr class="detail" data-for="dashboard"><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/dashboard/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/dashboard/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/dashboard</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>dashboard · approved · v1.1.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>15 (14 states) · 15 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 11 parts · 4 open (1 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          <div><dt>Debt</dt><dd><code>no-raw-hex</code> → NLM-581<br><code>tailwind-utilities-only</code> → NLM-582</dd></div>
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">sidebar</span><span class="chip cls-EXTENSION">topbar overlay</span><span class="chip cls-NET-NEW">account menu</span><span class="chip cls-NET-NEW">hero greeting</span><span class="chip cls-EXTENSION">search bar</span><span class="chip cls-NET-NEW">filter panel</span><span class="chip cls-REUSE">keyword info tooltip</span><span class="chip cls-EXTENSION">saved search row</span><span class="chip cls-NET-NEW">suggested bids carousel</span><span class="chip cls-EXTENSION">bid card</span><span class="chip cls-EXTENSION">time to follow up</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">avatar-menu</span><span class="chip">bid-close-date</span><span class="chip">filter-location</span><span class="chip">filter-location-active</span><span class="chip">filter-location-collapsed-selected</span><span class="chip">filter-location-expanded</span><span class="chip">filter-posting-type</span><span class="chip">filter-value</span><span class="chip">keyword-info</span><span class="chip">scrolled</span><span class="chip">slider-next</span><span class="chip">tracker-lost</span><span class="chip">tracker-quoted</span><span class="chip">tracker-won</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/dashboard/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-dashboard-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/dashboard.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/dashboard/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="forgot-password" data-score="89" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Forgot Password</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>3 total · 2 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>3/3</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="3 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>3</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:89%"></i></span><b>8/9</b></td>
+    </tr>
+    <tr class="detail" data-for="forgot-password" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/forgot-password/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/forgot-password/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/account/forgot-password</code> · access public</dd></div>
+          <div><dt>Master</dt><dd>forgot-password · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>3 (2 states) · 3 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 4 parts · 1 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">auth shell</span><span class="chip cls-EXTENSION">heading + explanation</span><span class="chip cls-REUSE">email field</span><span class="chip cls-EXTENSION">submit + back link</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">mobile</span><span class="chip">tablet</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/forgot-password/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-forgot-password-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/forgot-password.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/forgot-password/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="login" data-score="89" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Login</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>5 total · 4 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>5/5</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="5 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>5</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:89%"></i></span><b>8/9</b></td>
+    </tr>
+    <tr class="detail" data-for="login" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/login/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/login/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/login</code> · access public</dd></div>
+          <div><dt>Master</dt><dd>login · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>5 (4 states) · 5 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 4 parts · 1 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-NET-NEW">auth shell</span><span class="chip cls-REUSE">form heading</span><span class="chip cls-EXTENSION">credential field</span><span class="chip cls-REUSE">submit button</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">empty-submit</span><span class="chip">mobile</span><span class="chip">password-visible</span><span class="chip">tablet</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/login/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-login-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/login.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/login/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="my-alerts" data-score="67" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">My Alerts</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>1 total</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>1/1</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="1 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>1</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:67%"></i></span><b>6/9</b></td>
+    </tr>
+    <tr class="detail" data-for="my-alerts" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/my-alerts/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/my-alerts/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/notification</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>my-alerts · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>1 (0 states) · 1 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 3 parts · 1 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-NET-NEW">bulletin group</span><span class="chip cls-EXTENSION">alerts table</span></dd></div>
+          
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/my-alerts/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-my-alerts-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/my-alerts.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/my-alerts/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="new-password" data-score="89" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">New Password</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>3 total · 2 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>3/3</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="3 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>3</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:89%"></i></span><b>8/9</b></td>
+    </tr>
+    <tr class="detail" data-for="new-password" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/new-password/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/new-password/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/account/new-password</code> · access public</dd></div>
+          <div><dt>Master</dt><dd>new-password · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>3 (2 states) · 3 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 3 parts · 2 open (1 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-NET-NEW">brand split shell</span><span class="chip cls-NET-NEW">notice card</span><span class="chip cls-NET-NEW">notice actions</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">mobile</span><span class="chip">tablet</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/new-password/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-new-password-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/new-password.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/new-password/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="project-detail" data-score="70" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Project Detail</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>6 total · 5 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>6/6</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>design</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt ok"></i>3.1 · ready</span></td><td class="c" title="lite is in meta.tiers but was never captured — every lite value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="6 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>6</span></td><td class="c" title="open debt: index.html carries token references only"><span class="cv"><i class="dt warn"></i>1 debt</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-25</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:70%"></i></span><b>7/10</b></td>
+    </tr>
+    <tr class="detail" data-for="project-detail" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/project-detail/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/project-detail/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/project/:id</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>project-detail · approved · v1.6.1 · source design · NLM-703</dd></div>
+          <div><dt>Captures</dt><dd>6 (5 states) · 6 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 1 parts · 0 open (0 blocking) · tier_locks 1 · agent_ready true</dd></div>
+          <div><dt>Debt</dt><dd><code>index.html carries token references only</code> → NLM-693</dd></div>
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-NET-NEW">header metadata line</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">scrolled-collapsed-bar</span><span class="chip">tracker-interested-active</span><span class="chip">tracker-lost-active</span><span class="chip">tracker-quoted-active</span><span class="chip">tracker-won-active</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/project-detail/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-project-detail-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/project-detail.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/project-detail/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="project-tracker" data-score="78" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Project Tracker</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>2 total · 1 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>2/2</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="2 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>2</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:78%"></i></span><b>7/9</b></td>
+    </tr>
+    <tr class="detail" data-for="project-tracker" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/project-tracker/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/project-tracker/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/project-pipeline</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>project-tracker · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>2 (1 states) · 2 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 4 parts · 2 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-NET-NEW">board column</span><span class="chip cls-EXTENSION">project card</span><span class="chip cls-REUSE">sort menu</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">sort-menu</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/project-tracker/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-project-tracker-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/project-tracker.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/project-tracker/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="search" data-score="78" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Search</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>3 total · 2 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>3/3</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="3 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>3</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:78%"></i></span><b>7/9</b></td>
+    </tr>
+    <tr class="detail" data-for="search" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/search/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/search/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/search</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>search · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>3 (2 states) · 3 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 5 parts · 2 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-EXTENSION">results toolbar</span><span class="chip cls-EXTENSION">results table</span><span class="chip cls-EXTENSION">tracker folder actions</span><span class="chip cls-REUSE">sort menu</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">row-hover</span><span class="chip">sort-menu</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/search/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-search-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/search.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/search/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="settings" data-score="60" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Settings</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>1 total</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>1/1</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="lite is in meta.tiers but was never captured — every lite value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="1 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>1</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:60%"></i></span><b>6/10</b></td>
+    </tr>
+    <tr class="detail" data-for="settings" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/settings/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/settings/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/setting</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>settings · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>1 (0 states) · 1 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 3 parts · 0 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-NET-NEW">profile card</span><span class="chip cls-EXTENSION">settings link row</span></dd></div>
+          
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/settings/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-settings-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/settings.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/settings/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="settings-change-email" data-score="67" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Settings Change Email</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>1 total</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>1/1</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="1 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>1</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:67%"></i></span><b>6/9</b></td>
+    </tr>
+    <tr class="detail" data-for="settings-change-email" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/settings-change-email/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/settings-change-email/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/change-email</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>settings-change-email · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>1 (0 states) · 1 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 3 parts · 1 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-EXTENSION">email form rows</span><span class="chip cls-REUSE">form actions</span></dd></div>
+          
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/settings-change-email/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-settings-change-email-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/settings-change-email.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/settings-change-email/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="settings-change-password" data-score="78" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Settings Change Password</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>2 total · 1 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>2/2</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="this master does not serve lite (not in meta.tiers) — excluded from the score, not counted against it"><span class="cv"><i class="dt off"></i>n/a</span></td><td class="c" title="2 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>2</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:78%"></i></span><b>7/9</b></td>
+    </tr>
+    <tr class="detail" data-for="settings-change-password" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/settings-change-password/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/settings-change-password/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/change-password</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>settings-change-password · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>2 (1 states) · 2 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 3 parts · 1 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-EXTENSION">password form rows</span><span class="chip cls-REUSE">form actions</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">password-visible</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/settings-change-password/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-settings-change-password-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/settings-change-password.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/settings-change-password/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="settings-preferences" data-score="70" data-progress="approved" data-failed="0" data-real="1">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Settings Preferences</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt ok"></i>3 total · 2 states</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt ok"></i>3/3</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt ok"></i>capture</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>3.1 · blocked</span></td><td class="c" title="lite is in meta.tiers but was never captured — every lite value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="3 capture(s) signed in as core — this tier is evidenced"><span class="cv"><i class="dt ok"></i>3</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt ok"></i>clean</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-24</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:70%"></i></span><b>7/10</b></td>
+    </tr>
+    <tr class="detail" data-for="settings-preferences" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><a class="dshot" href="../../../sirius_design_workspace/reference/bidocean/settings-preferences/baseline.html" target="_blank"><img loading="lazy" src="../../../sirius_design_workspace/reference/bidocean/settings-preferences/screenshot.png" alt=""></a></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/main/preference</code> · access authenticated</dd></div>
+          <div><dt>Master</dt><dd>settings-preferences · approved · v1.0.0 · source capture</dd></div>
+          <div><dt>Captures</dt><dd>3 (2 states) · 3 verified</dd></div>
+          <div><dt>Handoff</dt><dd>3.1 · 4 parts · 2 open (0 blocking) · tier_locks 0 · agent_ready false</dd></div>
+          
+          <div><dt>Parts</dt><dd class="chips"><span class="chip cls-REUSE">app chrome</span><span class="chip cls-EXTENSION">preference rows</span><span class="chip cls-REUSE">select menu</span><span class="chip cls-REUSE">form actions</span></dd></div>
+          <div><dt>States</dt><dd class="chips"><span class="chip">languages-select-open</span><span class="chip">timezone-select-open</span></dd></div>
+          <div><dt>Open</dt><dd class="dlinks"><a href="../../../sirius_design_workspace/products/master-design/bidocean/design-web/settings-preferences/index.html" target="_blank">Open Prototype</a><a href="file:///Users/bciasia/Documents/design-capture-staging/bidocean-settings-preferences-index.html" target="_blank" title="Pre-promotion staging build">Prototype (Staging)</a><a href="gallery/settings-preferences.html" target="_blank">Parts Gallery</a><a href="../../../sirius_design_workspace/reference/bidocean/settings-preferences/baseline.html" target="_blank">Baseline</a></dd></div>
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="setup-password" data-score="0" data-progress="pending" data-failed="0" data-real="0">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Setup Password</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt off"></i>—</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt off"></i>—</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt off"></i>scaffold</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>pre-3.1</span></td><td class="c" title="lite is in meta.tiers but was never captured — every lite value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="core is in meta.tiers but was never captured — every core value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt off"></i>—</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-06</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:0%"></i></span><b>0/10</b></td>
+    </tr>
+    <tr class="detail" data-for="setup-password" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><div class="noshot">No capture yet — route is <code>pending</code></div></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/account/setup-password</code> · access gate</dd></div>
+          <div><dt>Master</dt><dd>setup-password · draft · v0.1.0 · source template</dd></div>
+          <div><dt>Captures</dt><dd>—</dd></div>
+          <div><dt>Handoff</dt><dd>pre-3.1 · 0 parts · 0 open (0 blocking) · tier_locks 0 · agent_ready null</dd></div>
+          
+          
+          
+          
+        </dl>
+      </div>
+    </td></tr>
+    <tr class="row" data-page="subscription-not-ready" data-score="0" data-progress="pending" data-failed="0" data-real="0">
+      <th class="pgcell" scope="row"><button class="tog" aria-label="Toggle detail" tabindex="-1">▸</button><span class="pgname">Subscription Not Ready</span></th>
+      <td class="c" title="total captures = 1 default page + extra UI states (NOT a fraction — 15 total · 14 states means 1 page + 14 states) · dot: green = every capture passed verification, amber = at least one failing · sources: sitemap.json → capture-meta.json → verify-report.json"><span class="cv"><i class="dt off"></i>—</span></td><td class="c" title="passed verification"><span class="cv"><i class="dt off"></i>—</span></td><td class="c" title="meta.source"><span class="cv"><i class="dt off"></i>scaffold</span></td><td class="c" title="manifest version + readiness.agent_ready — whether a developer or agent can build from this handoff unaided"><span class="cv"><i class="dt warn"></i>pre-3.1</span></td><td class="c" title="lite is in meta.tiers but was never captured — every lite value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="core is in meta.tiers but was never captured — every core value in the handoff is a guess"><span class="cv"><i class="dt warn"></i>never</span></td><td class="c" title="tokenised to antares"><span class="cv"><i class="dt off"></i>—</span></td><td class="c" title="last commit touching the master folder on origin/main (as of the last fetch)"><span class="cv">2026-08-06</span></td>
+      <td class="scorecell"><span class="sbar"><i style="width:0%"></i></span><b>0/10</b></td>
+    </tr>
+    <tr class="detail" data-for="subscription-not-ready" hidden><td colspan="10">
+      <div class="dgrid">
+        <div><div class="noshot">No capture yet — route is <code>pending</code></div></div>
+        <dl class="dfacts">
+          <div><dt>Route</dt><dd><code>/account/subscription-not-ready</code> · access gate</dd></div>
+          <div><dt>Master</dt><dd>subscription-not-ready · draft · v0.1.0 · source template</dd></div>
+          <div><dt>Captures</dt><dd>—</dd></div>
+          <div><dt>Handoff</dt><dd>pre-3.1 · 0 parts · 0 open (0 blocking) · tier_locks 0 · agent_ready null</dd></div>
+          
+          
+          
+          
+        </dl>
+      </div>
+    </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="components">
+    <div class="shead">
+      <span class="over">Design System</span>
+      <h2>Components</h2>
+      <p>Every component reference pulled out of every handoff island — 13 governed,
+         0 page-local (reuse the design system was supposed to provide, lost),
+         3 with no component at all. 10 of 47 antares classes
+         are referenced by any page.</p>
+    </div>
+    <div class="compgrid">
+<article class="ccard" data-kind="new">
+    <header><code class="cname">(no governed component)</code><span class="kchip warn"><i class="dt warn"></i>No Component</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>account menu</span><i class="cls-NET-NEW">NET-NEW</i></li><li><code>dashboard</code><span>hero greeting</span><i class="cls-NET-NEW">NET-NEW</i></li><li><code>dashboard</code><span>filter panel</span><i class="cls-NET-NEW">NET-NEW</i></li></ul>
+    <p class="more">+ 8 more uses</p>
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/app-shell</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>my-alerts</code><span>app chrome</span><i class="cls-REUSE">REUSE</i></li><li><code>project-tracker</code><span>app chrome</span><i class="cls-REUSE">REUSE</i></li><li><code>search</code><span>app chrome</span><i class="cls-REUSE">REUSE</i></li></ul>
+    <p class="more">+ 4 more uses</p>
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/btn</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>forgot-password</code><span>submit + back link</span><i class="cls-EXTENSION">EXTENSION</i></li><li><code>login</code><span>submit button</span><i class="cls-REUSE">REUSE</i></li><li><code>search</code><span>results toolbar</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    <p class="more">+ 4 more uses</p>
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/field</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>forgot-password</code><span>email field</span><i class="cls-REUSE">REUSE</i></li><li><code>login</code><span>credential field</span><i class="cls-EXTENSION">EXTENSION</i></li><li><code>settings-change-email</code><span>email form rows</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    <p class="more">+ 2 more uses</p>
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/card</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>bid card</span><i class="cls-EXTENSION">EXTENSION</i></li><li><code>dashboard</code><span>time to follow up</span><i class="cls-EXTENSION">EXTENSION</i></li><li><code>project-tracker</code><span>project card</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    <p class="more">+ 1 more use</p>
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/menu</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>project-tracker</code><span>sort menu</span><i class="cls-REUSE">REUSE</i></li><li><code>search</code><span>sort menu</span><i class="cls-REUSE">REUSE</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/table</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>my-alerts</code><span>alerts table</span><i class="cls-EXTENSION">EXTENSION</i></li><li><code>search</code><span>results table</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/typography</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>forgot-password</code><span>heading + explanation</span><i class="cls-EXTENSION">EXTENSION</i></li><li><code>login</code><span>form heading</span><i class="cls-REUSE">REUSE</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="new">
+    <header><code class="cname">_proposed/project-header-card</code><span class="kchip warn"><i class="dt warn"></i>No Component</span></header>
+    <ul class="uselist"><li><code>project-detail</code><span>header metadata line</span><i class="cls-NET-NEW">NET-NEW</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/chip</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>saved search row</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/search-bar</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>search bar</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/select</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>settings-preferences</code><span>select menu</span><i class="cls-REUSE">REUSE</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/sidebar</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>sidebar</span><i class="cls-REUSE">REUSE</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/tooltip</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>keyword info tooltip</span><i class="cls-REUSE">REUSE</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="gov">
+    <header><code class="cname">antares/topbar</code><span class="kchip ok"><i class="dt ok"></i>Governed</span></header>
+    <ul class="uselist"><li><code>dashboard</code><span>topbar overlay</span><i class="cls-EXTENSION">EXTENSION</i></li></ul>
+    
+  </article>
+<article class="ccard" data-kind="new">
+    <header><code class="cname">bidocean/login#auth-shell</code><span class="kchip warn"><i class="dt warn"></i>No Component</span></header>
+    <ul class="uselist"><li><code>forgot-password</code><span>auth shell</span><i class="cls-REUSE">REUSE</i></li></ul>
+    
+  </article>
+    </div>
+  </section>
+
+  <section class="blk" id="tokens">
+    <div class="shead">
+      <span class="over">Design System</span>
+      <h2>Token Reconciliation</h2>
+      <p>Captured production values measured against the governed antares build
+         (107 tokens).</p>
+    </div>
+    <div class="tokrow">
+      <div class="tokbig"><b>26/29</b><span>Colours Already Governed</span></div>
+      <div class="tokdet">
+        <p>The palette is effectively covered: every captured colour that matters already exists as an
+           antares token, so the outstanding work is rewiring literals into <code>var(--token)</code> —
+           mechanical work a script can do. The 3 misses are all third-party
+           (Swiper's carousel defaults), not brand colour:</p>
+        <div><span class="swx"><i style="background:#007aff"></i>--swiper-theme-color</span><span class="swx"><i style="background:#000"></i>--swiper-preloader-color</span><span class="swx"><i style="background:#d9d9d9"></i>--swiper-pagination-bullet-inactive-color</span></div>
+        <p style="margin-top:12px"><a href="captures.html">See every captured value in the Capture Inspector →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="next">
+    <div class="shead">
+      <span class="over">Action</span>
+      <h2>What To Do Next</h2>
+      <p>Computed from the data above and ordered by what it unblocks — not by how easy it is.</p>
+    </div>
+    <ol class="next">
+      <li>
+    <span class="wn">01</span>
+    <div><b></b><code class="wd">setup-password (gate) · subscription-not-ready (gate)</code><span>Their masters can only come from the blank template — which is exactly why they are still source: &quot;template&quot;.</span></div>
+    <span class="sev warn">High</span>
+  </li>
+      <li>
+    <span class="wn">02</span>
+    <div><b></b><code class="wd">setup-password · subscription-not-ready</code><span>meta.source === &quot;template&quot; means index.html has never been designed. This is the gap the page-shell template closes.</span></div>
+    <span class="sev warn">High</span>
+  </li>
+      <li>
+    <span class="wn">03</span>
+    <div><b></b><code class="wd">setup-password · subscription-not-ready</code><span>AGENTS.md migrate-on-touch: whichever ticket next touches the page lifts it to manifest 3.1.</span></div>
+    <span class="sev pri">Medium</span>
+  </li>
+      <li>
+    <span class="wn">04</span>
+    <div><b></b><code class="wd">every capture is tier &quot;core&quot; · product.json maps lite ↔ tall</code><span>Per-tier differences inside a page must be documented as tier_locks. With no lite capture they can only be guessed.</span></div>
+    <span class="sev pri">Medium</span>
+  </li>
+      <li>
+    <span class="wn">05</span>
+    <div><b></b><code class="wd">dashboard · my-alerts · project-detail · project-tracker · search · settings · settings-change-email · settings-change-password · settings-preferences · widths captured so far: 1440px · 390px · 768px</code><span>Production's own theme branches at &lt;600px (isMobile) and &lt;900px (isTablet). Without a capture at those widths the responsive behaviour in every one of these handoffs is guesswork. The session trigger takes viewport:&lt;W&gt;x&lt;H&gt;, so one login sweeps a page.</span></div>
+    <span class="sev off">Low</span>
+  </li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <b>How This Page Is Built.</b> Generated by <code>build-console-v2.mjs</code> from the shared data
+    model in <code>build-console.mjs</code>: <code>reference/bidocean/sitemap.json</code>, every
+    <code>capture-meta.json</code> · <code>verify-report.json</code> · <code>tokens.json</code>, every
+    master's <code>meta.json</code> and handoff island, plus the antares token build. Last Update reads
+    <code>origin/main</code> of the design repo. Re-run after any capture, promotion or handoff edit.
+  </footer>
+  </main>
+</div>
+
+<!-- JSON Island: Machine-readable coverage metadata for agents & FE tools -->
+<!-- Agents can query: document.getElementById('coverage-data').textContent -->
+<!-- Schema includes all sitemap.html fields + console metadata for full traceability -->
+<script type="application/json" id="coverage-data">
+{
+  "product": "bidocean",
+  "origin": "https://portal.bidocean.com",
+  "updated_at": "2026-08-24T16:53:03.147Z",
+  "pages": [
+    {
+      "page": "dashboard",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/dashboard",
+      "url": "https://portal.bidocean.com/main/dashboard",
+      "states": [
+        "dashboard-avatar-menu",
+        "dashboard-bid-close-date",
+        "dashboard-filter-location",
+        "dashboard-filter-location-active",
+        "dashboard-filter-location-collapsed-selected",
+        "dashboard-filter-location-expanded",
+        "dashboard-filter-posting-type",
+        "dashboard-filter-value",
+        "dashboard-keyword-info",
+        "dashboard-scrolled",
+        "dashboard-slider-next",
+        "dashboard-tracker-lost",
+        "dashboard-tracker-quoted",
+        "dashboard-tracker-won"
+      ],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/dashboard",
+      "master_page": "bidocean/design-web/dashboard",
+      "captures": { "total": 15, "verified": 15 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 11, "open_items": 4, "agent_ready": false, "tier_locks": 0 },
+      "debt": ["no-raw-hex", "tailwind-utilities-only"],
+      "coverage": { "lite": "gap", "core": 15 },
+      "score": 60,
+      "parts": [
+        {"name": "sidebar", "classification": "REUSE"},
+        {"name": "topbar overlay", "classification": "EXTENSION"},
+        {"name": "account menu", "classification": "NET-NEW"},
+        {"name": "hero greeting", "classification": "NET-NEW"},
+        {"name": "search bar", "classification": "EXTENSION"},
+        {"name": "filter panel", "classification": "NET-NEW"},
+        {"name": "keyword info tooltip", "classification": "REUSE"},
+        {"name": "saved search row", "classification": "EXTENSION"},
+        {"name": "suggested bids carousel", "classification": "NET-NEW"},
+        {"name": "bid card", "classification": "EXTENSION"},
+        {"name": "time to follow up", "classification": "EXTENSION"}
+      ]
+    },
+    {
+      "page": "forgot-password",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/account/forgot-password",
+      "url": "https://portal.bidocean.com/account/forgot-password",
+      "states": ["forgot-password-mobile", "forgot-password-tablet"],
+      "access": "public",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/forgot-password",
+      "master_page": "bidocean/design-web/forgot-password",
+      "captures": { "total": 3, "verified": 3 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 4, "open_items": 1, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 3 },
+      "score": 89,
+      "parts": [
+        {"name": "auth shell", "classification": "REUSE"},
+        {"name": "heading + explanation", "classification": "EXTENSION"},
+        {"name": "email field", "classification": "REUSE"},
+        {"name": "submit + back link", "classification": "EXTENSION"}
+      ]
+    },
+    {
+      "page": "login",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/login",
+      "url": "https://portal.bidocean.com/login",
+      "states": ["login-empty-submit", "login-mobile", "login-password-visible", "login-tablet"],
+      "access": "public",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/login",
+      "master_page": "bidocean/design-web/login",
+      "captures": { "total": 5, "verified": 5 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 4, "open_items": 1, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 5 },
+      "score": 89,
+      "parts": [
+        {"name": "auth shell", "classification": "NET-NEW"},
+        {"name": "form heading", "classification": "REUSE"},
+        {"name": "credential field", "classification": "EXTENSION"},
+        {"name": "submit button", "classification": "REUSE"}
+      ]
+    },
+    {
+      "page": "my-alerts",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/notification",
+      "url": "https://portal.bidocean.com/main/notification",
+      "states": [],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/my-alerts",
+      "master_page": "bidocean/design-web/my-alerts",
+      "captures": { "total": 1, "verified": 1 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 3, "open_items": 1, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 1 },
+      "score": 67,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "bulletin group", "classification": "NET-NEW"},
+        {"name": "alerts table", "classification": "EXTENSION"}
+      ]
+    },
+    {
+      "page": "new-password",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/account/new-password",
+      "url": "https://portal.bidocean.com/account/new-password",
+      "states": ["new-password-mobile", "new-password-tablet"],
+      "access": "public",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/new-password",
+      "master_page": "bidocean/design-web/new-password",
+      "captures": { "total": 3, "verified": 3 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 3, "open_items": 2, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 3 },
+      "score": 89,
+      "parts": [
+        {"name": "brand split shell", "classification": "NET-NEW"},
+        {"name": "notice card", "classification": "NET-NEW"},
+        {"name": "notice actions", "classification": "NET-NEW"}
+      ]
+    },
+    {
+      "page": "project-detail",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/project/:id",
+      "url": "https://portal.bidocean.com/main/project/5666415",
+      "states": ["project-detail-scrolled-collapsed-bar", "project-detail-tracker-interested-active", "project-detail-tracker-lost-active", "project-detail-tracker-quoted-active", "project-detail-tracker-won-active"],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/project-detail",
+      "master_page": "bidocean/design-web/project-detail",
+      "captures": { "total": 6, "verified": 6 },
+      "master_source": "design",
+      "handoff": { "version": "3.1", "parts_count": 1, "open_items": 0, "agent_ready": true, "tier_locks": 1 },
+      "debt": [],
+      "coverage": { "lite": "never", "core": 6 },
+      "score": 70,
+      "parts": [
+        {"name": "header metadata line", "classification": "NET-NEW"}
+      ]
+    },
+    {
+      "page": "project-tracker",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/project-pipeline",
+      "url": "https://portal.bidocean.com/main/project-pipeline",
+      "states": ["project-tracker-sort-menu"],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/project-tracker",
+      "master_page": "bidocean/design-web/project-tracker",
+      "captures": { "total": 2, "verified": 2 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 4, "open_items": 2, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 2 },
+      "score": 78,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "board column", "classification": "NET-NEW"},
+        {"name": "project card", "classification": "EXTENSION"},
+        {"name": "sort menu", "classification": "REUSE"}
+      ]
+    },
+    {
+      "page": "search",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/search",
+      "url": "https://portal.bidocean.com/main/search",
+      "states": ["search-row-hover", "search-sort-menu"],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/search",
+      "master_page": "bidocean/design-web/search",
+      "captures": { "total": 3, "verified": 3 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 5, "open_items": 2, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 3 },
+      "score": 78,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "results toolbar", "classification": "EXTENSION"},
+        {"name": "results table", "classification": "EXTENSION"},
+        {"name": "tracker folder actions", "classification": "EXTENSION"},
+        {"name": "sort menu", "classification": "REUSE"}
+      ]
+    },
+    {
+      "page": "settings",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/setting",
+      "url": "https://portal.bidocean.com/main/setting",
+      "states": [],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/settings",
+      "master_page": "bidocean/design-web/settings",
+      "captures": { "total": 1, "verified": 1 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 3, "open_items": 0, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "lite": "never", "core": 1 },
+      "score": 60,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "profile card", "classification": "NET-NEW"},
+        {"name": "settings link row", "classification": "EXTENSION"}
+      ]
+    },
+    {
+      "page": "settings-change-email",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/change-email",
+      "url": "https://portal.bidocean.com/main/change-email",
+      "states": [],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/settings-change-email",
+      "master_page": "bidocean/design-web/settings-change-email",
+      "captures": { "total": 1, "verified": 1 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 3, "open_items": 1, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 1 },
+      "score": 67,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "email form rows", "classification": "EXTENSION"},
+        {"name": "form actions", "classification": "REUSE"}
+      ]
+    },
+    {
+      "page": "settings-change-password",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/change-password",
+      "url": "https://portal.bidocean.com/main/change-password",
+      "states": ["settings-change-password-password-visible"],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/settings-change-password",
+      "master_page": "bidocean/design-web/settings-change-password",
+      "captures": { "total": 2, "verified": 2 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 3, "open_items": 1, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "core": 2 },
+      "score": 78,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "password form rows", "classification": "EXTENSION"},
+        {"name": "form actions", "classification": "REUSE"}
+      ]
+    },
+    {
+      "page": "settings-preferences",
+      "label": "Bid Ocean | A Hubexo Product",
+      "path": "/main/preference",
+      "url": "https://portal.bidocean.com/main/preference",
+      "states": ["settings-preferences-languages-select-open", "settings-preferences-timezone-select-open"],
+      "access": "authenticated",
+      "capture_progress": "approved",
+      "reference": "reference/bidocean/settings-preferences",
+      "master_page": "bidocean/design-web/settings-preferences",
+      "captures": { "total": 3, "verified": 3 },
+      "master_source": "capture",
+      "handoff": { "version": "3.1", "parts_count": 4, "open_items": 2, "agent_ready": false, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "lite": "never", "core": 3 },
+      "score": 70,
+      "parts": [
+        {"name": "app chrome", "classification": "REUSE"},
+        {"name": "preference rows", "classification": "EXTENSION"},
+        {"name": "select menu", "classification": "REUSE"},
+        {"name": "form actions", "classification": "REUSE"}
+      ]
+    },
+    {
+      "page": "setup-password",
+      "label": "",
+      "path": "/account/setup-password",
+      "url": "https://portal.bidocean.com/account/setup-password",
+      "states": [],
+      "access": "gate",
+      "capture_progress": "pending",
+      "reference": null,
+      "master_page": "bidocean/design-web/setup-password",
+      "captures": { "total": 0, "verified": 0 },
+      "master_source": "template",
+      "handoff": { "version": "pre-3.1", "parts_count": 0, "open_items": 0, "agent_ready": null, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "lite": "never", "core": "never" },
+      "score": 0,
+      "parts": []
+    },
+    {
+      "page": "subscription-not-ready",
+      "label": "",
+      "path": "/account/subscription-not-ready",
+      "url": "https://portal.bidocean.com/account/subscription-not-ready",
+      "states": [],
+      "access": "gate",
+      "capture_progress": "pending",
+      "reference": null,
+      "master_page": "bidocean/design-web/subscription-not-ready",
+      "captures": { "total": 0, "verified": 0 },
+      "master_source": "template",
+      "handoff": { "version": "pre-3.1", "parts_count": 0, "open_items": 0, "agent_ready": null, "tier_locks": 0 },
+      "debt": [],
+      "coverage": { "lite": "never", "core": "never" },
+      "score": 0,
+      "parts": []
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var details = {};
+  [].forEach.call(document.querySelectorAll('tr.detail'), function (d) { details[d.dataset.for] = d; });
+  var rows = [].slice.call(document.querySelectorAll('tr.row'));
+  // the whole row is the click target — the caret is a visual affordance, not the only handle
+  rows.forEach(function (r) {
+    r.addEventListener('click', function () {
+      var d = details[r.dataset.page];
+      d.hidden = !d.hidden;
+      r.classList.toggle('open', !d.hidden);
+    });
+  });
+  var tbody = rows[0] && rows[0].parentNode, order = rows.slice();
+  var mf = document.getElementById('mfilter');
+  if (mf) mf.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mf.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.dataset.f, list = order.slice();
+      if (f === 'score') list.sort(function (a, c) { return a.dataset.score - c.dataset.score; });
+      list.forEach(function (r) {
+        var d = details[r.dataset.page];
+        var show = (f === 'all' || f === 'score') ? true
+          : f === 'failed' ? +r.dataset.failed > 0
+          : f === 'pending' ? r.dataset.progress === 'pending'
+          : f === 'real' ? r.dataset.real === '1' : true;
+        r.hidden = !show;
+        if (!show) { d.hidden = true; r.classList.remove('open'); }
+        tbody.appendChild(r); tbody.appendChild(d);
+      });
+    });
+  });
+  var tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = document.documentElement.dataset.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('dc-theme', next);
+  });
+
+  var links = [].slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-88px 0px -66% 0px' });
+  document.querySelectorAll('section.blk').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

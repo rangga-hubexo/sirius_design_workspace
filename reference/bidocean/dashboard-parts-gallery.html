@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parts Gallery — Dashboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2025;
+      --ink2: #495567;
+      --ink3: #6b7280;
+      --ink4: #9aa6b2;
+      --bg: #ffffff;
+      --surface: #f9fafb;
+      --surface2: #f0f3f8;
+      --border: #e5eaf2;
+      --pri: #0072e5;
+      --pri-d: #0059b2;
+      --pri-s: #ebf5ff;
+      --ok: #1aa251;
+      --ok-s: #eaf6ec;
+      --warn: #ab6800;
+      --warn-s: #fff9eb;
+      --bad: #d32f2f;
+      --bad-s: #fdecea;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --r: 8px;
+      --r2: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --ink: #f3f6f9;
+        --ink2: #c9d2dc;
+        --ink3: #94a3b3;
+        --ink4: #5f6f81;
+        --bg: #0a1929;
+        --surface: #102a43;
+        --surface2: #0e2236;
+        --border: #1c2f45;
+        --pri: #3399ff;
+        --pri-d: #66b2ff;
+        --pri-s: rgba(51, 153, 255, 0.14);
+        --ok: #66bb6a;
+        --ok-s: rgba(102, 187, 106, 0.14);
+        --warn: #ffb74d;
+        --warn-s: rgba(255, 183, 77, 0.14);
+        --bad: #ef5350;
+        --bad-s: rgba(239, 83, 80, 0.16);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .code { font-family: var(--mono); font-size: 13px; }
+    h1, h2, h3 { letter-spacing: -0.02em; margin: 0; font-weight: 700; }
+    h1 { font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+    h2 { font-size: 20px; margin-bottom: 12px; }
+    h3 { font-size: 14px; margin-bottom: 12px; }
+    a { color: var(--pri); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .header-left h1 { margin-bottom: 4px; }
+    .header-meta {
+      color: var(--ink3);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .header-meta code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink2);
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--pri);
+      color: var(--pri);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+
+    .breadcrumb {
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+    .breadcrumb a { margin-right: 12px; }
+    .breadcrumb code {
+      background: var(--pri-s);
+      color: var(--pri);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .info-card {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+    }
+    .info-card h3 { color: var(--ink3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .info-card .value { font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .info-card .detail { font-size: 12px; color: var(--ink3); margin-top: 6px; }
+
+    .parts-section { margin-bottom: 48px; }
+    .parts-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .parts-head h2 { margin: 0; }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .part-card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .part-card:hover {
+      border-color: var(--pri);
+      box-shadow: 0 2px 8px rgba(0, 114, 229, 0.1);
+    }
+
+    .part-header {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .part-name {
+      flex: 1;
+      font: 600 15px var(--sans);
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font: 600 11px var(--sans);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .part-badge.reuse { background: var(--ok-s); color: var(--ok); }
+    .part-badge.extension { background: var(--pri-s); color: var(--pri); }
+    .part-badge.net-new { background: var(--warn-s); color: var(--warn); }
+
+    .part-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-label {
+      font: 600 10px var(--mono);
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .detail-value {
+      color: var(--ink2);
+      word-break: break-all;
+    }
+
+    .sourcing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface2);
+      color: var(--ink3);
+    }
+    .sourcing-badge code {
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .tier-info {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px;
+      margin-top: 16px;
+      font-size: 12px;
+    }
+    .tier-info strong { color: var(--ink); }
+    .tier-info .detail { color: var(--ink3); margin-top: 4px; }
+
+    .usage-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .usage-label {
+      font: 600 11px var(--mono);
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .usage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .usage-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--pri-s);
+      color: var(--pri);
+      font: 600 10px var(--mono);
+      font-size: 11px;
+    }
+
+    .debt-section {
+      background: var(--bad-s);
+      border: 1px solid var(--bad);
+      border-radius: var(--r2);
+      padding: 16px;
+      color: var(--bad);
+      margin-bottom: 32px;
+    }
+    .debt-section strong { color: var(--bad); }
+    .debt-section ul { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+    .debt-section li { margin-bottom: 4px; }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--ink3);
+      font-size: 12px;
+    }
+    footer code { font-family: var(--mono); font-size: 11px; }
+
+    @media (max-width: 768px) {
+      .parts-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .part-details { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Dashboard Parts</h1>
+    <div class="header-meta">
+      Route: <code>/main/dashboard</code> · Access: <span style="text-transform: capitalize;">authenticated</span>
+    </div>
+  </div>
+  <button class="theme-toggle" id="theme" aria-label="Toggle theme">🌙</button>
+</div>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="bidocean-console.html">← Design Capture Console</a>
+    / <code>Dashboard</code>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Parts Count</h3>
+      <div class="value">11</div>
+      <div class="detail">Components in design</div>
+    </div>
+    <div class="info-card">
+      <h3>Handoff Status</h3>
+      <div class="value" style="font-size: 14px;">Blocked</div>
+      <div class="detail">Manifest 3.1</div>
+    </div>
+    <div class="info-card">
+      <h3>Agent Ready</h3>
+      <div class="value" style="color: var(--bad);">✗ No</div>
+      <div class="detail">For design-creation</div>
+    </div>
+    <div class="info-card">
+      <h3>Completeness</h3>
+      <div class="value">60%</div>
+      <div class="detail">Handoff coverage</div>
+    </div>
+  </div>
+
+  <div class="debt-section">
+    <strong>⚠️ Issues blocking handoff</strong>
+    <ul>
+      <li><code>no-raw-hex</code> — Page uses literal hex colors instead of antares tokens</li>
+      <li><code>tailwind-utilities-only</code> — Some styles using Tailwind utilities not in design system</li>
+    </ul>
+  </div>
+
+  <div class="parts-section">
+    <div class="parts-head">
+      <h2>Component Inventory</h2>
+      <span style="color: var(--ink3); font-size: 13px;">11 parts documented</span>
+    </div>
+
+    <div class="parts-grid">
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Sidebar</div>
+          <span class="part-badge reuse">REUSE</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Existing governed component — no changes needed</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/sidebar</code></a></span>
+          </div>
+        </div>
+        <div class="usage-section">
+          <div class="usage-label">Also Used In</div>
+          <div class="usage-chips">
+            <span class="usage-chip">my-alerts</span>
+            <span class="usage-chip">project-tracker</span>
+            <span class="usage-chip">search</span>
+            <span class="usage-chip">+4 more</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Topbar Overlay</div>
+          <span class="part-badge extension">EXTENSION</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Base component with custom styling — verify against design system</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/topbar</code></a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Account Menu</div>
+          <span class="part-badge net-new">NET-NEW</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">New component created for this page — no governed equivalent</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><span class="sourcing-badge" style="background: var(--warn-s); color: var(--warn);">NET-NEW (no mapping)</span></span>
+          </div>
+        </div>
+        <div class="tier-info">
+          <strong>Tier Differences</strong>
+          <div class="detail">This component appears in Grande tier only. Tall tier uses simplified account badge instead.</div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Hero Greeting</div>
+          <span class="part-badge net-new">NET-NEW</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">New component created for this page</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><span class="sourcing-badge" style="background: var(--warn-s); color: var(--warn);">NET-NEW (no mapping)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Search Bar</div>
+          <span class="part-badge extension">EXTENSION</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Base component with custom styling</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/search-bar</code></a></span>
+          </div>
+        </div>
+        <div class="usage-section">
+          <div class="usage-label">Also Used In</div>
+          <div class="usage-chips">
+            <span class="usage-chip">search</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Filter Panel</div>
+          <span class="part-badge net-new">NET-NEW</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">New component created for this page</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><span class="sourcing-badge" style="background: var(--warn-s); color: var(--warn);">NET-NEW (no mapping)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Keyword Info Tooltip</div>
+          <span class="part-badge reuse">REUSE</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Existing governed component</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/tooltip</code></a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Saved Search Row</div>
+          <span class="part-badge extension">EXTENSION</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Base component with custom styling</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/chip</code></a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Suggested Bids Carousel</div>
+          <span class="part-badge net-new">NET-NEW</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">New component created for this page</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><span class="sourcing-badge" style="background: var(--warn-s); color: var(--warn);">NET-NEW (no mapping)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Bid Card</div>
+          <span class="part-badge extension">EXTENSION</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Base component with custom styling</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/card</code></a></span>
+          </div>
+        </div>
+        <div class="usage-section">
+          <div class="usage-label">Also Used In</div>
+          <div class="usage-chips">
+            <span class="usage-chip">project-tracker</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <div class="part-name">Time To Follow Up</div>
+          <span class="part-badge extension">EXTENSION</span>
+        </div>
+        <div class="part-details">
+          <div class="detail-row">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value">Base component with custom styling</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Component Source</span>
+            <span class="detail-value"><a href="#" class="sourcing-badge"><code>antares/card</code></a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>About this page:</strong> Parts Gallery shows the component inventory for <code>Dashboard</code>.
+    Each part is classified as REUSE (existing governed component), EXTENSION (base component + custom styling),
+    or NET-NEW (no governed equivalent). Usage stats show which other pages share components.
+    <a href="bidocean-console.html">View design capture console</a> for full coverage metrics.</p>
+  </footer>
+
+</div>
+
+<script>
+  const themeToggle = document.getElementById('theme');
+
+  function updateThemeIcon() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('parts-gallery-theme', next);
+    updateThemeIcon();
+  });
+
+  const saved = localStorage.getItem('parts-gallery-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  updateThemeIcon();
+</script>
+
+</body>
+</html>

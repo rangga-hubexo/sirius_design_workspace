@@ -32,6 +32,13 @@ overwrite someone else's PR. Recorded as a deviation in the handoff and in `tick
 
 `npm run check` passes: registry 14 pages / 0 errors, handoff validator 67/67.
 
+**Fix 2026-08-19 — panel/card parity.** `.cp-dual` was declared before `.cp-card`, so
+`.cp-card{display:flex}` won on equal specificity and the dual-role **panel row was always visible**:
+default state rendered 7 cards but 8 panel rows, and that row's *More Info* pointed at a hidden card.
+The card side was unaffected (`.co-dual` sits on the `.contact-section` wrapper, declared after
+`.co-card`). Raised to `.cp-card.cp-dual` in all three copies. Verified headless — cards == panel rows
+in all three demo states (7/7 · 8/8 · 3/3), no orphan anchors, 0 JS errors.
+
 **No PR has been opened. Nothing has been pushed. Nothing was merged.**
 
 ---
