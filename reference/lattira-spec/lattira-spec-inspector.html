@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lattira-spec Capture Inspector – All Captures</title>
+<script>/* apply the saved theme before first paint — no flash */
+(function () { var t = localStorage.getItem('dc-theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+<style>
+  /* Design Capture Console design system — white surface, 1px borders,
+     shadow only on hover/overlays, blue primary, dark mode via dc-theme. */
+  :root{
+    color-scheme: light;
+    --ink:#1c2025; --ink2:#495567; --ink3:#6b7280; --ink4:#9aa6b2;
+    --bg:#fff; --surface:#fff; --panel:#f9fafb; --hair:#e5eaf2; --hair2:#f0f3f8;
+    --bar:rgba(255,255,255,.9);
+    --acc:#0072e5; --acc-d:#0059b2; --acc-s:#ebf5ff;
+    --ok:#1aa251; --ok-s:#eaf6ec; --warn:#ab6800; --warn-s:#fff9eb;
+    --bad:#d32f2f; --bad-s:#fdecea;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --r:8px; --r2:12px;
+    --sh:0 0 0 rgba(0,0,0,0);
+    --sh2:0 2px 8px rgba(61,71,82,.10);
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+    --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+    --bar:rgba(10,25,41,.88);
+    --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+    --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+    --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+    --sh2:0 2px 8px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+      --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+      --bar:rgba(10,25,41,.88);
+      --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+      --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+      --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+      --sh2:0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-size:12px;background:var(--hair2);padding:2px 4px;border-radius:3px}
+
+  .bar{position:sticky;top:0;z-index:40;background:var(--bar);
+    backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--hair)}
+  .barin{max-width:1340px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+  .glyph{width:28px;height:28px;border-radius:var(--r);background:var(--acc);
+    display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+  .bar a.back{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;
+    padding:8px 12px;border-radius:var(--r)}
+  .bar a.back:hover{color:var(--ink);background:var(--hair2)}
+  .tbtn{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--hair);
+    border-radius:var(--r);background:var(--surface);color:var(--ink2);cursor:pointer;padding:0}
+  .tbtn:hover{border-color:var(--acc);color:var(--acc)}
+  .tbtn svg{width:18px;height:18px}
+  .tbtn .sun{display:none}
+  :root[data-theme="dark"] .tbtn .sun{display:block}
+  :root[data-theme="dark"] .tbtn .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tbtn .sun{display:block}
+    :root:not([data-theme="light"]) .tbtn .moon{display:none}
+  }
+
+  .wrap{max-width:1340px;margin:0 auto;padding:0 24px 96px}
+  .hero{padding:48px 0 8px}
+  .eyebrow{display:inline-flex;font:700 12px var(--sans);letter-spacing:.02em;color:var(--acc);
+    background:var(--acc-s);padding:6px 12px;border-radius:999px;margin:0 0 16px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{margin:0;color:var(--ink2);font-size:16px;max-width:70ch}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stat{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px 18px;box-shadow:var(--sh);min-width:0}
+  .stat b{display:block;font-size:clamp(20px,2.2vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;
+    overflow-wrap:break-word;word-break:break-word}
+  .stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)}
+  .stat span{font:600 12px var(--sans);color:var(--ink3)}
+
+  section.blk{margin-top:64px;scroll-margin-top:72px}
+  .shead{display:flex;align-items:flex-start;gap:16px;margin:0 0 20px}
+  .snum{flex:none;width:32px;height:32px;border-radius:var(--r);background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font:700 12px var(--sans)}
+  .shead h2{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+  .shead p{margin:0;color:var(--ink3);font-size:14px;max-width:82ch;line-height:1.6}
+
+  .panel{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:20px 24px;box-shadow:var(--sh)}
+  .panel h3{margin:0 0 16px;font-size:16px;font-weight:700}
+  .psub{margin:0 0 16px;font-size:14px;color:var(--ink3)}
+
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .swatch{display:flex;align-items:center;gap:10px;border:1px solid var(--hair);border-radius:var(--r);
+    padding:8px 10px;background:var(--surface);cursor:pointer;transition:all .16s}
+  .swatch:hover{box-shadow:var(--sh2);border-color:var(--acc)}
+  .swatch i{flex:none;width:28px;height:28px;border-radius:var(--r);border:1px solid rgba(0,0,0,.08)}
+  .swatch b{display:block;font:600 10px var(--mono);color:var(--ink);word-break:break-all;max-width:80px}
+  .swatch span{display:block;font-size:11px;color:var(--ink4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .swatch.gov{border-color:#c7e8d5;background:var(--ok-s)}
+  .swatch.gov span{color:var(--ok);font-weight:600}
+
+  .radrow{display:flex;flex-wrap:wrap;gap:12px}
+  .rad{text-align:center;flex:1 1 80px}
+  .rad i{display:block;width:48px;height:48px;background:var(--acc-s);border:2px solid var(--acc);margin:0 auto 6px;opacity:.4}
+  .rad.active i{opacity:1}
+  .rad b{display:block;font:600 10px var(--mono);color:var(--ink2);margin:4px 0 2px;word-break:break-word}
+  .rad span{font-size:11px;color:var(--ink4)}
+
+  .shrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:8px 4px}
+  .shx{background:var(--surface);border-radius:var(--r2);padding:16px;border:1px solid var(--hair2);transition:all .16s}
+  .shx:hover{box-shadow:var(--sh2)}
+  .shx i{display:block;height:56px;border-radius:var(--r);background:var(--surface);margin-bottom:12px}
+  .shx b{display:block;font:400 12px var(--mono);color:var(--ink3);line-height:1.5;word-break:break-word}
+  .shx span{font-size:12px;color:var(--ink4)}
+
+  .sizegrid{display:flex;flex-wrap:wrap;gap:6px}
+  .sz{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--hair);border-radius:999px;
+    padding:4px 12px;background:var(--surface);font:600 12px var(--sans);transition:all .16s}
+  .sz:hover{background:var(--panel);border-color:var(--acc)}
+  .sz em{font-style:normal;font-weight:400;font-size:12px;color:var(--ink4)}
+  .sz.frac{background:var(--warn-s);border-color:#f2e0c2;color:var(--warn)}
+  .sz.frac em{color:var(--warn)}
+
+  .vargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+  .var{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--ink2);
+    border-bottom:1px solid var(--hair2);padding:6px 4px;transition:background .16s}
+  .var:hover{background:var(--panel)}
+  .var i{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+  .var b{font-weight:600;color:var(--ink)}
+  .var .tk{margin-left:auto;font:600 10px var(--sans);color:var(--ok);background:var(--ok-s);
+    border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+  .pggroup{margin-top:32px}
+  .pgname{font-size:20px;margin:0 0 12px;letter-spacing:-.02em}
+  .pgname span{font:600 12px var(--sans);color:var(--ink4);margin-left:8px}
+  .capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .cap{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px;
+    box-shadow:var(--sh);border-top:3px solid var(--hair);transition:box-shadow .16s;overflow:hidden}
+  .cap:hover{box-shadow:var(--sh2)}
+  .cap.v-ok{border-top-color:var(--ok)}
+  .cap.v-bad{border-top-color:var(--bad)}
+  .cap header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .cap h3{margin:0;font-size:16px;word-break:break-word;line-height:1.3}
+  .capmeta{margin:2px 0 0;font-size:12px;color:var(--ink3);word-break:break-word}
+  .vbadge{flex:none;font:700 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;background:var(--hair2);color:var(--ink3);white-space:nowrap}
+  .cap.v-ok .vbadge{background:var(--ok-s);color:var(--ok)}
+  .cap.v-bad .vbadge{background:var(--bad-s);color:var(--bad)}
+  .prov{margin:0 0 10px;font-size:12px;color:var(--ink3);line-height:1.4;word-break:break-word}
+  .cks{display:flex;flex-wrap:wrap;gap:4px}
+  .ck{font:600 12px var(--sans);padding:3px 10px;border-radius:999px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ck.ok{background:var(--ok-s);color:var(--ok)}
+  .ck.bad{background:var(--bad-s);color:var(--bad)}
+  .deltarow{display:flex;align-items:center;gap:10px;margin-top:12px;font:600 12px var(--sans);color:var(--ink3)}
+  .deltabar{position:relative;flex:1;height:6px;border-radius:999px;background:var(--hair2);overflow:hidden;min-width:60px}
+  .deltabar i{display:block;height:100%;border-radius:999px}
+  .deltarow b{font-size:12px;flex:none;min-width:50px}
+  .deltarow .lim{font-weight:400;color:var(--ink4)}
+
+  footer.foot{margin-top:64px;padding:24px;background:var(--surface);border:1px solid var(--hair);
+    border-radius:var(--r2);font-size:12px;color:var(--ink3);line-height:1.7;box-shadow:var(--sh)}
+  footer.foot b{color:var(--ink2)}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+</style></head><body><div class="bar">
+  <div class="barin">
+    <span class="brand"><span class="glyph">🔍</span> Capture Inspector</span>
+    <a class="back" href="lattira-spec-console.html">← Back To Console</a>
+    <button class="tbtn" id="theme" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+      <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7 7 0 0 1 8.5 3 7 7 0 1 0 17 11.5z"/></svg>
+      <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Design Capture · Production Analysis</p>
+    <h1>1 Captures. <em>Raw Production Data.</em></h1>
+    <p class="lede">Everything on this page is read straight from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> in <code>reference/lattira-spec/</code> — the files design-capture generates on every run. Nothing is typed in.</p>
+    <div class="stats">
+      <div class="stat"><b>1</b><span>Captures On Disk</span></div>
+      <div class="stat ok"><b>1</b><span>Passed All 7 Checks</span></div>
+      <div class="stat bad"><b>0</b><span>Failing Verification</span></div>
+      <div class="stat"><b>0/11</b><span>Colours With Tokens</span></div>
+    </div>
+  </div>
+
+  <section class="blk" id="palette">
+    <header class="shead"><span class="snum">01</span>
+      <div><h2>Observed Palette</h2>
+      <p>All text and background colours from production captures, most-used first. <b>Green cards</b> already exist as tokens — the swatch names it. The rest is either third-party UI or a literal that needs a governance decision.</p></div></header>
+    <div class="panel">
+      <h3>Colours — 11 Total</h3>
+      <div class="palette">
+                <div class="swatch"><i style="background:rgb(0, 125, 158);"></i><div><b>#007d9e</b><span>text · background · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 255, 255);"></i><div><b>#ffffff</b><span>text · background · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(34, 109, 124);"></i><div><b>#226d7c</b><span>text · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(51, 51, 51);"></i><div><b>#333333</b><span>text · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.54);"></i><div><b>#000000 @ 0.54</b><span>text · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.87);"></i><div><b>#000000 @ 0.87</b><span>text · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgba(51, 51, 51, 0.7);"></i><div><b>#333333 @ 0.7</b><span>text · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(219, 224, 222);"></i><div><b>#dbe0de</b><span>background · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(239, 240, 239);"></i><div><b>#eff0ef</b><span>background · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(52, 73, 94);"></i><div><b>#34495e</b><span>background · ungoverned (no DS)</span></div></div>
+        <div class="swatch"><i style="background:rgb(95, 0, 135);"></i><div><b>#5f0087</b><span>background · ungoverned (no DS)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="type">
+    <header class="shead"><span class="snum">02</span>
+      <div><h2>Type Scale As Captured</h2>
+      <p><b>Amber pills are fractional sizes</b> — 11.375px, 19.6px — which no designer chose: they are browser em-scaling artifacts, the clearest sign a page was styled without tokens. The count is how many captures each size appears in.</p></div></header>
+    <div class="panel">
+      <h3>Font Sizes — 6 Distinct, 4 Fractional</h3>
+      <p class="psub">A tokenised page would show five or six whole numbers here.</p>
+      <div class="sizegrid">
+                <span class="sz frac">12.25px<em>1 capture</em></span>
+        <span class="sz">14px<em>1 capture</em></span>
+        <span class="sz frac">15.75px<em>1 capture</em></span>
+        <span class="sz">16px<em>1 capture</em></span>
+        <span class="sz frac">17.5px<em>1 capture</em></span>
+        <span class="sz frac">26.25px<em>1 capture</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="shape">
+    <header class="shead"><span class="snum">03</span>
+      <div><h2>Radii & Shadows, Rendered</h2>
+      <p>Not names — the actual captured values, applied to real boxes. What production ships is what you see.</p></div></header>
+    <div class="panel">
+      <h3>Border Radii — 7 Distinct</h3>
+      <p class="psub">Each square wears its captured value.</p>
+      <div class="radrow">
+                <div class="rad active"><i style="border-radius:0px 4px 4px 0px"></i><b>0px 4px 4px 0px</b><span>captured</span></div>
+        <div class="rad active"><i style="border-radius:100%"></i><b>100%</b><span>captured</span></div>
+        <div class="rad active"><i style="border-radius:28px"></i><b>28px</b><span>captured</span></div>
+        <div class="rad active"><i style="border-radius:4px"></i><b>4px</b><span>captured</span></div>
+        <div class="rad active"><i style="border-radius:4px 0px 0px 4px"></i><b>4px 0px 0px 4px</b><span>captured</span></div>
+        <div class="rad active"><i style="border-radius:50%"></i><b>50%</b><span>captured</span></div>
+        <div class="rad active"><i style="border-radius:8px 8px 0px 0px"></i><b>8px 8px 0px 0px</b><span>captured</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3>Box Shadows — 4 Distinct</h3>
+      <p class="psub">Each tile carries its captured shadow.</p>
+      <div class="shrow">
+                <div class="shx"><i style="box-shadow:rgb(0, 125, 158) 0px -2px 0px 0px inset"></i><b>rgb(0, 125, 158) 0px -2px 0px 0px inset</b></div>
+        <div class="shx"><i style="box-shadow:rgba(51, 51, 51, 0.075) 0px -3px 6px 0px"></i><b>rgba(51, 51, 51, 0.075) 0px -3px 6px 0px</b></div>
+        <div class="shx"><i style="box-shadow:rgba(51, 51, 51, 0.075) 0px 1px 20px 1px"></i><b>rgba(51, 51, 51, 0.075) 0px 1px 20px 1px</b></div>
+        <div class="shx"><i style="box-shadow:rgba(51, 51, 51, 0.075) 0px 3px 6px 0px"></i><b>rgba(51, 51, 51, 0.075) 0px 3px 6px 0px</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="vars">
+    <header class="shead"><span class="snum">04</span>
+      <div><h2>CSS Variables In Production</h2>
+      <p>The <code>:root</code> variables the live app actually runs on — 1139 distinct across all captures. A green tag means the value already exists in the design system under that token name.</p></div></header>
+    <div class="panel">
+      <div class="vargrid">
+                <div class="var"><b>--mat-sys-on-surface</b> initial</div>
+        <div class="var"><b>--mat-badge-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-badge-line-height</b> 22px</div>
+        <div class="var"><b>--mat-badge-text-size</b> 12px</div>
+        <div class="var"><b>--mat-badge-text-weight</b> 600</div>
+        <div class="var"><b>--mat-badge-small-size-text-size</b> 9px</div>
+        <div class="var"><b>--mat-badge-small-size-line-height</b> 16px</div>
+        <div class="var"><b>--mat-badge-large-size-text-size</b> 24px</div>
+        <div class="var"><b>--mat-badge-large-size-line-height</b> 28px</div>
+        <div class="var"><b>--mat-bottom-sheet-container-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-bottom-sheet-container-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-bottom-sheet-container-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-bottom-sheet-container-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-bottom-sheet-container-text-weight</b> 400</div>
+        <div class="var"><b>--mat-legacy-button-toggle-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-legacy-button-toggle-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-legacy-button-toggle-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-legacy-button-toggle-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-legacy-button-toggle-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-standard-button-toggle-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-standard-button-toggle-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-standard-button-toggle-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-standard-button-toggle-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-standard-button-toggle-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-datepicker-calendar-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-datepicker-calendar-text-size</b> 13px</div>
+        <div class="var"><b>--mat-datepicker-calendar-body-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-datepicker-calendar-body-label-text-weight</b> 500</div>
+        <div class="var"><b>--mat-datepicker-calendar-period-button-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-datepicker-calendar-period-button-text-weight</b> 500</div>
+        <div class="var"><b>--mat-datepicker-calendar-header-text-size</b> 11px</div>
+        <div class="var"><b>--mat-datepicker-calendar-header-text-weight</b> 400</div>
+        <div class="var"><b>--mat-expansion-header-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-expansion-header-text-size</b> 1.125rem</div>
+        <div class="var"><b>--mat-expansion-header-text-weight</b> 500</div>
+        <div class="var"><b>--mat-expansion-header-text-line-height</b> inherit</div>
+        <div class="var"><b>--mat-expansion-header-text-tracking</b> inherit</div>
+        <div class="var"><b>--mat-expansion-container-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-expansion-container-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-expansion-container-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-expansion-container-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-expansion-container-text-weight</b> 400</div>
+        <div class="var"><b>--mat-grid-list-tile-header-primary-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-grid-list-tile-header-secondary-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mat-grid-list-tile-footer-primary-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-grid-list-tile-footer-secondary-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mat-stepper-container-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-stepper-header-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-stepper-header-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-stepper-header-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-stepper-header-error-state-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-stepper-header-selected-state-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-stepper-header-selected-state-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-toolbar-title-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-toolbar-title-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mat-toolbar-title-text-size</b> 1.5rem</div>
+        <div class="var"><b>--mat-toolbar-title-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-toolbar-title-text-weight</b> 500</div>
+        <div class="var"><b>--mat-tree-node-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-tree-node-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-tree-node-text-weight</b> 400</div>
+        <div class="var"><b>--mat-option-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-option-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-option-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-option-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-option-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-optgroup-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-optgroup-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-optgroup-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-optgroup-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-optgroup-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-card-title-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-card-title-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mat-card-title-text-size</b> 1.5rem</div>
+        <div class="var"><b>--mat-card-title-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-card-title-text-weight</b> 500</div>
+        <div class="var"><b>--mat-card-subtitle-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-card-subtitle-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mat-card-subtitle-text-size</b> 1.125rem</div>
+        <div class="var"><b>--mat-card-subtitle-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-card-subtitle-text-weight</b> 500</div>
+        <div class="var"><b>--mdc-plain-tooltip-supporting-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-plain-tooltip-supporting-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mdc-plain-tooltip-supporting-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-plain-tooltip-supporting-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-filled-text-field-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-filled-text-field-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-filled-text-field-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-filled-text-field-label-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-outlined-text-field-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-outlined-text-field-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-outlined-text-field-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-outlined-text-field-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-form-field-container-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-form-field-container-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-form-field-container-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-form-field-container-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-form-field-container-text-weight</b> 400</div>
+        <div class="var"><b>--mat-form-field-outlined-label-text-populated-size</b> 1rem</div>
+        <div class="var"><b>--mat-form-field-subscript-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-form-field-subscript-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mat-form-field-subscript-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mat-form-field-subscript-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-form-field-subscript-text-weight</b> 400</div>
+        <div class="var"><b>--mat-select-trigger-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-select-trigger-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-select-trigger-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-select-trigger-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-select-trigger-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-dialog-subhead-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-dialog-subhead-line-height</b> 1.25em</div>
+        <div class="var"><b>--mdc-dialog-subhead-size</b> 1.5rem</div>
+        <div class="var"><b>--mdc-dialog-subhead-weight</b> 500</div>
+        <div class="var"><b>--mdc-dialog-subhead-tracking</b> normal</div>
+        <div class="var"><b>--mdc-dialog-supporting-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-dialog-supporting-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mdc-dialog-supporting-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-dialog-supporting-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-dialog-supporting-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-chip-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-chip-label-text-line-height</b> 1rem</div>
+        <div class="var"><b>--mdc-chip-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-chip-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-chip-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-switch-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-switch-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-switch-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-switch-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-switch-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-radio-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-radio-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-radio-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-radio-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-radio-label-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-slider-label-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-slider-label-label-text-size</b> 1.125rem</div>
+        <div class="var"><b>--mdc-slider-label-label-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mdc-slider-label-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-slider-label-label-text-weight</b> 500</div>
+        <div class="var"><b>--mat-menu-item-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-menu-item-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-menu-item-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-menu-item-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-menu-item-label-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-list-list-item-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-list-list-item-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mdc-list-list-item-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-list-list-item-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-list-list-item-label-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-list-list-item-supporting-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-list-list-item-supporting-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mdc-list-list-item-supporting-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-list-list-item-supporting-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-list-list-item-supporting-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-list-list-item-trailing-supporting-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-list-list-item-trailing-supporting-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mdc-list-list-item-trailing-supporting-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mdc-list-list-item-trailing-supporting-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-list-list-item-trailing-supporting-text-weight</b> 400</div>
+        <div class="var"><b>--mat-paginator-container-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-paginator-container-text-line-height</b> 1.25em</div>
+        <div class="var"><b>--mat-paginator-container-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mat-paginator-container-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-paginator-container-text-weight</b> 400</div>
+        <div class="var"><b>--mat-paginator-select-trigger-text-size</b> 0.875rem</div>
+        <div class="var"><b>--mat-tab-header-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-tab-header-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-tab-header-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-tab-header-label-text-line-height</b> 1</div>
+        <div class="var"><b>--mat-tab-header-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-checkbox-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-checkbox-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-checkbox-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-checkbox-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-checkbox-label-text-weight</b> 400</div>
+        <div class="var"><b>--mdc-text-button-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-text-button-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-text-button-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-text-button-label-text-weight</b> 500</div>
+        <div class="var"><b>--mdc-text-button-label-text-transform</b> none</div>
+        <div class="var"><b>--mdc-filled-button-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-filled-button-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-filled-button-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-filled-button-label-text-weight</b> 500</div>
+        <div class="var"><b>--mdc-filled-button-label-text-transform</b> none</div>
+        <div class="var"><b>--mdc-protected-button-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-protected-button-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-protected-button-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-protected-button-label-text-weight</b> 500</div>
+        <div class="var"><b>--mdc-protected-button-label-text-transform</b> none</div>
+        <div class="var"><b>--mdc-outlined-button-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-outlined-button-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-outlined-button-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-outlined-button-label-text-weight</b> 500</div>
+        <div class="var"><b>--mdc-outlined-button-label-text-transform</b> none</div>
+        <div class="var"><b>--mdc-extended-fab-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-extended-fab-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-extended-fab-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mdc-extended-fab-label-text-weight</b> 500</div>
+        <div class="var"><b>--mdc-snackbar-supporting-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mdc-snackbar-supporting-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mdc-snackbar-supporting-text-size</b> 1rem</div>
+        <div class="var"><b>--mdc-snackbar-supporting-text-weight</b> 400</div>
+        <div class="var"><b>--mat-table-header-headline-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-table-header-headline-line-height</b> 1.25em</div>
+        <div class="var"><b>--mat-table-header-headline-size</b> 1.125rem</div>
+        <div class="var"><b>--mat-table-header-headline-weight</b> 500</div>
+        <div class="var"><b>--mat-table-header-headline-tracking</b> normal</div>
+        <div class="var"><b>--mat-table-row-item-label-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-table-row-item-label-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-table-row-item-label-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-table-row-item-label-text-weight</b> 400</div>
+        <div class="var"><b>--mat-table-row-item-label-text-tracking</b> normal</div>
+        <div class="var"><b>--mat-table-footer-supporting-text-font</b> &quot;azo-sans-web&quot;, Arial</div>
+        <div class="var"><b>--mat-table-footer-supporting-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mat-table-footer-supporting-text-size</b> 1rem</div>
+        <div class="var"><b>--mat-table-footer-supporting-text-weight</b> 400</div>
+        <div class="var"><b>--mat-table-footer-supporting-text-tracking</b> normal</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-option-selected-state-label-text-color</b> var(--nbs-text-secondary)</div>
+        <div class="var"><b>--mat-option-label-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.08)"></i><b>--mat-option-hover-state-layer-color</b> rgba(255, 255, 255, 0.08)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.08)"></i><b>--mat-option-focus-state-layer-color</b> rgba(255, 255, 255, 0.08)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.08)"></i><b>--mat-option-selected-state-layer-color</b> rgba(255, 255, 255, 0.08)</div>
+        <div class="var"><b>--mat-optgroup-label-text-color</b> white</div>
+        <div class="var"><b>--mat-full-pseudo-checkbox-selected-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:#303030"></i><b>--mat-full-pseudo-checkbox-selected-checkmark-color</b> #303030</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-full-pseudo-checkbox-unselected-icon-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:#303030"></i><b>--mat-full-pseudo-checkbox-disabled-selected-checkmark-color</b> #303030</div>
+        <div class="var"><i style="background:#686868"></i><b>--mat-full-pseudo-checkbox-disabled-unselected-icon-color</b> #686868</div>
+        <div class="var"><i style="background:#686868"></i><b>--mat-full-pseudo-checkbox-disabled-selected-icon-color</b> #686868</div>
+        <div class="var"><b>--mat-minimal-pseudo-checkbox-selected-checkmark-color</b> var(--mat-option-selected-state-label-text-color, var(--mat-</div>
+        <div class="var"><i style="background:#686868"></i><b>--mat-minimal-pseudo-checkbox-disabled-selected-checkmark-color</b> #686868</div>
+        <div class="var"><i style="background:#303030"></i><b>--mat-app-background-color</b> #303030</div>
+        <div class="var"><b>--mat-app-text-color</b> white</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-0</b> 0px 0px 0px 0px rgba(0, 0, 0, 0.2),
+    0px 0px 0px 0px rgba</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-1</b> 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgb</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-2</b> 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgb</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-3</b> 0px 3px 3px -2px rgba(0, 0, 0, 0.2),
+    0px 3px 4px 0px rgb</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-4</b> 0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgb</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-5</b> 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 5px 8px 0px rgb</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-6</b> 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rg</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-7</b> 0px 4px 5px -2px rgba(0, 0, 0, 0.2),
+    0px 7px 10px 1px rg</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-8</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-9</b> 0px 5px 6px -3px rgba(0, 0, 0, 0.2),
+    0px 9px 12px 1px rg</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-10</b> 0px 6px 6px -3px rgba(0, 0, 0, 0.2),
+    0px 10px 14px 1px r</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-11</b> 0px 6px 7px -4px rgba(0, 0, 0, 0.2),
+    0px 11px 15px 1px r</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-12</b> 0px 7px 8px -4px rgba(0, 0, 0, 0.2),
+    0px 12px 17px 2px r</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-13</b> 0px 7px 8px -4px rgba(0, 0, 0, 0.2),
+    0px 13px 19px 2px r</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-14</b> 0px 7px 9px -4px rgba(0, 0, 0, 0.2),
+    0px 14px 21px 2px r</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-15</b> 0px 8px 9px -5px rgba(0, 0, 0, 0.2),
+    0px 15px 22px 2px r</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-16</b> 0px 8px 10px -5px rgba(0, 0, 0, 0.2),
+    0px 16px 24px 2px </div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-17</b> 0px 8px 11px -5px rgba(0, 0, 0, 0.2),
+    0px 17px 26px 2px </div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-18</b> 0px 9px 11px -5px rgba(0, 0, 0, 0.2),
+    0px 18px 28px 2px </div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-19</b> 0px 9px 12px -6px rgba(0, 0, 0, 0.2),
+    0px 19px 29px 2px </div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-20</b> 0px 10px 13px -6px rgba(0, 0, 0, 0.2),
+    0px 20px 31px 3px</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-21</b> 0px 10px 13px -6px rgba(0, 0, 0, 0.2),
+    0px 21px 33px 3px</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-22</b> 0px 10px 14px -6px rgba(0, 0, 0, 0.2),
+    0px 22px 35px 3px</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-23</b> 0px 11px 14px -7px rgba(0, 0, 0, 0.2),
+    0px 23px 36px 3px</div>
+        <div class="var"><b>--mat-app-elevation-shadow-level-24</b> 0px 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0px 24px 38px 3px</div>
+        <div class="var"><b>--mdc-elevated-card-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-outlined-card-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-outlined-card-outline-width</b> 1px</div>
+        <div class="var"><i style="background:#424242"></i><b>--mdc-elevated-card-container-color</b> #424242</div>
+        <div class="var"><b>--mdc-elevated-card-container-elevation</b> 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgb</div>
+        <div class="var"><i style="background:#424242"></i><b>--mdc-outlined-card-container-color</b> #424242</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mdc-outlined-card-outline-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><b>--mdc-outlined-card-container-elevation</b> 0px 0px 0px 0px rgba(0, 0, 0, 0.2),
+    0px 0px 0px 0px rgba</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-card-subtitle-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><b>--mdc-linear-progress-active-indicator-height</b> 4px</div>
+        <div class="var"><b>--mdc-linear-progress-track-height</b> 4px</div>
+        <div class="var"><b>--mdc-linear-progress-track-shape</b> 0</div>
+        <div class="var"><b>--mdc-linear-progress-active-indicator-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-linear-progress-track-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-plain-tooltip-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-plain-tooltip-supporting-text-line-height</b> 1.5em</div>
+        <div class="var"><b>--mdc-plain-tooltip-container-color</b> var(--nbs-utility-grey-40)</div>
+        <div class="var"><b>--mdc-plain-tooltip-supporting-text-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><b>--mdc-filled-text-field-active-indicator-height</b> 1px</div>
+        <div class="var"><b>--mdc-filled-text-field-focus-active-indicator-height</b> 2px</div>
+        <div class="var"><b>--mdc-filled-text-field-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-outlined-text-field-outline-width</b> 2px</div>
+        <div class="var"><b>--mdc-outlined-text-field-focus-outline-width</b> 2px</div>
+        <div class="var"><b>--mdc-outlined-text-field-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-filled-text-field-caret-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-focus-active-indicator-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-focus-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-container-color</b> transparent</div>
+        <div class="var"><b>--mdc-filled-text-field-disabled-container-color</b> var(--white)</div>
+        <div class="var"><b>--mdc-filled-text-field-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.6)"></i><b>--mdc-filled-text-field-hover-label-text-color</b> rgba(255, 255, 255, 0.6)</div>
+        <div class="var"><b>--mdc-filled-text-field-disabled-label-text-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-filled-text-field-input-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-filled-text-field-disabled-input-text-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-filled-text-field-input-text-placeholder-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-hover-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-focus-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-caret-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-active-indicator-color</b> var(--nbs-border-colour)</div>
+        <div class="var"><b>--mdc-filled-text-field-disabled-active-indicator-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-filled-text-field-hover-active-indicator-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-active-indicator-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-focus-active-indicator-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-text-field-error-hover-active-indicator-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-caret-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-outlined-text-field-focus-outline-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-outlined-text-field-focus-label-text-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-outlined-text-field-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.6)"></i><b>--mdc-outlined-text-field-hover-label-text-color</b> rgba(255, 255, 255, 0.6)</div>
+        <div class="var"><b>--mdc-outlined-text-field-disabled-label-text-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-outlined-text-field-input-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-outlined-text-field-disabled-input-text-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-outlined-text-field-input-text-placeholder-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-caret-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-focus-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-hover-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-outline-color</b> var(--nbs-border-colour)</div>
+        <div class="var"><b>--mdc-outlined-text-field-disabled-outline-color</b> var(--nbs-border-colour)</div>
+        <div class="var"><b>--mdc-outlined-text-field-hover-outline-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-focus-outline-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-hover-outline-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-outlined-text-field-error-outline-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-form-field-focus-select-arrow-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-form-field-disabled-input-text-placeholder-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.87)"></i><b>--mat-form-field-state-layer-color</b> rgba(255, 255, 255, 0.87)</div>
+        <div class="var"><b>--mat-form-field-error-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(0, 0, 0, 0.87)"></i><b>--mat-form-field-select-option-text-color</b> rgba(0, 0, 0, 0.87)</div>
+        <div class="var"><i style="background:rgba(0, 0, 0, 0.38)"></i><b>--mat-form-field-select-disabled-option-text-color</b> rgba(0, 0, 0, 0.38)</div>
+        <div class="var"><b>--mat-form-field-leading-icon-color</b> unset</div>
+        <div class="var"><b>--mat-form-field-disabled-leading-icon-color</b> unset</div>
+        <div class="var"><b>--mat-form-field-trailing-icon-color</b> unset</div>
+        <div class="var"><b>--mat-form-field-disabled-trailing-icon-color</b> unset</div>
+        <div class="var"><b>--mat-form-field-error-focus-trailing-icon-color</b> unset</div>
+        <div class="var"><b>--mat-form-field-error-hover-trailing-icon-color</b> unset</div>
+        <div class="var"><b>--mat-form-field-error-trailing-icon-color</b> unset</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.54)"></i><b>--mat-form-field-enabled-select-arrow-color</b> rgba(255, 255, 255, 0.54)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.38)"></i><b>--mat-form-field-disabled-select-arrow-color</b> rgba(255, 255, 255, 0.38)</div>
+        <div class="var"><b>--mat-form-field-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-form-field-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-form-field-container-height</b> 56px</div>
+        <div class="var"><b>--mat-form-field-filled-label-display</b> block</div>
+        <div class="var"><b>--mat-form-field-container-vertical-padding</b> 16px</div>
+        <div class="var"><b>--mat-form-field-filled-with-label-container-padding-top</b> 24px</div>
+        <div class="var"><b>--mat-form-field-filled-with-label-container-padding-bottom</b> 8px</div>
+        <div class="var"><b>--mat-select-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-select-panel-background-color</b> #424242</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.87)"></i><b>--mat-select-enabled-trigger-text-color</b> rgba(255, 255, 255, 0.87)</div>
+        <div class="var"><b>--mat-select-disabled-trigger-text-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.6)"></i><b>--mat-select-placeholder-text-color</b> rgba(255, 255, 255, 0.6)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.54)"></i><b>--mat-select-enabled-arrow-color</b> rgba(255, 255, 255, 0.54)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.38)"></i><b>--mat-select-disabled-arrow-color</b> rgba(255, 255, 255, 0.38)</div>
+        <div class="var"><b>--mat-select-focused-arrow-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-select-invalid-arrow-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-select-arrow-transform</b> translateY(-8px)</div>
+        <div class="var"><b>--mat-autocomplete-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-autocomplete-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-autocomplete-background-color</b> #424242</div>
+        <div class="var"><b>--mdc-dialog-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-dialog-container-elevation-shadow</b> 0px 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0px 24px 38px 3px</div>
+        <div class="var"><b>--mat-dialog-container-max-width</b> 80vw</div>
+        <div class="var"><b>--mat-dialog-container-small-max-width</b> 80vw</div>
+        <div class="var"><b>--mat-dialog-container-min-width</b> 0</div>
+        <div class="var"><b>--mat-dialog-actions-alignment</b> start</div>
+        <div class="var"><b>--mat-dialog-actions-padding</b> 8px</div>
+        <div class="var"><b>--mat-dialog-content-padding</b> 20px 24px</div>
+        <div class="var"><b>--mat-dialog-with-actions-content-padding</b> 20px 24px</div>
+        <div class="var"><b>--mat-dialog-headline-padding</b> 0 24px 9px</div>
+        <div class="var"><b>--mdc-dialog-container-color</b> var(--white)</div>
+        <div class="var"><b>--mdc-dialog-subhead-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-dialog-supporting-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-chip-container-shape-radius</b> 2rem</div>
+        <div class="var"><b>--mdc-chip-with-avatar-avatar-shape-radius</b> 14px</div>
+        <div class="var"><b>--mdc-chip-with-avatar-avatar-size</b> 28px</div>
+        <div class="var"><b>--mdc-chip-with-icon-icon-size</b> 18px</div>
+        <div class="var"><b>--mdc-chip-outline-width</b> 0</div>
+        <div class="var"><b>--mdc-chip-outline-color</b> transparent</div>
+        <div class="var"><b>--mdc-chip-disabled-outline-color</b> transparent</div>
+        <div class="var"><b>--mdc-chip-focus-outline-color</b> transparent</div>
+        <div class="var"><b>--mdc-chip-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mdc-chip-with-avatar-disabled-avatar-opacity</b> 1</div>
+        <div class="var"><b>--mdc-chip-flat-selected-outline-width</b> 0</div>
+        <div class="var"><b>--mdc-chip-selected-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mdc-chip-with-trailing-icon-disabled-trailing-icon-opacity</b> 1</div>
+        <div class="var"><b>--mdc-chip-with-icon-disabled-icon-opacity</b> 1</div>
+        <div class="var"><b>--mat-chip-disabled-container-opacity</b> 0.4</div>
+        <div class="var"><b>--mat-chip-trailing-action-opacity</b> 0.54</div>
+        <div class="var"><b>--mat-chip-trailing-action-focus-opacity</b> 1</div>
+        <div class="var"><b>--mat-chip-trailing-action-state-layer-color</b> transparent</div>
+        <div class="var"><b>--mat-chip-selected-trailing-action-state-layer-color</b> transparent</div>
+        <div class="var"><b>--mat-chip-trailing-action-hover-state-layer-opacity</b> 0</div>
+        <div class="var"><b>--mat-chip-trailing-action-focus-state-layer-opacity</b> 0</div>
+        <div class="var"><b>--mdc-chip-disabled-label-text-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-chip-elevated-container-color</b> var(--nbs-cta-secondary)</div>
+        <div class="var"><b>--mdc-chip-elevated-selected-container-color</b> var(--nbs-add-success)</div>
+        <div class="var"><b>--mdc-chip-elevated-disabled-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-chip-flat-disabled-selected-container-color</b> var(--nbs-utility-grey-40)</div>
+        <div class="var"><b>--mdc-chip-focus-state-layer-color</b> white</div>
+        <div class="var"><b>--mdc-chip-hover-state-layer-color</b> white</div>
+        <div class="var"><b>--mdc-chip-selected-hover-state-layer-color</b> white</div>
+        <div class="var"><b>--mdc-chip-focus-state-layer-opacity</b> 0</div>
+        <div class="var"><b>--mdc-chip-selected-focus-state-layer-color</b> white</div>
+        <div class="var"><b>--mdc-chip-selected-focus-state-layer-opacity</b> 0.12</div>
+        <div class="var"><b>--mdc-chip-label-text-color</b> var(--nbs-text-secondary)</div>
+        <div class="var"><b>--mdc-chip-selected-label-text-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-chip-with-icon-icon-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-chip-with-icon-disabled-icon-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-chip-with-icon-selected-icon-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-chip-with-trailing-icon-disabled-trailing-icon-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-chip-with-trailing-icon-trailing-icon-color</b> var(--nbs-text-secondary)</div>
+        <div class="var"><b>--mat-chip-selected-disabled-trailing-icon-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-chip-selected-trailing-icon-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-chip-container-height</b> 1.8rem</div>
+        <div class="var"><b>--mdc-switch-disabled-selected-icon-opacity</b> 0.38</div>
+        <div class="var"><b>--mdc-switch-disabled-track-opacity</b> 0.12</div>
+        <div class="var"><b>--mdc-switch-disabled-unselected-icon-opacity</b> 0.38</div>
+        <div class="var"><b>--mdc-switch-handle-height</b> 20px</div>
+        <div class="var"><b>--mdc-switch-handle-shape</b> 10px</div>
+        <div class="var"><b>--mdc-switch-handle-width</b> 20px</div>
+        <div class="var"><b>--mdc-switch-selected-icon-size</b> 18px</div>
+        <div class="var"><b>--mdc-switch-track-height</b> 14px</div>
+        <div class="var"><b>--mdc-switch-track-shape</b> 7px</div>
+        <div class="var"><b>--mdc-switch-track-width</b> 36px</div>
+        <div class="var"><b>--mdc-switch-unselected-icon-size</b> 18px</div>
+        <div class="var"><b>--mdc-switch-selected-focus-state-layer-opacity</b> 0.12</div>
+        <div class="var"><b>--mdc-switch-selected-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mdc-switch-selected-pressed-state-layer-opacity</b> 0.1</div>
+        <div class="var"><b>--mdc-switch-unselected-focus-state-layer-opacity</b> 0.12</div>
+        <div class="var"><b>--mdc-switch-unselected-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mdc-switch-unselected-pressed-state-layer-opacity</b> 0.1</div>
+        <div class="var"><b>--mat-switch-disabled-selected-handle-opacity</b> 0.38</div>
+        <div class="var"><b>--mat-switch-disabled-unselected-handle-opacity</b> 0.38</div>
+        <div class="var"><b>--mat-switch-unselected-handle-size</b> 20px</div>
+        <div class="var"><b>--mat-switch-selected-handle-size</b> 20px</div>
+        <div class="var"><b>--mat-switch-pressed-handle-size</b> 20px</div>
+        <div class="var"><b>--mat-switch-with-icon-handle-size</b> 20px</div>
+        <div class="var"><b>--mat-switch-selected-handle-horizontal-margin</b> 0</div>
+        <div class="var"><b>--mat-switch-selected-with-icon-handle-horizontal-margin</b> 0</div>
+        <div class="var"><b>--mat-switch-selected-pressed-handle-horizontal-margin</b> 0</div>
+        <div class="var"><b>--mat-switch-unselected-handle-horizontal-margin</b> 0</div>
+        <div class="var"><b>--mat-switch-unselected-with-icon-handle-horizontal-margin</b> 0</div>
+        <div class="var"><b>--mat-switch-unselected-pressed-handle-horizontal-margin</b> 0</div>
+        <div class="var"><b>--mat-switch-visible-track-opacity</b> 1</div>
+        <div class="var"><b>--mat-switch-hidden-track-opacity</b> 1</div>
+        <div class="var"><b>--mat-switch-visible-track-transition</b> transform 75ms 0ms cubic-bezier(0, 0, 0.2, 1)</div>
+        <div class="var"><b>--mat-switch-hidden-track-transition</b> transform 75ms 0ms cubic-bezier(0.4, 0, 0.6, 1)</div>
+        <div class="var"><b>--mat-switch-track-outline-width</b> 1px</div>
+        <div class="var"><b>--mat-switch-track-outline-color</b> transparent</div>
+        <div class="var"><b>--mat-switch-selected-track-outline-width</b> 1px</div>
+        <div class="var"><b>--mat-switch-selected-track-outline-color</b> transparent</div>
+        <div class="var"><b>--mat-switch-disabled-unselected-track-outline-width</b> 1px</div>
+        <div class="var"><b>--mat-switch-disabled-unselected-track-outline-color</b> transparent</div>
+        <div class="var"><i style="background:rgb(222.2222222222, 24.126984127, 17.7777777778)"></i><b>--mdc-switch-selected-focus-state-layer-color</b> rgb(222.2222222222, 24.126984127, 17.7777777778)</div>
+        <div class="var"><i style="background:rgb(222.2222222222, 24.126984127, 17.7777777778)"></i><b>--mdc-switch-selected-handle-color</b> rgb(222.2222222222, 24.126984127, 17.7777777778)</div>
+        <div class="var"><i style="background:rgb(222.2222222222, 24.126984127, 17.7777777778)"></i><b>--mdc-switch-selected-hover-state-layer-color</b> rgb(222.2222222222, 24.126984127, 17.7777777778)</div>
+        <div class="var"><i style="background:rgb(222.2222222222, 24.126984127, 17.7777777778)"></i><b>--mdc-switch-selected-pressed-state-layer-color</b> rgb(222.2222222222, 24.126984127, 17.7777777778)</div>
+        <div class="var"><b>--mdc-switch-selected-focus-track-color</b> var(--nbs-cta-secondary)</div>
+        <div class="var"><b>--mdc-switch-selected-hover-track-color</b> var(--nbs-cta-secondary)</div>
+        <div class="var"><b>--mdc-switch-selected-pressed-track-color</b> var(--nbs-cta-secondary)</div>
+        <div class="var"><b>--mdc-switch-selected-track-color</b> var(--nbs-cta-secondary)</div>
+        <div class="var"><i style="background:#000"></i><b>--mdc-switch-disabled-selected-handle-color</b> #000</div>
+        <div class="var"><i style="background:#212121"></i><b>--mdc-switch-disabled-selected-icon-color</b> #212121</div>
+        <div class="var"><i style="background:#f5f5f5"></i><b>--mdc-switch-disabled-selected-track-color</b> #f5f5f5</div>
+        <div class="var"><i style="background:#000"></i><b>--mdc-switch-disabled-unselected-handle-color</b> #000</div>
+        <div class="var"><i style="background:#212121"></i><b>--mdc-switch-disabled-unselected-icon-color</b> #212121</div>
+        <div class="var"><i style="background:#f5f5f5"></i><b>--mdc-switch-disabled-unselected-track-color</b> #f5f5f5</div>
+        <div class="var"><b>--mdc-switch-handle-surface-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><i style="background:#212121"></i><b>--mdc-switch-selected-icon-color</b> #212121</div>
+        <div class="var"><b>--mdc-switch-unselected-focus-handle-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:#f5f5f5"></i><b>--mdc-switch-unselected-focus-state-layer-color</b> #f5f5f5</div>
+        <div class="var"><b>--mdc-switch-unselected-focus-track-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><b>--mdc-switch-unselected-handle-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-switch-unselected-hover-handle-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:#f5f5f5"></i><b>--mdc-switch-unselected-hover-state-layer-color</b> #f5f5f5</div>
+        <div class="var"><b>--mdc-switch-unselected-hover-track-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><i style="background:#212121"></i><b>--mdc-switch-unselected-icon-color</b> #212121</div>
+        <div class="var"><b>--mdc-switch-unselected-pressed-handle-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:#f5f5f5"></i><b>--mdc-switch-unselected-pressed-state-layer-color</b> #f5f5f5</div>
+        <div class="var"><b>--mdc-switch-unselected-pressed-track-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><b>--mdc-switch-unselected-track-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><b>--mdc-switch-handle-elevation-shadow</b> 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgb</div>
+        <div class="var"><b>--mdc-switch-disabled-handle-elevation-shadow</b> 0px 0px 0px 0px rgba(0, 0, 0, 0.2),
+    0px 0px 0px 0px rgba</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-switch-disabled-label-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-switch-label-text-color</b> white</div>
+        <div class="var"><b>--mdc-switch-state-layer-size</b> 40px</div>
+        <div class="var"><b>--mdc-radio-disabled-selected-icon-opacity</b> 0.38</div>
+        <div class="var"><b>--mdc-radio-disabled-unselected-icon-opacity</b> 0.38</div>
+        <div class="var"><b>--mdc-radio-state-layer-size</b> 40px</div>
+        <div class="var"><b>--mdc-radio-disabled-selected-icon-color</b> white</div>
+        <div class="var"><b>--mdc-radio-disabled-unselected-icon-color</b> white</div>
+        <div class="var"><b>--mdc-radio-unselected-hover-icon-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><i style="background:#eeeeee"></i><b>--mdc-radio-unselected-focus-icon-color</b> #eeeeee</div>
+        <div class="var"><b>--mdc-radio-unselected-icon-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><b>--mdc-radio-unselected-pressed-icon-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-radio-selected-focus-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-radio-selected-hover-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-radio-selected-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-radio-selected-pressed-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-radio-ripple-color</b> white</div>
+        <div class="var"><b>--mat-radio-checked-ripple-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-radio-disabled-label-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-radio-label-text-color</b> white</div>
+        <div class="var"><b>--mat-radio-touch-target-display</b> block</div>
+        <div class="var"><b>--mdc-slider-active-track-height</b> 6px</div>
+        <div class="var"><b>--mdc-slider-active-track-shape</b> 9999px</div>
+        <div class="var"><b>--mdc-slider-handle-height</b> 20px</div>
+        <div class="var"><b>--mdc-slider-handle-shape</b> 50%</div>
+        <div class="var"><b>--mdc-slider-handle-width</b> 20px</div>
+        <div class="var"><b>--mdc-slider-inactive-track-height</b> 4px</div>
+        <div class="var"><b>--mdc-slider-inactive-track-shape</b> 9999px</div>
+        <div class="var"><b>--mdc-slider-with-overlap-handle-outline-width</b> 1px</div>
+        <div class="var"><b>--mdc-slider-with-tick-marks-active-container-opacity</b> 0.6</div>
+        <div class="var"><b>--mdc-slider-with-tick-marks-container-shape</b> 50%</div>
+        <div class="var"><b>--mdc-slider-with-tick-marks-container-size</b> 2px</div>
+        <div class="var"><b>--mdc-slider-with-tick-marks-inactive-container-opacity</b> 0.6</div>
+        <div class="var"><b>--mdc-slider-handle-elevation</b> 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgb</div>
+        <div class="var"><b>--mat-slider-value-indicator-width</b> auto</div>
+        <div class="var"><b>--mat-slider-value-indicator-height</b> 32px</div>
+        <div class="var"><b>--mat-slider-value-indicator-caret-display</b> block</div>
+        <div class="var"><b>--mat-slider-value-indicator-border-radius</b> 4px</div>
+        <div class="var"><b>--mat-slider-value-indicator-padding</b> 0 12px</div>
+        <div class="var"><b>--mat-slider-value-indicator-text-transform</b> none</div>
+        <div class="var"><b>--mat-slider-value-indicator-container-transform</b> translateX(-50%)</div>
+        <div class="var"><b>--mdc-slider-handle-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-slider-focus-handle-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-slider-hover-handle-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-slider-active-track-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-slider-inactive-track-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-slider-with-tick-marks-inactive-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-slider-with-tick-marks-active-container-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:#fff"></i><b>--mdc-slider-disabled-active-track-color</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--mdc-slider-disabled-handle-color</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--mdc-slider-disabled-inactive-track-color</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--mdc-slider-label-container-color</b> #fff</div>
+        <div class="var"><i style="background:#000"></i><b>--mdc-slider-label-label-text-color</b> #000</div>
+        <div class="var"><i style="background:#fff"></i><b>--mdc-slider-with-overlap-handle-outline-color</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--mdc-slider-with-tick-marks-disabled-container-color</b> #fff</div>
+        <div class="var"><b>--mat-slider-ripple-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(var(--nbs-add-failure), 0.05)"></i><b>--mat-slider-hover-state-layer-color</b> rgba(var(--nbs-add-failure), 0.05)</div>
+        <div class="var"><i style="background:rgba(var(--nbs-add-failure), 0.2)"></i><b>--mat-slider-focus-state-layer-color</b> rgba(var(--nbs-add-failure), 0.2)</div>
+        <div class="var"><b>--mat-slider-value-indicator-opacity</b> 0.9</div>
+        <div class="var"><b>--mat-menu-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-menu-divider-bottom-spacing</b> 0</div>
+        <div class="var"><b>--mat-menu-divider-top-spacing</b> 0</div>
+        <div class="var"><b>--mat-menu-item-spacing</b> 16px</div>
+        <div class="var"><b>--mat-menu-item-icon-size</b> 24px</div>
+        <div class="var"><b>--mat-menu-item-leading-spacing</b> 16px</div>
+        <div class="var"><b>--mat-menu-item-trailing-spacing</b> 16px</div>
+        <div class="var"><b>--mat-menu-item-with-icon-leading-spacing</b> 16px</div>
+        <div class="var"><b>--mat-menu-item-with-icon-trailing-spacing</b> 16px</div>
+        <div class="var"><b>--mat-menu-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mat-menu-item-label-text-color</b> white</div>
+        <div class="var"><b>--mat-menu-item-icon-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.08)"></i><b>--mat-menu-item-hover-state-layer-color</b> rgba(255, 255, 255, 0.08)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.08)"></i><b>--mat-menu-item-focus-state-layer-color</b> rgba(255, 255, 255, 0.08)</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-menu-container-color</b> #424242</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-menu-divider-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><b>--mdc-list-list-item-container-shape</b> 0</div>
+        <div class="var"><b>--mdc-list-list-item-leading-avatar-shape</b> 50%</div>
+        <div class="var"><b>--mdc-list-list-item-container-color</b> var(--mat-select-panel-background-color)</div>
+        <div class="var"><b>--mdc-list-list-item-selected-container-color</b> var(--mdc-list-list-item-container-color, transparent)</div>
+        <div class="var"><b>--mdc-list-list-item-leading-avatar-color</b> transparent</div>
+        <div class="var"><b>--mdc-list-list-item-leading-icon-size</b> 24px</div>
+        <div class="var"><b>--mdc-list-list-item-leading-avatar-size</b> 40px</div>
+        <div class="var"><b>--mdc-list-list-item-trailing-icon-size</b> 24px</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-state-layer-color</b> transparent</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-state-layer-opacity</b> 0</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-label-text-opacity</b> 0.38</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-leading-icon-opacity</b> 0.38</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-trailing-icon-opacity</b> 0.38</div>
+        <div class="var"><b>--mat-list-active-indicator-color</b> transparent</div>
+        <div class="var"><b>--mat-list-active-indicator-shape</b> 4px</div>
+        <div class="var"><b>--mdc-list-list-item-label-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mdc-list-list-item-supporting-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-list-list-item-leading-icon-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-list-list-item-trailing-supporting-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-list-list-item-trailing-icon-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-list-list-item-selected-trailing-icon-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-label-text-color</b> white</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-leading-icon-color</b> white</div>
+        <div class="var"><b>--mdc-list-list-item-disabled-trailing-icon-color</b> white</div>
+        <div class="var"><b>--mdc-list-list-item-hover-label-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-list-list-item-hover-leading-icon-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-list-list-item-hover-trailing-icon-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mdc-list-list-item-focus-label-text-color</b> white</div>
+        <div class="var"><b>--mdc-list-list-item-hover-state-layer-color</b> white</div>
+        <div class="var"><b>--mdc-list-list-item-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mdc-list-list-item-focus-state-layer-color</b> white</div>
+        <div class="var"><b>--mdc-list-list-item-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mdc-checkbox-disabled-selected-icon-color</b> var(--nbs-utility-grey-20)</div>
+        <div class="var"><b>--mdc-checkbox-disabled-unselected-icon-color</b> var(--nbs-text-disabled)</div>
+        <div class="var"><b>--mdc-checkbox-selected-checkmark-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-checkbox-selected-focus-icon-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-selected-hover-icon-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-selected-icon-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-selected-pressed-icon-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-focus-icon-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-hover-icon-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-icon-color</b> var(--nbs-utility-grey-dark)</div>
+        <div class="var"><b>--mdc-checkbox-selected-focus-state-layer-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-selected-hover-state-layer-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-selected-pressed-state-layer-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-focus-state-layer-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-hover-state-layer-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-pressed-state-layer-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-list-list-item-one-line-container-height</b> 48px</div>
+        <div class="var"><b>--mdc-list-list-item-two-line-container-height</b> 64px</div>
+        <div class="var"><b>--mdc-list-list-item-three-line-container-height</b> 88px</div>
+        <div class="var"><b>--mat-list-list-item-leading-icon-start-space</b> 16px</div>
+        <div class="var"><b>--mat-list-list-item-leading-icon-end-space</b> 32px</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.87)"></i><b>--mat-paginator-container-text-color</b> rgba(255, 255, 255, 0.87)</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-paginator-container-background-color</b> #424242</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.54)"></i><b>--mat-paginator-enabled-icon-color</b> rgba(255, 255, 255, 0.54)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-paginator-disabled-icon-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><b>--mat-paginator-container-size</b> 56px</div>
+        <div class="var"><b>--mat-paginator-form-field-container-height</b> 40px</div>
+        <div class="var"><b>--mat-paginator-form-field-container-vertical-padding</b> 8px</div>
+        <div class="var"><b>--mat-paginator-touch-target-display</b> block</div>
+        <div class="var"><b>--mdc-secondary-navigation-tab-container-height</b> 48px</div>
+        <div class="var"><b>--mdc-tab-indicator-active-indicator-height</b> 2px</div>
+        <div class="var"><b>--mdc-tab-indicator-active-indicator-shape</b> 0</div>
+        <div class="var"><b>--mat-tab-header-divider-color</b> transparent</div>
+        <div class="var"><b>--mat-tab-header-divider-height</b> 0</div>
+        <div class="var"><b>--mdc-tab-indicator-active-indicator-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-tab-header-disabled-ripple-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-tab-header-pagination-icon-color</b> white</div>
+        <div class="var"><b>--mat-tab-header-inactive-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mat-tab-header-active-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mat-tab-header-active-ripple-color</b> transparent</div>
+        <div class="var"><b>--mat-tab-header-inactive-ripple-color</b> transparent</div>
+        <div class="var"><b>--mat-tab-header-inactive-focus-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mat-tab-header-inactive-hover-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mat-tab-header-active-focus-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mat-tab-header-active-hover-label-text-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mat-tab-header-active-focus-indicator-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mat-tab-header-active-hover-indicator-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mat-tab-header-with-background-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-tab-header-with-background-foreground-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mdc-checkbox-disabled-selected-checkmark-color</b> var(--nbs-text-hint)</div>
+        <div class="var"><b>--mdc-checkbox-selected-focus-state-layer-opacity</b> 0.16</div>
+        <div class="var"><b>--mdc-checkbox-selected-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mdc-checkbox-selected-pressed-state-layer-opacity</b> 0.16</div>
+        <div class="var"><b>--mdc-checkbox-unselected-focus-state-layer-opacity</b> 0.16</div>
+        <div class="var"><b>--mdc-checkbox-unselected-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mdc-checkbox-unselected-pressed-state-layer-opacity</b> 0.16</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-checkbox-disabled-label-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-checkbox-label-text-color</b> white</div>
+        <div class="var"><b>--mdc-checkbox-state-layer-size</b> 0</div>
+        <div class="var"><b>--mat-checkbox-touch-target-display</b> block</div>
+        <div class="var"><b>--mdc-text-button-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-text-button-keep-touch-target</b> false</div>
+        <div class="var"><b>--mdc-filled-button-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-filled-button-keep-touch-target</b> false</div>
+        <div class="var"><b>--mdc-protected-button-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-protected-button-container-elevation-shadow</b> 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgb</div>
+        <div class="var"><b>--mdc-protected-button-disabled-container-elevation-shadow</b> 0px 0px 0px 0px rgba(0, 0, 0, 0.2),
+    0px 0px 0px 0px rgba</div>
+        <div class="var"><b>--mdc-protected-button-focus-container-elevation-shadow</b> 0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgb</div>
+        <div class="var"><b>--mdc-protected-button-hover-container-elevation-shadow</b> 0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgb</div>
+        <div class="var"><b>--mdc-protected-button-pressed-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-outlined-button-keep-touch-target</b> false</div>
+        <div class="var"><b>--mdc-outlined-button-outline-width</b> 1px</div>
+        <div class="var"><b>--mdc-outlined-button-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-text-button-horizontal-padding</b> 8px</div>
+        <div class="var"><b>--mat-text-button-with-icon-horizontal-padding</b> 8px</div>
+        <div class="var"><b>--mat-text-button-icon-spacing</b> 8px</div>
+        <div class="var"><b>--mat-text-button-icon-offset</b> 0</div>
+        <div class="var"><b>--mat-filled-button-horizontal-padding</b> 16px</div>
+        <div class="var"><b>--mat-filled-button-icon-spacing</b> 8px</div>
+        <div class="var"><b>--mat-filled-button-icon-offset</b> -4px</div>
+        <div class="var"><b>--mat-protected-button-horizontal-padding</b> 16px</div>
+        <div class="var"><b>--mat-protected-button-icon-spacing</b> 8px</div>
+        <div class="var"><b>--mat-protected-button-icon-offset</b> -4px</div>
+        <div class="var"><b>--mat-outlined-button-horizontal-padding</b> 15px</div>
+        <div class="var"><b>--mat-outlined-button-icon-spacing</b> 8px</div>
+        <div class="var"><b>--mat-outlined-button-icon-offset</b> -4px</div>
+        <div class="var"><b>--mdc-text-button-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-text-button-disabled-label-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-text-button-state-layer-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-text-button-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-text-button-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-text-button-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-text-button-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-text-button-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mdc-filled-button-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-filled-button-label-text-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mdc-filled-button-disabled-container-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-filled-button-disabled-label-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:#fff"></i><b>--mat-filled-button-state-layer-color</b> #fff</div>
+        <div class="var"><b>--mat-filled-button-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-filled-button-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-filled-button-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-filled-button-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-filled-button-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mdc-protected-button-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mdc-protected-button-label-text-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mdc-protected-button-disabled-container-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-protected-button-disabled-label-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:#fff"></i><b>--mat-protected-button-state-layer-color</b> #fff</div>
+        <div class="var"><b>--mat-protected-button-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-protected-button-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-protected-button-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-protected-button-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-protected-button-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mdc-outlined-button-disabled-outline-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-outlined-button-disabled-label-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mdc-outlined-button-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mdc-outlined-button-outline-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><b>--mat-outlined-button-state-layer-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-outlined-button-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-outlined-button-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-outlined-button-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-outlined-button-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-outlined-button-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mdc-text-button-container-height</b> 36px</div>
+        <div class="var"><b>--mdc-filled-button-container-height</b> 36px</div>
+        <div class="var"><b>--mdc-protected-button-container-height</b> 36px</div>
+        <div class="var"><b>--mdc-outlined-button-container-height</b> 36px</div>
+        <div class="var"><b>--mat-text-button-touch-target-display</b> block</div>
+        <div class="var"><b>--mat-filled-button-touch-target-display</b> block</div>
+        <div class="var"><b>--mat-protected-button-touch-target-display</b> block</div>
+        <div class="var"><b>--mat-outlined-button-touch-target-display</b> block</div>
+        <div class="var"><b>--mdc-icon-button-icon-size</b> 100%</div>
+        <div class="var"><b>--mdc-icon-button-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mdc-icon-button-disabled-icon-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-icon-button-state-layer-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-icon-button-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-icon-button-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-icon-button-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-icon-button-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-icon-button-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-icon-button-touch-target-display</b> none</div>
+        <div class="var"><b>--mdc-icon-button-state-layer-size</b> 3rem</div>
+        <div class="var"><b>--mdc-fab-container-shape</b> 50%</div>
+        <div class="var"><b>--mdc-fab-container-elevation-shadow</b> 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rg</div>
+        <div class="var"><b>--mdc-fab-focus-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-fab-hover-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-fab-pressed-container-elevation-shadow</b> 0px 7px 8px -4px rgba(0, 0, 0, 0.2),
+    0px 12px 17px 2px r</div>
+        <div class="var"><b>--mdc-fab-small-container-shape</b> 50%</div>
+        <div class="var"><b>--mdc-fab-small-container-elevation-shadow</b> 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rg</div>
+        <div class="var"><b>--mdc-fab-small-focus-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-fab-small-hover-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-fab-small-pressed-container-elevation-shadow</b> 0px 7px 8px -4px rgba(0, 0, 0, 0.2),
+    0px 12px 17px 2px r</div>
+        <div class="var"><b>--mdc-extended-fab-container-height</b> 48px</div>
+        <div class="var"><b>--mdc-extended-fab-container-shape</b> 24px</div>
+        <div class="var"><b>--mdc-extended-fab-container-elevation-shadow</b> 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rg</div>
+        <div class="var"><b>--mdc-extended-fab-focus-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-extended-fab-hover-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><b>--mdc-extended-fab-pressed-container-elevation-shadow</b> 0px 7px 8px -4px rgba(0, 0, 0, 0.2),
+    0px 12px 17px 2px r</div>
+        <div class="var"><b>--mdc-fab-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:#fff"></i><b>--mat-fab-foreground-color</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--mat-fab-state-layer-color</b> #fff</div>
+        <div class="var"><b>--mat-fab-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-fab-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-fab-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-fab-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-fab-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-fab-disabled-state-container-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-fab-disabled-state-foreground-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mdc-fab-small-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:#fff"></i><b>--mat-fab-small-foreground-color</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--mat-fab-small-state-layer-color</b> #fff</div>
+        <div class="var"><b>--mat-fab-small-disabled-state-layer-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--mat-fab-small-ripple-color</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><b>--mat-fab-small-hover-state-layer-opacity</b> 0.08</div>
+        <div class="var"><b>--mat-fab-small-focus-state-layer-opacity</b> 0.24</div>
+        <div class="var"><b>--mat-fab-small-pressed-state-layer-opacity</b> 0.24</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-fab-small-disabled-state-container-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-fab-small-disabled-state-foreground-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-fab-touch-target-display</b> block</div>
+        <div class="var"><b>--mat-fab-small-touch-target-display</b> block</div>
+        <div class="var"><b>--mdc-snackbar-container-shape</b> 4px</div>
+        <div class="var"><b>--mdc-snackbar-container-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(66, 66, 66, 0.87)"></i><b>--mdc-snackbar-supporting-text-color</b> rgba(66, 66, 66, 0.87)</div>
+        <div class="var"><b>--mat-snack-bar-button-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-table-row-item-outline-width</b> 1px</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-table-background-color</b> #424242</div>
+        <div class="var"><b>--mat-table-header-headline-color</b> white</div>
+        <div class="var"><b>--mat-table-row-item-label-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-table-row-item-outline-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><b>--mat-table-header-container-height</b> 56px</div>
+        <div class="var"><b>--mat-table-footer-container-height</b> 52px</div>
+        <div class="var"><b>--mat-table-row-item-container-height</b> 52px</div>
+        <div class="var"><b>--mdc-circular-progress-active-indicator-width</b> 4px</div>
+        <div class="var"><b>--mdc-circular-progress-size</b> 48px</div>
+        <div class="var"><b>--mdc-circular-progress-active-indicator-color</b> var(--nbs-brand-contrast)</div>
+        <div class="var"><b>--mat-badge-container-shape</b> 50%</div>
+        <div class="var"><b>--mat-badge-container-size</b> unset</div>
+        <div class="var"><b>--mat-badge-small-size-container-size</b> unset</div>
+        <div class="var"><b>--mat-badge-large-size-container-size</b> unset</div>
+        <div class="var"><b>--mat-badge-legacy-container-size</b> 22px</div>
+        <div class="var"><b>--mat-badge-legacy-small-size-container-size</b> 16px</div>
+        <div class="var"><b>--mat-badge-legacy-large-size-container-size</b> 28px</div>
+        <div class="var"><b>--mat-badge-container-offset</b> -11px 0</div>
+        <div class="var"><b>--mat-badge-small-size-container-offset</b> -8px 0</div>
+        <div class="var"><b>--mat-badge-large-size-container-offset</b> -14px 0</div>
+        <div class="var"><b>--mat-badge-container-overlap-offset</b> -11px</div>
+        <div class="var"><b>--mat-badge-small-size-container-overlap-offset</b> -8px</div>
+        <div class="var"><b>--mat-badge-large-size-container-overlap-offset</b> -14px</div>
+        <div class="var"><b>--mat-badge-container-padding</b> 0</div>
+        <div class="var"><b>--mat-badge-small-size-container-padding</b> 0</div>
+        <div class="var"><b>--mat-badge-large-size-container-padding</b> 0</div>
+        <div class="var"><b>--mat-badge-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-badge-text-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:rgb(110.1, 110.1, 110.1)"></i><b>--mat-badge-disabled-state-background-color</b> rgb(110.1, 110.1, 110.1)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-badge-disabled-state-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><b>--mat-bottom-sheet-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-bottom-sheet-container-text-color</b> white</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-bottom-sheet-container-background-color</b> #424242</div>
+        <div class="var"><b>--mat-legacy-button-toggle-height</b> 36px</div>
+        <div class="var"><b>--mat-legacy-button-toggle-shape</b> 2px</div>
+        <div class="var"><b>--mat-legacy-button-toggle-focus-state-layer-opacity</b> 1</div>
+        <div class="var"><b>--mat-standard-button-toggle-shape</b> 4px</div>
+        <div class="var"><b>--mat-standard-button-toggle-hover-state-layer-opacity</b> 0.04</div>
+        <div class="var"><b>--mat-standard-button-toggle-focus-state-layer-opacity</b> 0.12</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-legacy-button-toggle-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-legacy-button-toggle-state-layer-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-legacy-button-toggle-selected-state-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:#212121"></i><b>--mat-legacy-button-toggle-selected-state-background-color</b> #212121</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.3)"></i><b>--mat-legacy-button-toggle-disabled-state-text-color</b> rgba(255, 255, 255, 0.3)</div>
+        <div class="var"><b>--mat-legacy-button-toggle-disabled-state-background-color</b> black</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-legacy-button-toggle-disabled-selected-state-background-color</b> #424242</div>
+        <div class="var"><b>--mat-standard-button-toggle-text-color</b> white</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-standard-button-toggle-background-color</b> #424242</div>
+        <div class="var"><b>--mat-standard-button-toggle-state-layer-color</b> white</div>
+        <div class="var"><i style="background:#212121"></i><b>--mat-standard-button-toggle-selected-state-background-color</b> #212121</div>
+        <div class="var"><b>--mat-standard-button-toggle-selected-state-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.3)"></i><b>--mat-standard-button-toggle-disabled-state-text-color</b> rgba(255, 255, 255, 0.3)</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-standard-button-toggle-disabled-state-background-color</b> #424242</div>
+        <div class="var"><b>--mat-standard-button-toggle-disabled-selected-state-text-color</b> white</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-standard-button-toggle-disabled-selected-state-background-color</b> #424242</div>
+        <div class="var"><i style="background:rgb(88.68, 88.68, 88.68)"></i><b>--mat-standard-button-toggle-divider-color</b> rgb(88.68, 88.68, 88.68)</div>
+        <div class="var"><b>--mat-standard-button-toggle-height</b> 48px</div>
+        <div class="var"><b>--mat-datepicker-calendar-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-datepicker-calendar-container-touch-shape</b> 4px</div>
+        <div class="var"><b>--mat-datepicker-calendar-container-elevation-shadow</b> 0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgb</div>
+        <div class="var"><b>--mat-datepicker-calendar-container-touch-elevation-shadow</b> 0px 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0px 24px 38px 3px</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-selected-state-text-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-selected-state-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.3)"></i><b>--mat-datepicker-calendar-date-selected-disabled-state-background-color</b> rgba(255, 255, 255, 0.3)</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-today-selected-state-outline-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-focus-state-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-hover-state-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-datepicker-toggle-active-state-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(var(--nbs-add-failure), 0.2)"></i><b>--mat-datepicker-calendar-date-in-range-state-background-color</b> rgba(var(--nbs-add-failure), 0.2)</div>
+        <div class="var"><i style="background:rgba(249, 171, 0, 0.2)"></i><b>--mat-datepicker-calendar-date-in-comparison-range-state-background-color</b> rgba(249, 171, 0, 0.2)</div>
+        <div class="var"><i style="background:#a8dab5"></i><b>--mat-datepicker-calendar-date-in-overlap-range-state-background-color</b> #a8dab5</div>
+        <div class="var"><i style="background:rgb(69.5241935484, 163.4758064516, 93.9516129032)"></i><b>--mat-datepicker-calendar-date-in-overlap-range-selected-state-background-color</b> rgb(69.5241935484, 163.4758064516, 93.9516129032)</div>
+        <div class="var"><b>--mat-datepicker-toggle-icon-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-datepicker-calendar-body-label-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><b>--mat-datepicker-calendar-period-button-text-color</b> white</div>
+        <div class="var"><b>--mat-datepicker-calendar-period-button-icon-color</b> white</div>
+        <div class="var"><b>--mat-datepicker-calendar-navigation-button-icon-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-datepicker-calendar-header-divider-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-datepicker-calendar-header-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-datepicker-calendar-date-today-outline-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.3)"></i><b>--mat-datepicker-calendar-date-today-disabled-state-outline-color</b> rgba(255, 255, 255, 0.3)</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-text-color</b> white</div>
+        <div class="var"><b>--mat-datepicker-calendar-date-outline-color</b> transparent</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-datepicker-calendar-date-disabled-state-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.24)"></i><b>--mat-datepicker-calendar-date-preview-state-outline-color</b> rgba(255, 255, 255, 0.24)</div>
+        <div class="var"><b>--mat-datepicker-range-input-separator-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-datepicker-range-input-disabled-state-separator-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.5)"></i><b>--mat-datepicker-range-input-disabled-state-text-color</b> rgba(255, 255, 255, 0.5)</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-datepicker-calendar-container-background-color</b> #424242</div>
+        <div class="var"><b>--mat-datepicker-calendar-container-text-color</b> white</div>
+        <div class="var"><b>--mat-divider-width</b> 1px</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-divider-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><b>--mat-expansion-container-shape</b> 10px</div>
+        <div class="var"><b>--mat-expansion-legacy-header-indicator-display</b> inline-block</div>
+        <div class="var"><b>--mat-expansion-header-indicator-display</b> none</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-expansion-container-background-color</b> #424242</div>
+        <div class="var"><b>--mat-expansion-container-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-expansion-actions-divider-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.04)"></i><b>--mat-expansion-header-hover-state-layer-color</b> rgba(255, 255, 255, 0.04)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.04)"></i><b>--mat-expansion-header-focus-state-layer-color</b> rgba(255, 255, 255, 0.04)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.3)"></i><b>--mat-expansion-header-disabled-state-text-color</b> rgba(255, 255, 255, 0.3)</div>
+        <div class="var"><b>--mat-expansion-header-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-expansion-header-description-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><b>--mat-expansion-header-indicator-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><b>--mat-expansion-header-collapsed-state-height</b> 48px</div>
+        <div class="var"><b>--mat-expansion-header-expanded-state-height</b> 64px</div>
+        <div class="var"><b>--mat-icon-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-sidenav-container-shape</b> 0</div>
+        <div class="var"><b>--mat-sidenav-container-elevation-shadow</b> 0px 8px 10px -5px rgba(0, 0, 0, 0.2),
+    0px 16px 24px 2px </div>
+        <div class="var"><b>--mat-sidenav-container-width</b> auto</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-sidenav-container-divider-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-sidenav-container-background-color</b> #424242</div>
+        <div class="var"><b>--mat-sidenav-container-text-color</b> white</div>
+        <div class="var"><i style="background:#303030"></i><b>--mat-sidenav-content-background-color</b> #303030</div>
+        <div class="var"><b>--mat-sidenav-content-text-color</b> white</div>
+        <div class="var"><i style="background:rgba(189, 189, 189, 0.6)"></i><b>--mat-sidenav-scrim-color</b> rgba(189, 189, 189, 0.6)</div>
+        <div class="var"><b>--mat-stepper-header-icon-foreground-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-stepper-header-selected-state-icon-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-stepper-header-selected-state-icon-foreground-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-stepper-header-done-state-icon-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-stepper-header-done-state-icon-foreground-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-stepper-header-edit-state-icon-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-stepper-header-edit-state-icon-foreground-color</b> var(--universal-white)</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-stepper-container-color</b> #424242</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.12)"></i><b>--mat-stepper-line-color</b> rgba(255, 255, 255, 0.12)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.04)"></i><b>--mat-stepper-header-hover-state-layer-color</b> rgba(255, 255, 255, 0.04)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.04)"></i><b>--mat-stepper-header-focus-state-layer-color</b> rgba(255, 255, 255, 0.04)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-stepper-header-label-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-stepper-header-optional-label-text-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><b>--mat-stepper-header-selected-state-label-text-color</b> white</div>
+        <div class="var"><b>--mat-stepper-header-error-state-label-text-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--mat-stepper-header-icon-background-color</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><b>--mat-stepper-header-error-state-icon-foreground-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-stepper-header-error-state-icon-background-color</b> transparent</div>
+        <div class="var"><b>--mat-stepper-header-height</b> 72px</div>
+        <div class="var"><i style="background:rgb(198.3, 198.3, 198.3)"></i><b>--mat-sort-arrow-color</b> rgb(198.3, 198.3, 198.3)</div>
+        <div class="var"><b>--mat-toolbar-container-background-color</b> var(--nbs-add-failure)</div>
+        <div class="var"><b>--mat-toolbar-container-text-color</b> var(--universal-white)</div>
+        <div class="var"><b>--mat-toolbar-standard-height</b> 64px</div>
+        <div class="var"><b>--mat-toolbar-mobile-height</b> 56px</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-tree-container-background-color</b> #424242</div>
+        <div class="var"><b>--mat-tree-node-text-color</b> white</div>
+        <div class="var"><b>--mat-tree-node-min-height</b> 48px</div>
+        <div class="var"><b>--mat-timepicker-container-shape</b> 4px</div>
+        <div class="var"><b>--mat-timepicker-container-elevation-shadow</b> 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rg</div>
+        <div class="var"><i style="background:#424242"></i><b>--mat-timepicker-container-background-color</b> #424242</div>
+        <div class="var"><i style="background:rgb(236.8888888889, 35.0793650794, 28.6111111111)"></i><b>--mdc-switch-selected-focus-handle-color</b> rgb(236.8888888889, 35.0793650794, 28.6111111111)</div>
+        <div class="var"><i style="background:rgb(236.8888888889, 35.0793650794, 28.6111111111)"></i><b>--mdc-switch-selected-hover-handle-color</b> rgb(236.8888888889, 35.0793650794, 28.6111111111)</div>
+        <div class="var"><i style="background:rgb(236.8888888889, 35.0793650794, 28.6111111111)"></i><b>--mdc-switch-selected-pressed-handle-color</b> rgb(236.8888888889, 35.0793650794, 28.6111111111)</div>
+        <div class="var"><b>--ag-foreground-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--ag-data-color</b> var(--ag-foreground-color)</div>
+        <div class="var"><i style="background:rgba(0, 0, 0, 0.54)"></i><b>--ag-secondary-foreground-color</b> rgba(0, 0, 0, 0.54)</div>
+        <div class="var"><b>--ag-header-foreground-color</b> var(--black)</div>
+        <div class="var"><i style="background:rgba(0, 0, 0, 0.38)"></i><b>--ag-disabled-foreground-color</b> rgba(0, 0, 0, 0.38)</div>
+        <div class="var"><b>--ag-background-color</b> var(--white)</div>
+        <div class="var"><b>--ag-header-background-color</b> var(--white)</div>
+        <div class="var"><i style="background:#fff"></i><b>--ag-tooltip-background-color</b> #fff</div>
+        <div class="var"><i style="background:#eee"></i><b>--ag-subheader-background-color</b> #eee</div>
+        <div class="var"><i style="background:rgba(238, 238, 238, 0.5)"></i><b>--ag-subheader-toolbar-background-color</b> rgba(238, 238, 238, 0.5)</div>
+        <div class="var"><i style="background:#fafafa"></i><b>--ag-control-panel-background-color</b> #fafafa</div>
+        <div class="var"><b>--ag-side-button-selected-background-color</b> transparent</div>
+        <div class="var"><b>--ag-selected-row-background-color</b> var(--nbs-utility-grey-40)</div>
+        <div class="var"><b>--ag-odd-row-background-color</b> var(--nbs-utility-grey-20)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.66)"></i><b>--ag-modal-overlay-background-color</b> rgba(255, 255, 255, 0.66)</div>
+        <div class="var"><b>--ag-menu-background-color</b> var(--ag-background-color)</div>
+        <div class="var"><b>--ag-menu-border-color</b> var(--ag-border-color)</div>
+        <div class="var"><b>--ag-panel-background-color</b> var(--ag-background-color)</div>
+        <div class="var"><b>--ag-panel-border-color</b> var(--ag-border-color)</div>
+        <div class="var"><b>--ag-row-hover-color</b> var(--nbs-utility-grey-40)</div>
+        <div class="var"><i style="background:#fafafa"></i><b>--ag-column-hover-color</b> #fafafa</div>
+        <div class="var"><b>--ag-range-selection-border-color</b> var(--ag-material-primary-color)</div>
+        <div class="var"><b>--ag-range-selection-border-style</b> solid</div>
+        <div class="var"><i style="background:rgba(122, 134, 203, 0.1)"></i><b>--ag-range-selection-background-color</b> rgba(122, 134, 203, 0.1)</div>
+        <div class="var"><i style="background:rgba(122, 134, 203, 0.19)"></i><b>--ag-range-selection-background-color-2</b> rgba(122, 134, 203, 0.19)</div>
+        <div class="var"><i style="background:rgba(122, 134, 203, 0.27)"></i><b>--ag-range-selection-background-color-3</b> rgba(122, 134, 203, 0.27)</div>
+        <div class="var"><i style="background:rgba(122, 134, 203, 0.34)"></i><b>--ag-range-selection-background-color-4</b> rgba(122, 134, 203, 0.34)</div>
+        <div class="var"><i style="background:#fce4ec"></i><b>--ag-range-selection-highlight-color</b> #fce4ec</div>
+        <div class="var"><b>--ag-selected-tab-underline-color</b> var(--ag-material-primary-color)</div>
+        <div class="var"><b>--ag-selected-tab-underline-width</b> 2px</div>
+        <div class="var"><b>--ag-selected-tab-underline-transition-speed</b> 0s</div>
+        <div class="var"><i style="background:rgba(0, 255, 132, 0.1)"></i><b>--ag-range-selection-chart-category-background-color</b> rgba(0, 255, 132, 0.1)</div>
+        <div class="var"><i style="background:rgba(0, 88, 255, 0.1)"></i><b>--ag-range-selection-chart-background-color</b> rgba(0, 88, 255, 0.1)</div>
+        <div class="var"><i style="background:#f2f2f2"></i><b>--ag-header-cell-hover-background-color</b> #f2f2f2</div>
+        <div class="var"><b>--ag-header-cell-moving-background-color</b> var(--ag-background-color)</div>
+        <div class="var"><i style="background:#00acc1"></i><b>--ag-value-change-value-highlight-background-color</b> #00acc1</div>
+        <div class="var"><i style="background:#43a047"></i><b>--ag-value-change-delta-up-color</b> #43a047</div>
+        <div class="var"><i style="background:#e53935"></i><b>--ag-value-change-delta-down-color</b> #e53935</div>
+        <div class="var"><i style="background:#e2e2e2"></i><b>--ag-chip-background-color</b> #e2e2e2</div>
+        <div class="var"><b>--ag-chip-border-color</b> var(--ag-chip-background-color)</div>
+        <div class="var"><b>--ag-borders</b> none</div>
+        <div class="var"><i style="background:#e2e2e2"></i><b>--ag-border-color</b> #e2e2e2</div>
+        <div class="var"><b>--ag-borders-critical</b> solid 1px</div>
+        <div class="var"><b>--ag-borders-secondary</b> var(--ag-borders)</div>
+        <div class="var"><b>--ag-secondary-border-color</b> var(--ag-border-color)</div>
+        <div class="var"><b>--ag-row-border-style</b> solid</div>
+        <div class="var"><b>--ag-row-border-width</b> 1px</div>
+        <div class="var"><b>--ag-cell-horizontal-border</b> solid transparent</div>
+        <div class="var"><b>--ag-borders-input</b> var(--ag-borders-secondary)</div>
+        <div class="var"><b>--ag-input-border-color</b> var(--ag-secondary-border-color)</div>
+        <div class="var"><b>--ag-borders-input-invalid</b> solid 2px</div>
+        <div class="var"><b>--ag-input-border-color-invalid</b> var(--ag-invalid-color)</div>
+        <div class="var"><b>--ag-borders-side-button</b> var(--ag-borders)</div>
+        <div class="var"><b>--ag-border-radius</b> 0px</div>
+        <div class="var"><b>--ag-wrapper-border-radius</b> var(--ag-border-radius)</div>
+        <div class="var"><b>--ag-row-border-color</b> var(--ag-secondary-border-color)</div>
+        <div class="var"><b>--ag-header-column-separator-display</b> none</div>
+        <div class="var"><b>--ag-header-column-separator-height</b> 100%</div>
+        <div class="var"><b>--ag-header-column-separator-width</b> 1px</div>
+        <div class="var"><b>--ag-header-column-separator-color</b> var(--ag-secondary-border-color)</div>
+        <div class="var"><b>--ag-header-column-resize-handle-display</b> none</div>
+        <div class="var"><b>--ag-header-column-resize-handle-height</b> 50%</div>
+        <div class="var"><b>--ag-header-column-resize-handle-width</b> 1px</div>
+        <div class="var"><b>--ag-header-column-resize-handle-color</b> var(--ag-secondary-border-color)</div>
+        <div class="var"><i style="background:#e02525"></i><b>--ag-invalid-color</b> #e02525</div>
+        <div class="var"><b>--ag-input-disabled-border-color</b> var(--ag-input-border-color)</div>
+        <div class="var"><b>--ag-input-disabled-background-color</b> transparent</div>
+        <div class="var"><b>--ag-checkbox-background-color</b> transparent</div>
+        <div class="var"><b>--ag-checkbox-border-radius</b> 2px</div>
+        <div class="var"><b>--ag-checkbox-checked-color</b> var(--ag-material-accent-color)</div>
+        <div class="var"><i style="background:#333"></i><b>--ag-checkbox-unchecked-color</b> #333</div>
+        <div class="var"><b>--ag-checkbox-indeterminate-color</b> var(--ag-checkbox-unchecked-color)</div>
+        <div class="var"><b>--ag-toggle-button-off-border-color</b> var(--ag-checkbox-unchecked-color)</div>
+        <div class="var"><b>--ag-toggle-button-off-background-color</b> var(--ag-checkbox-unchecked-color)</div>
+        <div class="var"><b>--ag-toggle-button-on-border-color</b> var(--ag-checkbox-checked-color)</div>
+        <div class="var"><b>--ag-toggle-button-on-background-color</b> var(--ag-checkbox-checked-color)</div>
+        <div class="var"><b>--ag-toggle-button-switch-background-color</b> var(--ag-background-color)</div>
+        <div class="var"><b>--ag-toggle-button-switch-border-color</b> var(--ag-toggle-button-off-border-color)</div>
+        <div class="var"><b>--ag-toggle-button-border-width</b> 1px</div>
+        <div class="var"><b>--ag-toggle-button-height</b> var(--ag-icon-size)</div>
+        <div class="var"><b>--ag-toggle-button-width</b> calc(var(--ag-toggle-button-height) * 2)</div>
+        <div class="var"><b>--ag-input-focus-box-shadow</b> 0 0 0 5px rgba(32, 33, 36, 0.122)</div>
+        <div class="var"><b>--ag-input-focus-border-color</b> var(--ag-material-primary-color)</div>
+        <div class="var"><b>--ag-minichart-selected-chart-color</b> var(--ag-checkbox-checked-color)</div>
+        <div class="var"><b>--ag-minichart-selected-page-color</b> var(--ag-checkbox-checked-color)</div>
+        <div class="var"><b>--ag-grid-size</b> 8px</div>
+        <div class="var"><b>--ag-icon-size</b> 18px</div>
+        <div class="var"><b>--ag-icon-font-weight</b> normal</div>
+        <div class="var"><b>--ag-icon-font-color</b> var(--ag-foreground-color)</div>
+        <div class="var"><b>--ag-icon-image-display</b> block</div>
+        <div class="var"><b>--ag-widget-container-horizontal-padding</b> calc(var(--ag-grid-size) * 1.5)</div>
+        <div class="var"><b>--ag-widget-container-vertical-padding</b> calc(var(--ag-grid-size) * 2)</div>
+        <div class="var"><b>--ag-widget-horizontal-spacing</b> calc(var(--ag-grid-size) * 2)</div>
+        <div class="var"><b>--ag-widget-vertical-spacing</b> calc(var(--ag-grid-size) * 1.75)</div>
+        <div class="var"><b>--ag-cell-horizontal-padding</b> calc(var(--ag-grid-size) * 3)</div>
+        <div class="var"><b>--ag-cell-widget-spacing</b> var(--ag-cell-horizontal-padding)</div>
+        <div class="var"><b>--ag-row-height</b> calc(var(--ag-grid-size) * 6)</div>
+        <div class="var"><b>--ag-header-height</b> calc(var(--ag-grid-size) * 7)</div>
+        <div class="var"><b>--ag-list-item-height</b> calc(var(--ag-grid-size) * 4)</div>
+        <div class="var"><b>--ag-column-select-indent-size</b> calc(var(--ag-grid-size) + var(--ag-icon-size))</div>
+        <div class="var"><b>--ag-set-filter-indent-size</b> calc(var(--ag-grid-size) + var(--ag-icon-size))</div>
+        <div class="var"><b>--ag-advanced-filter-builder-indent-size</b> calc(var(--ag-grid-size) * 2 + var(--ag-icon-size))</div>
+        <div class="var"><b>--ag-row-group-indent-size</b> calc(var(--ag-grid-size) * 3 + var(--ag-icon-size))</div>
+        <div class="var"><b>--ag-filter-tool-panel-group-indent</b> 16px</div>
+        <div class="var"><b>--ag-tab-min-width</b> 220px</div>
+        <div class="var"><b>--ag-menu-min-width</b> 181px</div>
+        <div class="var"><b>--ag-side-bar-panel-width</b> 200px</div>
+        <div class="var"><b>--ag-font-family</b> Roboto,
+    -apple-system,
+    BlinkMacSystemFont,
+    &quot;Sego</div>
+        <div class="var"><b>--ag-font-size</b> 13px</div>
+        <div class="var"><b>--ag-card-radius</b> 2px</div>
+        <div class="var"><b>--ag-card-shadow</b> 0 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0 2px 2px 0 rgba(0, 0</div>
+        <div class="var"><b>--ag-popup-shadow</b> 5px 5px 10px rgba(0, 0, 0, 0.3)</div>
+        <div class="var"><i style="background:#f08e8d"></i><b>--ag-advanced-filter-join-pill-color</b> #f08e8d</div>
+        <div class="var"><i style="background:#a6e194"></i><b>--ag-advanced-filter-column-pill-color</b> #a6e194</div>
+        <div class="var"><i style="background:#f3c08b"></i><b>--ag-advanced-filter-option-pill-color</b> #f3c08b</div>
+        <div class="var"><i style="background:#85c0e4"></i><b>--ag-advanced-filter-value-pill-color</b> #85c0e4</div>
+        <div class="var"><b>--ag-internal-calculated-line-height</b> var(--ag-line-height, calc(var(--ag-row-height) - var(--ag-r</div>
+        <div class="var"><b>--ag-internal-padded-row-height</b> calc(var(--ag-row-height) - var(--ag-row-border-width))</div>
+        <div class="var"><i style="background:#3f51b5"></i><b>--ag-material-primary-color</b> #3f51b5</div>
+        <div class="var"><i style="background:#ff4081"></i><b>--ag-material-accent-color</b> #ff4081</div>
+        <div class="var"><b>--ag-filter-tool-panel-sub-level-row-height</b> calc(var(--ag-grid-size) * 4)</div>
+        <div class="var"><b>--ag-toggle-button-switch-border-width</b> 2px</div>
+        <div class="var"><b>--ag-icon-font-family</b> agGridMaterial</div>
+        <div class="var"><b>--mat-mdc-button-persistent-ripple-color</b> var(--nbs-int-ripple)</div>
+        <div class="var"><b>--mat-mdc-button-ripple-color</b> var(--nbs-int-ripple)</div>
+        <div class="var"><b>--mdc-checkbox-unselected-pressed-icon-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-theme-text-primary-on-background</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--mdc-radio-unselected-icon-focus-color</b> var(--nbs-cta-primary)</div>
+        <div class="var"><i style="background:#fff"></i><b>--black</b> #fff</div>
+        <div class="var"><i style="background:#8cccd9"></i><b>--chart-blue</b> #8cccd9</div>
+        <div class="var"><i style="background:#37a046"></i><b>--chart-green</b> #37a046</div>
+        <div class="var"><i style="background:#fff"></i><b>--chart-purple</b> #fff</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--light-black</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:rgba(51, 51, 51, 0.7)"></i><b>--light-white</b> rgba(51, 51, 51, 0.7)</div>
+        <div class="var"><i style="background:#de6763"></i><b>--nbs-add-failure</b> #de6763</div>
+        <div class="var"><i style="background:rgb(127.7777777778, 13.873015873, 10.2222222222)"></i><b>--nbs-add-failure-dark</b> rgb(127.7777777778, 13.873015873, 10.2222222222)</div>
+        <div class="var"><i style="background:#de6763"></i><b>--nbs-add-failure-dark-mode</b> #de6763</div>
+        <div class="var"><i style="background:rgba(222, 103, 99, 0.5)"></i><b>--nbs-add-failure-light</b> rgba(222, 103, 99, 0.5)</div>
+        <div class="var"><i style="background:#fdcc0b"></i><b>--nbs-add-highlight</b> #fdcc0b</div>
+        <div class="var"><i style="background:#b4cfff"></i><b>--nbs-add-outline</b> #b4cfff</div>
+        <div class="var"><i style="background:#4bb45a"></i><b>--nbs-add-success</b> #4bb45a</div>
+        <div class="var"><i style="background:#3c9048"></i><b>--nbs-add-success-dark</b> #3c9048</div>
+        <div class="var"><i style="background:rgba(88, 167, 99, 0.5)"></i><b>--nbs-add-success-light</b> rgba(88, 167, 99, 0.5)</div>
+        <div class="var"><i style="background:#fb8b02"></i><b>--nbs-add-warning</b> #fb8b02</div>
+        <div class="var"><i style="background:rgb(200.4031620553, 110.9802371542, 1.5968379447)"></i><b>--nbs-add-warning-dark</b> rgb(200.4031620553, 110.9802371542, 1.5968379447)</div>
+        <div class="var"><i style="background:rgba(225, 136, 28, 0.5)"></i><b>--nbs-add-warning-light</b> rgba(225, 136, 28, 0.5)</div>
+        <div class="var"><i style="background:rgba(225, 136, 28, 0.4)"></i><b>--nbs-add-warning-40</b> rgba(225, 136, 28, 0.4)</div>
+        <div class="var"><i style="background:#555"></i><b>--nbs-border-colour</b> #555</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.075)"></i><b>--nbs-box-shadow-colour</b> rgba(255, 255, 255, 0.075)</div>
+        <div class="var"><i style="background:#fff"></i><b>--nbs-brand-contrast</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--nbs-brand-deep-plum-contrast</b> #fff</div>
+        <div class="var"><i style="background:#fff"></i><b>--nbs-brand-primary</b> #fff</div>
+        <div class="var"><i style="background:#5f0087"></i><b>--nbs-brand-secondary</b> #5f0087</div>
+        <div class="var"><i style="background:#321432"></i><b>--nbs-brand-deep-plum</b> #321432</div>
+        <div class="var"><i style="background:rgb(59.1111111111, 0, 84)"></i><b>--nbs-brand-secondary-dark</b> rgb(59.1111111111, 0, 84)</div>
+        <div class="var"><i style="background:rgba(95, 0, 135, 0.7)"></i><b>--nbs-brand-secondary-light</b> rgba(95, 0, 135, 0.7)</div>
+        <div class="var"><i style="background:#8cccd9"></i><b>--nbs-cta-contrast</b> #8cccd9</div>
+        <div class="var"><i style="background:#3b3b3b"></i><b>--nbs-cta-disabled</b> #3b3b3b</div>
+        <div class="var"><i style="background:#007d9e"></i><b>--nbs-cta-primary</b> #007d9e</div>
+        <div class="var"><i style="background:rgba(0, 125, 158, 0.2)"></i><b>--nbs-cta-primary-light</b> rgba(0, 125, 158, 0.2)</div>
+        <div class="var"><i style="background:#cce5ec"></i><b>--nbs-cta-secondary</b> #cce5ec</div>
+        <div class="var"><i style="background:#3191aa"></i><b>--nbs-int-primary</b> #3191aa</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.1)"></i><b>--nbs-int-ripple</b> rgba(255, 255, 255, 0.1)</div>
+        <div class="var"><i style="background:#1a4e5b"></i><b>--nbs-int-secondary</b> #1a4e5b</div>
+        <div class="var"><i style="background:#12313a"></i><b>--nbs-int-tertiary</b> #12313a</div>
+        <div class="var"><i style="background:#ded5df"></i><b>--nbs-light-purple</b> #ded5df</div>
+        <div class="var"><i style="background:#c6b7c8"></i><b>--nbs-light-purple-border</b> #c6b7c8</div>
+        <div class="var"><i style="background:rgba(51, 51, 51, 0.5)"></i><b>--nbs-overlay-background</b> rgba(51, 51, 51, 0.5)</div>
+        <div class="var"><i style="background:hsla(1.9, 64.95%, 38.04%, 0.2)"></i><b>--nbs-overlay-background-failure</b> hsla(1.9, 64.95%, 38.04%, 0.2)</div>
+        <div class="var"><i style="background:rgba(109, 191, 213, 0.2)"></i><b>--nbs-overlay-background-success</b> rgba(109, 191, 213, 0.2)</div>
+        <div class="var"><i style="background:hsl(1.95, 65.08%, 62.94%)"></i><b>--nbs-overlay-border-failure</b> hsl(1.95, 65.08%, 62.94%)</div>
+        <div class="var"><i style="background:#6dbfd5"></i><b>--nbs-overlay-border-success</b> #6dbfd5</div>
+        <div class="var"><i style="background:hsl(1.86, 100%, 97.67%)"></i><b>--nbs-overlay-text-failure</b> hsl(1.86, 100%, 97.67%)</div>
+        <div class="var"><i style="background:#6dbfd5"></i><b>--nbs-overlay-text-success</b> #6dbfd5</div>
+        <div class="var"><i style="background:#fff"></i><b>--nbs-text-contrast</b> #fff</div>
+        <div class="var"><i style="background:rgba(230, 230, 230, 0.7)"></i><b>--nbs-text-disabled</b> rgba(230, 230, 230, 0.7)</div>
+        <div class="var"><i style="background:rgba(230, 230, 230, 0.7)"></i><b>--nbs-text-hint</b> rgba(230, 230, 230, 0.7)</div>
+        <div class="var"><i style="background:#fff"></i><b>--nbs-text-primary</b> #fff</div>
+        <div class="var"><i style="background:#8cccd9"></i><b>--nbs-text-secondary</b> #8cccd9</div>
+        <div class="var"><i style="background:#242424"></i><b>--nbs-utility-grey</b> #242424</div>
+        <div class="var"><i style="background:#3b3b3b"></i><b>--nbs-utility-grey-20</b> #3b3b3b</div>
+        <div class="var"><i style="background:#363636"></i><b>--nbs-utility-grey-40</b> #363636</div>
+        <div class="var"><i style="background:#2e2e2e"></i><b>--nbs-utility-grey-60</b> #2e2e2e</div>
+        <div class="var"><i style="background:#292929"></i><b>--nbs-utility-grey-80</b> #292929</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--nbs-utility-grey-dark</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:rgba(36, 36, 36, 0.35)"></i><b>--nbs-utility-grey-light</b> rgba(36, 36, 36, 0.35)</div>
+        <div class="var"><i style="background:#6fcbd2"></i><b>--pow-concept-colour</b> #6fcbd2</div>
+        <div class="var"><i style="background:#a4a8d3"></i><b>--pow-construction-color</b> #a4a8d3</div>
+        <div class="var"><i style="background:#f0d398"></i><b>--pow-handover-colour</b> #f0d398</div>
+        <div class="var"><i style="background:#f0a9cb"></i><b>--pow-prep-colour</b> #f0a9cb</div>
+        <div class="var"><i style="background:#ebcb0c"></i><b>--pow-spatial-colour</b> #ebcb0c</div>
+        <div class="var"><i style="background:#f89b33"></i><b>--pow-strategic-def</b> #f89b33</div>
+        <div class="var"><i style="background:#82be9b"></i><b>--pow-tech-colour</b> #82be9b</div>
+        <div class="var"><i style="background:#5dabdb"></i><b>--pow-use-colour</b> #5dabdb</div>
+        <div class="var"><i style="background:rgba(36, 36, 36, 0.35)"></i><b>--ql-bubble-picker-item-quote-color</b> rgba(36, 36, 36, 0.35)</div>
+        <div class="var"><i style="background:rgba(255, 255, 255, 0.7)"></i><b>--universal-light-white</b> rgba(255, 255, 255, 0.7)</div>
+        <div class="var"><i style="background:#fff"></i><b>--universal-white</b> #fff</div>
+        <div class="var"><i style="background:#333"></i><b>--white</b> #333</div>
+        <div class="var"><b>--nbs-form-field-filled-height</b> 2rem</div>
+        <div class="var"><b>--nbs-form-field-outline-height</b> 3rem</div>
+        <div class="var"><b>--nbs-form-field-padding</b> 0.75rem</div>
+        <div class="var"><b>--bg-color</b> var(--nbs-light-purple)</div>
+        <div class="var"><b>--fg-color</b> var(--nbs-text-primary)</div>
+        <div class="var"><b>--accent</b> var(--nbs-brand-secondary-dark)</div>
+        <div class="var"><b>--table-border-color</b> var(--accent)</div>
+        <div class="var"><b>--table-bg-color</b> color-mix(in srgb, var(--accent) 5%, transparent)</div>
+        <div class="var"><b>--table-header-color</b> color-mix(in srgb, var(--accent) 30%, transparent)</div>
+        <div class="var"><b>--table-zebra-color</b> color-mix(in srgb, var(--accent) 10%, transparent)</div>
+        <div class="var"><b>--code-fg-color</b> color-mix(in srgb, var(--bg-color) 10%, $white)</div>
+        <div class="var"><b>--code-bg-color</b> color-mix(in srgb, var(--bg-color) 20%, $black)</div>
+        <div class="var"><b>--mat-form-field-notch-max-width</b> 100%</div>
+        <div class="var"><b>--mat-mdc-form-field-label-offset-x</b> -16px</div>
+        <div class="var"><b>--mat-mdc-form-field-label-transform</b> translateY(calc(calc(6.75px + var(--mat-form-field-container</div>
+        <div class="var"><b>--mat-mdc-form-field-floating-label-scale</b> 0.75</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="captures">
+    <header class="shead"><span class="snum">05</span>
+      <div><h2>Every Capture, Verified</h2>
+      <p>One card per capture folder: provenance from <code>capture-meta.json</code>, the seven checks from <code>verify-report.json</code> (hover a pill for the exact detail), and the pixel delta against its 3% budget.</p></div></header>
+    
+    <div class="pggroup">
+      <h3 class="pgname">my-projects <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>my-projects · base</h3>
+            <p class="capmeta">2026-08-31T23:18:33.068Z · tier core · 1440×900 @2x · headed manual login</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/projects/my-projects</code> · 313 elements · 5719 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="313 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/projects/my-projects  (requested https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/projects/my-projects)">captured-from-target</span>
+            <span class="ck ok" title="255 elements, 611 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="0.821% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:27%;background:var(--ok)"></i></span>
+            <b>0.821%</b><span class="lim">/ 3% budget</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>How This Page Is Built.</b> Generated by capture production pipeline from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> files. Colour matching uses design system token definitions. Re-generate after any production capture to get latest data.
+  </footer>
+</div>
+<script>
+(function () {
+  var tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = document.documentElement.dataset.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('dc-theme', next);
+  });
+})();
+</script>
+</body></html>
