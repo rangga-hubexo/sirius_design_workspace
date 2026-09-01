@@ -1,0 +1,53 @@
+/* nimbus.css — component layer for the Nimbus DS (Lattira Spec).
+   FOUNDING VERSION 2026-09-01: role mapping only, grown migrate-on-touch per ticket.
+   Every value resolves through build/tokens.css custom properties — no raw hex here.
+   Roles verified against the my-projects capture + nbs-theme.scss (Material M2:
+   primary=brand-secondary, accent=cta-primary, warn=add-failure). */
+
+.nimbus {
+  font-family: var(--font-family-base, 'azo-sans-web', Arial);
+  font-size: var(--font-size-regular, 1rem); /* root is 14px in the app */
+  line-height: var(--font-line-height-base, 1.5em);
+  color: var(--color-text-primary, #333333);
+  background: var(--color-basic-white, #ffffff);
+}
+
+/* Headings — bauziet, 1.25em leading (nbs-theme typography config) */
+.nimbus h1, .nimbus .nb-headline { font-family: var(--font-family-heading); font-weight: var(--font-weight-bold, 600); font-size: var(--font-size-largest, 1.875rem); line-height: var(--font-line-height-heading, 1.25em); }
+.nimbus h2 { font-weight: var(--font-weight-medium, 500); font-size: var(--font-size-larger, 1.5rem); line-height: var(--font-line-height-heading, 1.25em); }
+.nimbus h3 { font-weight: var(--font-weight-medium, 500); font-size: var(--font-size-large, 1.25rem); line-height: var(--font-line-height-heading, 1.25em); }
+
+/* Buttons — the teal CTA is the primary action colour across the app (capture-verified) */
+.nb-btn-primary {
+  background: var(--color-cta-primary, #007d9e); color: var(--color-basic-white, #ffffff);
+  border: var(--border-width-base, 1px) solid var(--color-cta-primary, #007d9e);
+  border-radius: var(--border-radius-base, 4px);
+  padding: var(--element-button-padding, 0.75rem);
+  font-weight: var(--font-weight-medium, 500); font-size: var(--font-size-regular, 1rem); line-height: 1;
+}
+.nb-btn-primary:hover { background: var(--color-int-primary, #005167); border-color: var(--color-int-primary, #005167); }
+.nb-btn-secondary {
+  background: var(--color-cta-secondary, #cce5ec); color: var(--color-text-secondary, #226d7c);
+  border: var(--border-width-base, 1px) solid var(--color-cta-secondary, #cce5ec);
+  border-radius: var(--border-radius-base, 4px);
+  padding: var(--element-button-padding, 0.75rem);
+  font-weight: var(--font-weight-medium, 500); line-height: 1;
+}
+.nb-btn-secondary:hover { background: var(--color-int-secondary, #a9cdd8); }
+.nb-btn-primary:disabled, .nb-btn-secondary:disabled { background: var(--color-cta-disabled, #f5f5f5); color: var(--color-text-disabled); border-color: var(--color-cta-disabled, #f5f5f5); }
+
+/* Links */
+.nimbus a, .nb-link { color: var(--color-cta-primary, #007d9e); text-decoration: none; }
+.nimbus a:hover, .nb-link:hover { color: var(--color-int-primary, #005167); text-decoration: underline; }
+
+/* Surfaces */
+.nb-card { background: var(--color-basic-white, #ffffff); border-radius: var(--border-radius-base, 4px); box-shadow: var(--border-shadow-light); }
+.nb-modal { background: var(--color-basic-white, #ffffff); border-radius: var(--border-radius-modal, 10px); box-shadow: var(--border-shadow-heavy); }
+
+/* Active tab — the inset underline measured in the capture (0 -2px 0 0 inset cta.primary) */
+.nb-tab-active { box-shadow: inset 0 -2px 0 0 var(--color-cta-primary, #007d9e); color: var(--color-cta-primary, #007d9e); }
+
+/* Status */
+.nb-badge-success { background: var(--color-add-success-soft); color: var(--color-add-success-strong); }
+.nb-badge-warning { background: var(--color-add-warning-soft); color: var(--color-add-warning-strong); }
+.nb-badge-failure { background: var(--color-add-failure-soft); color: var(--color-add-failure-strong); }
