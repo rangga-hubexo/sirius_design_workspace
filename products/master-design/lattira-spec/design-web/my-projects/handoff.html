@@ -212,11 +212,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "route": "/org/:id/projects/my-projects"
   },
   "title": "My projects — seeded master (1:1 production capture)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "approved",
   "ticket": null,
   "branch": "seed/lattira-spec-my-projects",
-  "updated": "2026-09-01",
+  "updated": "2026-09-02",
   "contract_split": "This is a SEED handoff: it documents the page as production ships it (app-dev.nimbus.thenbs.cloud, verified capture, pixel delta 0.821%). Placement, appearance, states and copy are recorded here; behaviour is owned by the live Angular app (nimbus-api@dev) — there is no Jira ticket, seeding is ticket-less.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/nimbus (founded 2026-09-01 from source transcription). This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -258,28 +258,28 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "part": "part-1",
         "callout": 1,
         "name": "App bar",
-        "classification": "NET-NEW",
+        "classification": "REUSE",
         "trigger": "Help opens menu · bell opens notifications · avatar opens account menu (states not captured yet)"
       },
       {
         "part": "part-2",
         "callout": 2,
         "name": "Tab navigation (org + project level)",
-        "classification": "NET-NEW",
+        "classification": "REUSE",
         "trigger": "org tabs route to /org/:id/* · project tabs switch my-projects/all-projects"
       },
       {
         "part": "part-3",
         "callout": 3,
         "name": "Search field",
-        "classification": "NET-NEW",
+        "classification": "REUSE",
         "trigger": "filters the project list"
       },
       {
         "part": "part-4",
         "callout": 4,
         "name": "Sort select",
-        "classification": "NET-NEW",
+        "classification": "REUSE",
         "trigger": "opens Material select panel (state not captured yet)"
       },
       {
@@ -307,7 +307,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "part": "part-8",
         "callout": 8,
         "name": "Cookie consent banner",
-        "classification": "NET-NEW",
+        "classification": "REUSE",
         "trigger": "Allow/Reject dismiss the banner"
       }
     ]
@@ -317,9 +317,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-1",
       "callout": 1,
       "name": "App bar",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/app-bar",
-      "change": "First documentation — proposed component, spec in design-system/nimbus/_proposed/app-bar/.",
+      "classification": "REUSE",
+      "component": "nimbus/app-bar",
+      "change": "Governed role in components/nimbus.css (promoted out of _proposed/ on the design owner's instruction, 2026-09-02).",
       "spec": [
         {
           "prop": "background",
@@ -380,9 +380,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-2",
       "callout": 2,
       "name": "Tab navigation (org + project level)",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/tab-nav",
-      "change": "First documentation — proposed component, spec in design-system/nimbus/_proposed/tab-nav/.",
+      "classification": "REUSE",
+      "component": "nimbus/tab-nav",
+      "change": "Governed role in components/nimbus.css (promoted out of _proposed/ on the design owner's instruction, 2026-09-02).",
       "spec": [
         {
           "prop": "font",
@@ -450,9 +450,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-3",
       "callout": 3,
       "name": "Search field",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/search-field",
-      "change": "First documentation — proposed component, spec in design-system/nimbus/_proposed/search-field/.",
+      "classification": "REUSE",
+      "component": "nimbus/search-field",
+      "change": "Governed role in components/nimbus.css (promoted out of _proposed/ on the design owner's instruction, 2026-09-02).",
       "spec": [
         {
           "prop": "shape",
@@ -500,9 +500,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-4",
       "callout": 4,
       "name": "Sort select",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/select",
-      "change": "First documentation — proposed component, spec in design-system/nimbus/_proposed/select/.",
+      "classification": "REUSE",
+      "component": "nimbus/select",
+      "change": "Governed role in components/nimbus.css (promoted out of _proposed/ on the design owner's instruction, 2026-09-02).",
       "spec": [
         {
           "prop": "label",
@@ -720,9 +720,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-8",
       "callout": 8,
       "name": "Cookie consent banner",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
-      "change": "First documentation — proposed component, spec in design-system/nimbus/_proposed/cookie-banner/.",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
+      "change": "Governed role in components/nimbus.css (promoted out of _proposed/ on the design owner's instruction, 2026-09-02).",
       "spec": [
         {
           "prop": "policy link",
@@ -805,6 +805,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "token_note": "Mapped against design-system/nimbus/build/tokens.flat.json (156 tokens, built from nimbus-api@dev source). css_var = '--' + flat key. Measurements from measure-page.mjs + targeted probes on the verified baseline; capture-time tokens.json recorded 26.25px for the page heading (= --font-size-largest, 1.875rem @ 14px root) where measure-page read 26.5px — a device-pixel rounding artifact, recorded here so nobody 'fixes' it.",
   "tier_locks": [],
   "changelog": [
+    {
+      "version": "1.0.1",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "5 component refs moved from nimbus/_proposed/* to the governed roles in components/nimbus.css; classifications confirmed REUSE."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": null,

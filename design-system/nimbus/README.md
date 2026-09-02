@@ -52,3 +52,13 @@ The capture's "fractional" font sizes (12.25 / 15.75 / 17.5 / 26.25px) are the r
 Edit `tokens.json`, then `npm run check`-adjacent flow: `npm run build:tokens` regenerates
 `build/tokens.css`, `build/tailwind.preset.js`, `build/tokens.flat.json`. `css_var` for handoffs
 comes from `build/tokens.flat.json` keys: `css_var = "--" + key`.
+
+
+## Component layer growth — 2026-09-02
+
+On the design owner's instruction, the roles the six seed handoffs defined were promoted out of
+`_proposed/` into `components/nimbus.css`: app-bar, tab-nav, search-field, select, cookie-banner,
+page-header, data-grid, empty-state, icon-button, outlined button, prose, link, table. Values are
+the measured `spec[]` entries from the handoff islands — source cited per role in the CSS. The six
+islands were lifted to `kind: "parts"` (v1.0.1) with `fe_mapping.target` filled from
+`nimbus-api@dev` and classifications confirmed REUSE.
