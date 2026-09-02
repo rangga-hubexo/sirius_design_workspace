@@ -201,83 +201,761 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 <script type="application/json" id="design-manifest">
 {
   "manifest_version": "3.1",
-  "kind": "parts",
-  "page": { "id": "product/platform/page-name", "design_system": "antares", "tiers": ["lite", "core"] },
-  "title": "Sample — export button and confirm dialog",
-  "version": "0.1.0",
-  "status": "ready-for-build",
-  "ticket": "NLM-000",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-000",
-  "branch": "sprint-00/NLM-000",
-  "updated": "2026-08-03",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
+  "kind": "page",
+  "page": {
+    "id": "lattira-spec/design-web/all-projects",
+    "design_system": "nimbus",
+    "tiers": [
+      "core"
+    ],
+    "title": "All projects",
+    "route": "/org/:id/projects/all-projects"
+  },
+  "title": "All projects",
+  "version": "1.0.0",
+  "status": "in-review",
+  "ticket": null,
+  "branch": "seed/lattira-spec-all-projects",
+  "updated": "2026-09-02",
+  "contract_split": "This is a SEED handoff: it documents the page as the deployed app ships it (https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/projects/all-projects, verified capture, 0.569% changed (max 3%)). Placement, appearance, states and copy are recorded here; behaviour beyond what the capture proves is NOT specified. Pixel truth is reference/lattira-spec/all-projects/ — compare against baseline.html, never against memory.",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/nimbus. This file specifies only what the DS and the page's own capture do not already carry. Token refs are css_var names: \"--\" + the flat key in design-system/nimbus/build/tokens.flat.json.",
   "translation_rules": [
-    "The part spec/states/copy/relationships fields are the contract. Preview frames are the visual acceptance reference — screenshot and compare; their DOM is illustration, never implementation.",
-    "Build with the FE platform's component library; each part's fe_mapping.target names the component. If a library default conflicts with a spec value, the spec value wins.",
-    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer is out of scope here."
+    "Every spec row is a computed-style MEASUREMENT taken from this page's own baseline.html at the 1440x900 capture viewport — not a recollection, and not copied from another page.",
+    "token: null means the measured value has NO exact match in design-system/nimbus/build/tokens.flat.json. It is recorded as a raw measurement on purpose; do not substitute the nearest token.",
+    "rem tokens resolve at the 14px nimbus root (font-size-root), so 1rem = 14px when comparing a measurement to a token.",
+    "classification and fe_mapping.target are PROVISIONAL — see open[]. They cannot be sourced without the Nimbus frontend repo, and were not guessed."
   ],
-  "readiness": { "agent_ready": true, "blocked_by": [], "unfilled_slots": [] },
+  "readiness": {
+    "agent_ready": false,
+    "blocked_by": [
+      "fe_mapping.target is empty for every part — the Nimbus frontend repo is not available locally (capture.config.json -> products.lattira-spec.frontendRepo.appPath and deployBranch are null/PROVISIONAL), so no component path can be cited as fact.",
+      "classification per part is provisional — REUSE vs EXTENSION vs NET-NEW needs the governed component inventory, which nimbus/components/ does not yet enumerate beyond nimbus.css roles."
+    ],
+    "unfilled_slots": [
+      "parts[].fe_mapping.target",
+      "parts[].classification (confirmation)",
+      "parts[7-8] grid column behaviour — sort, resize, reorder and pagination were never exercised in a capture, so no state beyond the rendered base is specified"
+    ]
+  },
   "requirements": [
-    { "id": "VIS-01", "statement": "Data can be exported from the list header.", "acceptance": "Export button sits in the header actions area (callout 1) and opens the confirm dialog." },
-    { "id": "FUNC-*", "statement": "What export actually does, limits, errors.", "acceptance": "see Jira NLM-000 ACs — out of scope for this handoff" }
+    {
+      "id": "VIS-01",
+      "statement": "The master renders 1:1 with the verified capture.",
+      "acceptance": "Offline render of index.html matches reference/lattira-spec/all-projects/ within the 3% pixel budget (measured 0.569% changed (max 3%) at seed time)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Every value in parts[].spec is traceable to a measurement on this page's baseline.",
+      "acceptance": "Re-measuring the cited selector on baseline.html reproduces the recorded value."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The projects grid renders all nine columns in the captured order.",
+      "acceptance": "Title, Code, Client, Nature, Category, Location, Admins, Your role, and one unlabelled actions column — read off .ag-header-cell-text in baseline.html."
+    }
   ],
   "overview": {
-    "frames": [
-      { "label": "page header — new button at ①", "html": "<div style=\"width:420px;max-width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 18px\"><p style=\"margin:0 0 10px;font-size:16px;font-weight:700;color:#15171c\">Saved searches</p><span style=\"display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export <span style=\"display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></span></div>" }
-    ],
     "map": [
-      { "part": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED", "trigger": "click opens part-2" },
-      { "part": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE", "trigger": "opened by part-1 · Confirm closes with success toast · Cancel closes" }
-    ]
+      {
+        "callout": 1,
+        "name": "App bar",
+        "note": "nbs-toolbar, 56px, brand ground — shared org chrome"
+      },
+      {
+        "callout": 2,
+        "name": "Global search field",
+        "note": "pill field in the app bar"
+      },
+      {
+        "callout": 3,
+        "name": "Org-level tab navigation",
+        "note": "PROJECTS / MASTERS / ORG NOTES"
+      },
+      {
+        "callout": 4,
+        "name": "Page heading",
+        "note": "h1 'Projects'"
+      },
+      {
+        "callout": 5,
+        "name": "List-level tab bar",
+        "note": "My projects (1) / All projects — this page is the second tab"
+      },
+      {
+        "callout": 6,
+        "name": "Grid filter field",
+        "note": "in-page grid filter, placeholder \"Filter by title, code, etc.\" — not the app bar field"
+      },
+      {
+        "callout": 7,
+        "name": "Projects grid — header row",
+        "note": "9 columns incl. one unlabelled actions column"
+      },
+      {
+        "callout": 8,
+        "name": "Projects grid — data row",
+        "note": "1 row in the captured sample org"
+      },
+      {
+        "callout": 9,
+        "name": "Cookie consent banner",
+        "note": "fixed to the viewport foot"
+      },
+      {
+        "callout": 10,
+        "name": "Cookie banner primary action",
+        "note": "'Allow cookies' — CTA colour"
+      }
+    ],
+    "frames": []
   },
   "parts": [
     {
-      "id": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED",
-      "component": "antares/button", "variant": "secondary",
-      "change": "Existing button, new placement — moves from the toolbar overflow into the list header actions area.",
+      "id": "part-1",
+      "callout": 1,
+      "name": "App bar",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/app-bar",
+      "change": "Documented from this page's capture. Proposed component spec already exists at design-system/nimbus/_proposed/app-bar (raised by the my-projects seed); this page reuses it, but it is not yet governed, so the repo convention keeps it NET-NEW against a _proposed ref.",
       "spec": [
-        { "prop": "placement", "value": "list header actions area, right-aligned" },
-        { "prop": "size", "value": "32px height", "token": "governed button md" },
-        { "prop": "icon", "value": "icon.download 14px leading" }
+        {
+          "prop": "background",
+          "value": "rgb(95, 0, 135)",
+          "token": "--color-brand-secondary",
+          "note": "measured: nbs-toolbar { background-color }"
+        },
+        {
+          "prop": "height",
+          "value": "56px",
+          "token": "--element-nav-height",
+          "note": "nimbus has the same value under --spacing-quadruple; --element-nav-height is the family that governs height — measured: nbs-toolbar { height }"
+        },
+        {
+          "prop": "text colour",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-basic-white",
+          "note": "nimbus has the same value under --color-brand-primary; --color-basic-white is the family that governs color — measured: nbs-toolbar { color }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: nbs-toolbar { font-size }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1440x56px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
       ],
-      "states": { "hover": "governed secondary hover", "focus": "governed focus ring", "disabled": "when the list is empty" },
-      "copy": { "label": "Export", "aria": "Export saved searches" },
-      "relationships": { "opens": ["part-2"] },
-      "fe_mapping": { "target": "existing Button component, secondary variant", "rules": "placement change only — no new component" },
-      "preview": { "frames": [
-        { "label": "default", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export</span>" },
-        { "label": "disabled — empty list", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138;opacity:.45\">Export</span>" }
-      ] }
+      "states": {
+        "captured": "base only — the Help menu, notifications and account menu are uncaptured states (no states.json row yet)"
+      },
+      "copy": {
+        "bar": "NBS Chorus Help AF"
+      },
+      "relationships": {
+        "contains": [
+          "part-2"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — no path cited. The Nimbus frontend repo is not available locally, so the component file cannot be named as fact. The capture's own DOM element is <nbs-toolbar>."
+      }
     },
     {
-      "id": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE",
-      "component": "antares/dialog", "variant": "confirm (360px)",
-      "change": "Governed confirm dialog; only copy and actions are specified here.",
+      "id": "part-2",
+      "callout": 2,
+      "name": "Global search field",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/search-field",
+      "change": "Documented from this page's capture; proposed spec exists at design-system/nimbus/_proposed/search-field and is not yet governed.",
       "spec": [
-        { "prop": "width", "value": "360px", "token": "governed dialog confirm" },
-        { "prop": "actions", "value": "Cancel secondary · Export primary" }
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-basic-white",
+          "note": "nimbus has the same value under --color-brand-primary; --color-basic-white is the family that governs background-color — measured: mat-form-field.browse-filters { background-color }"
+        },
+        {
+          "prop": "border-radius",
+          "value": "28px",
+          "token": null,
+          "note": "value equals --spacing-double, but that is not a \"border-radius\" token (family mismatch) — recorded as a measurement rather than mapped to a near neighbour — measured: mat-form-field.browse-filters { border-radius }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: mat-form-field.browse-filters { font-size }"
+        },
+        {
+          "prop": "input text colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: mat-form-field.browse-filters > input { color }"
+        },
+        {
+          "prop": "measured box",
+          "value": "378x46px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
       ],
-      "states": { "default": "Cancel initially focused", "confirm": "closes; success toast (governed)", "cancel": "closes, nothing changes" },
-      "copy": { "title": "Export saved searches?", "body": "All <count> saved searches will be exported as CSV.", "cancel": "Cancel", "confirm": "Export" },
-      "relationships": { "opened_by": ["part-1"], "closes_to": "page" },
-      "fe_mapping": { "target": "existing ConfirmDialog pattern", "rules": "nothing new to build; toast via the standard snackbar path" },
-      "preview": { "frames": [
-        { "label": "confirm", "html": "<div style=\"width:360px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px;color:#454550\"><div style=\"padding:15px 20px 12px;font-weight:700;font-size:15.5px;color:#15171c\">Export saved searches?</div><div style=\"padding:0 20px 6px\"><p style=\"margin:0 0 8px\">All 12 saved searches will be exported as CSV.</p></div><div style=\"display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #eef0f3\"><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Cancel</span><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#215d95;border:1px solid #215d95;color:#fff\">Export</span></div></div>" }
-      ] }
+      "states": {
+        "captured": "empty/base only — no typed, focused or results state was captured"
+      },
+      "copy": {
+        "placeholder": "Search"
+      },
+      "relationships": {
+        "within": [
+          "part-1"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — Angular Material form field (mat-form-field.browse-filters) in the capture; no repo path cited."
+      }
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Org-level tab navigation",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/tab-nav",
+      "change": "Documented from this page's capture; proposed spec exists at design-system/nimbus/_proposed/tab-nav and is not yet governed.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-basic-white",
+          "note": "nimbus has the same value under --color-brand-primary; --color-basic-white is the family that governs background-color — measured: nbs-navigation { background-color }"
+        },
+        {
+          "prop": "height",
+          "value": "56px",
+          "token": "--element-nav-height",
+          "note": "nimbus has the same value under --spacing-quadruple; --element-nav-height is the family that governs height — measured: nbs-navigation { height }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: nbs-navigation { font-size }"
+        },
+        {
+          "prop": "text colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: nbs-navigation { color }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1440x56px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "PROJECTS is the active org tab on this page; hover and focus were not captured"
+      },
+      "copy": {
+        "tabs": "PROJECTS MASTERS ORG NOTES"
+      },
+      "relationships": {
+        "routes": [
+          "/org/:id/projects",
+          "/org/:id/masters",
+          "/org/:id/orgnotes",
+          "/org/:id"
+        ],
+        "note": "MASTERS, PROJECTS and Home are redirecting parents — see reference/lattira-spec/sitemap.json"
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — <nbs-navigation> in the capture; no repo path cited."
+      }
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Page heading",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/page-header",
+      "change": "First documentation for this product. No governed component and no _proposed spec exists yet — the ref names the proposal that should be raised.",
+      "spec": [
+        {
+          "prop": "font-size",
+          "value": "26.25px",
+          "token": "--font-size-largest",
+          "note": "1.875rem at the 14px nimbus root = 26.25px; Chrome reports the fractional computed value — measured: h1.title { font-size }"
+        },
+        {
+          "prop": "font-weight",
+          "value": "600",
+          "token": "--font-weight-bold",
+          "note": "measured: h1.title { font-weight }"
+        },
+        {
+          "prop": "colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: h1.title { color }"
+        },
+        {
+          "prop": "line-height",
+          "value": "32.8125px",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: h1.title { line-height }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1384x33px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "static — the heading reads 'Projects' on both list tabs"
+      },
+      "copy": {
+        "heading": "Projects"
+      },
+      "relationships": {
+        "within": [
+          "nbs-project-lists"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — header.page-header > h1.title in the capture; no repo path cited."
+      }
+    },
+    {
+      "id": "part-5",
+      "callout": 5,
+      "name": "List-level tab bar",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/tab-nav",
+      "change": "Second surface of the proposed tab-nav component — the list-level bar, distinct from the org-level bar in part-3. Recorded because the two differ: my-projects measured no inset indicator at this level.",
+      "spec": [
+        {
+          "prop": "height",
+          "value": "49px",
+          "token": null,
+          "note": "value equals --spacing-triple-large, but that is not a \"height\" token (family mismatch) — recorded as a measurement rather than mapped to a near neighbour — measured: nav.mat-mdc-tab-nav-bar { height }"
+        },
+        {
+          "prop": "border-bottom",
+          "value": "1px solid rgb(219, 224, 222)",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: nav.mat-mdc-tab-nav-bar { border-bottom }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: nav.mat-mdc-tab-nav-bar { font-size }"
+        },
+        {
+          "prop": "colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: nav.mat-mdc-tab-nav-bar { color }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1384x49px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "'All projects' is the active tab on this page; 'My projects (1)' carries a count from the app's own counter"
+      },
+      "copy": {
+        "tabs": "My projects (1) All projects"
+      },
+      "relationships": {
+        "routes": [
+          "/org/:id/projects/my-projects",
+          "/org/:id/projects/all-projects"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — Angular Material tab-nav-bar in the capture; no repo path cited."
+      }
+    },
+    {
+      "id": "part-6",
+      "callout": 6,
+      "name": "Grid filter field",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/search-field",
+      "change": "Second surface of the proposed search-field component — the in-page grid filter. A distinct element from the app bar field in part-2: 350x42 with square corners, against the app bar pill at 378x46 with a 28px radius.",
+      "spec": [
+        {
+          "prop": "border-radius",
+          "value": "0px",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.grid-controls mat-form-field { border-radius }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: div.grid-controls mat-form-field { font-size }"
+        },
+        {
+          "prop": "input text colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: div.grid-controls mat-form-field > input { color }"
+        },
+        {
+          "prop": "background",
+          "value": "rgba(0, 0, 0, 0)",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.grid-controls mat-form-field { background-color }"
+        },
+        {
+          "prop": "measured box",
+          "value": "350x42px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "empty/base only — no typed or no-results state was captured"
+      },
+      "copy": {
+        "placeholder": "Filter by title, code, etc."
+      },
+      "relationships": {
+        "filters": [
+          "part-7",
+          "part-8"
+        ],
+        "siblings": [
+          "div.grid-controls > button.icon-button, 42x42, 4px radius — an icon-only control whose purpose the capture does not reveal, so it is not specified here"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — mat-form-field.filter inside div.grid-controls; no repo path cited."
+      }
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Projects grid — header row",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/data-grid",
+      "change": "First documentation for this product. The page uses AG Grid (ag-theme-material); no governed nimbus component and no _proposed spec exists yet.",
+      "spec": [
+        {
+          "prop": "height",
+          "value": "56px",
+          "token": null,
+          "note": "56px coincides with --element-nav-height (4rem) and --spacing-quadruple, but AG Grid row geometry is not governed by nimbus — the coincidence must not be read as a contract — measured: div.ag-header-row { height }"
+        },
+        {
+          "prop": "background",
+          "value": "rgba(0, 0, 0, 0)",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.ag-header-row { background-color }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: div.ag-header-row { font-size }"
+        },
+        {
+          "prop": "font-weight",
+          "value": "600",
+          "token": "--font-weight-bold",
+          "note": "measured: div.ag-header-row { font-weight }"
+        },
+        {
+          "prop": "colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: div.ag-header-row { color }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1383x56px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "unsorted base only — sort, resize and reorder were never exercised in a capture"
+      },
+      "copy": {
+        "columns": "Title Code Client Nature Category Location Admins Your role"
+      },
+      "relationships": {
+        "columns": [
+          "Title",
+          "Code",
+          "Client",
+          "Nature",
+          "Category",
+          "Location",
+          "Admins",
+          "Your role",
+          "(unlabelled actions column)"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — ag-grid-angular.ag-theme-material.all-projects; the grid is a third-party component (AG Grid), which the FE contract must state explicitly."
+      }
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Projects grid — data row",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/data-grid",
+      "change": "First documentation for this product — row geometry and type ramp measured off the single row the sample org contains.",
+      "spec": [
+        {
+          "prop": "height",
+          "value": "56px",
+          "token": null,
+          "note": "56px coincides with --element-nav-height (4rem) and --spacing-quadruple, but AG Grid row geometry is not governed by nimbus — the coincidence must not be read as a contract — measured: div.ag-row { height }"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-basic-white",
+          "note": "nimbus has the same value under --color-brand-primary; --color-basic-white is the family that governs background-color — measured: div.ag-row { background-color }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: div.ag-row { font-size }"
+        },
+        {
+          "prop": "colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: div.ag-row { color }"
+        },
+        {
+          "prop": "border-bottom",
+          "value": "0px none rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.ag-row { border-bottom }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1383x56px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "base only. The dev sample org holds ONE project, so zero-row, many-row, overflowing-text and hover states are all uncaptured — do not infer them from this row."
+      },
+      "copy": {
+        "row": "{Project title} {Project code - Scratchpad) {Project client} Training/ test/ demo Food/ beverage Stella House, Goldcrest"
+      },
+      "relationships": {
+        "within": [
+          "part-7"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — AG Grid row; no repo path cited."
+      }
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Cookie consent banner",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/cookie-banner",
+      "change": "Documented from this page's capture; proposed spec exists at design-system/nimbus/_proposed/cookie-banner and is not yet governed.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "rgb(219, 224, 222)",
+          "token": "--color-utility-grey",
+          "note": "measured: div.cc-window { background-color }"
+        },
+        {
+          "prop": "height",
+          "value": "67px",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.cc-window { height }"
+        },
+        {
+          "prop": "font-size",
+          "value": "16px",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.cc-window { font-size }"
+        },
+        {
+          "prop": "colour",
+          "value": "rgb(51, 51, 51)",
+          "token": "--color-text-primary",
+          "note": "nimbus has the same value under --color-basic-black; --color-text-primary is the family that governs color — measured: div.cc-window { color }"
+        },
+        {
+          "prop": "position",
+          "value": "fixed",
+          "token": null,
+          "note": "no token in nimbus build/tokens.flat.json carries this value — measured: div.cc-window { position }"
+        },
+        {
+          "prop": "measured box",
+          "value": "1440x67px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "shown/unaccepted only. It is present because the capture profile had no consent cookie; the accepted state (banner absent) is the other branch and was not captured separately."
+      },
+      "copy": {
+        "message": "Cookies help us provide you with a good experience when you use our website. Read our cookie policy"
+      },
+      "relationships": {
+        "links": [
+          "/cookies-policy"
+        ],
+        "contains": [
+          "part-10"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — third-party cookieconsent widget (div.cc-window.cc-banner) carried in by the capture; confirm whether it is in scope for the design system at all."
+      }
+    },
+    {
+      "id": "part-10",
+      "callout": 10,
+      "name": "Cookie banner primary action",
+      "classification": "NET-NEW",
+      "component": "nimbus/_proposed/cookie-banner",
+      "change": "Recorded separately from part-9 because it carries the CTA colour, which does map to a governed token.",
+      "spec": [
+        {
+          "prop": "background",
+          "value": "rgb(0, 125, 158)",
+          "token": "--color-cta-primary",
+          "note": "measured: a.cc-btn.cc-allow { background-color }"
+        },
+        {
+          "prop": "colour",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-basic-white",
+          "note": "nimbus has the same value under --color-brand-primary; --color-basic-white is the family that governs color — measured: a.cc-btn.cc-allow { color }"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--border-radius-base",
+          "note": "measured: a.cc-btn.cc-allow { border-radius }"
+        },
+        {
+          "prop": "font-size",
+          "value": "14px",
+          "token": "--font-size-regular",
+          "note": "nimbus has the same value under --font-size-root, --spacing-single; --font-size-regular is the family that governs font-size — measured: a.cc-btn.cc-allow { font-size }"
+        },
+        {
+          "prop": "font-weight",
+          "value": "500",
+          "token": "--font-weight-medium",
+          "note": "measured: a.cc-btn.cc-allow { font-weight }"
+        },
+        {
+          "prop": "measured box",
+          "value": "116x39px",
+          "token": null,
+          "note": "bounding box at the 1440x900 capture viewport"
+        }
+      ],
+      "states": {
+        "captured": "base only — hover, focus and active were not captured",
+        "sibling": "'Reject cookies' is the secondary action: white ground with a 2px --color-cta-primary outline, measured in the same capture"
+      },
+      "copy": {
+        "label": "Allow cookies"
+      },
+      "relationships": {
+        "within": [
+          "part-9"
+        ]
+      },
+      "fe_mapping": {
+        "target": "",
+        "rules": "PROVISIONAL — a.cc-btn.cc-allow in the third-party widget; no repo path cited."
+      }
     }
   ],
-  "token_delta": [],
-  "token_note": "None — every value resolves from governed tokens or component metrics.",
-  "tier_locks": [
-    { "surface": "Export button", "part": "part-1", "core": "Visible in the header actions area.", "lite": "LOCKED — button hidden; no export entry point.", "note": "product.json tierMap: core<->grande, lite<->tall" }
+  "token_delta": [
+    {
+      "value": "28px",
+      "used_by": "part-2 search pill radius",
+      "status": "ungoverned — component geometry; name a token only if a second component needs it"
+    },
+    {
+      "value": "56px",
+      "used_by": "part-1 app bar height, part-7 grid header height, part-8 grid row height",
+      "status": "matches --element-nav-height (4rem at the 14px root); confirm the grid rows are meant to share the nav height token rather than coincide with it"
+    }
   ],
+  "token_note": "Mapped against design-system/nimbus/build/tokens.flat.json (156 tokens). css_var = \"--\" + flat key. Exact-match only; unmatched measurements carry token: null and keep the measured value.",
+  "tier_locks": [],
   "changelog": [
-    { "version": "0.1.0", "ticket": "NLM-000", "date": "2026-08-03", "changes": ["First handoff for this page."] }
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Seed handoff for the all-projects master, generated 1:1 from the verified capture of https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/projects/all-projects (523 elements, 0.569% changed (max 3%)).",
+        "10 parts documented, every spec row measured off reference/lattira-spec/all-projects/baseline.html.",
+        "Replaces the unfilled template island, which carried another product's example parts (\"Export button\", \"Export confirm dialog\"), design_system \"antares\", status \"ready-for-build\" and readiness.agent_ready true — none of which described this page.",
+        "The page is an AG Grid table (ag-grid-angular.ag-theme-material.all-projects), NOT the card list used by my-projects — the two sibling tabs render different components."
+      ]
+    }
   ],
-  "deviations": [],
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "A 1:1 production seed carries the deployed app's CSS by construction; meta.json records tokenized: false (promote exemption).",
+      "follow_up": "Tokenise when the page first changes through design-creation — raise the ticket then."
+    },
+    {
+      "rule": "reference captures record production truth",
+      "reason": "Only a DEV environment exists for this product. app-dev.nimbus.thenbs.cloud was accepted as the capture source by Maureen on 2026-09-01, so this is dev-environment truth, not production truth.",
+      "follow_up": "Re-capture against production when a production URL exists; update capture.config.json -> products.lattira-spec domains at the same time."
+    }
+  ],
   "open": [
-    { "id": "OPEN-1", "label": "CSV filename pattern is designer preference — FE may pick a sensible default.", "owner": "design", "blocking": false }
+    {
+      "item": "Confirm each part's classification and fe_mapping.target against the Nimbus frontend repo.",
+      "owner": "design lead + Nimbus FE",
+      "blocking": true
+    },
+    {
+      "item": "Capture the grid's interactive states (column sort, row hover, actions column menu) before any of them are specified.",
+      "owner": "design-capture",
+      "blocking": false
+    }
   ]
 }
 </script>
