@@ -213,7 +213,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   },
   "title": "Cookies policy",
   "version": "1.0.1",
-  "status": "in-review",
+  "status": "approved",
   "ticket": null,
   "branch": "seed/lattira-spec-cookies-policy",
   "updated": "2026-09-02",
@@ -949,6 +949,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "a capture must pass step-2 verification before promotion",
       "reason": "This capture failed the 3% pixel gate at 4.032%. Promoted with --allow-unverified; meta.json -> seeded_from_capture.verify_exemption records the failure and its measured value. The cause is text rasterisation, not layout: live-vs-offline geometry is identical to three decimals (same fonts, sizes, line-heights and docHeight) and a shift-scan bottoms out at exactly 1 device pixel. The page is ~90% dense body copy at 2x, which inflates the metric.",
       "follow_up": "Accepted by the user on that evidence. If the gate is ever made property-aware (text-dense pages judged separately), re-run verification and drop the exemption."
+    },
+    {
+      "rule": "a promotable capture requires verify-report.passed === true",
+      "reason": "Base capture measured 4.032% pixel delta (budget 3%), diagnosed as text rasterisation noise with identical geometry; exemption granted at approval (commit b7e7b7e). The signed-in state capture passes normally.",
+      "follow_up": "Re-capture and re-verify when a production URL exists or the rasterisation noise is controlled."
     }
   ],
   "open": [
