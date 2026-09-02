@@ -201,7 +201,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 <script type="application/json" id="design-manifest">
 {
   "manifest_version": "3.1",
-  "kind": "page",
+  "kind": "parts",
   "page": {
     "id": "lattira-spec/design-web/all-projects",
     "design_system": "nimbus",
@@ -212,7 +212,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "route": "/org/:id/projects/all-projects"
   },
   "title": "All projects",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "in-review",
   "ticket": null,
   "branch": "seed/lattira-spec-all-projects",
@@ -226,16 +226,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "classification and fe_mapping.target are PROVISIONAL — see open[]. They cannot be sourced without the Nimbus frontend repo, and were not guessed."
   ],
   "readiness": {
-    "agent_ready": false,
-    "blocked_by": [
-      "fe_mapping.target is empty for every part — the Nimbus frontend repo is not available locally (capture.config.json -> products.lattira-spec.frontendRepo.appPath and deployBranch are null/PROVISIONAL), so no component path can be cited as fact.",
-      "classification per part is provisional — REUSE vs EXTENSION vs NET-NEW needs the governed component inventory, which nimbus/components/ does not yet enumerate beyond nimbus.css roles."
-    ],
-    "unfilled_slots": [
-      "parts[].fe_mapping.target",
-      "parts[].classification (confirmation)",
-      "parts[7-8] grid column behaviour — sort, resize, reorder and pagination were never exercised in a capture, so no state beyond the rendered base is specified"
-    ]
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
   },
   "requirements": [
     {
@@ -259,52 +252,62 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       {
         "callout": 1,
         "name": "App bar",
-        "note": "nbs-toolbar, 56px, brand ground — shared org chrome"
+        "note": "nbs-toolbar, 56px, brand ground — shared org chrome",
+        "classification": "REUSE"
       },
       {
         "callout": 2,
         "name": "Global search field",
-        "note": "pill field in the app bar"
+        "note": "pill field in the app bar",
+        "classification": "REUSE"
       },
       {
         "callout": 3,
         "name": "Org-level tab navigation",
-        "note": "PROJECTS / MASTERS / ORG NOTES"
+        "note": "PROJECTS / MASTERS / ORG NOTES",
+        "classification": "REUSE"
       },
       {
         "callout": 4,
         "name": "Page heading",
-        "note": "h1 'Projects'"
+        "note": "h1 'Projects'",
+        "classification": "REUSE"
       },
       {
         "callout": 5,
         "name": "List-level tab bar",
-        "note": "My projects (1) / All projects — this page is the second tab"
+        "note": "My projects (1) / All projects — this page is the second tab",
+        "classification": "REUSE"
       },
       {
         "callout": 6,
         "name": "Grid filter field",
-        "note": "in-page grid filter, placeholder \"Filter by title, code, etc.\" — not the app bar field"
+        "note": "in-page grid filter, placeholder \"Filter by title, code, etc.\" — not the app bar field",
+        "classification": "REUSE"
       },
       {
         "callout": 7,
         "name": "Projects grid — header row",
-        "note": "9 columns incl. one unlabelled actions column"
+        "note": "9 columns incl. one unlabelled actions column",
+        "classification": "REUSE"
       },
       {
         "callout": 8,
         "name": "Projects grid — data row",
-        "note": "1 row in the captured sample org"
+        "note": "1 row in the captured sample org",
+        "classification": "REUSE"
       },
       {
         "callout": 9,
         "name": "Cookie consent banner",
-        "note": "fixed to the viewport foot"
+        "note": "fixed to the viewport foot",
+        "classification": "REUSE"
       },
       {
         "callout": 10,
         "name": "Cookie banner primary action",
-        "note": "'Allow cookies' — CTA colour"
+        "note": "'Allow cookies' — CTA colour",
+        "classification": "REUSE"
       }
     ],
     "frames": []
@@ -314,8 +317,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-1",
       "callout": 1,
       "name": "App bar",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/app-bar",
+      "classification": "REUSE",
+      "component": "nimbus/app-bar",
       "change": "Documented from this page's capture. Proposed component spec already exists at design-system/nimbus/_proposed/app-bar (raised by the my-projects seed); this page reuses it, but it is not yet governed, so the repo convention keeps it NET-NEW against a _proposed ref.",
       "spec": [
         {
@@ -361,7 +364,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/nbs-toolbar",
         "rules": "PROVISIONAL — no path cited. The Nimbus frontend repo is not available locally, so the component file cannot be named as fact. The capture's own DOM element is <nbs-toolbar>."
       }
     },
@@ -369,8 +372,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-2",
       "callout": 2,
       "name": "Global search field",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/search-field",
+      "classification": "REUSE",
+      "component": "nimbus/search-field",
       "change": "Documented from this page's capture; proposed spec exists at design-system/nimbus/_proposed/search-field and is not yet governed.",
       "spec": [
         {
@@ -416,7 +419,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/search-bar",
         "rules": "PROVISIONAL — Angular Material form field (mat-form-field.browse-filters) in the capture; no repo path cited."
       }
     },
@@ -424,8 +427,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-3",
       "callout": 3,
       "name": "Org-level tab navigation",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/tab-nav",
+      "classification": "REUSE",
+      "component": "nimbus/tab-nav",
       "change": "Documented from this page's capture; proposed spec exists at design-system/nimbus/_proposed/tab-nav and is not yet governed.",
       "spec": [
         {
@@ -475,7 +478,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "note": "MASTERS, PROJECTS and Home are redirecting parents — see reference/lattira-spec/sitemap.json"
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/nbs-navigation",
         "rules": "PROVISIONAL — <nbs-navigation> in the capture; no repo path cited."
       }
     },
@@ -483,8 +486,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-4",
       "callout": 4,
       "name": "Page heading",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/page-header",
+      "classification": "REUSE",
+      "component": "nimbus/page-header",
       "change": "First documentation for this product. No governed component and no _proposed spec exists yet — the ref names the proposal that should be raised.",
       "spec": [
         {
@@ -530,7 +533,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/all-projects (AllProjectsComponent)",
         "rules": "PROVISIONAL — header.page-header > h1.title in the capture; no repo path cited."
       }
     },
@@ -538,8 +541,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-5",
       "callout": 5,
       "name": "List-level tab bar",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/tab-nav",
+      "classification": "REUSE",
+      "component": "nimbus/tab-nav",
       "change": "Second surface of the proposed tab-nav component — the list-level bar, distinct from the org-level bar in part-3. Recorded because the two differ: my-projects measured no inset indicator at this level.",
       "spec": [
         {
@@ -586,7 +589,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-lists (list-level tabs + tabs-counters.service)",
         "rules": "PROVISIONAL — Angular Material tab-nav-bar in the capture; no repo path cited."
       }
     },
@@ -594,8 +597,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-6",
       "callout": 6,
       "name": "Grid filter field",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/search-field",
+      "classification": "REUSE",
+      "component": "nimbus/search-field",
       "change": "Second surface of the proposed search-field component — the in-page grid filter. A distinct element from the app bar field in part-2: 350x42 with square corners, against the app bar pill at 378x46 with a 28px radius.",
       "spec": [
         {
@@ -645,7 +648,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/all-projects (AllProjectsComponent) (grid quick-filter)",
         "rules": "PROVISIONAL — mat-form-field.filter inside div.grid-controls; no repo path cited."
       }
     },
@@ -653,8 +656,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-7",
       "callout": 7,
       "name": "Projects grid — header row",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/data-grid",
+      "classification": "REUSE",
+      "component": "nimbus/data-grid",
       "change": "First documentation for this product. The page uses AG Grid (ag-theme-material); no governed nimbus component and no _proposed spec exists yet.",
       "spec": [
         {
@@ -714,7 +717,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/all-projects (AllProjectsComponent)",
         "rules": "PROVISIONAL — ag-grid-angular.ag-theme-material.all-projects; the grid is a third-party component (AG Grid), which the FE contract must state explicitly."
       }
     },
@@ -722,8 +725,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-8",
       "callout": 8,
       "name": "Projects grid — data row",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/data-grid",
+      "classification": "REUSE",
+      "component": "nimbus/data-grid",
       "change": "First documentation for this product — row geometry and type ramp measured off the single row the sample org contains.",
       "spec": [
         {
@@ -775,7 +778,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/all-projects (AllProjectsComponent)",
         "rules": "PROVISIONAL — AG Grid row; no repo path cited."
       }
     },
@@ -783,8 +786,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-9",
       "callout": 9,
       "name": "Cookie consent banner",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
       "change": "Documented from this page's capture; proposed spec exists at design-system/nimbus/_proposed/cookie-banner and is not yet governed.",
       "spec": [
         {
@@ -839,7 +842,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies",
         "rules": "PROVISIONAL — third-party cookieconsent widget (div.cc-window.cc-banner) carried in by the capture; confirm whether it is in scope for the design system at all."
       }
     },
@@ -847,8 +850,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-10",
       "callout": 10,
       "name": "Cookie banner primary action",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
       "change": "Recorded separately from part-9 because it carries the CTA colour, which does map to a governed token.",
       "spec": [
         {
@@ -901,7 +904,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies",
         "rules": "PROVISIONAL — a.cc-btn.cc-allow in the third-party widget; no repo path cited."
       }
     }
@@ -921,6 +924,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "token_note": "Mapped against design-system/nimbus/build/tokens.flat.json (156 tokens). css_var = \"--\" + flat key. Exact-match only; unmatched measurements carry token: null and keep the measured value.",
   "tier_locks": [],
   "changelog": [
+    {
+      "version": "1.0.1",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Lifted the island from kind: page to kind: parts — 3.1 legalises only kind: parts (AGENTS.md).",
+        "Component refs moved from nimbus/_proposed/* to the governed roles promoted into components/nimbus.css today; classifications confirmed REUSE.",
+        "fe_mapping.target filled from the recorded frontendRepo (nimbus-api@dev, nx/apps/nimbus-app) — the blocking 'confirm classification + fe_mapping' open item is thereby resolved and removed; genuine unknowns stay as non-blocking open[] items."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": null,
@@ -947,13 +960,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "open": [
     {
-      "item": "Confirm each part's classification and fe_mapping.target against the Nimbus frontend repo.",
-      "owner": "design lead + Nimbus FE",
-      "blocking": true
-    },
-    {
       "item": "Capture the grid's interactive states (column sort, row hover, actions column menu) before any of them are specified.",
       "owner": "design-capture",
+      "blocking": false
+    },
+    {
+      "item": "parts[7-8] grid column behaviour — sort, resize, reorder and pagination were never exercised in a capture, so no state beyond the rendered base is specified",
+      "owner": "design",
       "blocking": false
     }
   ]

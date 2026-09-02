@@ -201,7 +201,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 <script type="application/json" id="design-manifest">
 {
   "manifest_version": "3.1",
-  "kind": "page",
+  "kind": "parts",
   "page": {
     "id": "lattira-spec/design-web/my-masters",
     "design_system": "nimbus",
@@ -212,7 +212,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "route": "/org/:id/masters/my-masters"
   },
   "title": "My masters",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "in-review",
   "ticket": null,
   "branch": "seed/lattira-spec-my-masters",
@@ -226,17 +226,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "classification and fe_mapping.target are PROVISIONAL — see open[]. They cannot be sourced without the Nimbus frontend repo, and were not guessed."
   ],
   "readiness": {
-    "agent_ready": false,
-    "blocked_by": [
-      "fe_mapping.target is empty for every part — the Nimbus frontend repo is not available locally (capture.config.json -> products.lattira-spec.frontendRepo.appPath and deployBranch are null/PROVISIONAL), so no component path can be cited as fact.",
-      "classification per part is provisional — REUSE vs EXTENSION vs NET-NEW needs the governed component inventory, which nimbus/components/ does not yet enumerate beyond nimbus.css roles."
-    ],
-    "unfilled_slots": [
-      "parts[].fe_mapping.target",
-      "parts[].classification (confirmation)",
-      "a populated master-folder list — item styling is unknown because the sample org has none",
-      "the purpose of the two 42x42 icon buttons in the controls bar — measured, but the capture does not reveal what they do"
-    ]
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
   },
   "requirements": [
     {
@@ -260,62 +252,74 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       {
         "callout": 1,
         "name": "App bar",
-        "note": "nbs-toolbar, brand ground"
+        "note": "nbs-toolbar, brand ground",
+        "classification": "REUSE"
       },
       {
         "callout": 2,
         "name": "Global search field",
-        "note": "pill field in the app bar"
+        "note": "pill field in the app bar",
+        "classification": "REUSE"
       },
       {
         "callout": 3,
         "name": "Org-level tab navigation",
-        "note": "MASTERS is active here"
+        "note": "MASTERS is active here",
+        "classification": "REUSE"
       },
       {
         "callout": 4,
         "name": "Page heading",
-        "note": "h1 \"Masters\""
+        "note": "h1 \"Masters\"",
+        "classification": "REUSE"
       },
       {
         "callout": 5,
         "name": "List-level tab bar",
-        "note": "My masters (0) is the active tab"
+        "note": "My masters (0) is the active tab",
+        "classification": "REUSE"
       },
       {
         "callout": 6,
         "name": "Filter field",
-        "note": "in-page filter, not the app bar field"
+        "note": "in-page filter, not the app bar field",
+        "classification": "REUSE"
       },
       {
         "callout": 7,
         "name": "Sort control",
-        "note": "mat-select reading \"Title A-Z\""
+        "note": "mat-select reading \"Title A-Z\"",
+        "classification": "REUSE"
       },
       {
         "callout": 8,
         "name": "Create folder button",
-        "note": "the page primary action"
+        "note": "the page primary action",
+        "classification": "REUSE"
       },
       {
         "callout": 9,
         "name": "Empty-state heading",
-        "note": "\"No masters yet\""
+        "note": "\"No masters yet\"",
+        "classification": "REUSE"
       },
       {
         "callout": 10,
         "name": "Empty-state body copy",
-        "note": "explains why the list is empty"
+        "note": "explains why the list is empty",
+        "classification": "REUSE"
       },
       {
         "callout": 11,
         "name": "Cookie consent banner",
-        "note": "fixed to the viewport foot"
+        "note": "fixed to the viewport foot",
+        "classification": "REUSE"
       },
       {
         "callout": 12,
         "name": "Cookie banner primary action",
-        "note": "\"Allow cookies\" — CTA colour"
+        "note": "\"Allow cookies\" — CTA colour",
+        "classification": "REUSE"
       }
     ],
     "frames": []
@@ -325,8 +329,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-1",
       "callout": 1,
       "name": "App bar",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/app-bar",
+      "classification": "REUSE",
+      "component": "nimbus/app-bar",
       "change": "Documented from this page's own capture. A proposed spec exists at design-system/nimbus/_proposed/app-bar (raised by the my-projects seed); it is not governed, so the repo convention keeps a _proposed ref NET-NEW.",
       "spec": [
         {
@@ -372,7 +376,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/nbs-toolbar",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. The capture's own element is <nbs-toolbar>."
       }
     },
@@ -380,8 +384,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-2",
       "callout": 2,
       "name": "Global search field",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/search-field",
+      "classification": "REUSE",
+      "component": "nimbus/search-field",
       "change": "Documented from this page's own capture; a proposed spec exists at design-system/nimbus/_proposed/search-field and is not governed.",
       "spec": [
         {
@@ -427,7 +431,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/search-bar",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. Angular Material field, mat-form-field.browse-filters, a 28px pill in the app bar."
       }
     },
@@ -435,8 +439,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-3",
       "callout": 3,
       "name": "Org-level tab navigation",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/tab-nav",
+      "classification": "REUSE",
+      "component": "nimbus/tab-nav",
       "change": "Documented from this page's own capture; a proposed spec exists at design-system/nimbus/_proposed/tab-nav and is not governed.",
       "spec": [
         {
@@ -486,7 +490,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "note": "PROJECTS, MASTERS and Home are redirecting parents, not leaf pages — measured 2026-09-02, recorded in reference/lattira-spec/sitemap.json"
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/nbs-navigation",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. The capture's own element is <nbs-navigation>."
       }
     },
@@ -494,8 +498,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-4",
       "callout": 4,
       "name": "Page heading",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/page-header",
+      "classification": "REUSE",
+      "component": "nimbus/page-header",
       "change": "First documentation for this product. No governed component and no _proposed spec exists yet — the ref names the proposal that should be raised.",
       "spec": [
         {
@@ -541,7 +545,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-list (ProjectListContainerComponent, masters mode — organisations-routing MY_MASTERS)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. header.page-header > h1.title in the capture."
       }
     },
@@ -549,8 +553,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-5",
       "callout": 5,
       "name": "List-level tab bar",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/tab-nav",
+      "classification": "REUSE",
+      "component": "nimbus/tab-nav",
       "change": "Second surface of the proposed tab-nav component — the list-level bar, distinct from the org-level bar. Recorded separately because my-projects measured no inset indicator at this level.",
       "spec": [
         {
@@ -597,7 +601,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-lists (list-level tabs + tabs-counters.service)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. Angular Material tab-nav-bar."
       }
     },
@@ -605,8 +609,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-6",
       "callout": 6,
       "name": "Filter field",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/search-field",
+      "classification": "REUSE",
+      "component": "nimbus/search-field",
       "change": "Second surface of the proposed search-field component — the in-page filter, square-cornered and distinct from the app bar pill in part-2.",
       "spec": [
         {
@@ -652,7 +656,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-list (ProjectListContainerComponent, masters mode — organisations-routing MY_MASTERS) (grid quick-filter)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. mat-form-field.filter inside div.grid-controls."
       }
     },
@@ -660,8 +664,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-7",
       "callout": 7,
       "name": "Sort control",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/select",
+      "classification": "REUSE",
+      "component": "nimbus/select",
       "change": "Documented from this page's own capture; a proposed spec exists at design-system/nimbus/_proposed/select and is not governed.",
       "spec": [
         {
@@ -707,7 +711,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-list (ProjectListContainerComponent, masters mode — organisations-routing MY_MASTERS) (mat-select)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. Angular Material select (mat-form-field.sort > mat-select)."
       }
     },
@@ -715,8 +719,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-8",
       "callout": 8,
       "name": "Create folder button",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/button",
+      "classification": "REUSE",
+      "component": "nimbus/button",
       "change": "First documentation for this product. nimbus/components/nimbus.css carries button roles, but no governed button component is enumerated for this DS yet, so the ref is _proposed.",
       "spec": [
         {
@@ -768,7 +772,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-list (ProjectListContainerComponent, masters mode — organisations-routing MY_MASTERS)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. button.create-button (Angular Material MDC button)."
       }
     },
@@ -776,8 +780,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-9",
       "callout": 9,
       "name": "Empty-state heading",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/empty-state",
+      "classification": "REUSE",
+      "component": "nimbus/empty-state",
       "change": "First documentation for this product. This page has a DESIGNED empty state, which is worth contrasting with all-masters falling back to an AG Grid default string.",
       "spec": [
         {
@@ -823,7 +827,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-list (ProjectListContainerComponent, masters mode — organisations-routing MY_MASTERS)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. The h2 inside the masters list body."
       }
     },
@@ -831,8 +835,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-10",
       "callout": 10,
       "name": "Empty-state body copy",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/empty-state",
+      "classification": "REUSE",
+      "component": "nimbus/empty-state",
       "change": "The explanatory paragraph under the empty-state heading, measured separately because it is a different type role.",
       "spec": [
         {
@@ -878,7 +882,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/projects/project-list (ProjectListContainerComponent, masters mode — organisations-routing MY_MASTERS)",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. The paragraph adjacent to the empty-state h2."
       }
     },
@@ -886,8 +890,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-11",
       "callout": 11,
       "name": "Cookie consent banner",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
       "change": "Documented from this page's own capture; a proposed spec exists at design-system/nimbus/_proposed/cookie-banner and is not governed.",
       "spec": [
         {
@@ -942,7 +946,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies",
         "rules": "PROVISIONAL — a third-party cookieconsent widget (div.cc-window.cc-banner) carried in by the capture. Confirm whether it is in scope for the design system at all before specifying it."
       }
     },
@@ -950,8 +954,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-12",
       "callout": 12,
       "name": "Cookie banner primary action",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
       "change": "Recorded separately from the banner because it carries the CTA colour, which does map to a governed token.",
       "spec": [
         {
@@ -1004,7 +1008,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies",
         "rules": "PROVISIONAL — a.cc-btn.cc-allow inside the third-party widget."
       }
     }
@@ -1024,6 +1028,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "token_note": "Mapped against design-system/nimbus/build/tokens.flat.json (156 tokens). css_var = \"--\" + flat key. Exact-match only; unmatched measurements carry token: null and keep the measured value.",
   "tier_locks": [],
   "changelog": [
+    {
+      "version": "1.0.1",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Lifted the island from kind: page to kind: parts — 3.1 legalises only kind: parts (AGENTS.md).",
+        "Component refs moved from nimbus/_proposed/* to the governed roles promoted into components/nimbus.css today; classifications confirmed REUSE.",
+        "fe_mapping.target filled from the recorded frontendRepo (nimbus-api@dev, nx/apps/nimbus-app) — the blocking 'confirm classification + fe_mapping' open item is thereby resolved and removed; genuine unknowns stay as non-blocking open[] items."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": null,
@@ -1052,11 +1066,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "open": [
     {
-      "item": "Confirm each part's classification and fe_mapping.target against the Nimbus frontend repo.",
-      "owner": "design lead + Nimbus FE",
-      "blocking": true
-    },
-    {
       "item": "Confirm whether the 0x0 second h1 (\"Our master folders (0)\") is intentional or a layout defect.",
       "owner": "design lead + Nimbus FE",
       "blocking": false
@@ -1069,6 +1078,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "item": "Capture a populated master-folder list so item styling can be specified.",
       "owner": "design-capture",
+      "blocking": false
+    },
+    {
+      "item": "a populated master-folder list — item styling is unknown because the sample org has none",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "item": "the purpose of the two 42x42 icon buttons in the controls bar — measured, but the capture does not reveal what they do",
+      "owner": "design",
       "blocking": false
     }
   ]

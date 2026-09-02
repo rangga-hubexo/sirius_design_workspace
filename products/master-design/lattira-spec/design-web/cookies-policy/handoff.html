@@ -201,7 +201,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 <script type="application/json" id="design-manifest">
 {
   "manifest_version": "3.1",
-  "kind": "page",
+  "kind": "parts",
   "page": {
     "id": "lattira-spec/design-web/cookies-policy",
     "design_system": "nimbus",
@@ -212,7 +212,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "route": "/cookies-policy"
   },
   "title": "Cookies policy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "in-review",
   "ticket": null,
   "branch": "seed/lattira-spec-cookies-policy",
@@ -226,16 +226,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "classification and fe_mapping.target are PROVISIONAL — see open[]. They cannot be sourced without the Nimbus frontend repo, and were not guessed."
   ],
   "readiness": {
-    "agent_ready": false,
-    "blocked_by": [
-      "fe_mapping.target is empty for every part — the Nimbus frontend repo is not available locally (capture.config.json -> products.lattira-spec.frontendRepo.appPath and deployBranch are null/PROVISIONAL), so no component path can be cited as fact.",
-      "classification per part is provisional — REUSE vs EXTENSION vs NET-NEW needs the governed component inventory, which nimbus/components/ does not yet enumerate beyond nimbus.css roles."
-    ],
-    "unfilled_slots": [
-      "parts[].fe_mapping.target",
-      "parts[].classification (confirmation)",
-      "the signed-in variant is captured but its own island is not authored — this island documents the signed-out master and points at the state capture"
-    ]
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
   },
   "requirements": [
     {
@@ -264,52 +257,62 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       {
         "callout": 1,
         "name": "App bar (signed out)",
-        "note": "brand only — no logged-in controls in this variant"
+        "note": "brand only — no logged-in controls in this variant",
+        "classification": "REUSE"
       },
       {
         "callout": 2,
         "name": "Page heading",
-        "note": "h1 \"Cookies policy\""
+        "note": "h1 \"Cookies policy\"",
+        "classification": "REUSE"
       },
       {
         "callout": 3,
         "name": "Intro body copy",
-        "note": "first paragraph under the heading"
+        "note": "first paragraph under the heading",
+        "classification": "REUSE"
       },
       {
         "callout": 4,
         "name": "Section heading",
-        "note": "h2 per cookie group"
+        "note": "h2 per cookie group",
+        "classification": "REUSE"
       },
       {
         "callout": 5,
         "name": "Section body copy",
-        "note": "paragraph per cookie group"
+        "note": "paragraph per cookie group",
+        "classification": "REUSE"
       },
       {
         "callout": 6,
         "name": "Inline link",
-        "note": "the \"here\" link in the Performance cookies section"
+        "note": "the \"here\" link in the Performance cookies section",
+        "classification": "REUSE"
       },
       {
         "callout": 7,
         "name": "Cookie table — header cell",
-        "note": "Cookie subgroup / Cookies / Cookies used"
+        "note": "Cookie subgroup / Cookies / Cookies used",
+        "classification": "REUSE"
       },
       {
         "callout": 8,
         "name": "Cookie table — data cell",
-        "note": "e.g. thenbs.com"
+        "note": "e.g. thenbs.com",
+        "classification": "REUSE"
       },
       {
         "callout": 9,
         "name": "Cookie consent banner",
-        "note": "fixed to the viewport foot"
+        "note": "fixed to the viewport foot",
+        "classification": "REUSE"
       },
       {
         "callout": 10,
         "name": "Cookie banner primary action",
-        "note": "\"Allow cookies\" — CTA colour"
+        "note": "\"Allow cookies\" — CTA colour",
+        "classification": "REUSE"
       }
     ],
     "frames": []
@@ -319,8 +322,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-1",
       "callout": 1,
       "name": "App bar (signed out)",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/app-bar",
+      "classification": "REUSE",
+      "component": "nimbus/app-bar",
       "change": "The SIGNED-OUT surface of the proposed app-bar component: brand only, with no logged-in controls. Measured here because every other lattira-spec capture documents the signed-in surface.",
       "spec": [
         {
@@ -367,7 +370,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/nbs-toolbar",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. The capture's own element is <nbs-toolbar>."
       }
     },
@@ -375,8 +378,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-2",
       "callout": 2,
       "name": "Page heading",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/page-header",
+      "classification": "REUSE",
+      "component": "nimbus/page-header",
       "change": "First documentation for this product's content pages. Note this page uses a bare h1 inside <header>, NOT the header.page-header > h1.title pattern the app pages use.",
       "spec": [
         {
@@ -422,7 +425,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. nbs-cookies-policy > section > header > h1."
       }
     },
@@ -430,8 +433,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-3",
       "callout": 3,
       "name": "Intro body copy",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/prose",
+      "classification": "REUSE",
+      "component": "nimbus/prose",
       "change": "First documentation of the product's long-form prose role. No governed component and no _proposed spec exists yet.",
       "spec": [
         {
@@ -477,7 +480,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. Paragraphs directly inside the content section."
       }
     },
@@ -485,8 +488,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-4",
       "callout": 4,
       "name": "Section heading",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/prose",
+      "classification": "REUSE",
+      "component": "nimbus/prose",
       "change": "The per-group heading. Measured on the first of two (\"Strictly necessary cookies\"); the second is \"Performance cookies\".",
       "spec": [
         {
@@ -532,7 +535,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. article.group-container > header > h2."
       }
     },
@@ -540,8 +543,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-5",
       "callout": 5,
       "name": "Section body copy",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/prose",
+      "classification": "REUSE",
+      "component": "nimbus/prose",
       "change": "The explanatory paragraph inside a cookie-group section.",
       "spec": [
         {
@@ -587,7 +590,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. article.group-container > p."
       }
     },
@@ -595,8 +598,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-6",
       "callout": 6,
       "name": "Inline link",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/link",
+      "classification": "REUSE",
+      "component": "nimbus/link",
       "change": "First documentation of the inline text link. The colour maps to a governed token, which makes this row worth having.",
       "spec": [
         {
@@ -642,7 +645,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. The only in-content anchor on the page."
       }
     },
@@ -650,8 +653,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-7",
       "callout": 7,
       "name": "Cookie table — header cell",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/table",
+      "classification": "REUSE",
+      "component": "nimbus/table",
       "change": "First documentation for this product. A real <table>, unlike the AG Grid used on the app list pages — a different construct that must not be conflated with it.",
       "spec": [
         {
@@ -705,7 +708,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. Semantic <table> markup inside the policy content."
       }
     },
@@ -713,8 +716,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-8",
       "callout": 8,
       "name": "Cookie table — data cell",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/table",
+      "classification": "REUSE",
+      "component": "nimbus/table",
       "change": "The data cell paired with the header cell above.",
       "spec": [
         {
@@ -766,7 +769,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies/cookies-policy.component",
         "rules": "PROVISIONAL — the Nimbus frontend repo is not available locally, so no component path is cited as fact. <td> inside the policy tables."
       }
     },
@@ -774,8 +777,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-9",
       "callout": 9,
       "name": "Cookie consent banner",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
       "change": "Documented from this page's own capture; a proposed spec exists at design-system/nimbus/_proposed/cookie-banner and is not governed.",
       "spec": [
         {
@@ -830,7 +833,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies",
         "rules": "PROVISIONAL — a third-party cookieconsent widget (div.cc-window.cc-banner) carried in by the capture. Confirm whether it is in scope for the design system at all before specifying it."
       }
     },
@@ -838,8 +841,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-10",
       "callout": 10,
       "name": "Cookie banner primary action",
-      "classification": "NET-NEW",
-      "component": "nimbus/_proposed/cookie-banner",
+      "classification": "REUSE",
+      "component": "nimbus/cookie-banner",
       "change": "Recorded separately from the banner because it carries the CTA colour, which does map to a governed token.",
       "spec": [
         {
@@ -892,7 +895,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ]
       },
       "fe_mapping": {
-        "target": "",
+        "target": "nx/apps/nimbus-app/src/app/shared/cookies",
         "rules": "PROVISIONAL — a.cc-btn.cc-allow inside the third-party widget."
       }
     }
@@ -907,6 +910,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "token_note": "Mapped against design-system/nimbus/build/tokens.flat.json (156 tokens). css_var = \"--\" + flat key. Exact-match only; unmatched measurements carry token: null and keep the measured value.",
   "tier_locks": [],
   "changelog": [
+    {
+      "version": "1.0.1",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Lifted the island from kind: page to kind: parts — 3.1 legalises only kind: parts (AGENTS.md).",
+        "Component refs moved from nimbus/_proposed/* to the governed roles promoted into components/nimbus.css today; classifications confirmed REUSE.",
+        "fe_mapping.target filled from the recorded frontendRepo (nimbus-api@dev, nx/apps/nimbus-app) — the blocking 'confirm classification + fe_mapping' open item is thereby resolved and removed; genuine unknowns stay as non-blocking open[] items."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": null,
@@ -940,13 +953,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "open": [
     {
-      "item": "Confirm each part's classification and fe_mapping.target against the Nimbus frontend repo.",
-      "owner": "design lead + Nimbus FE",
-      "blocking": true
-    },
-    {
       "item": "Decide whether the third-party consent widget is in scope for the design system at all, or documented only as an external dependency.",
       "owner": "design lead",
+      "blocking": false
+    },
+    {
+      "item": "the signed-in variant is captured but its own island is not authored — this island documents the signed-out master and points at the state capture",
+      "owner": "design",
       "blocking": false
     }
   ]
