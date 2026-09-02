@@ -212,17 +212,17 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "route": "/en-us/us/product/studio-3d-soundproof-interior-doors/:id/:id"
   },
   "title": "Product detail — Lattira Source storefront",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "status": "approved",
   "ticket": null,
-  "branch": "seed/lattira-source-wave-2",
+  "branch": "fix/lattira-source-geometry-tokens",
   "updated": "2026-09-02",
   "contract_split": "SEED handoff: it documents the page as production ships it (source.lattira.com, verified capture, pixel delta 0%). Placement, appearance and copy are design-owned and verifiable against the reference capture (VIS-*); behaviour (search, add-to-collection, downloads, accordion logic) is owned by the storefront app and only listed here (FUNC-*).",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/cirrus (founded 2026-09-01 from measurement; 62 tokens). This file specifies only what the DS and the page's own capture do not already know. Cirrus has no components/ layer yet — every part is a proposed component under design-system/cirrus/_proposed/.",
   "translation_rules": [
     "The part spec/states/copy/relationships fields are the contract. reference/lattira-source/product-detail/ is the pixel truth — compare against baseline.html, never against memory.",
     "Token refs are css_vars from design-system/cirrus/build/tokens.flat.json (css_var = '--' + key). A value with token: null is measured-but-ungoverned; use the literal and flag it, never invent a token name.",
-    "The master index.html is tokenized for colours and shadows (687 values -> var(--token, fallback), pixel gate 0.047%); geometry (spacing, widths) is still literal production CSS by the seed exemption.",
+    "The master index.html is tokenized for colours and shadows (687 values -> var(--token, fallback), pixel gate 0.047%); geometry spacing is tokenized too (144 padding/margin/gap refs -> var(--spacing-N, fallback), pixel gate 0%); width/height literals remain by the seed exemption.",
     "The ~600 --mat-* custom properties in the page CSS are Angular Material component tokens (generated) and --cc-* is a third-party cookie-consent widget — neither is Cirrus vocabulary."
   ],
   "readiness": {
@@ -641,6 +641,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "tier_locks": [],
   "changelog": [
     {
+      "version": "1.0.2",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Geometry tokenization: 144 padding/margin/gap values -> var(--spacing-N, fallback) from the measured cirrus spacing scale (12 tokens, PR #37); property-aware rewrite, pixel gate 0%.",
+        "cirrus :root refreshed to the 74-token build."
+      ]
+    },
+    {
       "version": "1.0.1",
       "ticket": null,
       "date": "2026-09-02",
@@ -662,9 +671,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "no raw hex — every value references a token in the DS tokens.json",
-      "reason": "Colours and shadows are tokenized (687 refs); spacing/width geometry is still literal production CSS by the seed exemption recorded in meta.json.",
+      "reason": "Colours, shadows and spacing geometry are tokenized (831 refs total); remaining literals are widths/heights and the app-owned --mat-* component tokens.",
       "granted_by": "seed exemption (promote.mjs)",
-      "follow_up": "full geometry tokenization once cirrus grows spacing tokens from more captures"
+      "follow_up": "width/height tokens only if a second page proves a shared scale"
     },
     {
       "rule": "production hygiene (upstream, informational)",
