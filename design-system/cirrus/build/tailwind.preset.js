@@ -27,7 +27,20 @@ export default {
           "teal-tint-soft": "#ECF5F7",
           "teal-tint": "#CCE5EC",
           "scrim-white": "rgba(255, 255, 255, 0.8)",
-          "scrim-grey": "rgba(245, 245, 245, 0.8)"
+          "scrim-grey": "rgba(245, 245, 245, 0.8)",
+          "scrim-dark": "rgba(0, 0, 0, 0.5)"
+        },
+        "accent": {
+          "orange": "#FB8B02",
+          "red": "#AF130E"
+        },
+        "grey": {
+          "g10": "#101010",
+          "g5e": "#5E5E5E",
+          "d9": "#D9D9D9",
+          "dbe0de": "#DBE0DE",
+          "eff0ef": "#EFF0EF",
+          "f5": "#F5F5F5"
         }
       },
       "spacing": {},
@@ -35,11 +48,22 @@ export default {
         "base": "4px",
         "soft": "5px",
         "pill": "30px",
-        "circle": "50%"
+        "circle": "50%",
+        "r2": "2px",
+        "r3": "3px",
+        "r7": "7px",
+        "r8": "8px",
+        "r10": "10px",
+        "pill-max": "9999px",
+        "circle-full": "100%"
       },
       "boxShadow": {
         "overlay": "rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px",
-        "card": "rgba(219, 224, 222, 0.35) 0px 3px 6px 0px"
+        "card": "rgba(219, 224, 222, 0.35) 0px 3px 6px 0px",
+        "card-raised": "rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+        "halo": "rgba(0, 0, 0, 0.15) 0px 0px 10px 2px",
+        "halo-soft": "rgba(0, 0, 0, 0.075) 0px 1px 20px 1px",
+        "outline-grey": "rgb(128, 128, 128) 0px 0px 5px 0px"
       },
       "fontFamily": {
         "product": "\"Hubexo Product Font\", system-ui, ui-sans-serif, sans-serif",
@@ -47,13 +71,19 @@ export default {
         "legacy": "Arial"
       },
       "fontSize": {
+        "10": "10px",
+        "12": "12px",
         "14": "14px",
         "16": "16px",
         "18": "18px",
         "20": "20px",
         "24": "24px",
+        "28": "28px",
+        "44": "44px",
         "13-333": "13.3333px",
-        "22-4": "22.4px"
+        "22-4": "22.4px",
+        "10-4": "10.4px",
+        "12-8": "12.8px"
       },
       "fontWeight": {},
       "lineHeight": {}
