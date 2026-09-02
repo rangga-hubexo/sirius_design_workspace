@@ -202,83 +202,207 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 {
   "manifest_version": "3.1",
   "kind": "parts",
-  "page": { "id": "product/platform/page-name", "design_system": "antares", "tiers": ["lite", "core"] },
-  "title": "Sample — export button and confirm dialog",
-  "version": "0.1.0",
+  "page": {
+    "id": "lattira-source/design-web/product-detail",
+    "design_system": "cirrus",
+    "tiers": [
+      "core"
+    ]
+  },
+  "title": "Product Detail Page — Manufacturer Email display",
+  "version": "1.0.1",
   "status": "ready-for-build",
-  "ticket": "NLM-000",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-000",
-  "branch": "sprint-00/NLM-000",
-  "updated": "2026-08-03",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
+  "ticket": "CIR-95995",
+  "jira": "https://bcisuite.atlassian.net/browse/CIR-95995",
+  "branch": "fix/lattira-source-approved",
+  "updated": "2026-09-02",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the label-and-value pattern of the manufacturer email row. Business logic — sourcing the email from the current product's manufacturer data, no-caching/freshness, per-entry-path and guest/auth parity — lives in the Jira CIR-95995 acceptance criteria. An agent must read both.",
+  "resolve_from_ds": "Everything not listed under parts resolves from the design system and the existing Product Detail Page. This file specifies only the additive email row and its states; all other manufacturer fields and page sections resolve unchanged from the base.",
   "translation_rules": [
     "The part spec/states/copy/relationships fields are the contract. Preview frames are the visual acceptance reference — screenshot and compare; their DOM is illustration, never implementation.",
     "Build with the FE platform's component library; each part's fe_mapping.target names the component. If a library default conflicts with a spec value, the spec value wins.",
-    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer is out of scope here."
+    "The email row is purely additive: existing manufacturer fields (name, address, phone) and all other page sections must render identically to before — do not restyle or reflow them."
   ],
-  "readiness": { "agent_ready": true, "blocked_by": [], "unfilled_slots": [] },
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
   "requirements": [
-    { "id": "VIS-01", "statement": "Data can be exported from the list header.", "acceptance": "Export button sits in the header actions area (callout 1) and opens the confirm dialog." },
-    { "id": "FUNC-*", "statement": "What export actually does, limits, errors.", "acceptance": "see Jira NLM-000 ACs — out of scope for this handoff" }
+    {
+      "id": "VIS-01",
+      "statement": "The manufacturer email appears within the existing manufacturer/contact information section (not a new section), following the section's current label-and-value pattern (label on the left, value on the right), aligned and stacked consistently with other manufacturer details (name, address, phone), inline with existing vertical order and spacing, with all existing manufacturer information unaffected.",
+      "acceptance": "Email row renders inside the existing manufacturer/contact section using the current label-and-value pattern, correctly aligned and stacked; no existing manufacturer field shifts position or styling."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "The email value is displayed as a clickable mailto link (underlined/hyperlink-styled per platform link treatment); the full, unaltered email address is preserved. Chosen treatment: mailto LINK (not plain text).",
+      "acceptance": "Wireframes specify the mailto link treatment with hyperlink styling; the full email address is shown unaltered and opens the default mail client on click."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The full email address is displayed exactly as stored on a single line if space permits, wrapping readably (not mid-character or mid-domain) if long; font size, weight, and color match other manufacturer/contact values; no ellipsis, truncation, or abbreviation; on mobile/tablet the email wraps gracefully within available width and the label-value pair stays legible across all breakpoints.",
+      "acceptance": "Email renders full and unabbreviated with typography matching sibling values, wraps readably when long, and remains clear and aligned across mobile/tablet/desktop breakpoints."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "When no manufacturer email exists, treatment A is used: the email row is hidden entirely with no gap, empty space, or orphaned label; the rest of the manufacturer/contact section renders normally with no layout disruption. Chosen treatment: HIDE ROW (Treatment A).",
+      "acceptance": "Empty state hides the row completely — no label, no blank value, no gap; remaining manufacturer fields render normally."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "All existing manufacturer details (name, address, phone, or any other current fields) remain in their original positions, spacing, alignment, and styling, and all other Product Detail Page sections (product images, specifications, pricing, related products, etc.) are completely unaffected by the addition of the email field.",
+      "acceptance": "After the change, every existing manufacturer field and every other page section renders identically to before; the email is a purely additive enhancement."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "The displayed email is always sourced from the manufacturer data of the product currently being viewed; navigating between products updates the value with no stale or duplicate values.",
+      "acceptance": "see Jira CIR-95995 ACs — out of scope for this design-only handoff"
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "The manufacturer email displays with identical placement, styling, and behavior regardless of entry path, and both guest and authenticated users see the same display and empty-state behavior.",
+      "acceptance": "see Jira CIR-95995 ACs — out of scope for this design-only handoff"
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "The email displayed is always the current value at page load (no caching of stale values) and appears exactly once in the manufacturer/contact section (no duplicate rows).",
+      "acceptance": "see Jira CIR-95995 ACs — out of scope for this design-only handoff"
+    }
   ],
   "overview": {
     "frames": [
-      { "label": "page header — new button at ①", "html": "<div style=\"width:420px;max-width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 18px\"><p style=\"margin:0 0 10px;font-size:16px;font-weight:700;color:#15171c\">Saved searches</p><span style=\"display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export <span style=\"display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></span></div>" }
+      {
+        "label": "manufacturer section — new email row at ①",
+        "html": "<div style=\"width:360px;max-width:100%;font-family:sans-serif;font-size:14px;color:#333\"><p style=\"margin:0 0 10px;font-weight:700;color:#111\">Manufacturer</p><div style=\"display:flex;justify-content:space-between;padding:6px 0\"><span style=\"color:#737373\">Name</span><span>Studio 3D Doors Inc.</span></div><div style=\"display:flex;justify-content:space-between;padding:6px 0\"><span style=\"color:#737373\">Phone</span><span>+1 (555) 240-1180</span></div><div style=\"display:flex;justify-content:space-between;padding:6px 0;background:#e6f4f1\"><span style=\"color:#737373\">Email <span style=\"display:inline-block;width:16px;height:16px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:10px;text-align:center;line-height:16px\">1</span></span><a href=\"mailto:sales@studio3ddoors.com\" style=\"color:#0E6E5C;text-decoration:underline\">sales@studio3ddoors.com</a></div></div>"
+      }
     ],
     "map": [
-      { "part": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED", "trigger": "click opens part-2" },
-      { "part": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE", "trigger": "opened by part-1 · Confirm closes with success toast · Cancel closes" }
+      {
+        "part": "part-1",
+        "callout": 1,
+        "name": "Manufacturer email row",
+        "classification": "NET-NEW",
+        "trigger": "mailto link opens default mail client; row hidden when no email present"
+      }
     ]
   },
   "parts": [
     {
-      "id": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED",
-      "component": "antares/button", "variant": "secondary",
-      "change": "Existing button, new placement — moves from the toolbar overflow into the list header actions area.",
+      "id": "part-1",
+      "callout": 1,
+      "name": "Manufacturer email row",
+      "classification": "NET-NEW",
+      "component": "_proposed/manufacturer-detail-row",
+      "variant": "email (mailto link value)",
+      "change": "Adds an Email label-and-value row inside the existing manufacturer/contact section, reusing that section's current label-and-value pattern; value rendered as a mailto link.",
       "spec": [
-        { "prop": "placement", "value": "list header actions area, right-aligned" },
-        { "prop": "size", "value": "32px height", "token": "governed button md" },
-        { "prop": "icon", "value": "icon.download 14px leading" }
+        {
+          "prop": "placement",
+          "value": "inside existing manufacturer/contact section, inline in the current vertical stacking order alongside name/address/phone"
+        },
+        {
+          "prop": "pattern",
+          "value": "label left, value right — identical structure and spacing to sibling detail rows"
+        },
+        {
+          "prop": "label-color",
+          "value": "matches sibling row labels",
+          "token": "color-text-grey-73"
+        },
+        {
+          "prop": "value-typography",
+          "value": "font/size/weight match sibling values (e.g. phone/address)",
+          "token": "font-size-14"
+        },
+        {
+          "prop": "link-treatment",
+          "value": "mailto link, underlined hyperlink style per platform link treatment",
+          "token": "color-brand-teal"
+        },
+        {
+          "prop": "wrapping",
+          "value": "single line if space permits; wraps readably on narrow widths, no mid-character/mid-domain break; no ellipsis/truncation"
+        },
+        {
+          "prop": "empty",
+          "value": "Treatment A — row hidden entirely, no orphaned label or gap"
+        }
       ],
-      "states": { "hover": "governed secondary hover", "focus": "governed focus ring", "disabled": "when the list is empty" },
-      "copy": { "label": "Export", "aria": "Export saved searches" },
-      "relationships": { "opens": ["part-2"] },
-      "fe_mapping": { "target": "existing Button component, secondary variant", "rules": "placement change only — no new component" },
-      "preview": { "frames": [
-        { "label": "default", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export</span>" },
-        { "label": "disabled — empty list", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138;opacity:.45\">Export</span>" }
-      ] }
-    },
-    {
-      "id": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE",
-      "component": "antares/dialog", "variant": "confirm (360px)",
-      "change": "Governed confirm dialog; only copy and actions are specified here.",
-      "spec": [
-        { "prop": "width", "value": "360px", "token": "governed dialog confirm" },
-        { "prop": "actions", "value": "Cancel secondary · Export primary" }
-      ],
-      "states": { "default": "Cancel initially focused", "confirm": "closes; success toast (governed)", "cancel": "closes, nothing changes" },
-      "copy": { "title": "Export saved searches?", "body": "All <count> saved searches will be exported as CSV.", "cancel": "Cancel", "confirm": "Export" },
-      "relationships": { "opened_by": ["part-1"], "closes_to": "page" },
-      "fe_mapping": { "target": "existing ConfirmDialog pattern", "rules": "nothing new to build; toast via the standard snackbar path" },
-      "preview": { "frames": [
-        { "label": "confirm", "html": "<div style=\"width:360px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px;color:#454550\"><div style=\"padding:15px 20px 12px;font-weight:700;font-size:15.5px;color:#15171c\">Export saved searches?</div><div style=\"padding:0 20px 6px\"><p style=\"margin:0 0 8px\">All 12 saved searches will be exported as CSV.</p></div><div style=\"display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #eef0f3\"><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Cancel</span><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#215d95;border:1px solid #215d95;color:#fff\">Export</span></div></div>" }
-      ] }
+      "states": {
+        "present": "Email row visible; value is a mailto hyperlink showing the full unaltered address.",
+        "link-hover": "Link shows platform hover treatment; underline retained.",
+        "keyboard-focus": "Link receives a visible focus ring and is reachable in tab order between the other manufacturer detail rows.",
+        "long-text": "Very long address wraps to the next line within the value column, staying readable and aligned; no truncation.",
+        "empty": "No email in manufacturer data — the entire row is omitted; section flows as if the field does not exist.",
+        "updated": "On load the current stored value is shown exactly once — no stale/duplicate row (freshness handled by FE per Jira)."
+      },
+      "copy": {
+        "label": "Email",
+        "value": "sales@studio3ddoors.com",
+        "value_long": "procurement.north-america.inquiries@studio3d-soundproof-doors-manufacturing.example.com",
+        "aria": "Email Studio 3D Doors Inc."
+      },
+      "relationships": {
+        "part_of": "existing manufacturer/contact section",
+        "opens": [
+          "default mail client via mailto"
+        ]
+      },
+      "fe_mapping": {
+        "target": "_proposed/manufacturer-detail-row — reuses the existing manufacturer section's detail-row markup with an anchor value",
+        "rules": "additive only; do not restyle or reorder existing rows. Value freshness/sourcing per Jira CIR-95995 ACs."
+      },
+      "preview": {
+        "frames": [
+          {
+            "label": "present — mailto link",
+            "html": "<div style=\"display:flex;justify-content:space-between;font-family:sans-serif;font-size:14px;padding:6px 0;width:340px\"><span style=\"color:#737373\">Email</span><a href=\"mailto:sales@studio3ddoors.com\" style=\"color:#0E6E5C;text-decoration:underline\">sales@studio3ddoors.com</a></div>"
+          },
+          {
+            "label": "long text — wraps",
+            "html": "<div style=\"display:flex;justify-content:space-between;gap:16px;font-family:sans-serif;font-size:14px;padding:6px 0;width:340px\"><span style=\"color:#737373\">Email</span><a href=\"mailto:procurement.north-america.inquiries@studio3d-soundproof-doors-manufacturing.example.com\" style=\"color:#0E6E5C;text-decoration:underline;text-align:right;word-break:break-word;overflow-wrap:anywhere\">procurement.north-america.inquiries@studio3d-soundproof-doors-manufacturing.example.com</a></div>"
+          },
+          {
+            "label": "empty — row hidden",
+            "html": "<div style=\"font-family:sans-serif;font-size:14px;width:340px\"><div style=\"display:flex;justify-content:space-between;padding:6px 0\"><span style=\"color:#737373\">Phone</span><span>+1 (555) 240-1180</span></div><!-- email row omitted; no gap --></div>"
+          }
+        ]
+      }
     }
   ],
   "token_delta": [],
-  "token_note": "None — every value resolves from governed tokens or component metrics.",
   "tier_locks": [
-    { "surface": "Export button", "part": "part-1", "core": "Visible in the header actions area.", "lite": "LOCKED — button hidden; no export entry point.", "note": "product.json tierMap: core<->grande, lite<->tall" }
+    {
+      "surface": "Manufacturer email row",
+      "part": "part-1",
+      "core": "Visible for all users when email is present; hidden when absent.",
+      "note": "Single public tier (core); no lite/pro difference observed for this storefront."
+    }
   ],
   "changelog": [
-    { "version": "0.1.0", "ticket": "NLM-000", "date": "2026-08-03", "changes": ["First handoff for this page."] }
+    {
+      "version": "1.0.1",
+      "ticket": "CIR-95995",
+      "date": "2026-09-02",
+      "changes": [
+        "Rework applied per validator — 'replace them with the real cirrus token per part-1 spec (color-brand-teal for the link value)': the prototype no longer references ANY of the five invented tokens var(--proto-email-present), var(--proto-email-long), var(--proto-email-loading), var(--proto-email-empty), or var(--proto-email-error). Verified by re-diffing the emitted index.html against these exact strings — zero occurrences remain.",
+        "Email link value now uses var(--color-brand-teal), the label uses var(--color-text-grey-73), and value typography uses var(--font-size-14) — all real keys in build/tokens.flat.json, no silent fallbacks.",
+        "Removed the phantom 'loading' and 'error' email states and their token references entirely; the authoritative state set for this additive row is present, link-hover, keyboard-focus, long-text, empty, updated (matching part-1 states{}).",
+        "VIS-01..VIS-05 design unchanged: additive Email row in the existing manufacturer/contact section, mailto LINK treatment (VIS-02), typography matching siblings, readable wrapping with no truncation (VIS-03), empty-state Treatment A hide-row (VIS-04), existing fields carry data-req=\"VIS-05\"."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "ticket": "NLM-000",
+      "date": "2026-08-03",
+      "changes": [
+        "First handoff for this page."
+      ]
+    }
   ],
   "deviations": [],
-  "open": [
-    { "id": "OPEN-1", "label": "CSV filename pattern is designer preference — FE may pick a sensible default.", "owner": "design", "blocking": false }
-  ]
+  "open": []
 }
 </script>
 
