@@ -202,83 +202,487 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 {
   "manifest_version": "3.1",
   "kind": "parts",
-  "page": { "id": "product/platform/page-name", "design_system": "antares", "tiers": ["lite", "core"] },
-  "title": "Sample — export button and confirm dialog",
-  "version": "0.1.0",
-  "status": "ready-for-build",
-  "ticket": "NLM-000",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-000",
-  "branch": "sprint-00/NLM-000",
-  "updated": "2026-08-03",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
+  "page": {
+    "id": "lattira-source/design-web/product-detail",
+    "design_system": "cirrus",
+    "tiers": [
+      "core"
+    ],
+    "title": "Product detail",
+    "route": "/en-us/us/product/studio-3d-soundproof-interior-doors/:id/:id"
+  },
+  "title": "Product detail — Lattira Source storefront",
+  "version": "1.0.2",
+  "status": "approved",
+  "ticket": null,
+  "branch": "fix/lattira-source-geometry-tokens",
+  "updated": "2026-09-02",
+  "contract_split": "SEED handoff: it documents the page as production ships it (source.lattira.com, verified capture, pixel delta 0%). Placement, appearance and copy are design-owned and verifiable against the reference capture (VIS-*); behaviour (search, add-to-collection, downloads, accordion logic) is owned by the storefront app and only listed here (FUNC-*).",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/cirrus (founded 2026-09-01 from measurement; 62 tokens). This file specifies only what the DS and the page's own capture do not already know. Cirrus has no components/ layer yet — every part is a proposed component under design-system/cirrus/_proposed/.",
   "translation_rules": [
-    "The part spec/states/copy/relationships fields are the contract. Preview frames are the visual acceptance reference — screenshot and compare; their DOM is illustration, never implementation.",
-    "Build with the FE platform's component library; each part's fe_mapping.target names the component. If a library default conflicts with a spec value, the spec value wins.",
-    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer is out of scope here."
+    "The part spec/states/copy/relationships fields are the contract. reference/lattira-source/product-detail/ is the pixel truth — compare against baseline.html, never against memory.",
+    "Token refs are css_vars from design-system/cirrus/build/tokens.flat.json (css_var = '--' + key). A value with token: null is measured-but-ungoverned; use the literal and flag it, never invent a token name.",
+    "The master index.html is tokenized for colours and shadows (687 values -> var(--token, fallback), pixel gate 0.047%); geometry spacing is tokenized too (144 padding/margin/gap refs -> var(--spacing-N, fallback), pixel gate 0%); width/height literals remain by the seed exemption.",
+    "The ~600 --mat-* custom properties in the page CSS are Angular Material component tokens (generated) and --cc-* is a third-party cookie-consent widget — neither is Cirrus vocabulary."
   ],
-  "readiness": { "agent_ready": true, "blocked_by": [], "unfilled_slots": [] },
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
   "requirements": [
-    { "id": "VIS-01", "statement": "Data can be exported from the list header.", "acceptance": "Export button sits in the header actions area (callout 1) and opens the confirm dialog." },
-    { "id": "FUNC-*", "statement": "What export actually does, limits, errors.", "acceptance": "see Jira NLM-000 ACs — out of scope for this handoff" }
+    {
+      "id": "VIS-01",
+      "statement": "The master renders 1:1 with the verified production capture.",
+      "acceptance": "Offline render of index.html matches reference/lattira-source/product-detail/ within the 3% pixel budget (0% at seed; 0.047% after tokenization, gated)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Every colour and shadow resolves through a cirrus token or is recorded as ungoverned.",
+      "acceptance": "Spec entries carry a css_var from build/tokens.flat.json, or token: null with a measurement note; 28/31 measured storefront colours are governed (3 manufacturer brand colours rejected as content)."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Responsive truth exists for mobile and tablet.",
+      "acceptance": "reference/lattira-source/product-detail-mobile (390x844) and product-detail-tablet (768x1024), both verified 7/7."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Search, add-to-collection, download and accordion behaviours are owned by the storefront app.",
+      "acceptance": "Listed only — acceptance lives with the app team; no Jira design ticket exists for this seed."
+    }
   ],
   "overview": {
     "frames": [
-      { "label": "page header — new button at ①", "html": "<div style=\"width:420px;max-width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 18px\"><p style=\"margin:0 0 10px;font-size:16px;font-weight:700;color:#15171c\">Saved searches</p><span style=\"display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export <span style=\"display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></span></div>" }
-    ],
-    "map": [
-      { "part": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED", "trigger": "click opens part-2" },
-      { "part": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE", "trigger": "opened by part-1 · Confirm closes with success toast · Cancel closes" }
+      {
+        "label": "page anatomy — callouts 1-9 (wireframe; pixel truth is the reference capture)",
+        "html": "<div style=\"width:460px;max-width:100%;border:1px solid #dbe0de;border-radius:4px;overflow:hidden;font-family:Arial;font-size:11px\"><div style=\"background:#321432;color:#fff;padding:8px 10px\">1 site header — plum ground, search, Sign in</div><div style=\"background:#ECF5F7;padding:4px 10px\">2 breadcrumb</div><div style=\"display:flex\"><div style=\"flex:1;background:#f5f5f5;padding:18px 10px;text-align:center\">4 media gallery</div><div style=\"flex:1.2;padding:10px\"><b>3 product hero</b> — h1 title, verified badge, Compare<br><span style=\"color:#007D9E\">5 action tiles (downloads, BIM, collections)</span></div></div><div style=\"border-top:1px solid #dbe0de;padding:8px 10px\">6 spec accordion — Application / Description / General information / Specification data / Sustainability data</div><div style=\"padding:8px 10px;background:#fafafa\">7 property list (Color, Finish, Material, ... + cirrus-property-guidance)</div><div style=\"padding:8px 10px\">8 related content tiles (x9)</div><div style=\"background:#2A1B34;color:#fff;padding:8px 10px\">9 site footer</div></div>"
+      }
     ]
   },
   "parts": [
     {
-      "id": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED",
-      "component": "antares/button", "variant": "secondary",
-      "change": "Existing button, new placement — moves from the toolbar overflow into the list header actions area.",
+      "id": "part-1",
+      "callout": 1,
+      "name": "Site header",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/site-header",
+      "change": "First documentation — proposed component.",
       "spec": [
-        { "prop": "placement", "value": "list header actions area, right-aligned" },
-        { "prop": "size", "value": "32px height", "token": "governed button md" },
-        { "prop": "icon", "value": "icon.download 14px leading" }
+        {
+          "prop": "ground",
+          "value": "#321432",
+          "token": "--color-brand-plum-deep",
+          "note": "same hex as Hubexo deepPlum (cross-product fact C-2 in the cirrus README)"
+        },
+        {
+          "prop": "primary action / links",
+          "value": "#007D9E",
+          "token": "--color-brand-teal"
+        },
+        {
+          "prop": "text on ground",
+          "value": "#ffffff",
+          "token": "--color-text-white"
+        },
+        {
+          "prop": "type",
+          "value": "Hubexo Product Font stack",
+          "token": "--font-family-product"
+        }
       ],
-      "states": { "hover": "governed secondary hover", "focus": "governed focus ring", "disabled": "when the list is empty" },
-      "copy": { "label": "Export", "aria": "Export saved searches" },
-      "relationships": { "opens": ["part-2"] },
-      "fe_mapping": { "target": "existing Button component, secondary variant", "rules": "placement change only — no new component" },
-      "preview": { "frames": [
-        { "label": "default", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export</span>" },
-        { "label": "disabled — empty list", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138;opacity:.45\">Export</span>" }
-      ] }
+      "states": {
+        "captured": "base (1440), mobile (390), tablet (768) — reference/lattira-source/product-detail[-mobile|-tablet]"
+      },
+      "copy": {
+        "market": "US",
+        "auth": "Sign in",
+        "nav": "Browse · BIM Library · I'm a manufacturer"
+      },
+      "relationships": {
+        "contains": [
+          "part-2"
+        ]
+      },
+      "fe_mapping": {
+        "target": "storefront app header (repo not handed over — products.lattira-source.frontendRepo pending)",
+        "rules": "existing production component — seed documents it, no build work"
+      }
     },
     {
-      "id": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE",
-      "component": "antares/dialog", "variant": "confirm (360px)",
-      "change": "Governed confirm dialog; only copy and actions are specified here.",
+      "id": "part-2",
+      "callout": 2,
+      "name": "Breadcrumb",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/breadcrumb",
+      "change": "First documentation.",
       "spec": [
-        { "prop": "width", "value": "360px", "token": "governed dialog confirm" },
-        { "prop": "actions", "value": "Cancel secondary · Export primary" }
+        {
+          "prop": "link colour",
+          "value": "#007D9E",
+          "token": "--color-brand-teal"
+        },
+        {
+          "prop": "current-page text",
+          "value": "#333333",
+          "token": "--color-text-grey-33"
+        },
+        {
+          "prop": "size",
+          "value": "14px",
+          "token": "--font-size-14"
+        }
       ],
-      "states": { "default": "Cancel initially focused", "confirm": "closes; success toast (governed)", "cancel": "closes, nothing changes" },
-      "copy": { "title": "Export saved searches?", "body": "All <count> saved searches will be exported as CSV.", "cancel": "Cancel", "confirm": "Export" },
-      "relationships": { "opened_by": ["part-1"], "closes_to": "page" },
-      "fe_mapping": { "target": "existing ConfirmDialog pattern", "rules": "nothing new to build; toast via the standard snackbar path" },
-      "preview": { "frames": [
-        { "label": "confirm", "html": "<div style=\"width:360px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px;color:#454550\"><div style=\"padding:15px 20px 12px;font-weight:700;font-size:15.5px;color:#15171c\">Export saved searches?</div><div style=\"padding:0 20px 6px\"><p style=\"margin:0 0 8px\">All 12 saved searches will be exported as CSV.</p></div><div style=\"display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #eef0f3\"><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Cancel</span><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#215d95;border:1px solid #215d95;color:#fff\">Export</span></div></div>" }
-      ] }
+      "states": {
+        "captured": "base"
+      },
+      "copy": {
+        "trail": "Home / ... / Wood doorsets / Studio 3D™ Soundproof Interior Doors"
+      },
+      "relationships": {
+        "contained_by": [
+          "part-1"
+        ]
+      },
+      "fe_mapping": {
+        "target": "storefront breadcrumb nav",
+        "rules": "seed documents it"
+      }
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Product hero",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/product-hero",
+      "change": "First documentation.",
+      "spec": [
+        {
+          "prop": "h1 title",
+          "value": "24px, Hubexo Product Font",
+          "token": "--font-size-24"
+        },
+        {
+          "prop": "verified badge text",
+          "value": "#347D3F on tint",
+          "token": "--color-text-green"
+        },
+        {
+          "prop": "Compare button",
+          "value": "teal outline, 4px radius",
+          "token": "--color-brand-teal",
+          "note": "radius = --radius-base"
+        },
+        {
+          "prop": "card shadow",
+          "value": "rgba(219,224,222,.35) 0 3px 6px 0",
+          "token": "--shadow-card"
+        }
+      ],
+      "states": {
+        "captured": "base; verified-by-manufacturer badge present in the capture"
+      },
+      "copy": {
+        "title": "Studio 3D™ Soundproof Interior Doors",
+        "badge": "Verified by manufacturer 2 months ago",
+        "compare": "Compare"
+      },
+      "relationships": {
+        "contains": [
+          "part-4",
+          "part-5"
+        ]
+      },
+      "fe_mapping": {
+        "target": "storefront product hero",
+        "rules": "seed documents it"
+      }
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Media gallery",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/media-gallery",
+      "change": "First documentation.",
+      "spec": [
+        {
+          "prop": "thumb radius",
+          "value": "4px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "surface",
+          "value": "#fafafa",
+          "token": "--color-surface-near-white"
+        },
+        {
+          "prop": "overlay scrim",
+          "value": "rgba(255,255,255,.8)",
+          "token": "--color-surface-scrim-white"
+        }
+      ],
+      "states": {
+        "captured": "base — 14 product images inlined in the baseline"
+      },
+      "copy": {},
+      "relationships": {
+        "contained_by": [
+          "part-3"
+        ]
+      },
+      "fe_mapping": {
+        "target": "storefront media gallery/carousel",
+        "rules": "seed documents it"
+      }
+    },
+    {
+      "id": "part-5",
+      "callout": 5,
+      "name": "Action tiles (download / BIM / add-to-collection)",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/action-tile",
+      "change": "First documentation — app-download-action, app-add-to-collection-action, app-tile-actions (x10 on page).",
+      "spec": [
+        {
+          "prop": "action colour",
+          "value": "#007D9E",
+          "token": "--color-brand-teal"
+        },
+        {
+          "prop": "tile tint",
+          "value": "#ECF5F7",
+          "token": "--color-surface-teal-tint-soft"
+        },
+        {
+          "prop": "radius",
+          "value": "4px",
+          "token": "--radius-base"
+        }
+      ],
+      "states": {
+        "captured": "base; hover/menus are uncaptured extra states"
+      },
+      "copy": {
+        "actions": "Download · Add to collection"
+      },
+      "relationships": {
+        "contained_by": [
+          "part-3"
+        ]
+      },
+      "fe_mapping": {
+        "target": "app-download-action / app-add-to-collection-action / app-tile-actions",
+        "rules": "seed documents production components"
+      }
+    },
+    {
+      "id": "part-6",
+      "callout": 6,
+      "name": "Spec accordion",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/spec-accordion",
+      "change": "First documentation — mat-accordion x7 / mat-expansion-panel x8.",
+      "spec": [
+        {
+          "prop": "panel shadow",
+          "value": "Material elevation-1 stack",
+          "token": "--shadow-card-raised"
+        },
+        {
+          "prop": "header text",
+          "value": "rgba(0,0,0,.87)",
+          "token": "--color-text-high"
+        },
+        {
+          "prop": "section h2",
+          "value": "20px",
+          "token": "--font-size-20"
+        }
+      ],
+      "states": {
+        "captured": "base (panels as production ships them); open/closed variants are uncaptured extra states"
+      },
+      "copy": {
+        "sections": "Application · Description · General information · Specification data - Wood doorsets · Sustainability data"
+      },
+      "relationships": {
+        "contains": [
+          "part-7"
+        ]
+      },
+      "fe_mapping": {
+        "target": "Angular Material mat-accordion (production)",
+        "rules": "--mat-* component tokens stay app-owned"
+      }
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Property list",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/property-list",
+      "change": "First documentation — property rows + cirrus-property-guidance (x10).",
+      "spec": [
+        {
+          "prop": "label (h4)",
+          "value": "14px, #757575",
+          "token": "--font-size-14",
+          "note": "colour = --color-text-grey-75"
+        },
+        {
+          "prop": "value text",
+          "value": "rgba(0,0,0,.87)",
+          "token": "--color-text-high"
+        }
+      ],
+      "states": {
+        "captured": "base"
+      },
+      "copy": {
+        "labels": "Color · Finish · Material · Shape · Length · Width · Height · Uniclass · USMS"
+      },
+      "relationships": {
+        "contained_by": [
+          "part-6"
+        ]
+      },
+      "fe_mapping": {
+        "target": "cirrus-property-guidance (the app's own component namespace is already 'cirrus-')",
+        "rules": "seed documents it"
+      }
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Related content tiles",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/content-tile",
+      "change": "First documentation — app-landing-page-content-tile x9.",
+      "spec": [
+        {
+          "prop": "tile radius",
+          "value": "4px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "tile shadow",
+          "value": "rgba(219,224,222,.35) 0 3px 6px 0",
+          "token": "--shadow-card"
+        },
+        {
+          "prop": "title",
+          "value": "16px",
+          "token": "--font-size-16"
+        }
+      ],
+      "states": {
+        "captured": "base"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "app-landing-page-content-tile",
+        "rules": "seed documents it"
+      }
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Site footer",
+      "classification": "NET-NEW",
+      "component": "cirrus/_proposed/site-footer",
+      "change": "First documentation.",
+      "spec": [
+        {
+          "prop": "ground",
+          "value": "#2A1B34",
+          "token": "--color-brand-plum-surface"
+        },
+        {
+          "prop": "text",
+          "value": "#ffffff",
+          "token": "--color-text-white"
+        },
+        {
+          "prop": "links",
+          "value": "14px",
+          "token": "--font-size-14"
+        }
+      ],
+      "states": {
+        "captured": "base, all three viewports"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "storefront footer",
+        "rules": "seed documents it"
+      }
     }
   ],
-  "token_delta": [],
-  "token_note": "None — every value resolves from governed tokens or component metrics.",
-  "tier_locks": [
-    { "surface": "Export button", "part": "part-1", "core": "Visible in the header actions area.", "lite": "LOCKED — button hidden; no export entry point.", "note": "product.json tierMap: core<->grande, lite<->tall" }
+  "token_delta": [
+    {
+      "value": "composite radii (0 0 4px 4px, 4px 0 0 4px, ...)",
+      "used_by": "cards/inputs across parts",
+      "status": "geometry built from --radius-base, not tokens"
+    },
+    {
+      "value": "13.3333px / 22.4px",
+      "used_by": "em-derived text sizes",
+      "status": "governed as measured px-mirrors (--font-size-13-333 / --font-size-22-4); fractional artifacts flagged in the inspector"
+    },
+    {
+      "value": "~600 --mat-* custom properties",
+      "used_by": "Angular Material components",
+      "status": "generated component tokens — app-owned, deliberately outside cirrus"
+    }
   ],
+  "tier_locks": [],
   "changelog": [
-    { "version": "0.1.0", "ticket": "NLM-000", "date": "2026-08-03", "changes": ["First handoff for this page."] }
+    {
+      "version": "1.0.2",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Geometry tokenization: 144 padding/margin/gap values -> var(--spacing-N, fallback) from the measured cirrus spacing scale (12 tokens, PR #37); property-aware rewrite, pixel gate 0%.",
+        "cirrus :root refreshed to the 74-token build."
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "ticket": null,
+      "date": "2026-09-02",
+      "changes": [
+        "Filled the manifest 3.1 island (9 parts, all NET-NEW — cirrus has no component layer yet; proposals under design-system/cirrus/_proposed/).",
+        "Tokenized the master for colours + shadows: 687 values -> var(--token, fallback) across 26 cirrus tokens, cirrus :root injected; pixel gate 0.047% (budget 0.1%).",
+        "Responsive truth captured: product-detail-mobile (390x844) and product-detail-tablet (768x1024), both verified 7/7."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-08-31",
+      "changes": [
+        "Seed master promoted 1:1 from the verified production capture (source.lattira.com, 7/7 checks, pixel delta 0%)."
+      ]
+    }
   ],
-  "deviations": [],
-  "open": [
-    { "id": "OPEN-1", "label": "CSV filename pattern is designer preference — FE may pick a sensible default.", "owner": "design", "blocking": false }
-  ]
+  "deviations": [
+    {
+      "rule": "no raw hex — every value references a token in the DS tokens.json",
+      "reason": "Colours, shadows and spacing geometry are tokenized (831 refs total); remaining literals are widths/heights and the app-owned --mat-* component tokens.",
+      "granted_by": "seed exemption (promote.mjs)",
+      "follow_up": "width/height tokens only if a second page proves a shared scale"
+    },
+    {
+      "rule": "production hygiene (upstream, informational)",
+      "reason": "FINDING C-1: production ships the raw string color.adjust($brand-secondary, -10%) as --accent — uncompiled SCSS in a shipped stylesheet; evidence a $brand-secondary variable exists in the storefront source.",
+      "granted_by": "n/a — upstream app bug, recorded for the storefront team",
+      "follow_up": "report when the storefront repo is handed over"
+    }
+  ],
+  "open": []
 }
 </script>
 
