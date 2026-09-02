@@ -4,13 +4,24 @@
   "_note": "Living document. capture_progress (pending | captured | approved) is the reference layer lifecycle — separate from the master page status enum (draft | in-review | approved). master_page is the EXPLICIT join to registry.json: reference folder names are capture history and follow production routes, master page names follow Model B, so the two legitimately differ and must never be matched by slug similarity. Regenerate with sitemap.mjs (agents workspace) — it must read master_page from capture-meta.json and take the pending work-list from registry.json (route + reference: null).",
   "product": "lattira-spec",
   "origin": "https://app-dev.nimbus.thenbs.cloud",
-  "updated_at": "2026-09-01T06:26:03.658Z",
+  "updated_at": "2026-09-02T01:23:41.013Z",
   "counts": {
-    "pending": 6,
-    "captured": 0,
-    "approved": 1
+    "pending": 5,
+    "captured": 2,
+    "approved": 2
   },
   "pages": [
+    {
+      "page": "all-masters",
+      "label": "All masters",
+      "path": "/org/:id/masters/all-masters",
+      "url": "https://app-dev.nimbus.thenbs.cloud/org/:id/masters/all-masters",
+      "capture_progress": "pending",
+      "reference": null,
+      "states": [],
+      "master": null,
+      "example_url": "https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/masters/all-masters"
+    },
     {
       "page": "all-projects",
       "label": "All projects",
@@ -24,13 +35,16 @@
     },
     {
       "page": "cookies-policy",
-      "label": "cookie policy",
+      "label": "NBS Chorus",
       "path": "/cookies-policy",
       "url": "https://app-dev.nimbus.thenbs.cloud/cookies-policy",
-      "capture_progress": "pending",
-      "reference": null,
-      "states": [],
-      "master": null
+      "capture_progress": "captured",
+      "reference": "reference/lattira-spec/cookies-policy",
+      "states": [
+        "cookies-policy-signed-in"
+      ],
+      "master": "products/master-design/lattira-spec/design-web/cookies-policy",
+      "master_page": "lattira-spec/design-web/cookies-policy"
     },
     {
       "page": "masters",
@@ -42,6 +56,17 @@
       "states": [],
       "master": null,
       "example_url": "https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/masters"
+    },
+    {
+      "page": "my-masters",
+      "label": "My masters",
+      "path": "/org/:id/masters/my-masters",
+      "url": "https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/masters/my-masters",
+      "capture_progress": "approved",
+      "reference": "reference/lattira-spec/my-masters",
+      "states": [],
+      "master": "products/master-design/lattira-spec/design-web/my-masters",
+      "master_page": "lattira-spec/design-web/my-masters"
     },
     {
       "page": "my-projects",
@@ -67,13 +92,14 @@
     },
     {
       "page": "orgnotes",
-      "label": "ORG NOTES",
+      "label": "My org notes",
       "path": "/org/:id/orgnotes",
-      "url": "https://app-dev.nimbus.thenbs.cloud/org/:id/orgnotes",
-      "capture_progress": "pending",
-      "reference": null,
+      "url": "https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/orgnotes",
+      "capture_progress": "captured",
+      "reference": "reference/lattira-spec/orgnotes",
       "states": [],
-      "master": null,
+      "master": "products/master-design/lattira-spec/design-web/orgnotes",
+      "master_page": "lattira-spec/design-web/orgnotes",
       "example_url": "https://app-dev.nimbus.thenbs.cloud/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/orgnotes"
     },
     {
@@ -111,14 +137,21 @@
 <section class="capture-progress" aria-labelledby="cp-heading">
   <h2 id="cp-heading">Capture progress</h2>
   <p class="cp-sub">
-    7 pages · origin <code>https://app-dev.nimbus.thenbs.cloud</code> · updated 2026-09-01T06:26:03.658Z<br>
+    9 pages · origin <code>https://app-dev.nimbus.thenbs.cloud</code> · updated 2026-09-02T01:23:41.013Z<br>
     Generated from <code>sitemap.json</code> by <code>sitemap.mjs</code> in the agents workspace — the curated map below is hand-authored and never overwritten.<br>
     Thumbnails and verification verdicts for every capture: <a href="gallery.html">capture gallery</a> (written by <code>gallery.mjs</code>).
   </p>
-  <div class="cp-chips"><span class="cp-badge cp-pending">6 pending</span><span class="cp-badge cp-captured">0 captured</span><span class="cp-badge cp-approved">1 approved</span></div>
+  <div class="cp-chips"><span class="cp-badge cp-pending">5 pending</span><span class="cp-badge cp-captured">2 captured</span><span class="cp-badge cp-approved">2 approved</span></div>
   <table>
     <thead><tr><th>Page</th><th>Route</th><th>Capture</th><th>States</th><th>Open</th></tr></thead>
     <tbody>
+      <tr>
+        <td><code>all-masters</code></td>
+        <td class="cp-route"><code>/org/:id/masters/all-masters</code></td>
+        <td><span class="cp-badge cp-pending">pending</span></td>
+        <td><span class="cp-dim">—</span></td>
+        <td><span class="cp-dim">—</span></td>
+      </tr>
       <tr>
         <td><code>all-projects</code></td>
         <td class="cp-route"><code>/org/:id/projects/all-projects</code></td>
@@ -129,9 +162,9 @@
       <tr>
         <td><code>cookies-policy</code></td>
         <td class="cp-route"><code>/cookies-policy</code></td>
-        <td><span class="cp-badge cp-pending">pending</span></td>
-        <td><span class="cp-dim">—</span></td>
-        <td><span class="cp-dim">—</span></td>
+        <td><span class="cp-badge cp-captured">captured</span></td>
+        <td><code>cookies-policy-signed-in</code></td>
+        <td><a href="cookies-policy/baseline.html">capture</a></td>
       </tr>
       <tr>
         <td><code>masters</code></td>
@@ -139,6 +172,13 @@
         <td><span class="cp-badge cp-pending">pending</span></td>
         <td><span class="cp-dim">—</span></td>
         <td><span class="cp-dim">—</span></td>
+      </tr>
+      <tr>
+        <td><code>my-masters</code></td>
+        <td class="cp-route"><code>/org/:id/masters/my-masters</code></td>
+        <td><span class="cp-badge cp-approved">approved</span></td>
+        <td><span class="cp-dim">—</span></td>
+        <td><a href="my-masters/baseline.html">capture</a> · <a href="../../products/master-design/lattira-spec/design-web/my-masters/index.html">master</a></td>
       </tr>
       <tr>
         <td><code>my-projects</code></td>
@@ -157,9 +197,9 @@
       <tr>
         <td><code>orgnotes</code></td>
         <td class="cp-route"><code>/org/:id/orgnotes</code></td>
-        <td><span class="cp-badge cp-pending">pending</span></td>
+        <td><span class="cp-badge cp-captured">captured</span></td>
         <td><span class="cp-dim">—</span></td>
-        <td><span class="cp-dim">—</span></td>
+        <td><a href="orgnotes/baseline.html">capture</a></td>
       </tr>
       <tr>
         <td><code>projects</code></td>
