@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{PAGE}} — {{PRODUCT}}</title>
+<!--
+  HiFi PROTOTYPE — visual & interaction reference ONLY.
+  Developers BUILD FROM THE MANIFEST, not from this file.
+  CIR-96313 · Lattira Source homepage hero carousel + brand-page arrival.
+  Base HTML had an empty <main>; hero region + brand-page section are net-new.
+  All net-new visual values reference cirrus tokens as var(--token, fallback).
+-->
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-family-product, system-ui, sans-serif);
+    color: var(--color-text-high, #222);
+    background: var(--color-surface-white, #fff);
+  }
+  main { display: block; }
+
+  /* ---- state switcher (prototype affordance only, not shipped) ---- */
+  .proto-switch {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; gap: var(--spacing-8, 8px);
+    padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
+    background: var(--color-surface-scrim-dark, rgba(20,20,20,.92));
+    color: var(--color-text-white, #fff);
+    font-size: var(--font-size-12, 12px);
+  }
+  .proto-switch strong { align-self: center; margin-right: var(--spacing-8, 8px); }
+  .proto-switch button {
+    font: inherit; cursor: pointer;
+    padding: var(--spacing-4, 4px) var(--spacing-12, 12px);
+    border-radius: var(--radius-pill, 999px);
+    border: 1px solid var(--color-grey-g10, rgba(255,255,255,.4));
+    background: transparent; color: var(--color-text-white, #fff);
+  }
+  .proto-switch button[aria-pressed="true"] {
+    background: var(--color-brand-teal, #0a8f8f);
+    border-color: var(--color-brand-teal, #0a8f8f);
+  }
+
+  /* ---- global navigation header (existing Source pattern) ---- */
+  .source-header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    padding: 0 var(--spacing-24, 24px);
+    background: var(--color-surface-white, #fff);
+    border-bottom: 1px solid var(--color-grey-dbe0de, #dbe0de);
+  }
+  .source-header .brand {
+    font-family: var(--font-family-logo, "Times New Roman", serif);
+    font-size: var(--font-size-24, 24px);
+    color: var(--color-brand-plum-deep, #3b1f4a);
+  }
+  .source-header nav { display: flex; gap: var(--spacing-24, 24px); }
+  .source-header nav a {
+    text-decoration: none;
+    color: var(--color-text-medium, #555);
+    font-size: var(--font-size-14, 14px);
+  }
+  .source-header .locale {
+    font-size: var(--font-size-12, 12px);
+    color: var(--color-text-grey-73, #737373);
+  }
+
+  /* ---- hero region ---- */
+  /* Base HTML gave no hero height; ticket fallback range 500-600px -> 560px chosen. */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    overflow: hidden;
+    background: var(--color-grey-eff0ef, #eff0ef);
+  }
+  .hero.is-clickable { cursor: pointer; }
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 400ms ease;
+  }
+  .hero-slide.is-active { opacity: 1; }
+  /* representative slide colours stand in for real high-res imagery */
+  .slide-1 { background: linear-gradient(135deg, var(--color-brand-teal, #0a8f8f), var(--color-brand-teal-dark, #066)); }
+  .slide-2 { background: linear-gradient(135deg, var(--color-brand-purple, #6a3d8a), var(--color-brand-plum-deep, #3b1f4a)); }
+  .slide-3 { background: linear-gradient(135deg, var(--color-accent-orange, #d8722c), var(--color-brand-plum-surface, #57345f)); }
+  .hero-caption {
+    position: absolute; left: var(--spacing-48, 48px); bottom: var(--spacing-48, 48px);
+    color: var(--color-text-white, #fff);
+    max-width: 640px;
+    text-shadow: 0 1px 4px var(--color-surface-scrim-dark, rgba(0,0,0,.5));
+  }
+  .hero-caption h2 { margin: 0 0 var(--spacing-8, 8px); font-size: var(--font-size-44, 44px); }
+  .hero-caption p { margin: 0; font-size: var(--font-size-18, 18px); }
+
+  /* nav controls >= 44x44 */
+  .hero-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer;
+    color: var(--color-text-white, #fff);
+    background: var(--color-surface-scrim-dark, rgba(0,0,0,.45));
+    border-radius: var(--radius-circle, 50%);
+    font-size: var(--font-size-24, 24px);
+  }
+  .hero-nav.prev { left: var(--spacing-16, 16px); }
+  .hero-nav.next { right: var(--spacing-16, 16px); }
+  .hero-nav:focus-visible {
+    outline: 3px solid var(--color-brand-teal, #0a8f8f);
+    outline-offset: 2px;
+  }
+  .hero-indicator {
+    position: absolute; bottom: var(--spacing-16, 16px); left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: var(--spacing-8, 8px);
+    padding: var(--spacing-4, 4px) var(--spacing-12, 12px);
+    background: var(--color-surface-scrim-dark, rgba(0,0,0,.45));
+    border-radius: var(--radius-pill, 999px);
+    color: var(--color-text-white, #fff);
+    font-size: var(--font-size-12, 12px);
+  }
+  .hero-dot {
+    width: 8px; height: 8px; border-radius: var(--radius-circle, 50%);
+    background: var(--color-scrim-white, rgba(255,255,255,.5));
+    border: none; padding: 0; cursor: pointer;
+    background: rgba(255,255,255,.5);
+  }
+  .hero-dot.is-active { background: var(--color-text-white, #fff); }
+
+  /* placeholder state — neutral, non-interactive */
+  .hero.is-placeholder { cursor: default; }
+  .hero-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--spacing-12, 12px);
+    background: var(--color-surface-near-white, #f7f7f7);
+    color: var(--color-text-grey-73, #737373);
+  }
+  .hero-placeholder .mark {
+    width: 96px; height: 96px; border-radius: var(--radius-r8, 8px);
+    background: var(--color-grey-dbe0de, #dbe0de);
+    display: flex; align-items: center; justify-content: center;
+    font-size: var(--font-size-28, 28px); color: var(--color-text-grey-75, #757575);
+  }
+  .hero-placeholder p { margin: 0; font-size: var(--font-size-14, 14px); }
+
+  /* loading / skeleton */
+  .hero-skeleton {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--color-grey-eff0ef, #eff0ef) 25%, var(--color-grey-f5, #f5f5f5) 37%, var(--color-grey-eff0ef, #eff0ef) 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+  /* error banner (dev-visible, resolver silent no-op explained) */
+  .resolver-note {
+    margin: var(--spacing-16, 16px) var(--spacing-24, 24px);
+    padding: var(--spacing-12, 12px) var(--spacing-16, 16px);
+    border-left: 4px solid var(--color-accent-red, #c0392b);
+    background: var(--color-surface-teal-tint-soft, #eef7f7);
+    font-size: var(--font-size-13-333, 13px);
+    color: var(--color-text-medium, #555);
+  }
+  .resolver-note code { font-family: var(--font-family-legacy, monospace); }
+
+  /* content below hero (homepage body, kept minimal) */
+  .home-body { padding: var(--spacing-32, 32px) var(--spacing-24, 24px); }
+  .home-body h3 { font-size: var(--font-size-20, 20px); margin-top: 0; }
+
+  /* brand page arrival */
+  .brand-page { padding: var(--spacing-32, 32px) var(--spacing-24, 24px); }
+  .brand-hero {
+    display: flex; align-items: center; gap: var(--spacing-24, 24px);
+    padding-bottom: var(--spacing-24, 24px);
+    border-bottom: 1px solid var(--color-grey-dbe0de, #dbe0de);
+  }
+  .brand-logo {
+    width: 88px; height: 88px; border-radius: var(--radius-r8, 8px);
+    background: var(--color-brand-teal-dark, #066);
+  }
+  .brand-hero h2 { margin: 0; font-size: var(--font-size-28, 28px); }
+  .brand-sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-24, 24px); margin-top: var(--spacing-24, 24px); }
+  .brand-card {
+    padding: var(--spacing-16, 16px);
+    border: 1px solid var(--color-grey-dbe0de, #dbe0de);
+    border-radius: var(--radius-r8, 8px);
+    background: var(--color-surface-white, #fff);
+  }
+  .brand-card h4 { margin: 0 0 var(--spacing-8, 8px); font-size: var(--font-size-16, 16px); }
+  .brand-card p { margin: 0; font-size: var(--font-size-14, 14px); color: var(--color-text-medium, #555); }
+
+  .state { display: none; }
+  .state.is-shown { display: block; }
+
+  @media (max-width: 640px) {
+    .hero { height: 380px; }
+    .hero-caption { left: var(--spacing-16, 16px); bottom: 64px; }
+    .hero-caption h2 { font-size: var(--font-size-28, 28px); }
+    .hero-nav { top: auto; bottom: var(--spacing-16, 16px); transform: none; }
+    .hero-nav.prev { left: var(--spacing-16, 16px); }
+    .hero-nav.next { right: var(--spacing-16, 16px); }
+    .brand-sections { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="proto-switch" role="tablist" aria-label="Prototype state switcher">
+    <strong>State:</strong>
+    <button aria-pressed="true"  data-state="multi">Multi-image</button>
+    <button aria-pressed="false" data-state="single">Single-image</button>
+    <button aria-pressed="false" data-state="placeholder">Placeholder</button>
+    <button aria-pressed="false" data-state="loading">Loading</button>
+    <button aria-pressed="false" data-state="resolve-config">Click → configured</button>
+    <button aria-pressed="false" data-state="resolve-brand">Click → brand default</button>
+    <button aria-pressed="false" data-state="resolve-fail">Click → failed (no-op)</button>
+    <button aria-pressed="false" data-state="brand">Brand Page arrival</button>
+    <button aria-pressed="false" data-state="longtext">Long text</button>
+  </div>
+
+  <!-- Global navigation header (existing Source pattern) — locale from URL path FUNC-07 -->
+  <header class="source-header" data-req="FUNC-07">
+    <div class="brand">Lattira Source</div>
+    <nav aria-label="Primary">
+      <a href="#products">Products</a>
+      <a href="#brands">Brands</a>
+      <a href="#documents">Documents</a>
+      <a href="#cpd">CPD</a>
+    </nav>
+    <div class="locale" title="Locale parsed from URL path /[language]/[country]/">/en/gb/ · UK</div>
+  </header>
+
+  <!-- ============ MULTI-IMAGE HERO (VIS-01, FUNC-01, FUNC-08) ============ -->
+  <section class="state is-shown" data-state="multi" aria-label="Multi-image hero state">
+    <div class="hero is-clickable" id="hero-area" role="link" tabindex="0"
+         data-req="VIS-01"
+         aria-label="Featured brand: Aurora Medical. Click to open destination.">
+      <div class="hero-slide slide-1 is-active" data-slide="0"></div>
+      <div class="hero-slide slide-2" data-slide="1"></div>
+      <div class="hero-slide slide-3" data-slide="2"></div>
+
+      <div class="hero-caption">
+        <h2 id="hero-caption-title">Aurora Medical</h2>
+        <p>Explore this month's featured mobility solutions.</p>
+      </div>
+
+      <!-- navigation controls >=44x44, chevrons, contrast scrim (VIS-01) -->
+      <button class="hero-nav prev" type="button" aria-label="Previous image" data-req="VIS-01">‹</button>
+      <button class="hero-nav next" type="button" aria-label="Next image" data-req="VIS-01">›</button>
+
+      <!-- position indicator: dots + counter (VIS-01) -->
+      <div class="hero-indicator" aria-live="polite" data-req="VIS-01">
+        <button class="hero-dot is-active" type="button" aria-label="Go to image 1" data-slide="0"></button>
+        <button class="hero-dot" type="button" aria-label="Go to image 2" data-slide="1"></button>
+        <button class="hero-dot" type="button" aria-label="Go to image 3" data-slide="2"></button>
+        <span id="hero-counter">1 of 3</span>
+      </div>
+    </div>
+    <div class="resolver-note" data-req="FUNC-01">
+      Order is randomised once per session and persists on return (no re-randomisation).
+      Navigation wraps first↔last with a ~400ms crossfade. Records (image URL, brand id,
+      destination) come from the Hero Carousel Display Service; only current-month,
+      valid-brand-id, locale-scoped images are returned (<span data-req="FUNC-08">FUNC-08 eligibility</span>).
+    </div>
+    <div class="home-body">
+      <h3>Featured products</h3>
+      <p>Homepage content continues below the hero, unaffected by hero state.</p>
+    </div>
+  </section>
+
+  <!-- ============ SINGLE-IMAGE HERO (VIS-02, FUNC-02) ============ -->
+  <section class="state" data-state="single" aria-label="Single-image hero state">
+    <div class="hero is-clickable" role="link" tabindex="0"
+         data-req="VIS-02"
+         aria-label="Featured brand: Meridian Health. Click to open destination.">
+      <div class="hero-slide slide-2 is-active"></div>
+      <div class="hero-caption">
+        <h2>Meridian Health</h2>
+        <p>The single scheduled brand this month.</p>
+      </div>
+      <!-- No nav controls, no position indicator: clean single-image presentation. -->
+    </div>
+    <div class="resolver-note" data-req="FUNC-02">
+      Exactly one valid image scheduled → single-item collection, same schema.
+      No rotation controls or indicator shown; the whole area stays clickable with a
+      pointer cursor. Fully-supported configuration, not a degraded state.
+    </div>
+  </section>
+
+  <!-- ============ PLACEHOLDER HERO (VIS-03, FUNC-03) ============ -->
+  <section class="state" data-state="placeholder" aria-label="Placeholder hero state">
+    <!-- 'featured-brand-placeholder' asset is NOT among provided image assets;
+         gap recorded as open[] in the island. Representative styling shown here. -->
+    <div class="hero is-placeholder" data-req="VIS-03" aria-label="No featured brand this month">
+      <div class="hero-placeholder">
+        <div class="mark" aria-hidden="true">◇</div>
+        <p>Featured brands return soon.</p>
+      </div>
+    </div>
+    <div class="resolver-note" data-req="FUNC-03">
+      Shown when no image is scheduled OR a scheduled image cannot be shown (missing
+      brand id / asset unavailable) — both resolve identically. Uses the bundled
+      <code>featured-brand-placeholder</code> asset (not fetched from the service).
+      Non-clickable: no controls, no indicator, no hover cursor. Neutral default, not an error.
+    </div>
+  </section>
+
+  <!-- ============ LOADING (skeleton) ============ -->
+  <section class="state" data-state="loading" aria-label="Loading hero state">
+    <div class="hero" aria-busy="true" aria-label="Loading featured content">
+      <div class="hero-skeleton"></div>
+    </div>
+    <div class="resolver-note">
+      Reference-only: the ticket specifies the first randomised image is shown immediately
+      with no loading delay. This skeleton represents the brief service-retrieval window
+      before the first paint; production shows no blank hero state.
+    </div>
+  </section>
+
+  <!-- ============ CLICK → CONFIGURED DESTINATION (VIS-04, FUNC-04) ============ -->
+  <section class="state" data-state="resolve-config" aria-label="Click-through to configured destination">
+    <div class="hero is-clickable" role="link" tabindex="0" data-req="VIS-04"
+         aria-label="Aurora Medical — configured destination">
+      <div class="hero-slide slide-1 is-active"></div>
+      <div class="hero-caption"><h2>Aurora Medical</h2><p>Navigating to configured page…</p></div>
+    </div>
+    <div class="resolver-note" data-req="FUNC-04">
+      Non-null destination (product listing / supporting document / CPD page). On click the
+      Hero Click-Through Destination Resolver runs a <em>click-time</em> existence check.
+      Success → same-tab navigation, standard transition (no modal, no new tab).
+      Failure → silent no-op (VIS-04): stay on homepage, no feedback.
+    </div>
+  </section>
+
+  <!-- ============ CLICK → BRAND-PAGE DEFAULT (VIS-05, FUNC-05, FUNC-06) ============ -->
+  <section class="state" data-state="resolve-brand" aria-label="Click-through to brand page default">
+    <div class="hero is-clickable" role="link" tabindex="0" data-req="VIS-05"
+         aria-label="Meridian Health — brand page default">
+      <div class="hero-slide slide-2 is-active"></div>
+      <div class="hero-caption"><h2>Meridian Health</h2><p>Navigating to brand page…</p></div>
+    </div>
+    <div class="resolver-note" data-req="FUNC-05">
+      Null destination → resolver builds a locale-aware brand URL from the brand identifier
+      (<span data-req="FUNC-06">FUNC-06</span>: e.g. <code>/en/gb/manufacturer/meridian-health?Featured-hero-brand=true</code>,
+      analytics tag invisible to the visitor). Brand existence validated at click time;
+      invalid brand → remain on homepage, silent no-op.
+    </div>
+  </section>
+
+  <!-- ============ CLICK FAILED — SILENT NO-OP (VIS-04, VIS-05) ============ -->
+  <section class="state" data-state="resolve-fail" aria-label="Click-through failed no-op">
+    <div class="hero is-clickable" role="link" tabindex="0" data-req="VIS-04"
+         aria-label="Destination unavailable — click is a no-op">
+      <div class="hero-slide slide-3 is-active"></div>
+      <div class="hero-caption"><h2>Northstar Care</h2><p>Still on homepage — nothing happened.</p></div>
+    </div>
+    <div class="resolver-note" data-req="VIS-05">
+      Failed existence check (product unpublished / brand id invalid): NO navigation,
+      NO modal, NO new tab, NO error message. The click is deliberately treated as a
+      no-op so visitors are never sent to a broken link.
+    </div>
+  </section>
+
+  <!-- ============ BRAND PAGE ARRIVAL (VIS-06, FUNC-06) ============ -->
+  <section class="state" data-state="brand" aria-label="Brand page arrival via hero">
+    <div class="brand-page" data-req="VIS-06">
+      <div class="brand-hero">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <h2>Meridian Health</h2>
+          <p style="margin:8px 0 0;color:var(--color-text-medium,#555);font-size:var(--font-size-14,14px);">
+            Manufacturer profile — identical regardless of referrer. No hero-specific banner or indicator.
+          </p>
+        </div>
+      </div>
+      <div class="brand-sections">
+        <div class="brand-card"><h4>Products</h4><p>Full manufacturer catalogue.</p></div>
+        <div class="brand-card"><h4>Documents</h4><p>Supporting documentation and datasheets.</p></div>
+        <div class="brand-card"><h4>CPD</h4><p>Continuing professional development content.</p></div>
+      </div>
+      <div class="resolver-note" data-req="FUNC-06">
+        Reached via hero click-through in the same tab, having left the homepage. URL built
+        from brand identifier + locale; optional <code>Featured-hero-brand=true</code> tag is
+        invisible and does not alter presentation. Page renders exactly as any other entry path.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LONG TEXT / EDGE CASE ============ -->
+  <section class="state" data-state="longtext" aria-label="Long text edge case">
+    <div class="hero is-clickable" role="link" tabindex="0" data-req="VIS-01"
+         aria-label="Very long brand name — layout must not break">
+      <div class="hero-slide slide-1 is-active"></div>
+      <div class="hero-caption">
+        <h2>Scandinavian Orthopaedic &amp; Rehabilitation Technologies International Consortium</h2>
+        <p>Long captions truncate gracefully within the caption box; controls and indicator
+           remain visible and never overlap the caption.</p>
+      </div>
+      <button class="hero-nav prev" type="button" aria-label="Previous image">‹</button>
+      <button class="hero-nav next" type="button" aria-label="Next image">›</button>
+      <div class="hero-indicator" aria-live="polite">
+        <button class="hero-dot is-active" type="button" aria-label="Go to image 1"></button>
+        <button class="hero-dot" type="button" aria-label="Go to image 2"></button>
+        <button class="hero-dot" type="button" aria-label="Go to image 3"></button>
+        <button class="hero-dot" type="button" aria-label="Go to image 4"></button>
+        <button class="hero-dot" type="button" aria-label="Go to image 5"></button>
+        <span>1 of 5</span>
+      </div>
+    </div>
+    <div class="resolver-note">
+      Zero-data edge (no eligible images returned) resolves to the Placeholder state above.
+      Very long localised brand names are constrained to the caption box across all nine locales.
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Prototype-only: state switcher + multi-image rotation demo. Not shipped logic.
+  (function () {
+    var buttons = document.querySelectorAll('.proto-switch button');
+    var sections = document.querySelectorAll('.state');
+    function show(name) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.state === name); });
+      sections.forEach(function (s) { s.classList.toggle('is-shown', s.dataset.state === name); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.state); }); });
+
+    // Multi-image rotation demo with wrap-around + indicator update (VIS-01/FUNC-01).
+    var hero = document.getElementById('hero-area');
+    if (hero) {
+      var slides = hero.querySelectorAll('.hero-slide');
+      var dots = hero.querySelectorAll('.hero-dot');
+      var counter = document.getElementById('hero-counter');
+      var title = document.getElementById('hero-caption-title');
+      var names = ['Aurora Medical', 'Beacon Mobility', 'Cascade Care'];
+      var i = 0;
+      function render() {
+        slides.forEach(function (s, n) { s.classList.toggle('is-active', n === i); });
+        dots.forEach(function (d, n) { d.classList.toggle('is-active', n === i); });
+        if (counter) counter.textContent = (i + 1) + ' of ' + slides.length;
+        if (title) title.textContent = names[i] || names[0];
+      }
+      function go(step) { i = (i + step + slides.length) % slides.length; render(); }
+      hero.querySelector('.hero-nav.prev').addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+      hero.querySelector('.hero-nav.next').addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+      dots.forEach(function (d, n) { d.addEventListener('click', function (e) { e.stopPropagation(); i = n; render(); }); });
+    }
+  })();
+</script>
+</body>
+</html>
