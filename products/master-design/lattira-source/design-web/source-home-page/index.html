@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Source Home Page — Lattira Source</title>
+<!--
+  HiFi PROTOTYPE — VISUAL & INTERACTION REFERENCE ONLY.
+  Developers build from the Design Manifest (island), not from this file.
+  This is an EDIT of the Base HTML (empty <main> template): the hero carousel
+  and its states are layered into <main>. Every visual value references a
+  cirrus token via var(--token, fallback). Use the state switcher to reach
+  each state. Base HTML had no measured hero dimension, so the ticket's
+  fallback (500–600px) is used and recorded as a deviation on the island.
+-->
+<style>
+  :root { font-family: var(--font-family-product, system-ui, sans-serif); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--color-text-high, #222);
+    background: var(--color-surface-white, #fff);
+    font-size: var(--font-size-16, 16px);
+  }
+  /* State switcher (prototype-only affordance) */
+  .proto-switcher {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; flex-wrap: wrap; gap: var(--spacing-8, 8px);
+    padding: var(--spacing-12, 12px) var(--spacing-16, 16px);
+    background: var(--color-surface-near-white, #f7f7f7);
+    border-bottom: 1px solid var(--color-grey-d9, #d9d9d9);
+    font-size: var(--font-size-12, 12px);
+  }
+  .proto-switcher strong { align-self: center; margin-right: var(--spacing-8, 8px); }
+  .proto-switcher button {
+    padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+    border: 1px solid var(--color-grey-d9, #d9d9d9);
+    border-radius: var(--radius-base, 4px);
+    background: var(--color-surface-white, #fff);
+    color: var(--color-text-high, #222);
+    cursor: pointer;
+    font-size: var(--font-size-12, 12px);
+  }
+  .proto-switcher button[aria-pressed="true"] {
+    background: var(--color-brand-teal, #007c86);
+    color: var(--color-text-white, #fff);
+    border-color: var(--color-brand-teal, #007c86);
+  }
+
+  /* Global navigation header (existing Source shell) */
+  .global-header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    padding: 0 var(--spacing-24, 24px);
+    background: var(--color-surface-white, #fff);
+    border-bottom: 1px solid var(--color-grey-eff0ef, #eff0ef);
+  }
+  .global-header .brand-logo {
+    font-family: var(--font-family-logo, sans-serif);
+    font-size: var(--font-size-24, 24px);
+    color: var(--color-brand-teal, #007c86);
+    font-weight: 700;
+  }
+  .global-header nav { display: flex; gap: var(--spacing-24, 24px); }
+  .global-header nav a {
+    color: var(--color-text-medium, #555);
+    text-decoration: none;
+    font-size: var(--font-size-14, 14px);
+  }
+  .global-header .locale-badge {
+    font-size: var(--font-size-12, 12px);
+    color: var(--color-text-grey-73, #737373);
+    border: 1px solid var(--color-grey-d9, #d9d9d9);
+    border-radius: var(--radius-pill, 999px);
+    padding: var(--spacing-4, 4px) var(--spacing-12, 12px);
+  }
+
+  /* Hero area — full width, below header. Base has no measured value; using
+     ticket fallback 560px (within 500–600px). Recorded as deviation. */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    overflow: hidden;
+    background: var(--color-grey-eff0ef, #eff0ef);
+  }
+  @media (max-width: 768px) { .hero { height: 420px; } }
+  @media (max-width: 420px) { .hero { height: 300px; } }
+
+  .hero-image {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Clickable region (multi + single states) */
+  .hero.clickable { cursor: pointer; }
+  .hero-clickzone {
+    position: absolute; inset: 0;
+    background: transparent;
+    border: 0;
+    width: 100%; height: 100%;
+    cursor: pointer;
+    padding: 0;
+  }
+  .hero-clickzone:focus-visible {
+    outline: 3px solid var(--color-brand-teal, #007c86);
+    outline-offset: -6px;
+    box-shadow: var(--shadow-halo, 0 0 0 4px rgba(0,124,134,.35));
+  }
+
+  /* Prev / next controls (≥44×44px) */
+  .hero-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    border: 0;
+    border-radius: var(--radius-circle, 50%);
+    background: var(--color-surface-scrim-dark, rgba(0,0,0,.45));
+    color: var(--color-text-white, #fff);
+    cursor: pointer;
+    z-index: 3;
+    font-size: var(--font-size-24, 24px);
+    line-height: 1;
+  }
+  .hero-nav:hover { background: var(--color-brand-plum-deep, rgba(0,0,0,.7)); }
+  .hero-nav:focus-visible {
+    outline: 3px solid var(--color-text-white, #fff);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-halo, 0 0 0 4px rgba(0,124,134,.5));
+  }
+  .hero-nav.prev { left: var(--spacing-16, 16px); }
+  .hero-nav.next { right: var(--spacing-16, 16px); }
+  @media (max-width: 420px) {
+    .hero-nav { top: auto; bottom: var(--spacing-16, 16px); transform: none; }
+    .hero-nav.prev { left: var(--spacing-16, 16px); }
+    .hero-nav.next { right: var(--spacing-16, 16px); }
+  }
+
+  /* Position indicator */
+  .hero-indicator {
+    position: absolute; bottom: var(--spacing-16, 16px); left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: var(--spacing-8, 8px);
+    z-index: 3;
+    background: var(--color-surface-scrim-dark, rgba(0,0,0,.4));
+    padding: var(--spacing-4, 4px) var(--spacing-12, 12px);
+    border-radius: var(--radius-pill, 999px);
+  }
+  .hero-indicator .dot {
+    width: 8px; height: 8px; border-radius: var(--radius-circle, 50%);
+    background: var(--color-surface-scrim-white, rgba(255,255,255,.5));
+  }
+  .hero-indicator .dot.active { background: var(--color-text-white, #fff); }
+  .hero-indicator .counter {
+    color: var(--color-text-white, #fff);
+    font-size: var(--font-size-12, 12px);
+  }
+
+  /* Optional caption / long-text edge case */
+  .hero-caption {
+    position: absolute; left: var(--spacing-24, 24px); bottom: var(--spacing-48, 48px);
+    max-width: 60%;
+    color: var(--color-text-white, #fff);
+    background: var(--color-surface-scrim-dark, rgba(0,0,0,.35));
+    padding: var(--spacing-12, 12px) var(--spacing-16, 16px);
+    border-radius: var(--radius-soft, 6px);
+    font-size: var(--font-size-20, 20px);
+    z-index: 2;
+  }
+
+  /* Placeholder state — static, neutral, non-interactive */
+  .hero.placeholder { cursor: default; background: var(--color-surface-near-white, #f5f5f5); }
+  .hero-placeholder-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: var(--spacing-12, 12px);
+    color: var(--color-text-grey-73, #737373);
+    text-align: center;
+  }
+  .hero-placeholder-inner .ph-mark {
+    width: 72px; height: 72px;
+    border-radius: var(--radius-r8, 8px);
+    background: var(--color-grey-dbe0de, #dbe0de);
+    display: flex; align-items: center; justify-content: center;
+    font-size: var(--font-size-28, 28px);
+    color: var(--color-text-grey-75, #757575);
+  }
+  .hero-placeholder-inner p {
+    margin: 0; font-size: var(--font-size-14, 14px);
+    color: var(--color-text-grey-73, #737373);
+  }
+
+  /* Loading skeleton */
+  .hero.loading .hero-skeleton {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg,
+      var(--color-grey-eff0ef, #eff0ef) 25%,
+      var(--color-grey-f5, #f5f5f5) 50%,
+      var(--color-grey-eff0ef, #eff0ef) 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+  /* Error hint (prototype-only annotation of silent no-op) */
+  .resolver-note {
+    max-width: 900px; margin: var(--spacing-24, 24px) auto;
+    padding: var(--spacing-16, 16px);
+    border: 1px dashed var(--color-grey-d9, #d9d9d9);
+    border-radius: var(--radius-soft, 6px);
+    background: var(--color-surface-near-white, #f7f7f7);
+    color: var(--color-text-medium, #555);
+    font-size: var(--font-size-14, 14px);
+  }
+  .resolver-note h2 { font-size: var(--font-size-18, 18px); margin: 0 0 var(--spacing-8, 8px); }
+  .resolver-note code {
+    background: var(--color-grey-eff0ef, #eff0ef);
+    padding: 2px 5px; border-radius: var(--radius-base, 4px);
+    font-size: var(--font-size-13-333, 13px);
+  }
+
+  /* Toast for prototype demonstration of navigation / no-op */
+  .proto-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--color-text-black, #111);
+    color: var(--color-text-white, #fff);
+    padding: var(--spacing-12, 12px) var(--spacing-20, 20px);
+    border-radius: var(--radius-pill, 999px);
+    font-size: var(--font-size-14, 14px);
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .proto-toast.show { opacity: 1; }
+
+  /* Brand Page mock (arrival) */
+  .brand-page { max-width: 1100px; margin: 0 auto; padding: var(--spacing-32, 32px) var(--spacing-24, 24px); }
+  .brand-page .brand-hero {
+    display: flex; align-items: center; gap: var(--spacing-24, 24px);
+    padding-bottom: var(--spacing-24, 24px);
+    border-bottom: 1px solid var(--color-grey-eff0ef, #eff0ef);
+  }
+  .brand-page .brand-hero .avatar {
+    width: 96px; height: 96px; border-radius: var(--radius-r10, 10px);
+    background: var(--color-surface-teal-tint, #e0f2f3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-brand-teal, #007c86);
+    font-size: var(--font-size-28, 28px);
+  }
+  .brand-page h1 { font-size: var(--font-size-28, 28px); margin: 0; }
+  .brand-page .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--spacing-16, 16px); margin-top: var(--spacing-24, 24px); }
+  .brand-page .card {
+    border: 1px solid var(--color-grey-eff0ef, #eff0ef);
+    border-radius: var(--radius-r8, 8px);
+    padding: var(--spacing-16, 16px);
+    box-shadow: var(--shadow-card, 0 1px 3px rgba(0,0,0,.08));
+  }
+  .brand-page .card h3 { margin: 0 0 var(--spacing-8, 8px); font-size: var(--font-size-16, 16px); }
+  .brand-page .card p { margin: 0; font-size: var(--font-size-14, 14px); color: var(--color-text-medium, #555); }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .hide { display: none !important; }
+  .page-below { max-width: 1100px; margin: var(--spacing-32, 32px) auto; padding: 0 var(--spacing-24, 24px); }
+  .page-below h2 { font-size: var(--font-size-20, 20px); }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Prototype-only state switcher -->
+  <div class="proto-switcher" role="group" aria-label="Prototype state switcher">
+    <strong>State:</strong>
+    <button type="button" data-state="multi" aria-pressed="true">Multi-image hero</button>
+    <button type="button" data-state="single" aria-pressed="false">Single-image hero</button>
+    <button type="button" data-state="placeholder" aria-pressed="false">Placeholder</button>
+    <button type="button" data-state="loading" aria-pressed="false">Loading</button>
+    <button type="button" data-state="longtext" aria-pressed="false">Long text</button>
+    <button type="button" data-state="focus" aria-pressed="false">Keyboard focus</button>
+    <button type="button" data-state="brand" aria-pressed="false">Brand Page arrival</button>
+  </div>
+
+  <!-- Global navigation header (existing Source shell) -->
+  <header class="global-header" data-req="VIS-01">
+    <span class="brand-logo">Lattira Source</span>
+    <nav aria-label="Primary">
+      <a href="/en/gb/products">Products</a>
+      <a href="/en/gb/manufacturers">Manufacturers</a>
+      <a href="/en/gb/documents">Documents</a>
+      <a href="/en/gb/cpd">CPD</a>
+    </nav>
+    <!-- Locale derived from URL path /[language]/[country]/ (FUNC-07) -->
+    <span class="locale-badge" data-req="VIS-01" data-func="FUNC-07" id="locale-badge">Locale: en / gb</span>
+  </header>
+
+  <!-- ============ MULTI-IMAGE HERO (VIS-01, FUNC-01) ============ -->
+  <section id="hero-multi" class="hero clickable" data-req="VIS-01" aria-label="Featured manufacturer hero carousel" aria-roledescription="carousel">
+    <img class="hero-image" src="hero-brand-1.jpg" alt="Featured manufacturer — Aquatica bathroom collection" data-req="VIS-01" />
+    <!-- Whole-area clickable region → configured destination or brand-page default -->
+    <button type="button" class="hero-clickzone" data-req="VIS-04" data-func="FUNC-04" aria-label="View featured manufacturer — Aquatica (opens configured destination in same tab)"></button>
+    <div class="hero-caption" data-req="VIS-01">Aquatica — New wetroom range for spring</div>
+    <button type="button" class="hero-nav prev" data-req="VIS-01" aria-label="Previous image">&#8249;</button>
+    <button type="button" class="hero-nav next" data-req="VIS-01" aria-label="Next image">&#8250;</button>
+    <div class="hero-indicator" data-req="VIS-01" aria-hidden="false">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      <span class="dot"></span><span class="dot"></span>
+      <span class="counter" id="hero-counter">1 of 5</span>
+    </div>
+  </section>
+
+  <!-- ============ SINGLE-IMAGE HERO (VIS-02, FUNC-02) ============ -->
+  <section id="hero-single" class="hero clickable hide" data-req="VIS-02" aria-label="Featured manufacturer hero">
+    <img class="hero-image" src="hero-brand-single.jpg" alt="Featured manufacturer — Nordhaus kitchen fittings" data-req="VIS-02" />
+    <button type="button" class="hero-clickzone" data-req="VIS-05" data-func="FUNC-05" aria-label="View Nordhaus brand page (opens in same tab)"></button>
+    <!-- No nav controls, no indicator: single-item variant -->
+  </section>
+
+  <!-- ============ PLACEHOLDER HERO (VIS-03, FUNC-03) ============ -->
+  <section id="hero-placeholder" class="hero placeholder hide" data-req="VIS-03" aria-label="Featured brand placeholder">
+    <!-- Bundled asset 'featured-brand-placeholder' — no approved file provided; see open[] item. -->
+    <img class="hero-image" src="featured-brand-placeholder" alt="" aria-hidden="true" data-req="VIS-03" />
+    <div class="hero-placeholder-inner" data-req="VIS-03">
+      <span class="ph-mark" aria-hidden="true">&#9737;</span>
+      <p>Featured manufacturers return soon.</p>
+    </div>
+    <!-- No clickzone, no controls, no cursor, no indicator: static neutral default -->
+  </section>
+
+  <!-- ============ LOADING (edge — spec says no blank/loading delay; shown for completeness) ============ -->
+  <section id="hero-loading" class="hero loading hide" data-req="VIS-01" aria-label="Hero loading" aria-busy="true">
+    <div class="hero-skeleton"></div>
+    <span class="visually-hidden">Loading featured manufacturers…</span>
+  </section>
+
+  <!-- ============ LONG-TEXT / ZERO-DATA EDGE (VIS-01) ============ -->
+  <section id="hero-longtext" class="hero clickable hide" data-req="VIS-01" aria-label="Featured manufacturer hero — long caption edge case">
+    <img class="hero-image" src="hero-brand-2.jpg" alt="Featured manufacturer — extended caption example" data-req="VIS-01" />
+    <button type="button" class="hero-clickzone" data-req="VIS-04" aria-label="View configured destination in same tab"></button>
+    <div class="hero-caption" data-req="VIS-01">Kildehaus Manufacturing — introducing the fully accessible, adjustable-height wetroom and hygiene range now scheduled across all nine go-live locales this month</div>
+    <button type="button" class="hero-nav prev" data-req="VIS-01" aria-label="Previous image">&#8249;</button>
+    <button type="button" class="hero-nav next" data-req="VIS-01" aria-label="Next image">&#8250;</button>
+    <div class="hero-indicator" data-req="VIS-01">
+      <span class="dot"></span><span class="dot"></span><span class="dot active"></span>
+      <span class="counter">3 of 3</span>
+    </div>
+  </section>
+
+  <!-- ============ KEYBOARD FOCUS (VIS-01) ============ -->
+  <section id="hero-focus" class="hero clickable hide" data-req="VIS-01" aria-label="Featured manufacturer hero — keyboard focus demo">
+    <img class="hero-image" src="hero-brand-3.jpg" alt="Featured manufacturer — Meridian showers" data-req="VIS-01" />
+    <button type="button" class="hero-clickzone" data-req="VIS-04" aria-label="View configured destination in same tab" autofocus style="outline:3px solid var(--color-brand-teal,#007c86); outline-offset:-6px; box-shadow: var(--shadow-halo, 0 0 0 4px rgba(0,124,134,.35));"></button>
+    <button type="button" class="hero-nav prev" data-req="VIS-01" aria-label="Previous image">&#8249;</button>
+    <button type="button" class="hero-nav next" data-req="VIS-01" aria-label="Next image" style="outline:3px solid var(--color-text-white,#fff); outline-offset:2px;">&#8250;</button>
+    <div class="hero-indicator" data-req="VIS-01">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      <span class="counter">1 of 3</span>
+    </div>
+  </section>
+
+  <!-- ============ BRAND PAGE ARRIVAL (VIS-06, FUNC-06) ============ -->
+  <section id="brand-page" class="brand-page hide" data-req="VIS-06" data-func="FUNC-06" aria-label="Manufacturer brand page">
+    <div class="brand-hero">
+      <span class="avatar" aria-hidden="true">A</span>
+      <div>
+        <h1>Aquatica</h1>
+        <p style="margin:var(--spacing-4,4px) 0 0; color:var(--color-text-medium,#555); font-size:var(--font-size-14,14px);">Manufacturer profile — bathrooms &amp; wetrooms</p>
+      </div>
+    </div>
+    <!-- Renders identically regardless of referrer; no hero-specific banner/indicator (VIS-06).
+         Analytics tag e.g. ?Featured-hero-brand=true is invisible and does not change layout (FUNC-06). -->
+    <div class="sections">
+      <div class="card"><h3>Product catalogue</h3><p>Browse Aquatica's full range of bathroom and wetroom products.</p></div>
+      <div class="card"><h3>Supporting documents</h3><p>Datasheets, installation guides, and specifications.</p></div>
+      <div class="card"><h3>CPD content</h3><p>Accredited learning modules from Aquatica.</p></div>
+      <div class="card"><h3>About the manufacturer</h3><p>Brand profile, contact details, and accreditations.</p></div>
+    </div>
+  </section>
+
+  <!-- Resolver behaviour note + click-through requirement coverage -->
+  <div class="resolver-note page-below" id="resolver-note">
+    <h2>Click-through &amp; resolution reference</h2>
+    <p data-req="VIS-04" data-func="FUNC-04"><strong>Configured destination (VIS-04 / FUNC-04):</strong> clicking the hero triggers a click-time existence check via the Hero Click-Through Destination Resolver against the configured product listing / supporting document / CPD route. On success the visitor navigates in the <em>same tab</em>; on failure it is a <em>silent no-op</em> — no modal, no new tab, no message.</p>
+    <p data-req="VIS-05" data-func="FUNC-05"><strong>Brand-page default (VIS-05 / FUNC-05):</strong> when the destination is <code>null</code>, the resolver builds a locale-aware brand URL from the brand identifier and verifies brand existence at click time before same-tab navigation; failure is the same silent no-op.</p>
+    <p data-func="FUNC-06"><strong>Brand routing / analytics (FUNC-06):</strong> URL built from brand identifier + locale; brand id validated pre-navigation; optional invisible <code>Featured-hero-brand=true</code> tag added for analytics.</p>
+    <p data-func="FUNC-07"><strong>Locale (FUNC-07):</strong> parsed from URL path <code>/[language]/[country]/</code> on every load and passed to the Hero Carousel Display Service — one of the nine go-live locales (UK, US, Norway, Sweden, Denmark, Finland, Canada, Australia, New Zealand).</p>
+    <p data-func="FUNC-08"><strong>Eligibility (FUNC-08):</strong> only current-calendar-month images with a valid brand identifier for the locale are returned; ineligible images are excluded server-side. Order is randomised once per session and resumes without re-randomisation on return.</p>
+  </div>
+
+  <div class="page-below" id="home-below-hero">
+    <h2>Explore Source</h2>
+    <p style="color:var(--color-text-medium,#555); font-size:var(--font-size-14,14px);">Search products, browse manufacturers, and access documents below. The homepage remains fully functional in every hero state, including the placeholder default.</p>
+  </div>
+
+</main>
+
+<div class="proto-toast" id="proto-toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var sections = {
+      multi: 'hero-multi',
+      single: 'hero-single',
+      placeholder: 'hero-placeholder',
+      loading: 'hero-loading',
+      longtext: 'hero-longtext',
+      focus: 'hero-focus',
+      brand: 'brand-page'
+    };
+    var allSectionIds = ['hero-multi','hero-single','hero-placeholder','hero-loading','hero-longtext','hero-focus','brand-page'];
+    var buttons = document.querySelectorAll('.proto-switcher button');
+    var resolverNote = document.getElementById('resolver-note');
+    var homeBelow = document.getElementById('home-below-hero');
+
+    function show(state) {
+      allSectionIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('hide');
+      });
+      var target = document.getElementById(sections[state]);
+      if (target) target.classList.remove('hide');
+      // Brand page hides the homepage-below content
+      var onBrand = (state === 'brand');
+      if (homeBelow) homeBelow.classList.toggle('hide', onBrand);
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-state') === state ? 'true' : 'false');
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-state')); });
+    });
+
+    // Toast helper
+    var toast = document.getElementById('proto-toast');
+    var toastTimer;
+    function fireToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+
+    // Multi-image rotation demo (300–500ms crossfade, wrap-around)
+    var multi = document.getElementById('hero-multi');
+    var multiImg = multi.querySelector('.hero-image');
+    var multiCaption = multi.querySelector('.hero-caption');
+    var counter = document.getElementById('hero-counter');
+    var dots = multi.querySelectorAll('.hero-indicator .dot');
+    var slides = [
+      { src: 'hero-brand-1.jpg', cap: 'Aquatica — New wetroom range for spring' },
+      { src: 'hero-brand-2.jpg', cap: 'Kildehaus — accessible hygiene range' },
+      { src: 'hero-brand-3.jpg', cap: 'Meridian — premium shower systems' },
+      { src: 'hero-brand-4.jpg', cap: 'Nordhaus — modular kitchen fittings' },
+      { src: 'hero-brand-5.jpg', cap: 'Brightwell — LED lighting collection' }
+    ];
+    var idx = 0;
+    function render() {
+      multiImg.style.transition = 'opacity 400ms ease';
+      multiImg.style.opacity = '0';
+      setTimeout(function () {
+        multiImg.setAttribute('src', slides[idx].src);
+        multiCaption.textContent = slides[idx].cap;
+        multiImg.style.opacity = '1';
+      }, 200);
+      counter.textContent = (idx + 1) + ' of ' + slides.length;
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+    }
+    multi.querySelector('.hero-nav.next').addEventListener('click', function (e) {
+      e.stopPropagation();
+      idx = (idx + 1) % slides.length; render();
+    });
+    multi.querySelector('.hero-nav.prev').addEventListener('click', function (e) {
+      e.stopPropagation();
+      idx = (idx - 1 + slides.length) % slides.length; render();
+    });
+
+    // Click-through demo (same-tab navigation on success; silent no-op on failure)
+    document.querySelectorAll('.hero-clickzone').forEach(function (zone) {
+      zone.addEventListener('click', function () {
+        // Prototype simulates the resolver's click-time check.
+        var ok = Math.random() > 0.25;
+        if (ok) {
+          fireToast('Navigating in same tab → configured destination / brand page…');
+        } else {
+          // Silent no-op in production; annotated here for the reference only.
+          fireToast('(reference) Destination check failed → silent no-op, no navigation');
+        }
+      });
+    });
+
+    show('multi');
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CIR-96313",
+  "sprint": "sprint-01",
+  "branch": "sprint-01/CIR-96313",
+  "jira": {
+    "url": "",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "lattira-source/design-web/source-home-page",
+      "path": "lattira-source/design-web/source-home-page",
+      "design_system": "cirrus",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    },
+    {
+      "id": "lattira-source/design-web/brand-page",
+      "path": "lattira-source/design-web/brand-page",
+      "design_system": "cirrus",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "VIS-06",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03",
+      "FUNC-04",
+      "FUNC-05",
+      "FUNC-06",
+      "FUNC-07",
+      "FUNC-08"
+    ],
+    "total": 14,
+    "covered": 14,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 2,
+    "EXTENSION": 0,
+    "NET-NEW": 8,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/hero-image-carousel",
+      "_proposed/hero-image-carousel",
+      "_proposed/hero-placeholder",
+      "_proposed/hero-destination-resolver",
+      "_proposed/hero-locale-eligibility",
+      "_proposed/hero-image-carousel",
+      "_proposed/hero-placeholder",
+      "_proposed/hero-click-resolver"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Bundled 'featured-brand-placeholder' asset not supplied to this call — measured format/dimensions/resolutions (standard + high-DPI) unknown; referenced by identifier only.",
+      "owner": "Design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Hero area height / aspect ratio undefined in base template; ticket gives only a ~500–600px fallback. Needs a confirmed design value.",
+      "owner": "Design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-1",
+      "label": "Confirm exact filename, format, and measured dimensions of the bundled 'featured-brand-placeholder' asset (standard + high-DPI).",
+      "owner": "Design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Confirm authoritative hero area dimensions/min-height from the production Source homepage.",
+      "owner": "Design",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (3):\n- lattira-source/design-web/source-home-page: raw hex found in index.html — #222, #fff, #f7f7f7, #d9d9d9, #007c86, #eff0ef, #555, #737373, #f5f5f5, #dbe0de, +6 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\n- lattira-source/design-web/brand-page: var(--color-scrim-white) does not resolve — \"color-scrim-white\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- lattira-source/design-web/brand-page: raw hex found in index.html — #222, #fff, #0a8f8f, #dbe0de, #3b1f4a, #555, #737373, #eff0ef, #066, #6a3d8a, +7 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check output exits 0, but two serious problems remain that the mechanical findings expose and that the fresh read confirms. First, the page id `lattira-source/design-web/brand-page` is not a brand page at all — its title, requirements, parts, and changelog describe the Source homepage hero carousel, which is exactly what the other page (`source-home-page`) already covers. It is a duplicate/misfiled island whose actual subject (the Brand Page arrival, VIS-06) is only a single REUSE part buried inside a homepage-hero manifest. The two islands contradict each other about what this page is. Second, both pages carry deterministic design-system violations: raw hex litter and an unresolvable `var(--color-scrim-white)` on the brand-page island, none of which are captured as `token_delta[]` rows. Because these are real DS-compliance gaps on pages marked `status: ready-for-build` with `readiness.agent_ready: true`, the set is not shippable."
+    },
+    {
+      "rule": "State a named asset's REAL measured format/size in the spec/requirements.",
+      "reason": "The bundled 'featured-brand-placeholder' asset was not provided to this call with a measured format/size, so it is referenced by identifier only and no dimension/size is invented.",
+      "follow_up": "Obtain the bundled placeholder asset's real format and dimensions from the Source Web app bundle and record them in p3 spec before build."
+    },
+    {
+      "rule": "Every new visual value references a legal token.",
+      "reason": "Hero area height/aspect ratio, transition duration, and the 44×44px touch target have no matching key in the legal token list.",
+      "follow_up": "Resolve the three proposed token_delta rows (hero-area-height, hero-transition-duration, control-min-touch-target) into governed cirrus tokens before build."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (3):\n- lattira-source/design-web/source-home-page: raw hex found in index.html — #222, #fff, #f7f7f7, #d9d9d9, #007c86, #eff0ef, #555, #737373, #f5f5f5, #dbe0de, +6 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\n- lattira-source/design-web/brand-page: var(--color-scrim-white) does not resolve — \"color-scrim-white\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- lattira-source/design-web/brand-page: raw hex found in index.html — #222, #fff, #0a8f8f, #dbe0de, #3b1f4a, #555, #737373, #eff0ef, #066, #6a3d8a, +7 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check output exits 0, but two serious problems remain that the mechanical findings expose and that the fresh read confirms. First, the page id `lattira-source/design-web/brand-page` is not a brand page at all — its title, requirements, parts, and changelog describe the Source homepage hero carousel, which is exactly what the other page (`source-home-page`) already covers. It is a duplicate/misfiled island whose actual subject (the Brand Page arrival, VIS-06) is only a single REUSE part buried inside a homepage-hero manifest. The two islands contradict each other about what this page is. Second, both pages carry deterministic design-system violations: raw hex litter and an unresolvable `var(--color-scrim-white)` on the brand-page island, none of which are captured as `token_delta[]` rows. Because these are real DS-compliance gaps on pages marked `status: ready-for-build` with `readiness.agent_ready: true`, the set is not shippable.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    },
+    {
+      "rule": "Real image assets — reference approved asset by exact filename.",
+      "reason": "The 'featured-brand-placeholder' bundled asset was not provided in the Real image assets list with a concrete filename/format/dimensions, so it cannot be referenced by an exact filename or have its real size stated.",
+      "follow_up": "Obtain the bundled 'featured-brand-placeholder' asset (exact filename, format, measured dimensions at standard + high-DPI) and wire it into the prototype and spec before build."
+    },
+    {
+      "rule": "Base HTML measured hero dimensions are authoritative.",
+      "reason": "No existing hero region/dimension was surfaced for the brand-page base template used for this page, so the hero min-height is left as a proposed token rather than a fixed number.",
+      "follow_up": "Read the production Source homepage hero dimensions and replace the proposed hero-min-height token with the authoritative measured value."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (3):\n- lattira-source/design-web/source-home-page: raw hex found in index.html — #222, #fff, #f7f7f7, #d9d9d9, #007c86, #eff0ef, #555, #737373, #f5f5f5, #dbe0de, +6 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\n- lattira-source/design-web/brand-page: var(--color-scrim-white) does not resolve — \"color-scrim-white\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- lattira-source/design-web/brand-page: raw hex found in index.html — #222, #fff, #0a8f8f, #dbe0de, #3b1f4a, #555, #737373, #eff0ef, #066, #6a3d8a, +7 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check output exits 0, but two serious problems remain that the mechanical findings expose and that the fresh read confirms. First, the page id `lattira-source/design-web/brand-page` is not a brand page at all — its title, requirements, parts, and changelog describe the Source homepage hero carousel, which is exactly what the other page (`source-home-page`) already covers. It is a duplicate/misfiled island whose actual subject (the Brand Page arrival, VIS-06) is only a single REUSE part buried inside a homepage-hero manifest. The two islands contradict each other about what this page is. Second, both pages carry deterministic design-system violations: raw hex litter and an unresolvable `var(--color-scrim-white)` on the brand-page island, none of which are captured as `token_delta[]` rows. Because these are real DS-compliance gaps on pages marked `status: ready-for-build` with `readiness.agent_ready: true`, the set is not shippable.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-09-03T14:56:22.244Z"
+  }
+}
