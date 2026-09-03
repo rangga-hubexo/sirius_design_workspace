@@ -9,9 +9,9 @@
     "feedback_resolved": []
   },
   "pr": {
-    "url": "https://github.com/hubexo/sirius_design_workspace/pull/56",
-    "number": 56,
-    "opened_at": "2026-09-03T14:47:27.541Z",
+    "url": "",
+    "number": null,
+    "opened_at": "",
     "merged_at": null
   },
   "pages": [
@@ -23,8 +23,8 @@
         "core"
       ],
       "version_before": "1.0.0",
-      "version_after": "1.1.0",
-      "bump": "minor",
+      "version_after": "1.0.1",
+      "bump": "patch",
       "status_after": "in-review",
       "base": {
         "from": "master",
@@ -37,14 +37,14 @@
   "requirements": {
     "ids": [
       "VIS-01",
-      "FUNC-01",
       "VIS-02",
-      "FUNC-02",
       "VIS-03",
       "VIS-04",
-      "FUNC-03",
       "VIS-05",
-      "VIS-06"
+      "VIS-06",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03"
     ],
     "total": 9,
     "covered": 9,
@@ -64,8 +64,16 @@
   "open": [],
   "deviations": [
     {
+      "rule": "previous-round-reference-dropped-for-size",
+      "reason": "lattira-spec/design-web/spec-clauses-content: this ticket's own prior-round content was too large to include alongside the Base HTML without risking the model's input-token ceiling — dropped for this call. The Base HTML (true production reference) was still sent in full; any of this ticket's own prior additions not already captured by the current Requirements/REWORK instruction may need to be re-applied manually."
+    },
+    {
       "rule": "accessibility-wcag-2.1-aa",
       "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (1):\n- lattira-spec/design-web/spec-clauses-content: var(--color-text-secondary-desc) does not resolve — \"color-text-secondary-desc\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check output is clean (exit 0, 67/67 rules, 0 errors) and the coverage story is largely sound: all six VIS-* and three FUNC-* requirements appear in the island and are genuinely satisfied by named parts, the empty-state and header copy match the spec strings verbatim, the sentence-case \"Deleted by\" rework is applied consistently across parts 9 and 11, and the island/prototype do not contradict each other. However, one deterministic finding is confirmed and blocking: a part references a design token that does not resolve and has no token_delta[] entry proposing it, so the fallback would render silently. Because that unresolvable token sits in a part the island declares agent_ready:true with an empty open[], this must be fixed before build."
     },
     {
       "rule": "no raw hex — every value references a token",
@@ -76,12 +84,17 @@
       "rule": "row/header height references a token",
       "reason": "42px grid row height carried from the existing contents table has no governed spacing/element token that matches exactly.",
       "follow_up": "Add a governed grid-row-height element token (or map 42px to an existing scale value) before build and reference it in place of the literal."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (1):\n- lattira-spec/design-web/spec-clauses-content: var(--color-text-secondary-desc) does not resolve — \"color-text-secondary-desc\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check output is clean (exit 0, 67/67 rules, 0 errors) and the coverage story is largely sound: all six VIS-* and three FUNC-* requirements appear in the island and are genuinely satisfied by named parts, the empty-state and header copy match the spec strings verbatim, the sentence-case \"Deleted by\" rework is applied consistently across parts 9 and 11, and the island/prototype do not contradict each other. However, one deterministic finding is confirmed and blocking: a part references a design token that does not resolve and has no token_delta[] entry proposing it, so the fallback would render silently. Because that unresolvable token sits in a part the island declares agent_ready:true with an empty open[], this must be fixed before build.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
     }
   ],
   "validation": {
-    "handoff_validator": "pass",
-    "registry_check": "pass",
+    "handoff_validator": "failed",
+    "registry_check": "failed",
     "accessibility": "skipped",
-    "checked_at": "2026-09-03T14:47:22.158Z"
+    "checked_at": "2026-09-03T15:18:59.161Z"
   }
 }
