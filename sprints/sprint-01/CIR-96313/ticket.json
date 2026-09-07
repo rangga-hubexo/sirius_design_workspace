@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CIR-96313",
+  "sprint": "sprint-01",
+  "branch": "sprint-01/CIR-96313",
+  "jira": {
+    "url": "",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "lattira-source/design-web/us",
+      "path": "lattira-source/design-web/us",
+      "design_system": "cirrus",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "1.0.1",
+      "version_after": "1.1.0",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/lattira-source/design-web/us",
+        "ref": "products/master-design/lattira-source/design-web/us"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "VIS-06",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03",
+      "FUNC-04",
+      "FUNC-05",
+      "FUNC-06",
+      "FUNC-07",
+      "FUNC-08"
+    ],
+    "total": 14,
+    "covered": 14,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 0,
+    "EXTENSION": 0,
+    "NET-NEW": 4,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/hero-carousel",
+      "_proposed/hero-nav-control",
+      "_proposed/hero-position-indicator",
+      "_proposed/hero-placeholder"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Exact filename/format/measured dimensions of the bundled 'featured-brand-placeholder' asset were not provided; prototype uses a stated placeholder until resolved.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Hero area height/dimensions not specified in the ticket — confirm the Base HTML's existing hero/region value is authoritative before finalising.",
+      "owner": "design",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (1):\n- lattira-source/design-web/us: raw hex found in index.html — #8249, #8250 — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The island for lattira-source/design-web/us is well-structured and coherent: all six VIS requirements map cleanly to the four parts, the FUNC-* ids are correctly listed as deferred behaviour ACs, the trigger graph and prototype do not contradict each other, and there is no placeholder copy or orphaned state. However, npm run check exits 0 only because pixel/hex enforcement is not fatal here — the deterministic finding reports raw hex (#8249, #8250) in index.html, which the island's own translation rules (\"Every visual value references a cirrus token via var(--token, fallback); values with no token are recorded as proposed token_delta rows\") forbid. Note that #8249/#8250 are the HTML entity code points for the ‹ and › chevron glyphs used in the multi-image preview frame, so this may be a false positive from the mechanical scanner reading &#8249;/&#8250; as hex — but the finding is authoritative and must be reconciled before this can pass, either by confirming they are entity glyphs (not colours) or by tokenising any genuine colour value. This is the only blocker; everything else holds."
+    },
+    {
+      "rule": "Reference every approved image asset by its exact provided filename.",
+      "reason": "The 'featured-brand-placeholder' asset was named in the ticket but no concrete filename/format/measured dimensions were supplied in the Real image assets list, so the prototype references a stated placeholder and the real bundled asset is not yet resolvable.",
+      "follow_up": "Obtain the exact bundled filename, format, and measured dimensions of 'featured-brand-placeholder' from the Source Web app and wire it into part-4 before build."
+    },
+    {
+      "rule": "Every visual value references a governed token.",
+      "reason": "Hero height, crossfade duration, and inactive-dot opacity have no matching key in the legal cirrus token list.",
+      "follow_up": "Add proposed tokens (see token_delta) or adopt the Base HTML's authoritative hero dimension, then replace the fallbacks before build."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (1):\n- lattira-source/design-web/us: raw hex found in index.html — #8249, #8250 — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The island for lattira-source/design-web/us is well-structured and coherent: all six VIS requirements map cleanly to the four parts, the FUNC-* ids are correctly listed as deferred behaviour ACs, the trigger graph and prototype do not contradict each other, and there is no placeholder copy or orphaned state. However, npm run check exits 0 only because pixel/hex enforcement is not fatal here — the deterministic finding reports raw hex (#8249, #8250) in index.html, which the island's own translation rules (\"Every visual value references a cirrus token via var(--token, fallback); values with no token are recorded as proposed token_delta rows\") forbid. Note that #8249/#8250 are the HTML entity code points for the ‹ and › chevron glyphs used in the multi-image preview frame, so this may be a false positive from the mechanical scanner reading &#8249;/&#8250; as hex — but the finding is authoritative and must be reconciled before this can pass, either by confirming they are entity glyphs (not colours) or by tokenising any genuine colour value. This is the only blocker; everything else holds.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-09-03T15:33:57.357Z"
+  }
+}

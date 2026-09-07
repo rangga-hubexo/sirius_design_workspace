@@ -202,83 +202,450 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 {
   "manifest_version": "3.1",
   "kind": "parts",
-  "page": { "id": "product/platform/page-name", "design_system": "antares", "tiers": ["lite", "core"] },
-  "title": "Sample — export button and confirm dialog",
-  "version": "0.1.0",
+  "page": {
+    "id": "lattira-source/design-web/us",
+    "design_system": "cirrus",
+    "tiers": [
+      "core"
+    ]
+  },
+  "title": "Source homepage hero carousel with rotation controls and click-through",
+  "version": "1.1.0",
   "status": "ready-for-build",
-  "ticket": "NLM-000",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-000",
-  "branch": "sprint-00/NLM-000",
-  "updated": "2026-08-03",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
+  "ticket": "CIR-96313",
+  "jira": "https://bcisuite.atlassian.net/browse/CIR-96313",
+  "branch": "sprint-01/CIR-96313",
+  "contract_split": "This handoff is design-only: hero placement, appearance, per-state visuals (multi/single/placeholder), controls, position indicator, copy, and the click-through trigger graph. Business logic — the Hero Carousel Display Service data, randomisation, session persistence, locale derivation, current-month eligibility, brand-identifier validation, and the click-time destination existence check — lives in the Jira ACs (FUNC-01..08). An agent must read both.",
+  "resolve_from_ds": "Everything not listed under parts resolves from the design system. The DS (cirrus) is unpopulated, so all parts are NET-NEW and destined for _proposed/. This file specifies only what the DS and the current page do not already know.",
   "translation_rules": [
     "The part spec/states/copy/relationships fields are the contract. Preview frames are the visual acceptance reference — screenshot and compare; their DOM is illustration, never implementation.",
-    "Build with the FE platform's component library; each part's fe_mapping.target names the component. If a library default conflicts with a spec value, the spec value wins.",
-    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer is out of scope here."
+    "Build with the FE platform's component library; each part's fe_mapping.target names the proposed component under _proposed/. If a library default conflicts with a spec value, the spec value wins.",
+    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer (destination existence check, randomisation, locale, eligibility) is out of scope here and lives in the Jira FUNC ACs.",
+    "Every visual value references a cirrus token via var(--token, fallback); values with no token are recorded as proposed token_delta rows."
   ],
-  "readiness": { "agent_ready": true, "blocked_by": [], "unfilled_slots": [] },
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
   "requirements": [
-    { "id": "VIS-01", "statement": "Data can be exported from the list header.", "acceptance": "Export button sits in the header actions area (callout 1) and opens the confirm dialog." },
-    { "id": "FUNC-*", "statement": "What export actually does, limits, errors.", "acceptance": "see Jira NLM-000 ACs — out of scope for this handoff" }
+    {
+      "id": "VIS-01",
+      "statement": "Multi-image hero is full-width below the global nav header, shows one high-res image at a time (aspect maintained, cropped/letterboxed, no distortion), with manual prev/next controls (≥44×44px, chevron glyphs, contrast via semi-transparent dark background), a position indicator (dots or '2 of 5'), and the whole area is a clickable region with pointer cursor on hover.",
+      "acceptance": "With multiple scheduled images the hero renders full-width below the header, one image at a time with visible ≥44×44px prev/next controls, a visible position indicator, and a pointer cursor over the clickable region."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Single-image hero occupies the same full-width position/dimensions as multi-image, fills with one high-res image (aspect maintained), shows NO nav controls and NO position indicator, and is a clickable region with pointer cursor on hover.",
+      "acceptance": "With exactly one scheduled image the hero renders full-width below the header with no prev/next and no indicator, and shows a pointer cursor on hover."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Placeholder hero occupies the same full-width position/dimensions and fills with the bundled 'featured-brand-placeholder' image using existing Source placeholder styling (neutral palette, subtle branding, no promo); no controls/indicator, no hover cursor, no interactive affordance — reads as a neutral default, not an error.",
+      "acceptance": "When no image is scheduled or one cannot be shown, the hero shows 'featured-brand-placeholder' with placeholder styling, no controls/indicator, no hover cursor, reading as a neutral default."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Specific-destination click-through: hero is a clickable region outside any controls; success navigates same-tab to the configured page; failure is a silent no-op with no error/feedback.",
+      "acceptance": "Clicking a hero with a configured destination navigates same-tab on success; a failed check keeps the visitor on the homepage with no visible error."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "Default brand-page click-through: hero is a clickable region outside any controls; success navigates same-tab to the manufacturer's brand page; failure is a silent no-op identical to the specific-destination failure.",
+      "acceptance": "Clicking a hero with no configured destination navigates to the brand page same-tab on success; a failed check keeps the visitor on the homepage with no visible error."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Arrival at the Brand Page from a hero click renders the standard Source Brand Page (brand profile, catalogue, documents, CPD) in the same tab, with no special banner or indicator distinguishing a hero-originated visit.",
+      "acceptance": "Arriving from a hero click renders the standard brand page identically to any other referrer, with no hero-specific banner."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "On load, current-month scheduled images are retrieved from the Hero Carousel Display Service and randomised once (no manufacturer consistently first); order persists for the session (no re-randomisation on return); first image shows immediately with no blank state; next/prev wrap; transitions are a 300–500ms crossfade/slide. Applies only when >1 image is scheduled in the locale.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Single-image state applies only when exactly one image with a valid brand identifier is scheduled; image and destination arrive as a one-item collection; click navigates same-tab; hero updates to multi/placeholder on next load/session as scheduling changes.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Placeholder state applies when no image is scheduled OR a scheduled image cannot be shown (missing brand id, asset unavailable); both are identical/indistinguishable; clicks have no effect; 'featured-brand-placeholder' is bundled (not fetched), optimised for standard and high-DPI; hero updates to a scheduled state on next load.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "For non-null configured destinations (product listing, supporting document, CPD page) the Hero Click-Through Destination Resolver checks existence/accessibility at click time before navigating; valid navigates same-tab, unverifiable is a silent no-op; destination data is per image from the Hero Carousel Display Service.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "For null/empty destinations the resolver builds the brand-page URL from the image's brand id via existing brand-route logic incorporating locale, verifies at click time, navigates same-tab on success, silent no-op on failure; every scheduled image with a valid brand id is eligible.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "Brand Page URL is built from the hero image's brand id using locale (language/country); validated before navigation; if the brand does not exist the visitor stays on the homepage; analytics tagging (e.g. 'Featured-hero-brand=true') may be appended, invisible to the visitor.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "Locale is derived on every load from the URL path '/[language]/[country]/' (e.g. '/en/gb/', '/no/no/') via existing language/region services, then passed to the Hero Carousel Display Service for that locale and current month, across all nine go-live locales: UK, US, Norway, Sweden, Denmark, Finland, Canada, Australia, New Zealand.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "Only current-month (server-side) images with a valid brand identifier in the visitor's locale are eligible; images without a valid brand id are excluded and never reach the visitor; the service enforces these rules when assembling the returned set.",
+      "acceptance": "see Jira CIR-96313 ACs — verified via data/behaviour testing, not this visual handoff."
+    }
   ],
   "overview": {
     "frames": [
-      { "label": "page header — new button at ①", "html": "<div style=\"width:420px;max-width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 18px\"><p style=\"margin:0 0 10px;font-size:16px;font-weight:700;color:#15171c\">Saved searches</p><span style=\"display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export <span style=\"display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></span></div>" }
+      {
+        "label": "multi-image hero below header — controls ② + indicator ③",
+        "html": "<div style=\"width:520px;max-width:100%;font-family:sans-serif\"><div style=\"height:22px;background:#0f766e;border-radius:4px 4px 0 0\"></div><div style=\"position:relative;height:150px;background:linear-gradient(120deg,#334155,#0f766e);border-radius:0 0 4px 4px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 8px\"><span style=\"width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center\">&#8249;</span><span style=\"width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center\">&#8250;</span><div style=\"position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px\"><span style=\"width:8px;height:8px;border-radius:50%;background:#fff\"></span><span style=\"width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)\"></span><span style=\"width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)\"></span></div></div></div>"
+      }
     ],
     "map": [
-      { "part": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED", "trigger": "click opens part-2" },
-      { "part": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE", "trigger": "opened by part-1 · Confirm closes with success toast · Cancel closes" }
+      {
+        "part": "part-1",
+        "callout": 1,
+        "name": "Hero carousel region",
+        "classification": "NET-NEW",
+        "trigger": "whole area click → resolver → same-tab nav (part-4 logic); hosts part-2 + part-3"
+      },
+      {
+        "part": "part-2",
+        "callout": 2,
+        "name": "Prev/next rotation controls",
+        "classification": "NET-NEW",
+        "trigger": "click prev/next → crossfade to adjacent image (wraps); multi-image only"
+      },
+      {
+        "part": "part-3",
+        "callout": 3,
+        "name": "Position indicator",
+        "classification": "NET-NEW",
+        "trigger": "reflects current index; multi-image only"
+      },
+      {
+        "part": "part-4",
+        "callout": 4,
+        "name": "Hero placeholder (empty/error)",
+        "classification": "NET-NEW",
+        "trigger": "non-interactive; no click, no controls"
+      }
     ]
   },
   "parts": [
     {
-      "id": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED",
-      "component": "antares/button", "variant": "secondary",
-      "change": "Existing button, new placement — moves from the toolbar overflow into the list header actions area.",
+      "id": "part-1",
+      "callout": 1,
+      "name": "Hero carousel region",
+      "classification": "NET-NEW",
+      "component": "_proposed/hero-carousel",
+      "change": "New full-width hero region below the global nav header; shows one high-res scheduled image at a time (multi- or single-image), the whole area a clickable click-through target routed by the destination resolver. Covers VIS-01, VIS-02, VIS-04, VIS-05.",
       "spec": [
-        { "prop": "placement", "value": "list header actions area, right-aligned" },
-        { "prop": "size", "value": "32px height", "token": "governed button md" },
-        { "prop": "icon", "value": "icon.download 14px leading" }
+        {
+          "prop": "placement",
+          "value": "full-width, immediately below the global navigation header",
+          "token": null
+        },
+        {
+          "prop": "width",
+          "value": "100% viewport, fluid 320px→1920px+",
+          "token": null
+        },
+        {
+          "prop": "image",
+          "value": "cover-fit, aspect ratio maintained, cropped/letterboxed, no distortion",
+          "token": null
+        },
+        {
+          "prop": "cursor",
+          "value": "pointer on hover (multi + single states only)",
+          "token": null
+        },
+        {
+          "prop": "radius",
+          "value": "none — flush edge-to-edge",
+          "token": null
+        },
+        {
+          "prop": "transition",
+          "value": "300–500ms crossfade between images (multi-image)",
+          "token": null
+        }
       ],
-      "states": { "hover": "governed secondary hover", "focus": "governed focus ring", "disabled": "when the list is empty" },
-      "copy": { "label": "Export", "aria": "Export saved searches" },
-      "relationships": { "opens": ["part-2"] },
-      "fe_mapping": { "target": "existing Button component, secondary variant", "rules": "placement change only — no new component" },
-      "preview": { "frames": [
-        { "label": "default", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export</span>" },
-        { "label": "disabled — empty list", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138;opacity:.45\">Export</span>" }
-      ] }
+      "states": {
+        "multi-image": "One image visible; hosts prev/next (part-2) and indicator (part-3); clickable outside controls.",
+        "single-image": "Same dimensions; no controls, no indicator; clickable whole area.",
+        "hover": "Pointer cursor over the clickable region.",
+        "click-success": "Same-tab navigation to configured/brand destination (VIS-04/05).",
+        "click-failure": "Silent no-op — visitor stays; no error/feedback shown.",
+        "keyboard-focus": "Region focusable; visible focus ring; Enter activates click-through."
+      },
+      "copy": {
+        "aria": "Featured brand hero — activates to view the brand or configured page",
+        "alt": "Scheduled featured-brand hero image"
+      },
+      "relationships": {
+        "hosts": [
+          "part-2",
+          "part-3"
+        ],
+        "navigates_same_tab_to": [
+          "configured destination",
+          "brand page"
+        ]
+      },
+      "fe_mapping": {
+        "target": "_proposed/hero-carousel",
+        "rules": "click-time destination existence check (FUNC-04/05) and locale routing (FUNC-06/07) resolved by FE services; not visual"
+      }
     },
     {
-      "id": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE",
-      "component": "antares/dialog", "variant": "confirm (360px)",
-      "change": "Governed confirm dialog; only copy and actions are specified here.",
+      "id": "part-2",
+      "callout": 2,
+      "name": "Prev/next rotation controls",
+      "classification": "NET-NEW",
+      "component": "_proposed/hero-nav-control",
+      "change": "New manual prev/next controls overlaid on the hero; chevron glyphs, ≥44×44px touch target, contrast via semi-transparent dark background. Multi-image only. Covers VIS-01.",
       "spec": [
-        { "prop": "width", "value": "360px", "token": "governed dialog confirm" },
-        { "prop": "actions", "value": "Cancel secondary · Export primary" }
+        {
+          "prop": "size",
+          "value": "minimum 44×44px touch target",
+          "token": null
+        },
+        {
+          "prop": "background",
+          "value": "semi-transparent dark scrim",
+          "token": "color-surface-scrim-dark"
+        },
+        {
+          "prop": "icon",
+          "value": "left/right chevron glyphs",
+          "token": null
+        },
+        {
+          "prop": "placement",
+          "value": "left/right edges (desktop); repositions to bottom-centre on narrow mobile",
+          "token": null
+        },
+        {
+          "prop": "radius",
+          "value": "circle",
+          "token": "radius-circle"
+        }
       ],
-      "states": { "default": "Cancel initially focused", "confirm": "closes; success toast (governed)", "cancel": "closes, nothing changes" },
-      "copy": { "title": "Export saved searches?", "body": "All <count> saved searches will be exported as CSV.", "cancel": "Cancel", "confirm": "Export" },
-      "relationships": { "opened_by": ["part-1"], "closes_to": "page" },
-      "fe_mapping": { "target": "existing ConfirmDialog pattern", "rules": "nothing new to build; toast via the standard snackbar path" },
-      "preview": { "frames": [
-        { "label": "confirm", "html": "<div style=\"width:360px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px;color:#454550\"><div style=\"padding:15px 20px 12px;font-weight:700;font-size:15.5px;color:#15171c\">Export saved searches?</div><div style=\"padding:0 20px 6px\"><p style=\"margin:0 0 8px\">All 12 saved searches will be exported as CSV.</p></div><div style=\"display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #eef0f3\"><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Cancel</span><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#215d95;border:1px solid #215d95;color:#fff\">Export</span></div></div>" }
-      ] }
+      "states": {
+        "default": "Both visible over the image.",
+        "hover": "Slightly increased scrim opacity.",
+        "keyboard-focus": "Visible focus ring; Enter/Space triggers rotation.",
+        "click": "Crossfade to adjacent image; wraps last→first and first→last.",
+        "hidden": "Not rendered in single-image or placeholder states."
+      },
+      "copy": {
+        "prev": "Previous image",
+        "next": "Next image"
+      },
+      "relationships": {
+        "hosted_by": [
+          "part-1"
+        ],
+        "controls": "current hero index"
+      },
+      "fe_mapping": {
+        "target": "_proposed/hero-nav-control",
+        "rules": "clicks stop propagation so control clicks do not trigger hero click-through"
+      }
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Position indicator",
+      "classification": "NET-NEW",
+      "component": "_proposed/hero-position-indicator",
+      "change": "New rotation-position indicator (dots and/or numeric counter e.g. '2 of 5') near controls / bottom-centre, styled to match controls. Multi-image only. Covers VIS-01.",
+      "spec": [
+        {
+          "prop": "style",
+          "value": "dots plus optional numeric counter '2 of 5'",
+          "token": null
+        },
+        {
+          "prop": "placement",
+          "value": "bottom-centre of hero, near controls",
+          "token": null
+        },
+        {
+          "prop": "active-dot",
+          "value": "full opacity white",
+          "token": "color-text-white"
+        },
+        {
+          "prop": "inactive-dot",
+          "value": "reduced opacity white",
+          "token": null
+        },
+        {
+          "prop": "font-size",
+          "value": "counter text",
+          "token": "font-size-12"
+        }
+      ],
+      "states": {
+        "default": "Active dot = current index; counter reflects position.",
+        "hidden": "Not rendered in single-image or placeholder states."
+      },
+      "copy": {
+        "counter": "{current} of {total}",
+        "aria": "Image {current} of {total}"
+      },
+      "relationships": {
+        "hosted_by": [
+          "part-1"
+        ],
+        "reflects": "current hero index"
+      },
+      "fe_mapping": {
+        "target": "_proposed/hero-position-indicator",
+        "rules": "purely presentational — reflects carousel index"
+      }
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Hero placeholder (empty / error)",
+      "classification": "NET-NEW",
+      "component": "_proposed/hero-placeholder",
+      "change": "New non-interactive placeholder for the empty/no-data and cannot-be-shown cases, using the bundled 'featured-brand-placeholder' asset and existing Source placeholder styling; no controls, no indicator, no hover cursor. Covers VIS-03.",
+      "spec": [
+        {
+          "prop": "asset",
+          "value": "bundled 'featured-brand-placeholder' (exact filename/format TBC — see open OPEN-1)",
+          "token": null
+        },
+        {
+          "prop": "placement",
+          "value": "same full-width position/dimensions as scheduled states",
+          "token": null
+        },
+        {
+          "prop": "palette",
+          "value": "neutral, subtle branding, no promotional content",
+          "token": "color-surface-near-white"
+        },
+        {
+          "prop": "cursor",
+          "value": "default — no pointer, no interactive affordance",
+          "token": null
+        },
+        {
+          "prop": "controls",
+          "value": "none — no prev/next, no indicator",
+          "token": null
+        }
+      ],
+      "states": {
+        "empty": "No image scheduled for current month in locale — static neutral default.",
+        "cannot-show": "Scheduled image cannot be shown (missing brand id, asset unavailable) — identical, indistinguishable from empty.",
+        "click": "No-op — clicks/taps have no effect and no feedback."
+      },
+      "copy": {
+        "alt": "Featured brands",
+        "note": "Neutral default state — not a broken or error condition"
+      },
+      "relationships": {
+        "replaces": [
+          "part-1"
+        ],
+        "hosts": []
+      },
+      "fe_mapping": {
+        "target": "_proposed/hero-placeholder",
+        "rules": "asset is app-bundled, not fetched from the Hero Carousel Display Service"
+      }
     }
   ],
-  "token_delta": [],
-  "token_note": "None — every value resolves from governed tokens or component metrics.",
+  "token_delta": [
+    {
+      "token": "proposed/hero-height",
+      "value": "responsive hero height (base HTML authoritative if present; otherwise designer-defined)",
+      "status": "proposed",
+      "reason": "No governed hero-height token in cirrus; carry the Base HTML value if the region already defines one."
+    },
+    {
+      "token": "proposed/hero-transition-duration",
+      "value": "300–500ms crossfade",
+      "status": "proposed",
+      "reason": "No governed motion-duration token in the legal list."
+    },
+    {
+      "token": "proposed/hero-control-inactive-dot-opacity",
+      "value": "white at reduced opacity",
+      "status": "proposed",
+      "reason": "No governed dot-opacity token; needs a named alpha value."
+    }
+  ],
   "tier_locks": [
-    { "surface": "Export button", "part": "part-1", "core": "Visible in the header actions area.", "lite": "LOCKED — button hidden; no export entry point.", "note": "product.json tierMap: core<->grande, lite<->tall" }
+    {
+      "surface": "Hero carousel",
+      "part": "part-1",
+      "core": "Visible on the Source homepage for all visitors.",
+      "note": "The Lattira Source storefront is public with no observed subscription tiers; captured as core per tiers map. No per-tier hero difference — single-tier page, no lock."
+    }
   ],
   "changelog": [
-    { "version": "0.1.0", "ticket": "NLM-000", "date": "2026-08-03", "changes": ["First handoff for this page."] }
+    {
+      "version": "1.1.0",
+      "ticket": "CIR-96313",
+      "date": "2026-09-03",
+      "changes": [
+        "Applied Rework instruction: 'rerun'. Re-authored the island for a clean pass against the current requirements and token/component lists.",
+        "Added full-width homepage hero below the global nav: multi-image carousel (part-1) with manual prev/next controls (part-2, ≥44×44px chevrons on scrim) and position indicator (part-3, dots + '2 of 5').",
+        "Added single-image variant (no controls/indicator) and non-clickable placeholder state (part-4) using the bundled 'featured-brand-placeholder'.",
+        "Documented click-through as whole-area same-tab navigation with silent no-op on failed destination/brand checks (VIS-04/05); FUNC-01..08 recorded as behaviour ACs deferred to Jira.",
+        "All parts NET-NEW into _proposed/ — the cirrus DS is unpopulated."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "ticket": "NLM-000",
+      "date": "2026-08-03",
+      "changes": [
+        "First handoff for this page."
+      ]
+    }
   ],
-  "deviations": [],
+  "deviations": [
+    {
+      "rule": "Reference every approved image asset by its exact provided filename.",
+      "reason": "The 'featured-brand-placeholder' asset was named in the ticket but no concrete filename/format/measured dimensions were supplied in the Real image assets list, so the prototype references a stated placeholder and the real bundled asset is not yet resolvable.",
+      "follow_up": "Obtain the exact bundled filename, format, and measured dimensions of 'featured-brand-placeholder' from the Source Web app and wire it into part-4 before build."
+    },
+    {
+      "rule": "Every visual value references a governed token.",
+      "reason": "Hero height, crossfade duration, and inactive-dot opacity have no matching key in the legal cirrus token list.",
+      "follow_up": "Add proposed tokens (see token_delta) or adopt the Base HTML's authoritative hero dimension, then replace the fallbacks before build."
+    }
+  ],
   "open": [
-    { "id": "OPEN-1", "label": "CSV filename pattern is designer preference — FE may pick a sensible default.", "owner": "design", "blocking": false }
-  ]
+    {
+      "id": "OPEN-1",
+      "label": "Exact filename/format/measured dimensions of the bundled 'featured-brand-placeholder' asset were not provided; prototype uses a stated placeholder until resolved.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Hero area height/dimensions not specified in the ticket — confirm the Base HTML's existing hero/region value is authoritative before finalising.",
+      "owner": "design",
+      "blocking": false
+    }
+  ],
+  "updated": "2026-09-03"
 }
 </script>
 
