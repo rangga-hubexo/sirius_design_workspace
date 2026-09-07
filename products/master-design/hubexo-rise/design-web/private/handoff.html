@@ -224,8 +224,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
   "readiness": {
-    "agent_ready": true,
-    "blocked_by": [],
+    "agent_ready": false,
+    "blocked_by": [
+      "the capture is an EMPTY STATE — meta.json declares empty_state: true"
+    ],
     "unfilled_slots": [
       "fe_mapping.target names the component identity (production's own data-slot); no repo is available to resolve a file path"
     ]
@@ -833,12 +835,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
+      "label": "This master is an EMPTY-STATE capture: the account had no data when it was taken, so the populated list has never been captured. Do NOT compose a populated list design from this master — capture the populated state first.",
+      "owner": "design",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-2",
       "label": "No interactive state captured for this page (menus, dialogs, hover). states.json is absent.",
       "owner": "design",
       "blocking": false
     },
     {
-      "id": "OPEN-2",
+      "id": "OPEN-3",
       "label": "fe_mapping targets name the component identity, not a repo path — no frontendRepo is recorded for hubexo-rise.",
       "owner": "engineering",
       "blocking": false
