@@ -1,84 +1,60 @@
 # NextGen — Design System for hubexo rise (Byggfakta Rise)
 
 Shipped as **`@hubexo/ui`** from `github.com/olmero/nextgen-monorepo` → `packages/ui`.
-Stack: **Tailwind v4 + Radix UI + CVA**. Theming: **light only** — no `.dark` block exists in the
-source yet.
+Stack: **Tailwind v4 + Radix UI + CVA**.
 
-**Renamed from the provisional codename `vega` on 2026-09-07.** AGENTS.md's star-name convention
-exists to stop an agent inventing a product name for a system that has none; the source names
-itself, so the real name wins. That is not a deviation.
+**Transcribed from `packages/ui/src/styles/globals.css`** on branch `main` (blob `25ef2ad40`),
+read directly on 2026-09-07 once repo access was granted.
 
-## Two foundings in one day, and why both are recorded
+## Leaf names are the source's own
 
-| | |
-| --- | --- |
-| **Morning — from measurement** | Founded as `vega` from the app's own `:root` custom properties: the union of `reference/hubexo-rise/*/tokens.json` across all 18 verified captures — 120 properties, **zero value conflicts** between pages, 118 present on every page. |
-| **Afternoon — re-based on source** | `packages/ui` was handed over as two extracted documents. Colour, radius, spacing, typography and breakpoint values are now the source's. |
+`color.primary` → `--color-primary`, `radius.md` → `--radius-md`, `spacing` → `--spacing`,
+`font.sans` → `--font-sans` — byte-for-byte what `@theme inline` exports and what the front end
+writes. A handoff citing `--color-primary` needs no translation on the way to code, which is the
+point of AGENTS.md's no-re-translation rule.
 
-The measurement pass was not wasted: the source **confirmed** every structural claim it had flagged
-as "measured, not deduped" — `secondary`/`muted`/`accent` really are one value, `link` really equals
-`accent-foreground`, `border`/`input`/`disabled` really share a value, `success`/`base-success`
-really are one role, and only weights 400 and 500 are loaded. It also caught things a hand pass had
-got wrong, which is why `components/nextgen.css` and the islands are generated, not authored.
+## Three passes in one day, and why the third is the one to trust
 
-## What the source resolved
-
-- **A spacing scale.** Tailwind v4's default 4px scale, unmodified (`--spacing: 0.25rem`). The
-  measurement pass could only ever see the base step — Tailwind generates the multiples at build
-  time and they never reach `:root`, which left 54 measured padding rows with nothing to cite.
-- **The radius ramp's real names**: `sm 6 · md 8 · lg 10 · xl 14 · full`, base `0.625rem`. The
-  measurement pass had invented `radius-2/6/8/10/12/14/16/24` — the values overlapped, the names
-  were wrong.
-- **The type ramp**, and something more important than the numbers: there is **no raw `h1`/`p`
-  styling anywhere in the product**. Three components — `Heading`, `Body`, `Caption` — own every
-  text style platform-wide, each exposing size/weight/color props. A handoff should name the
-  component and its prop, not a utility.
-- **Breakpoints** (Tailwind defaults), absent entirely before — a capture at one viewport cannot
-  reveal a breakpoint.
-- **Component variants**, e.g. Button `default · destructive · secondary · ghost · link · select ·
-  nude` × `default · sm · icon`, and that it is a pill platform-wide.
-- **That the split into `vendor.*` was right**: every default Tailwind colour scale is explicitly
-  deleted in `globals.css`, so anything scale-shaped on `:root` (Radix's greys, Sonner's toast
-  palette) came from a component library, not from the product.
-
-## ⚠ The one thing that does not reconcile
-
-**The source's stated colours are not what production renders.** `foreground` is `#2B2B2B` in the
-hand-over and `oklch(17.76% 0 0)` = `#111111` in all 18 captures — an 11-point lightness gap, far
-beyond rounding. Conversion validated: `#808080` → Oklab L `0.5999` against the published `0.5989`,
-round-trip exact.
-
-Two candidate causes, and the evidence cannot separate them:
-
-1. the hand-over states colours as **converted sRGB hex and never quotes the authored oklch**, so
-   its conversions may simply be approximate; or
-2. **repo HEAD is ahead of the deployed build** — no branch or commit was named, the Stage 1 fact
-   outstanding since 2026-09-05.
-
-Structure agrees strongly while values disagree with no clean systematic offset (five of six
-sampled colours are lighter in the source, one darker), which is exactly the pattern both
-explanations predict.
-
-**Measured cost of choosing the source values** (the design owner's call, 2026-09-07):
-
-| | before (measured values) | after (source values) |
+| | | |
 | --- | --- | --- |
-| Island colour rows with a token | 113 / 120 | **0 / 120** |
-| Colours governed, per the console | 13 / 22 | **1 / 22** |
-| Colour declarations resolving in `nextgen.css` | ~50 | **2** |
-| `border-radius` rows with a token | 51 / 56 | **51 / 51** |
-| `font-size` rows with a token | 120 / 120 | 120 / 120 |
-| Masters resolving from the DS | 13 (`:root → DS`) | **0** — see below |
+| 1 | **From measurement**, as `vega` | The app's own `:root` across all 18 verified captures — 120 properties, **zero value conflicts**, 118 on every page. Right values, invented names. |
+| 2 | **From a hand-over document**, renamed `nextgen` | Right about the radius ramp's names. **Wrong about colour**, and it presented Tailwind defaults and component props as design-system tokens. |
+| 3 | **From `globals.css`** | What is here now. |
 
-`tokenise-master.mjs` aliases a production declaration onto a token only when the two are
-byte-equal, so with these values nothing aliases. The 13 masters that had been tokenised were
-restored to their pure captures: they stay **pixel-true**, and they stop resolving from this build.
-Leaving the stale layer in place would have been worse — it was a snapshot of the old values, so the
-masters would have *looked* tokenised while no longer following the DS at all.
+Pass 2 stated colours as **converted sRGB hex** and never quoted the authored oklch: it gave
+`foreground` as `#2B2B2B` where the authored value is `oklch(0.1776 0 0)` = `#111111`. Adopting
+those hexes cost **120 of 120** island colour rows their token, dropped the console from 13/22
+colours governed to 1/22, and left the 12 masters unable to alias anything — `tokenise-master.mjs`
+aliases only on byte-equality.
 
-**Reading `packages/ui/src/styles/globals.css` directly — the authored oklch plus its commit — is
-what settles this.** Direct repo access is still not granted: the repo answers 404 for
-`maureen2026`, who is not an `olmero` org member (re-verified 2026-09-07).
+Reading `globals.css` settled it in one line: **every authored oklch is exactly what the captures
+measured.** The capture-founded values were right all along, and pass 3 restores them —
+colour is back to **114 of 120** rows (the six are alpha variants the source does not declare
+either) and all 12 masters resolve from the DS again at 0% pixel change.
+
+The lesson is recorded because it will recur: **a second-hand extraction is not the source, and a
+converted hex is not an authored value.**
+
+## What the source actually declares — and what it does not
+
+- **Radius is derived, not a ramp.** `@theme inline` computes `sm = max(radius − 4px, 0)`,
+  `md = radius − 2px`, `lg = radius`, `xl = radius + 4px` from `--radius: 0.625rem`. Resolved here
+  to the literals those produce (6/8/10/14px), but the derivation is the contract. **There is no
+  `--radius-full`** — a fully-rounded corner is Tailwind's `rounded-full`, not a DS token.
+- **Spacing is one value**: `--spacing: 0.25rem`. Tailwind generates every multiple at build time,
+  which is why they never reach `:root` and why a measured 10px padding maps to no token at all.
+- **There are no font-size tokens.** Three components — `Heading`, `Body`, `Caption` — own every
+  text style and take size as a **prop**. A handoff must name the component and its prop. Two
+  weights are loaded via `@font-face`: 400 and 500, every weight the captures measured.
+- **There are no breakpoint tokens.** Tailwind defaults, inherited unmodified.
+- 22 default Tailwind colour scales are set to `initial`, so semantic tokens are the only colours
+  the product ships — which is why Radix's greys and Sonner's toast palette sit under `vendor.*`.
+- The chart colours carry the source's own comment: *"No values set in the design system for these
+  colors."*
+
+Everything Tailwind supplies rather than the DS is kept under `_tailwindDefaults` and
+`_componentTypography` — outside the token namespace, so a measured value can be explained
+without inventing a token for it.
 
 ## Using it
 
@@ -86,12 +62,11 @@ what settles this.** Direct repo access is still not granted: the repo answers 4
 npm run build:tokens          # regenerate build/ from tokens.json (the SSOT)
 ```
 
-`css_var` is read from the build, never kebab-cased by hand: the keys of `build/tokens.flat.json`
-are the exported names minus the leading dashes, so `css_var = "--" + key`
-(`color.brand.primary` → `--color-brand-primary`).
+`css_var = "--" + key` of `build/tokens.flat.json`, read from the build and never kebab-cased by
+hand.
 
 `components/nextgen.css` is **the resolvable component list** — a handoff part may reference
 `nextgen/<name>` only for a name with a selector in it. It and `components/index.html` are both
 **generated** by `gen_ds_components.py` from what the promoted masters actually render; do not
-hand-edit either. Selectors target `[data-slot="…"]` because that is how the product's own markup
+hand-edit either. Selectors target `[data-slot="…"]`, which is how the product's own markup
 identifies its components.
