@@ -1,0 +1,12 @@
+{
+  "_note": "States for this reference page. The base state carries a MACHINE-READABLE verify exemption (verify-capture.mjs lines 54-74): check + reason are both required, because a silent exemption is indistinguishable from a bug.",
+  "states": [
+    {
+      "id": "base",
+      "verify_exemption": {
+        "check": "offline-render",
+        "reason": "Genuinely sparse authenticated empty state ('No lists created yet'), not a blank or errored page. Live DOM is 154 elements — only just above the 150 authenticated floor — and the offline render loses the ~9 script-injected elements that always drop out of a static baseline (the documented 'Ask me anything' class of widget), landing at 145 and so under the floor. PROOF NOTHING VISIBLE IS LOST: pixel-delta 0% and same-dimensions 2880x1800 live vs offline — the dropped nodes render nothing. Re-capturing cannot change this: the floor is calibrated for authenticated pages that have content, and this account has none to show. Lowering defaults.verify.loginTrapMaxElements or the floor globally would weaken the blank-page and error-shell guard for every other page, which is why this is scoped here as an exemption instead. Revisit if this page is ever captured on an account that has data."
+      }
+    }
+  ]
+}
