@@ -239,7 +239,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "VIS-02",
       "statement": "Every governed colour resolves to a vega token rather than a literal.",
-      "acceptance": "NOT MET at seed time: meta.json -> tokenized is false, so the master carries production's own literals. Closes by running tokenise-master.mjs, which proves 0% pixel change."
+      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/vega/build/tokens.css, verified at 0% pixel change. 131 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
     },
     {
       "id": "FUNC-01",
@@ -823,8 +823,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "No raw hex / every governed colour resolves to a vega token",
-      "reason": "meta.json -> tokenized is false: the master is the capture as-is, so it still carries production's literals.",
-      "follow_up": "Run tokenise-master.mjs --product hubexo-rise --page companies --verify."
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/vega by tokenise-master.mjs at 0% pixel change, but 131 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     }
   ],
   "open": [
