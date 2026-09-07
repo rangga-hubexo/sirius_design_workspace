@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hubexo-rise Capture Inspector – All Captures</title>
+<script>/* apply the saved theme before first paint — no flash */
+(function () { var t = localStorage.getItem('dc-theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+<style>
+  /* Design Capture Console design system — white surface, 1px borders,
+     shadow only on hover/overlays, blue primary, dark mode via dc-theme. */
+  :root{
+    color-scheme: light;
+    --ink:#1c2025; --ink2:#495567; --ink3:#6b7280; --ink4:#9aa6b2;
+    --bg:#fff; --surface:#fff; --panel:#f9fafb; --hair:#e5eaf2; --hair2:#f0f3f8;
+    --bar:rgba(255,255,255,.9);
+    --acc:#0072e5; --acc-d:#0059b2; --acc-s:#ebf5ff;
+    --ok:#1aa251; --ok-s:#eaf6ec; --warn:#ab6800; --warn-s:#fff9eb;
+    --bad:#d32f2f; --bad-s:#fdecea;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --r:8px; --r2:12px;
+    --sh:0 0 0 rgba(0,0,0,0);
+    --sh2:0 2px 8px rgba(61,71,82,.10);
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+    --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+    --bar:rgba(10,25,41,.88);
+    --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+    --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+    --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+    --sh2:0 2px 8px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+      --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+      --bar:rgba(10,25,41,.88);
+      --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+      --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+      --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+      --sh2:0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-size:12px;background:var(--hair2);padding:2px 4px;border-radius:3px}
+
+  .bar{position:sticky;top:0;z-index:40;background:var(--bar);
+    backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--hair)}
+  .barin{max-width:1340px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+  .glyph{width:28px;height:28px;border-radius:var(--r);background:var(--acc);
+    display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+  .bar a.back{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;
+    padding:8px 12px;border-radius:var(--r)}
+  .bar a.back:hover{color:var(--ink);background:var(--hair2)}
+  .tbtn{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--hair);
+    border-radius:var(--r);background:var(--surface);color:var(--ink2);cursor:pointer;padding:0}
+  .tbtn:hover{border-color:var(--acc);color:var(--acc)}
+  .tbtn svg{width:18px;height:18px}
+  .tbtn .sun{display:none}
+  :root[data-theme="dark"] .tbtn .sun{display:block}
+  :root[data-theme="dark"] .tbtn .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tbtn .sun{display:block}
+    :root:not([data-theme="light"]) .tbtn .moon{display:none}
+  }
+
+  .wrap{max-width:1340px;margin:0 auto;padding:0 24px 96px}
+  .hero{padding:48px 0 8px}
+  .eyebrow{display:inline-flex;font:700 12px var(--sans);letter-spacing:.02em;color:var(--acc);
+    background:var(--acc-s);padding:6px 12px;border-radius:999px;margin:0 0 16px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{margin:0;color:var(--ink2);font-size:16px;max-width:70ch}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stat{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px 18px;box-shadow:var(--sh);min-width:0}
+  .stat b{display:block;font-size:clamp(20px,2.2vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;
+    overflow-wrap:break-word;word-break:break-word}
+  .stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)}
+  .stat span{font:600 12px var(--sans);color:var(--ink3)}
+
+  section.blk{margin-top:64px;scroll-margin-top:72px}
+  .shead{display:flex;align-items:flex-start;gap:16px;margin:0 0 20px}
+  .snum{flex:none;width:32px;height:32px;border-radius:var(--r);background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font:700 12px var(--sans)}
+  .shead h2{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+  .shead p{margin:0;color:var(--ink3);font-size:14px;max-width:82ch;line-height:1.6}
+
+  .panel{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:20px 24px;box-shadow:var(--sh)}
+  .panel h3{margin:0 0 16px;font-size:16px;font-weight:700}
+  .psub{margin:0 0 16px;font-size:14px;color:var(--ink3)}
+
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .swatch{display:flex;align-items:center;gap:10px;border:1px solid var(--hair);border-radius:var(--r);
+    padding:8px 10px;background:var(--surface);cursor:pointer;transition:all .16s}
+  .swatch:hover{box-shadow:var(--sh2);border-color:var(--acc)}
+  .swatch i{flex:none;width:28px;height:28px;border-radius:var(--r);border:1px solid rgba(0,0,0,.08)}
+  .swatch b{display:block;font:600 10px var(--mono);color:var(--ink);word-break:break-all;max-width:80px}
+  .swatch span{display:block;font-size:11px;color:var(--ink4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .swatch.gov{border-color:#c7e8d5;background:var(--ok-s)}
+  .swatch.gov span{color:var(--ok);font-weight:600}
+
+  .radrow{display:flex;flex-wrap:wrap;gap:12px}
+  .rad{text-align:center;flex:1 1 80px}
+  .rad i{display:block;width:48px;height:48px;background:var(--acc-s);border:2px solid var(--acc);margin:0 auto 6px;opacity:.4}
+  .rad.active i{opacity:1}
+  .rad b{display:block;font:600 10px var(--mono);color:var(--ink2);margin:4px 0 2px;word-break:break-word}
+  .rad span{font-size:11px;color:var(--ink4)}
+
+  .shrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:8px 4px}
+  .shx{background:var(--surface);border-radius:var(--r2);padding:16px;border:1px solid var(--hair2);transition:all .16s}
+  .shx:hover{box-shadow:var(--sh2)}
+  .shx i{display:block;height:56px;border-radius:var(--r);background:var(--surface);margin-bottom:12px}
+  .shx b{display:block;font:400 12px var(--mono);color:var(--ink3);line-height:1.5;word-break:break-word}
+  .shx span{font-size:12px;color:var(--ink4)}
+
+  .sizegrid{display:flex;flex-wrap:wrap;gap:6px}
+  .sz{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--hair);border-radius:999px;
+    padding:4px 12px;background:var(--surface);font:600 12px var(--sans);transition:all .16s}
+  .sz:hover{background:var(--panel);border-color:var(--acc)}
+  .sz em{font-style:normal;font-weight:400;font-size:12px;color:var(--ink4)}
+  .sz.frac{background:var(--warn-s);border-color:#f2e0c2;color:var(--warn)}
+  .sz.frac em{color:var(--warn)}
+
+  .vargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+  .var{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--ink2);
+    border-bottom:1px solid var(--hair2);padding:6px 4px;transition:background .16s}
+  .var:hover{background:var(--panel)}
+  .var i{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+  .var b{font-weight:600;color:var(--ink)}
+  .var .tk{margin-left:auto;font:600 10px var(--sans);color:var(--ok);background:var(--ok-s);
+    border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+  .pggroup{margin-top:32px}
+  .pgname{font-size:20px;margin:0 0 12px;letter-spacing:-.02em}
+  .pgname span{font:600 12px var(--sans);color:var(--ink4);margin-left:8px}
+  .capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .cap{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px;
+    box-shadow:var(--sh);border-top:3px solid var(--hair);transition:box-shadow .16s;overflow:hidden}
+  .cap:hover{box-shadow:var(--sh2)}
+  .cap.v-ok{border-top-color:var(--ok)}
+  .cap.v-bad{border-top-color:var(--bad)}
+  .cap header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .cap h3{margin:0;font-size:16px;word-break:break-word;line-height:1.3}
+  .capmeta{margin:2px 0 0;font-size:12px;color:var(--ink3);word-break:break-word}
+  .vbadge{flex:none;font:700 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;background:var(--hair2);color:var(--ink3);white-space:nowrap}
+  .cap.v-ok .vbadge{background:var(--ok-s);color:var(--ok)}
+  .cap.v-bad .vbadge{background:var(--bad-s);color:var(--bad)}
+  .prov{margin:0 0 10px;font-size:12px;color:var(--ink3);line-height:1.4;word-break:break-word}
+  .cks{display:flex;flex-wrap:wrap;gap:4px}
+  .ck{font:600 12px var(--sans);padding:3px 10px;border-radius:999px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ck.ok{background:var(--ok-s);color:var(--ok)}
+  .ck.bad{background:var(--bad-s);color:var(--bad)}
+  .deltarow{display:flex;align-items:center;gap:10px;margin-top:12px;font:600 12px var(--sans);color:var(--ink3)}
+  .deltabar{position:relative;flex:1;height:6px;border-radius:999px;background:var(--hair2);overflow:hidden;min-width:60px}
+  .deltabar i{display:block;height:100%;border-radius:999px}
+  .deltarow b{font-size:12px;flex:none;min-width:50px}
+  .deltarow .lim{font-weight:400;color:var(--ink4)}
+
+  footer.foot{margin-top:64px;padding:24px;background:var(--surface);border:1px solid var(--hair);
+    border-radius:var(--r2);font-size:12px;color:var(--ink3);line-height:1.7;box-shadow:var(--sh)}
+  footer.foot b{color:var(--ink2)}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+</style></head><body><div class="bar">
+  <div class="barin">
+    <span class="brand"><span class="glyph">🔍</span> Capture Inspector</span>
+    <a class="back" href="hubexo-rise-console.html">← Back To Console</a>
+    <button class="tbtn" id="theme" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+      <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7 7 0 0 1 8.5 3 7 7 0 1 0 17 11.5z"/></svg>
+      <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Design Capture · Production Analysis</p>
+    <h1>18 Captures. <em>Raw Production Data.</em></h1>
+    <p class="lede">Everything on this page is read straight from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> in <code>reference/hubexo-rise/</code> — the files design-capture generates on every run. Nothing is typed in.</p>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>Captures On Disk</span></div>
+      <div class="stat ok"><b>18</b><span>Passed All 7 Checks</span></div>
+      <div class="stat bad"><b>0</b><span>Failing Verification</span></div>
+      <div class="stat"><b>13/22</b><span>Colours With Tokens</span></div>
+    </div>
+  </div>
+
+  <section class="blk" id="palette">
+    <header class="shead"><span class="snum">01</span>
+      <div><h2>Observed Palette</h2>
+      <p>All text and background colours from production captures, most-used first. <b>Green cards</b> already exist as tokens — the swatch names it. The rest is either third-party UI or a literal that needs a governance decision.</p></div></header>
+    <div class="panel">
+      <h3>Colours — 22 Total</h3>
+      <div class="palette">
+                <div class="swatch"><i style="background:oklab(0.1776 0 0 / 0.7);"></i><div><b>oklab(0.1776 0 0 / 0.7)</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.1776 0 0);"></i><div><b>oklch(0.1776 0 0)</b><span>--color-surface-foreground · 18 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.4911 0.0034 128.54);"></i><div><b>oklch(0.4911 0.0034 128.54)</b><span>--color-surface-muted-foreground · 18 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(1 0 0);"></i><div><b>oklch(1 0 0)</b><span>--color-surface-background · 18 captures</span></div></div>
+        <div class="swatch"><i style="background:oklab(0 0 0 / 0.4);"></i><div><b>oklab(0 0 0 / 0.4)</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.5459 0.2153 270.7);"></i><div><b>oklch(0.5459 0.2153 270.7)</b><span>--color-state-info · 18 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.8842 0.0054 106.51);"></i><div><b>oklch(0.8842 0.0054 106.51)</b><span>--color-brand-secondary-hover · 18 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.9748 0.0066 106.52);"></i><div><b>oklch(0.9748 0.0066 106.52)</b><span>--color-surface-card-hover · 18 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.2336 0.0515 146.07);"></i><div><b>oklch(0.2336 0.0515 146.07)</b><span>--color-brand-primary · 17 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.9349 0.0452 144.2);"></i><div><b>oklch(0.9349 0.0452 144.2)</b><span>--color-brand-primary-foreground · 16 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.8346 0.1787 146.32);"></i><div><b>oklch(0.8346 0.1787 146.32)</b><span>--color-interactive-tabs-active · 9 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.4745 0.1024 146.13);"></i><div><b>oklch(0.4745 0.1024 146.13)</b><span>--color-brand-accent-foreground · 2 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.6879 0.2015 22.48);"></i><div><b>oklch(0.6879 0.2015 22.48)</b><span>--color-state-destructive · 2 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(0, 0, 0);"></i><div><b>#000000</b><span>background · text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 255, 255);"></i><div><b>#ffffff</b><span>background · text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(229, 227, 223);"></i><div><b>#e5e3df</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(230, 230, 230);"></i><div><b>#e6e6e6</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(232, 234, 237);"></i><div><b>#e8eaed</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(245, 245, 245);"></i><div><b>#f5f5f5</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.59);"></i><div><b>#000000 @ 0.59</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.9439 0.0106 106.6);"></i><div><b>oklch(0.9439 0.0106 106.6)</b><span>--color-interactive-tabs-background-dark · 1 captures</span></div></div>
+        <div class="swatch gov"><i style="background:oklch(0.715 0.153 146);"></i><div><b>oklch(0.715 0.153 146)</b><span>--color-state-success · 1 captures</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="type">
+    <header class="shead"><span class="snum">02</span>
+      <div><h2>Type Scale As Captured</h2>
+      <p><b>Amber pills are fractional sizes</b> — 11.375px, 19.6px — which no designer chose: they are browser em-scaling artifacts, the clearest sign a page was styled without tokens. The count is how many captures each size appears in.</p></div></header>
+    <div class="panel">
+      <h3>Font Sizes — 12 Distinct, 12 Fractional</h3>
+      <p class="psub">A tokenised page would show five or six whole numbers here.</p>
+      <div class="sizegrid">
+                <span class="sz frac">10px<em>no token · 2 captures</em></span>
+        <span class="sz frac">11px<em>no token · 2 captures</em></span>
+        <span class="sz frac">12px<em>no token · 18 captures</em></span>
+        <span class="sz frac">14px<em>no token · 18 captures</em></span>
+        <span class="sz frac">16px<em>no token · 18 captures</em></span>
+        <span class="sz frac">18px<em>no token · 12 captures</em></span>
+        <span class="sz frac">20px<em>no token · 9 captures</em></span>
+        <span class="sz frac">22px<em>no token · 2 captures</em></span>
+        <span class="sz frac">30px<em>no token · 17 captures</em></span>
+        <span class="sz frac">60px<em>no token · 1 captures</em></span>
+        <span class="sz frac">72px<em>no token · 1 captures</em></span>
+        <span class="sz frac">96px<em>no token · 1 captures</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="shape">
+    <header class="shead"><span class="snum">03</span>
+      <div><h2>Radii & Shadows, Rendered</h2>
+      <p>Not names — the actual captured values, applied to real boxes. What production ships is what you see.</p></div></header>
+    <div class="panel">
+      <h3>Border Radii — 10 Distinct</h3>
+      <p class="psub">Each square wears its captured value.</p>
+      <div class="radrow">
+                <div class="rad active"><i style="border-radius:3.35544e+07px"></i><b>3.35544e+07px</b><span>component geometry · 18 captures</span></div>
+        <div class="rad active"><i style="border-radius:8px"></i><b>8px</b><span>component geometry · 18 captures</span></div>
+        <div class="rad active"><i style="border-radius:14px"></i><b>14px</b><span>component geometry · 14 captures</span></div>
+        <div class="rad active"><i style="border-radius:24px"></i><b>24px</b><span>component geometry · 7 captures</span></div>
+        <div class="rad active"><i style="border-radius:6px"></i><b>6px</b><span>component geometry · 7 captures</span></div>
+        <div class="rad active"><i style="border-radius:2px"></i><b>2px</b><span>component geometry · 3 captures</span></div>
+        <div class="rad active"><i style="border-radius:12px"></i><b>12px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:16px"></i><b>16px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:50%"></i><b>50%</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:10px"></i><b>10px</b><span>component geometry · 1 captures</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3>Box Shadows — 5 Distinct</h3>
+      <p class="psub">Each tile carries its captured shadow.</p>
+      <div class="shrow">
+                <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0 / 0.05) 0px 1px 3px 0px"></i><b>rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0 0 0 / 0.05) 0px 1px 3px 0px</b><br><span>unmatched · 18 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.3) 0px 1px 4px -1px"></i><b>rgba(0, 0, 0, 0.3) 0px 1px 4px -1px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"></i><b>rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px</b><br><span>unmatched · 1 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(1 0 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"></i><b>rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(1 0 0) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px</b><br><span>unmatched · 1 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.1776 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"></i><b>rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.1776 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px</b><br><span>unmatched · 1 captures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="vars">
+    <header class="shead"><span class="snum">04</span>
+      <div><h2>CSS Variables In Production</h2>
+      <p>The <code>:root</code> variables the live app actually runs on — 120 distinct across all captures. A green tag means the value already exists in the design system under that token name.</p></div></header>
+    <div class="panel">
+      <div class="vargrid">
+                <div class="var"><b>--background</b> oklch(100% 0 0)</div>
+        <div class="var"><b>--foreground</b> oklch(17.76% 0 0)</div>
+        <div class="var"><b>--card</b> oklch(100% 0 0)</div>
+        <div class="var"><b>--card-foreground</b> oklch(17.76% 0 0)</div>
+        <div class="var"><b>--popover</b> oklch(100% 0 0)</div>
+        <div class="var"><b>--popover-foreground</b> oklch(17.76% 0 0)</div>
+        <div class="var"><b>--primary</b> oklch(23.36% .0515 146.07)</div>
+        <div class="var"><b>--primary-foreground</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--secondary</b> oklch(97.48% .0066 106.52)</div>
+        <div class="var"><b>--secondary-foreground</b> oklch(23.36% .0515 146.07)</div>
+        <div class="var"><b>--muted</b> oklch(97.48% .0066 106.52)</div>
+        <div class="var"><b>--muted-foreground</b> oklch(49.11% .0034 128.54)</div>
+        <div class="var"><b>--accent</b> oklch(97.48% .0066 106.52)</div>
+        <div class="var"><b>--accent-foreground</b> oklch(47.45% .1024 146.13)</div>
+        <div class="var"><b>--destructive</b> oklch(68.79% .2015 22.48)</div>
+        <div class="var"><b>--destructive-foreground</b> oklch(28.27% .0913 7.75)</div>
+        <div class="var"><b>--disabled</b> oklch(88.42% .0054 106.51)</div>
+        <div class="var"><b>--disabled-foreground</b> oklch(49.11% .0034 128.54)</div>
+        <div class="var"><b>--error-foreground</b> oklch(43.95% .1541 9.75)</div>
+        <div class="var"><b>--success</b> oklch(71.5% .153 146)</div>
+        <div class="var"><b>--info</b> oklch(54.59% .2153 270.7)</div>
+        <div class="var"><b>--info-foreground</b> oklch(100% 0 0)</div>
+        <div class="var"><b>--warning</b> oklch(80.51% .1186 65.14)</div>
+        <div class="var"><b>--warning-foreground</b> oklch(30.87% .0622 47.1)</div>
+        <div class="var"><b>--base-success</b> oklch(71.48% .1577 146.07)</div>
+        <div class="var"><b>--active</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--active-foreground</b> oklch(23.36% .0515 146.07)</div>
+        <div class="var"><b>--notification-new</b> oklch(71.52% .1533 146.24)</div>
+        <div class="var"><b>--link</b> oklch(47.45% .1024 146.13)</div>
+        <div class="var"><b>--primary-hover</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--secondary-hover</b> oklch(88.42% .0054 106.51)</div>
+        <div class="var"><b>--card-hover</b> oklch(97.48% .0066 106.52)</div>
+        <div class="var"><b>--destructive-hover</b> oklch(28.27% .0913 7.75)</div>
+        <div class="var"><b>--destructive-hover-foreground</b> oklch(68.79% .2015 22.48)</div>
+        <div class="var"><b>--border</b> oklch(88.42% .0054 106.51)</div>
+        <div class="var"><b>--input</b> oklch(88.42% .0054 106.51)</div>
+        <div class="var"><b>--ring</b> oklch(79.01% .0057 117.95)</div>
+        <div class="var"><b>--ring-offset</b> oklch(100% 0 0)</div>
+        <div class="var"><b>--placeholder</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--select</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--tabs-active</b> oklch(83.46% .1787 146.32)</div>
+        <div class="var"><b>--tabs-background-dark</b> oklch(94.39% .0106 106.6)</div>
+        <div class="var"><b>--chart-1</b> oklch(54.59% .2153 270.7)</div>
+        <div class="var"><b>--chart-2</b> oklch(47.45% .1024 146.13)</div>
+        <div class="var"><b>--chart-3</b> oklch(55% .22 263)</div>
+        <div class="var"><b>--chart-4</b> oklch(49% .22 264)</div>
+        <div class="var"><b>--chart-5</b> oklch(42% .18 266)</div>
+        <div class="var"><b>--chart-green-1</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--chart-green-2</b> oklch(83.46% .1787 146.32)</div>
+        <div class="var"><b>--chart-green-3</b> oklch(71.52% .1533 146.24)</div>
+        <div class="var"><b>--chart-green-4</b> oklch(47.45% .1024 146.13)</div>
+        <div class="var"><b>--chart-green-5</b> oklch(23.36% .0515 146.07)</div>
+        <div class="var"><b>--chart-blue-1</b> oklch(54.59% .2153 270.7)</div>
+        <div class="var"><b>--chart-blue-2</b> oklch(34.51% .1775 268.88)</div>
+        <div class="var"><b>--chart-blue-3</b> oklch(21.75% .0976 271.14)</div>
+        <div class="var"><b>--chart-red-1</b> oklch(68.79% .2015 22.48)</div>
+        <div class="var"><b>--sidebar-background</b> oklch(97.48% .0066 106.52)</div>
+        <div class="var"><b>--sidebar-foreground</b> oklch(17.76% 0 0)</div>
+        <div class="var"><b>--sidebar-primary</b> oklch(23.36% .0515 146.07)</div>
+        <div class="var"><b>--sidebar-primary-foreground</b> oklch(97.48% .0066 106.52)</div>
+        <div class="var"><b>--sidebar-accent</b> oklch(93.49% .0452 144.2)</div>
+        <div class="var"><b>--sidebar-accent-foreground</b> oklch(23.36% .0515 146.07)</div>
+        <div class="var"><b>--sidebar-border</b> oklch(88.42% .0054 106.51)</div>
+        <div class="var"><b>--sidebar-ring</b> oklch(79.01% .0057 117.95)</div>
+        <div class="var"><b>--radius</b> .625rem</div>
+        <div class="var"><b>--shadow-2xs-base</b> 0 1px 3px 0px oklch(0% 0 0/.05)</div>
+        <div class="var"><b>--shadow-xs-base</b> 0 1px 3px 0px oklch(0% 0 0/.05)</div>
+        <div class="var"><b>--shadow-sm-base</b> 0 1px 3px 0px oklch(0% 0 0/.1),0 1px 2px -1px oklch(0% 0 0/.</div>
+        <div class="var"><b>--shadow-base</b> 0 1px 3px 0px oklch(0% 0 0/.1),0 1px 2px -1px oklch(0% 0 0/.</div>
+        <div class="var"><b>--shadow-md-base</b> 0 1px 3px 0px oklch(0% 0 0/.1),0 2px 4px -1px oklch(0% 0 0/.</div>
+        <div class="var"><b>--shadow-lg-base</b> 0 1px 3px 0px oklch(0% 0 0/.1),0 4px 6px -1px oklch(0% 0 0/.</div>
+        <div class="var"><b>--shadow-xl-base</b> 0 1px 3px 0px oklch(0% 0 0/.1),0 8px 10px -1px oklch(0% 0 0/</div>
+        <div class="var"><b>--shadow-2xl-base</b> 0 1px 3px 0px oklch(0% 0 0/.25)</div>
+        <div class="var"><b>--spacing</b> .25rem</div>
+        <div class="var"><b>--toast-icon-margin-start</b> 4px</div>
+        <div class="var"><b>--toast-icon-margin-end</b> -3px</div>
+        <div class="var"><b>--toast-svg-margin-start</b> 0px</div>
+        <div class="var"><b>--toast-svg-margin-end</b> -1px</div>
+        <div class="var"><b>--toast-button-margin-start</b> 0</div>
+        <div class="var"><b>--toast-button-margin-end</b> auto</div>
+        <div class="var"><b>--toast-close-button-start</b> unset</div>
+        <div class="var"><b>--toast-close-button-end</b> 0</div>
+        <div class="var"><b>--toast-close-button-transform</b> translate(35%, -35%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 99%)"></i><b>--gray1</b> hsl(0, 0%, 99%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 97.3%)"></i><b>--gray2</b> hsl(0, 0%, 97.3%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 95.1%)"></i><b>--gray3</b> hsl(0, 0%, 95.1%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 93%)"></i><b>--gray4</b> hsl(0, 0%, 93%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 90.9%)"></i><b>--gray5</b> hsl(0, 0%, 90.9%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 88.7%)"></i><b>--gray6</b> hsl(0, 0%, 88.7%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 85.8%)"></i><b>--gray7</b> hsl(0, 0%, 85.8%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 78%)"></i><b>--gray8</b> hsl(0, 0%, 78%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 56.1%)"></i><b>--gray9</b> hsl(0, 0%, 56.1%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 52.3%)"></i><b>--gray10</b> hsl(0, 0%, 52.3%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 43.5%)"></i><b>--gray11</b> hsl(0, 0%, 43.5%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 9%)"></i><b>--gray12</b> hsl(0, 0%, 9%)</div>
+        <div class="var"><b>--border-radius</b> 8px</div>
+        <div class="var"><b>--y</b> translateY(40%)</div>
+        <div class="var"><b>--lift-amount</b> calc(var(--lift) * var(--gap))</div>
+        <div class="var"><b>--lift</b> -1</div>
+        <div class="var"><b>--scale</b> var(--toasts-before) * 0.05 + 1</div>
+        <div class="var"><i style="background:#000"></i><b>--normal-bg</b> #000</div>
+        <div class="var"><i style="background:hsl(0, 0%, 20%)"></i><b>--normal-border</b> hsl(0, 0%, 20%)</div>
+        <div class="var"><b>--normal-text</b> var(--gray1)</div>
+        <div class="var"><i style="background:hsl(150, 100%, 6%)"></i><b>--success-bg</b> hsl(150, 100%, 6%)</div>
+        <div class="var"><i style="background:hsl(147, 100%, 12%)"></i><b>--success-border</b> hsl(147, 100%, 12%)</div>
+        <div class="var"><i style="background:hsl(150, 86%, 65%)"></i><b>--success-text</b> hsl(150, 86%, 65%)</div>
+        <div class="var"><i style="background:hsl(215, 100%, 6%)"></i><b>--info-bg</b> hsl(215, 100%, 6%)</div>
+        <div class="var"><i style="background:hsl(223, 43%, 17%)"></i><b>--info-border</b> hsl(223, 43%, 17%)</div>
+        <div class="var"><i style="background:hsl(216, 87%, 65%)"></i><b>--info-text</b> hsl(216, 87%, 65%)</div>
+        <div class="var"><i style="background:hsl(64, 100%, 6%)"></i><b>--warning-bg</b> hsl(64, 100%, 6%)</div>
+        <div class="var"><i style="background:hsl(60, 100%, 9%)"></i><b>--warning-border</b> hsl(60, 100%, 9%)</div>
+        <div class="var"><i style="background:hsl(46, 87%, 65%)"></i><b>--warning-text</b> hsl(46, 87%, 65%)</div>
+        <div class="var"><i style="background:hsl(358, 76%, 10%)"></i><b>--error-bg</b> hsl(358, 76%, 10%)</div>
+        <div class="var"><i style="background:hsl(357, 89%, 16%)"></i><b>--error-border</b> hsl(357, 89%, 16%)</div>
+        <div class="var"><i style="background:hsl(358, 100%, 81%)"></i><b>--error-text</b> hsl(358, 100%, 81%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 12%)"></i><b>--normal-bg-hover</b> hsl(0, 0%, 12%)</div>
+        <div class="var"><i style="background:hsl(0, 0%, 25%)"></i><b>--normal-border-hover</b> hsl(0, 0%, 25%)</div>
+        <div class="var"><b>--size</b> 16px</div>
+        <div class="var"><b>--color-projecting</b> var(--color-chart-1)</div>
+        <div class="var"><b>--color-constructionStarts</b> var(--color-chart-2)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="captures">
+    <header class="shead"><span class="snum">05</span>
+      <div><h2>Every Capture, Verified</h2>
+      <p>One card per capture folder: provenance from <code>capture-meta.json</code>, the seven checks from <code>verify-report.json</code> (hover a pill for the exact detail), and the pixel delta against its 3% budget.</p></div></header>
+    
+    <div class="pggroup">
+      <h3 class="pgname">analytics <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>analytics · base</h3>
+            <p class="capmeta">2026-09-05T13:53:15.055Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/analytics</code> · 347 elements · 336 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="347 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/analytics  (requested https://byggfakta.hubexo.com/analytics)">captured-from-target</span>
+            <span class="ck ok" title="337 elements, 698 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.34 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">companies <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>companies · base</h3>
+            <p class="capmeta">2026-09-05T14:01:39.815Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/companies</code> · 507 elements · 384 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="507 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/companies  (requested https://byggfakta.hubexo.com/companies)">captured-from-target</span>
+            <span class="ck ok" title="498 elements, 1344 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.39 MB">font-compressed</span>
+            <span class="ck ok" title="0.003% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x2608 vs offline 2880x2608">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.003%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">company-detail <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>company-detail · base</h3>
+            <p class="capmeta">2026-09-06T19:12:23.457Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/companies/66525edc-9c73-9688-4c23-eb5b29a777e5</code> · 688 elements · 390 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="688 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/companies/66525edc-9c73-9688-4c23-eb5b29a777e5  (requested https://byggfakta.hubexo.com/companies/66525edc-9c73-9688-4c23-eb5b29a777e5)">captured-from-target</span>
+            <span class="ck ok" title="679 elements, 2520 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.40 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x4340 vs offline 2880x4340">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">company-lists <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>company-lists · base</h3>
+            <p class="capmeta">2026-09-05T14:03:08.880Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/company-lists</code> · 154 elements · 316 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="154 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/company-lists  (requested https://byggfakta.hubexo.com/company-lists)">captured-from-target</span>
+            <span class="ck ok" title="145 elements, 292 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.32 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">create-tender <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>create-tender · base</h3>
+            <p class="capmeta">2026-09-05T15:08:06.497Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/procurements/new</code> · 231 elements · 335 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="231 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/procurements/new  (requested https://byggfakta.hubexo.com/procurements/new)">captured-from-target</span>
+            <span class="ck ok" title="222 elements, 720 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.34 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x2490 vs offline 2880x2490">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">discover <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>discover · base</h3>
+            <p class="capmeta">2026-09-05T14:06:33.890Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/tenders/discover</code> · 473 elements · 343 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="473 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/tenders/discover  (requested https://byggfakta.hubexo.com/tenders/discover)">captured-from-target</span>
+            <span class="ck ok" title="464 elements, 1057 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.35 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x4246 vs offline 2880x4246">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">edit-tender <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>edit-tender · base</h3>
+            <p class="capmeta">2026-09-06T19:13:52.687Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/procurements/99934ef5-1f3a-4ecd-83f8-42e74300db62/edit</code> · 260 elements · 340 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="260 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/procurements/99934ef5-1f3a-4ecd-83f8-42e74300db62/edit  (requested https://byggfakta.hubexo.com/procurements/99934ef5-1f3a-4ecd-83f8-42e74300db62/edit)">captured-from-target</span>
+            <span class="ck ok" title="251 elements, 759 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.35 MB">font-compressed</span>
+            <span class="ck ok" title="0.033% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x2638 vs offline 2880x2638">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:1%;background:var(--ok)"></i></span>
+            <b>0.033%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">home <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>home · base</h3>
+            <p class="capmeta">2026-09-05T13:47:10.032Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/</code> · 54825 elements · 5911 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="54825 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/  (requested https://byggfakta.hubexo.com/)">captured-from-target</span>
+            <span class="ck ok" title="54795 elements, 98507 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="16 @font-face, one source each, all resolved · baseline 6.05 MB">font-compressed</span>
+            <span class="ck ok" title="0.002% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x3284 vs offline 2880x3284">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.002%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">my-projects <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>my-projects · base</h3>
+            <p class="capmeta">2026-09-05T13:52:08.143Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/my-projects</code> · 175 elements · 317 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="175 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/my-projects  (requested https://byggfakta.hubexo.com/my-projects)">captured-from-target</span>
+            <span class="ck ok" title="166 elements, 372 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.32 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">my-tenders <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>my-tenders · base</h3>
+            <p class="capmeta">2026-09-05T14:19:30.027Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/tenders/tenders-workspace/my-tenders</code> · 244 elements · 322 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="244 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/tenders/tenders-workspace/my-tenders  (requested https://byggfakta.hubexo.com/tenders/tenders-workspace/my-tenders)">captured-from-target</span>
+            <span class="ck ok" title="235 elements, 598 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.33 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x2036 vs offline 2880x2036">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">notifications <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>notifications · base</h3>
+            <p class="capmeta">2026-09-05T14:04:38.459Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/notifications</code> · 185 elements · 319 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="185 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/notifications  (requested https://byggfakta.hubexo.com/notifications)">captured-from-target</span>
+            <span class="ck ok" title="176 elements, 344 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.33 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">private <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>private · base</h3>
+            <p class="capmeta">2026-09-05T14:08:07.265Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/tenders/discover/private</code> · 183 elements · 323 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="183 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/tenders/discover/private  (requested https://byggfakta.hubexo.com/tenders/discover/private)">captured-from-target</span>
+            <span class="ck ok" title="174 elements, 374 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.33 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">procurements <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>procurements · base</h3>
+            <p class="capmeta">2026-09-05T14:11:05.607Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/procurements/8691014137226478522</code> · 178 elements · 315 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="178 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/procurements/8691014137226478522  (requested https://byggfakta.hubexo.com/procurements/8691014137226478522)">captured-from-target</span>
+            <span class="ck ok" title="169 elements, 520 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.32 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">project-detail <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-detail · base</h3>
+            <p class="capmeta">2026-09-06T19:16:26.713Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/projects/1002789189</code> · 676 elements · 991 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="676 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/projects/1002789189  (requested https://byggfakta.hubexo.com/projects/1002789189)">captured-from-target</span>
+            <span class="ck ok" title="647 elements, 1581 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="16 @font-face, one source each, all resolved · baseline 1.01 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x4438 vs offline 2880x4438">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">projects <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>projects · base</h3>
+            <p class="capmeta">2026-09-05T13:52:22.694Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/projects</code> · 934 elements · 440 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="934 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/projects  (requested https://byggfakta.hubexo.com/projects)">captured-from-target</span>
+            <span class="ck ok" title="925 elements, 4150 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.45 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x7712 vs offline 2880x7712">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">settings <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings · base</h3>
+            <p class="capmeta">2026-09-05T14:21:01.586Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/settings</code> · 334 elements · 365 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="334 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/settings  (requested https://byggfakta.hubexo.com/settings)">captured-from-target</span>
+            <span class="ck ok" title="325 elements, 1348 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.37 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x6482 vs offline 2880x6482">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">tenders <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>tenders · base</h3>
+            <p class="capmeta">2026-09-05T13:55:32.698Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/tenders</code> · 473 elements · 343 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="473 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/tenders  (requested https://byggfakta.hubexo.com/tenders)">captured-from-target</span>
+            <span class="ck ok" title="464 elements, 1057 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.35 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x4246 vs offline 2880x4246">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">tenders-workspace <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>tenders-workspace · base</h3>
+            <p class="capmeta">2026-09-05T14:09:36.229Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://byggfakta.hubexo.com/tenders/tenders-workspace</code> · 152 elements · 317 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="152 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://byggfakta.hubexo.com/tenders/tenders-workspace  (requested https://byggfakta.hubexo.com/tenders/tenders-workspace)">captured-from-target</span>
+            <span class="ck ok" title="143 elements, 389 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="2 @font-face, one source each, all resolved · baseline 0.33 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>How This Page Is Built.</b> Generated by capture production pipeline from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> files. Colour matching uses design system token definitions. Re-generate after any production capture to get latest data.
+  </footer>
+</div>
+<script>
+(function () {
+  var tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = document.documentElement.dataset.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('dc-theme', next);
+  });
+})();
+</script>
+</body></html>
