@@ -204,7 +204,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "kind": "parts",
   "page": {
     "id": "hubexo-rise/design-web/analytics",
-    "design_system": "vega",
+    "design_system": "nextgen",
     "tiers": [
       "core"
     ],
@@ -217,7 +217,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "branch": "seed/hubexo-rise-home",
   "updated": "2026-09-07",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
-  "resolve_from_ds": "Everything not listed under parts resolves from design-system/vega. This file specifies only what the DS and the page's own capture do not already know.",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/nextgen. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
     "Every spec row is a MEASUREMENT of reference/hubexo-rise/analytics/baseline.html — the computed styles of the first visible instance of each data-slot family, via measure-slots.mjs. No value was typed by hand.",
     "token: null means the DS build holds no token with that value. The measurement is then the contract — never substitute a near neighbour.",
@@ -226,9 +226,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "readiness": {
     "agent_ready": true,
     "blocked_by": [],
-    "unfilled_slots": [
-      "fe_mapping.target names the component identity (production's own data-slot); no repo is available to resolve a file path"
-    ]
+    "unfilled_slots": []
   },
   "requirements": [
     {
@@ -238,8 +236,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-02",
-      "statement": "Every governed colour resolves to a vega token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/vega/build/tokens.css, verified at 0% pixel change. 151 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "statement": "Every governed colour resolves to a nextgen token rather than a literal.",
+      "acceptance": "NOT MET: the master is the capture as-is and still carries production's own literals throughout. Closes by running tokenise-master.mjs, which proves 0% pixel change."
     },
     {
       "id": "FUNC-01",
@@ -328,8 +326,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 1,
       "name": "Sidebar menu item",
       "classification": "REUSE",
-      "component": "vega/sidebar-menu-item",
-      "change": "None — seeded from production. 8 instance(s) of data-slot=\"sidebar-menu-item\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-menu-item",
+      "change": "None — seeded from production. 8 instance(s) of data-slot=\"sidebar-menu-item\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -340,13 +338,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-sidebar-foreground",
-          "note": "value is shared by --color-surface-foreground, --color-surface-card-foreground, --color-surface-popover-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         }
       ],
@@ -358,8 +356,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-menu-item\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-menu-item\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -367,8 +365,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 2,
       "name": "Sidebar menu button",
       "classification": "REUSE",
-      "component": "vega/sidebar-menu-button",
-      "change": "None — seeded from production. 7 instance(s) of data-slot=\"sidebar-menu-button\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-menu-button",
+      "change": "None — seeded from production. 7 instance(s) of data-slot=\"sidebar-menu-button\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -379,19 +377,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-sidebar-foreground",
-          "note": "value is shared by --color-surface-foreground, --color-surface-card-foreground, --color-surface-popover-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "border-radius",
-          "value": "fully rounded",
-          "token": "--radius-pill",
-          "note": "browser reports 3.35544e+07px (2^25) for a clamped pill request"
+          "value": "3.35544e+07px",
+          "token": "--radius-full"
         },
         {
           "prop": "type",
           "value": "14px / 400",
-          "token": "--font-size-14",
+          "token": "--font-size-body-sm",
           "note": "the weight has no token"
         },
         {
@@ -409,8 +406,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-menu-button\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-menu-button\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -418,8 +415,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 3,
       "name": "Sidebar menu",
       "classification": "REUSE",
-      "component": "vega/sidebar-menu",
-      "change": "None — seeded from production. 6 instance(s) of data-slot=\"sidebar-menu\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-menu",
+      "change": "None — seeded from production. 6 instance(s) of data-slot=\"sidebar-menu\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -430,13 +427,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-sidebar-foreground",
-          "note": "value is shared by --color-surface-foreground, --color-surface-card-foreground, --color-surface-popover-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         }
       ],
@@ -448,8 +445,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-menu\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-menu\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -457,8 +454,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 4,
       "name": "Sidebar group",
       "classification": "REUSE",
-      "component": "vega/sidebar-group",
-      "change": "None — seeded from production. 5 instance(s) of data-slot=\"sidebar-group\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-group",
+      "change": "None — seeded from production. 5 instance(s) of data-slot=\"sidebar-group\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -469,13 +466,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-sidebar-foreground",
-          "note": "value is shared by --color-surface-foreground, --color-surface-card-foreground, --color-surface-popover-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         }
       ],
@@ -487,8 +484,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-group\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-group\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -496,8 +493,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 5,
       "name": "Card",
       "classification": "REUSE",
-      "component": "vega/card",
-      "change": "None — seeded from production. 4 instance(s) of data-slot=\"card\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/card",
+      "change": "None — seeded from production. 4 instance(s) of data-slot=\"card\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -508,30 +505,30 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "background",
           "value": "oklch(1 0 0)",
-          "token": "--color-surface-card",
-          "note": "value is shared by --color-surface-popover, --color-surface-background, --color-interactive-ring-offset"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-surface-foreground",
-          "note": "value is shared by --color-surface-card-foreground, --color-surface-popover-foreground, --color-sidebar-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "border",
           "value": "1px solid oklch(0.8842 0.0054 106.51)",
-          "token": "--color-interactive-border",
+          "token": null,
           "note": "colour token shown; the 1px width has no token"
         },
         {
           "prop": "border-radius",
           "value": "14px",
-          "token": "--radius-14"
+          "token": "--radius-xl"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         },
         {
@@ -549,8 +546,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"card\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"card\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -558,8 +555,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 6,
       "name": "Card content",
       "classification": "REUSE",
-      "component": "vega/card-content",
-      "change": "None — seeded from production. 4 instance(s) of data-slot=\"card-content\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/card-content",
+      "change": "None — seeded from production. 4 instance(s) of data-slot=\"card-content\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -570,13 +567,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-surface-foreground",
-          "note": "value is shared by --color-surface-card-foreground, --color-surface-popover-foreground, --color-sidebar-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         },
         {
@@ -594,8 +591,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"card-content\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"card-content\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -603,8 +600,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 7,
       "name": "Tooltip trigger",
       "classification": "REUSE",
-      "component": "vega/tooltip-trigger",
-      "change": "None — seeded from production. 3 instance(s) of data-slot=\"tooltip-trigger\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/tooltip-trigger",
+      "change": "None — seeded from production. 3 instance(s) of data-slot=\"tooltip-trigger\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -615,13 +612,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.4911 0.0034 128.54)",
-          "token": "--color-surface-muted-foreground",
-          "note": "value is shared by --color-state-disabled-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         }
       ],
@@ -631,8 +628,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "copy": {},
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"tooltip-trigger\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"tooltip-trigger\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -640,8 +637,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 8,
       "name": "Sidebar group label",
       "classification": "REUSE",
-      "component": "vega/sidebar-group-label",
-      "change": "None — seeded from production. 2 instance(s) of data-slot=\"sidebar-group-label\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-group-label",
+      "change": "None — seeded from production. 2 instance(s) of data-slot=\"sidebar-group-label\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -658,12 +655,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "border-radius",
           "value": "8px",
-          "token": "--radius-8"
+          "token": "--radius-md"
         },
         {
           "prop": "type",
           "value": "12px / 500",
-          "token": "--font-size-12",
+          "token": "--font-size-caption",
           "note": "the weight has no token"
         },
         {
@@ -681,8 +678,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-group-label\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-group-label\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -690,8 +687,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 9,
       "name": "Sidebar wrapper",
       "classification": "REUSE",
-      "component": "vega/sidebar-wrapper",
-      "change": "None — seeded from production. 1 instance(s) of data-slot=\"sidebar-wrapper\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-wrapper",
+      "change": "None — seeded from production. 1 instance(s) of data-slot=\"sidebar-wrapper\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -702,13 +699,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-sidebar-foreground",
-          "note": "value is shared by --color-surface-foreground, --color-surface-card-foreground, --color-surface-popover-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         }
       ],
@@ -720,8 +717,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-wrapper\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-wrapper\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     },
     {
@@ -729,8 +726,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 10,
       "name": "Sidebar container",
       "classification": "REUSE",
-      "component": "vega/sidebar-container",
-      "change": "None — seeded from production. 1 instance(s) of data-slot=\"sidebar-container\" on this page; the governed role is in components/vega.css.",
+      "component": "nextgen/sidebar-container",
+      "change": "None — seeded from production. 1 instance(s) of data-slot=\"sidebar-container\" on this page; the governed role is in components/nextgen.css.",
       "spec": [
         {
           "prop": "size",
@@ -741,13 +738,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         {
           "prop": "color",
           "value": "oklch(0.1776 0 0)",
-          "token": "--color-sidebar-foreground",
-          "note": "value is shared by --color-surface-foreground, --color-surface-card-foreground, --color-surface-popover-foreground"
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
           "prop": "type",
           "value": "16px / 400",
-          "token": "--font-size-16",
+          "token": "--font-size-body-base",
           "note": "the weight has no token"
         }
       ],
@@ -759,13 +756,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "the component behind data-slot=\"sidebar-container\"",
-        "note": "file path unresolved — no frontendRepo for hubexo-rise; see capture.config.json -> products.hubexo-rise._frontendRepoNote"
+        "target": "packages/ui — the component behind data-slot=\"sidebar-container\"",
+        "note": "repo https://github.com/olmero/nextgen-monorepo @ branch not yet named by the team"
       }
     }
   ],
   "token_delta": 0,
-  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/vega build.",
+  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/nextgen build.",
   "tier_locks": [
     {
       "tier": "core",
@@ -779,16 +776,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "date": "2026-09-07",
       "changes": [
         "Seeded the master from the verified production capture reference/hubexo-rise/analytics (0% pixel delta).",
-        "Bound the page to design-system/vega.",
+        "Bound the page to design-system/nextgen.",
         "Wrote a manifest-3.1 island: 10 parts, every spec row measured from the page's own baseline."
       ]
     }
   ],
   "deviations": [
     {
-      "rule": "No raw hex / every governed colour resolves to a vega token",
-      "reason": "Partially satisfied. The :root layer was aliased onto design-system/vega by tokenise-master.mjs at 0% pixel change, but 151 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
-      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+      "rule": "No raw hex / every governed colour resolves to a nextgen token",
+      "reason": "meta.json -> tokenized is false: the master is the capture as-is, so it still carries production's literals.",
+      "follow_up": "Run tokenise-master.mjs --product hubexo-rise --page analytics --verify."
     }
   ],
   "open": [
@@ -796,12 +793,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "OPEN-1",
       "label": "No interactive state captured for this page (menus, dialogs, hover). states.json is absent.",
       "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-2",
-      "label": "fe_mapping targets name the component identity, not a repo path — no frontendRepo is recorded for hubexo-rise.",
-      "owner": "engineering",
       "blocking": false
     }
   ]
