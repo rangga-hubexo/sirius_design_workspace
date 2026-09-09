@@ -24,12 +24,12 @@
         "accordion-trigger"
       ],
       "instances_in_baseline": 25,
-      "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "trigger": "button[data-slot=\"accordion-trigger\"] @1",
+      "safety": "read-only",
       "proposed_safety": "read-only",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "pending",
+      "_evidence": "8 address accordions. INDEX 0 IS ALREADY data-state=\"open\" in the baseline (\"Kristineholmsvägen 10 D, Alingsås\"), so expanding it would capture no change. Index 1 (\"Åsboholmsgatan 6, Borås\") is closed. The generator could not see this — it knew the component was present, not which instance was open. Radix disclosure primitive: the element is a <button data-slot=\"accordion-trigger\"> carrying data-state=\"closed\", so the trigger's only job is to reveal a surface. Opening it cannot mutate. This is the evidence the tracker-folder incident lacked — those were plain <button>s with no data-slot and no data-state, assumed to be tabs.",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
     },
     {
       "id": "dropdown-menu-open",
@@ -40,12 +40,12 @@
         "dropdown-menu-trigger"
       ],
       "instances_in_baseline": 11,
-      "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "trigger": "button[data-slot=\"dropdown-menu-trigger\"] @0",
+      "safety": "read-only",
       "proposed_safety": "read-only",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "pending",
+      "_evidence": "11 triggers; index 0 is aria-label=\"User menu\" (account avatar, text \"MT\"). The rest are per-card action menus. Same reasoning as the projects page: opening is read-only, contents unknown. Radix disclosure primitive: the element is a <button data-slot=\"dropdown-menu-trigger\"> carrying data-state=\"closed\", so the trigger's only job is to reveal a surface. Opening it cannot mutate. This is the evidence the tracker-folder incident lacked — those were plain <button>s with no data-slot and no data-state, assumed to be tabs.",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
     },
     {
       "id": "input-filled",
@@ -56,12 +56,12 @@
         "input"
       ],
       "instances_in_baseline": 1,
-      "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "trigger": "manual",
+      "safety": "read-only",
       "proposed_safety": "write",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "pending",
+      "_evidence": "The same UtilityBar universal search input. Manual because --session cannot type.",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
     },
     {
       "id": "popover-open",
@@ -73,11 +73,12 @@
       ],
       "instances_in_baseline": 1,
       "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "safety": "read-only",
       "proposed_safety": "read-only",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "waived",
+      "_evidence": "0 elements matching button[data-slot=\"popover-trigger\"]; 1 matching div[data-slot=\"popover-anchor\"].",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it.",
+      "waived_reason": "CANNOT BE ARRANGED ON THIS PAGE. The only popover slot present is <div data-slot=\"popover-anchor\"> wrapping the search input — there is no popover-trigger element to act on, so the component has an anchor but no opener here. The generator proposed the row from the anchor alone; this is the observation it could not make. Re-open the row if a trigger appears in a later capture."
     },
     {
       "id": "sidebar-collapsed",
@@ -102,12 +103,12 @@
         "sidebar-wrapper"
       ],
       "instances_in_baseline": 41,
-      "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "trigger": "button[data-slot=\"sidebar-rail\"] @0",
+      "safety": "read-only",
       "proposed_safety": "read-only",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "pending",
+      "_evidence": "Identical to the projects page: one <button data-slot=\"sidebar-rail\" aria-label=\"Toggle Sidebar\">, sidebar data-state=\"expanded\" at rest. A persisted UI preference — capture it LAST in a session.",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
     },
     {
       "id": "tabs-tab-2",
@@ -120,12 +121,12 @@
         "tabs-trigger"
       ],
       "instances_in_baseline": 5,
-      "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "trigger": "button[data-slot=\"tabs-trigger\"] @1",
+      "safety": "read-only",
       "proposed_safety": "read-only",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "pending",
+      "_evidence": "3 tabs: [0] \"Overview\" data-state=\"active\", [1] \"Projects\", [2] \"Comments\". Index 1 is the first INACTIVE tab, so its panel is not in the baseline. role=\"tab\" with aria-selected — switching a tab renders a panel and mutates nothing.",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
     },
     {
       "id": "tooltip-visible",
@@ -136,12 +137,12 @@
         "tooltip-trigger"
       ],
       "instances_in_baseline": 10,
-      "trigger": null,
-      "_triggerNote": "A selector PLUS an index, or \"manual\". Not derivable: the slot proves the component is on the page, not which instance to act on. Fill it after looking.",
-      "safety": "unclassified",
+      "trigger": "hover:button[data-slot=\"tooltip-trigger\"] @0",
+      "safety": "read-only",
       "proposed_safety": "read-only",
-      "_safetyNote": "safety is the human gate (Step 0b). proposed_safety is what the component KIND suggests and is not an authorisation. Anything not proven read-only is a write action: tracker-folder-btn-* were assumed to be tabs, fired automatically, and very likely mutated live production data.",
-      "status": "pending"
+      "status": "pending",
+      "_evidence": "10 icon-only triggers, all carrying the same copy glyph — these are the CopyButton affordances on the contact email/phone rows. A tooltip needs HOVER, not a click, and --session supports hover:<sel>. Hovering renders a bubble; nothing is written. (Clicking would copy to the clipboard, which is also harmless but is not this state.)",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
     },
     {
       "id": "empty",
