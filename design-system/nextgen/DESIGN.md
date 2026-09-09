@@ -195,8 +195,8 @@ components:
     backgroundColor: "{colors.color-card}"
     textColor: "{colors.color-active-foreground}"
   pill:
-    backgroundColor: "{colors.color-primary}"
-    textColor: "{colors.color-primary-foreground}"
+    backgroundColor: "{colors.color-card}"
+    textColor: "{colors.color-active-foreground}"
   field:
     textColor: "{colors.color-foreground}"
   field-group:
@@ -700,7 +700,7 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | slot (`data-slot`) | governed background | governed text | border | radius | pages measured | not yet governed (measured) | front-end file |
 |---|---|---|---|---|---|---|---|
 | `button` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 12 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/button/button.tsx` |
-| `pill` | `{colors.color-primary}` | `{colors.color-primary-foreground}` |  |  | 2 | border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px, font-size 12px | `packages/ui/src/components/pill/pill.tsx` |
+| `pill` | `{colors.color-card}` | `{colors.color-active-foreground}` |  |  | 2 | border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/pill/pill.tsx` |
 | `field` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px | `packages/ui/src/components/field/field.tsx` |
 | `field-group` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px | `packages/ui/src/components/field/field.tsx` |
 | `field-label` |  | `{colors.color-foreground}` |  |  | 2 | font-size 14px | `packages/ui/src/components/field/field.tsx` |
@@ -914,7 +914,7 @@ is offered. Nothing here was drawn or approximated.
 
 > tokens.json says: Three passes in one day, and the third is the one to trust. (1) Founded from measurement across 18 verified captures as 'vega' — right values, invented names. (2) Re-based on a hand-over document and renamed to 'nextgen' — right names for radius, wrong values for colour, and inventions for spacing/typography/breakpoints that the document had described as DS tokens when they are Tailwind defaults or component props. (3) Transcribed from globals.css itself. Pass 2 cost 120 of 120 island colour rows their token; pass 3 restores them. The lesson is recorded because it will recur: a second-hand extraction is not the source, and a converted hex is not an authored value.
 
-Generated 2026-09-09 by `scripts/capture-production/gen_design_md.py`.
+Generated 2026-09-10 by `scripts/capture-production/gen_design_md.py`.
 <!-- gen:sources:end -->
 
 **What was verified against the repo on 2026-09-09, and what it changed.** Four claims in this file came from the
