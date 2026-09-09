@@ -1,0 +1,154 @@
+<!-- @dsCard group="Feedback" viewport="480x300" name="Number badge" subtitle="Code name: NumberBadge · Counter pill, 5 variants — in context, under count pressure" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<script type="text/babel" src="../../../tweaks-panel.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm);color:var(--foreground)}a{color:var(--primary)}a:hover{color:var(--primary)}.nb-label{font:var(--type-caption);color:var(--muted-foreground)}.nb-row{display:flex;align-items:center;gap:8px}.nb-nav{display:flex;flex-direction:column;gap:2px;width:216px}.nb-nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;height:36px;padding:0 10px;border-radius:var(--radius-md);color:var(--muted-foreground);font:var(--type-body-sm-medium);transition:background-color var(--duration-color) var(--ease-out)}.nb-nav-item[data-active=true]{background:var(--secondary);color:var(--foreground)}.nb-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--radius-full);background:var(--muted)}.nb-tab{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:var(--radius-full);color:var(--muted-foreground);font:var(--type-body-sm-medium)}.nb-tab[data-active=true]{background:var(--tabs-active);color:var(--foreground)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { NumberBadge } = window.ByggfaktaDesignSystem_ec243f;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "context": "specimen",
+  "pressure": "single",
+  "arrival": "count"
+}/*EDITMODE-END*/;
+
+/* Three sets, not three number tweaks. What a counter pill has to survive is
+   digit count: 20px is a circle at one digit, a pill at two, and past three
+   the product should be truncating to 99+ rather than letting the pill grow. */
+const PRESSURE = {
+  single:   [3, 8, 2, 1, 7],
+  mixed:    [3, 12, 99, 1, 7],
+  overflow: [9, 148, '99+', 1, '1.2k'],
+};
+const VARIANTS = ['default', 'secondary', 'muted', 'success', 'active'];
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Wraps the badge so a count CHANGE can be judged, not just a static value.
+   `pop` is a scale acknowledgment on the pill; `count` tallies to the new
+   number so the eye follows the increment instead of catching a swap. Both
+   read the spring token so the badge and Toggle share one personality.
+   NumberBadge renders a plain span and doesn't forward refs, so the animated
+   node is a wrapper that inherits the pill's own shape. */
+function Pop({ variant, value, arrival, bump }) {
+  const ref = React.useRef(null);
+  return (
+    <span ref={ref} style={{ display: 'inline-flex', borderRadius: 'var(--radius-full)' }}>
+      <LiveBadgeInner variant={variant} value={value} arrival={arrival} bump={bump} host={ref} />
+    </span>
+  );
+}
+
+function LiveBadgeInner({ variant, value, arrival, bump, host }) {
+  const numeric = typeof value === 'number';
+  const [shown, setShown] = React.useState(value);
+  const prev = React.useRef(value);
+  React.useEffect(() => {
+    if (bump === 0) { prev.current = value; setShown(value); return undefined; }
+    const from = prev.current;
+    prev.current = value;
+    if (arrival === 'count' && numeric && typeof from === 'number' && !reduced()) {
+      const t0 = performance.now(), ms = 380;
+      let raf = 0;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / ms);
+        setShown(Math.round(from + (value - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+    }
+    setShown(value);
+    const el = host.current;
+    if (arrival === 'pop' && el && !reduced()) {
+      el.style.transition = 'none';
+      el.style.transform = 'scale(1.22)';
+      requestAnimationFrame(() => {
+        el.style.transition = 'transform var(--duration-spring) var(--ease-spring)';
+        el.style.transform = 'scale(1)';
+      });
+    }
+    return undefined;
+  }, [bump]);
+  return <NumberBadge variant={variant}>{shown}</NumberBadge>;
+}
+
+const NAV = [
+  { label: 'Projects', variant: 'default', active: true },
+  { label: 'Tenders', variant: 'secondary', active: false },
+  { label: 'Companies', variant: 'muted', active: false },
+  { label: 'Saved', variant: 'active', active: false },
+];
+const TABS = [
+  { label: 'Overview', variant: 'active', active: true },
+  { label: 'Documents', variant: 'secondary', active: false },
+  { label: 'Contacts', variant: 'muted', active: false },
+];
+
+function Demo(){
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [bump, setBump] = React.useState(0);
+  const base = PRESSURE[t.pressure] || PRESSURE.mixed;
+  const counts = React.useMemo(
+    () => base.map((v, i) => (typeof v === 'number' ? v + bump * (1 + i) : v)),
+    [base, bump]
+  );
+  const badge = (variant, i) => <Pop variant={variant} value={counts[i]} arrival={t.arrival} bump={bump} />;
+
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:16}}>
+      {t.context === 'specimen' && (
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          <div className="nb-label">All five variants, {t.pressure} counts</div>
+          <div className="nb-row">{VARIANTS.map((v,i)=><React.Fragment key={v}>{badge(v,i)}</React.Fragment>)}</div>
+          <div className="nb-label" style={{marginTop:4}}>Inline in a sentence — the pill sits on the text baseline</div>
+          <div style={{maxWidth:400,textWrap:'pretty'}}>Nine new tenders matched your saved search {badge('default',0)} and three companies changed status {badge('muted',2)} since Tuesday.</div>
+        </div>
+      )}
+      {t.context === 'sidebar' && (
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          <div className="nb-label">Sidebar nav — badge is right-aligned, never shifts the label</div>
+          <div className="nb-nav">
+            {NAV.map((n,i)=>(
+              <div key={n.label} className="nb-nav-item" data-active={n.active}>
+                <span>{n.label}</span>
+                {badge(n.variant,i)}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {t.context === 'tabs' && (
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          <div className="nb-label">Tab labels — badge follows the label, so the tab width tracks the count</div>
+          <div className="nb-tabs">
+            {TABS.map((n,i)=>(
+              <span key={n.label} className="nb-tab" data-active={n.active}>
+                <span>{n.label}</span>
+                {badge(n.variant,i)}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <TweaksPanel>
+        <TweakSection label="Where it lives" />
+        <TweakRadio label="Context" value={t.context} options={['specimen','sidebar','tabs']} onChange={(v)=>setTweak('context',v)} />
+        <TweakSection label="Count pressure" />
+        <TweakRadio label="Digits" value={t.pressure} options={['single','mixed','overflow']} onChange={(v)=>setTweak('pressure',v)} />
+        <TweakSection label="Arrival" />
+        <TweakRadio label="On change" value={t.arrival} options={['none','pop','count']} onChange={(v)=>setTweak('arrival',v)} />
+        <TweakButton label="Increment counts" onClick={()=>setBump((b)=>b+1)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

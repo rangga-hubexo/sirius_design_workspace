@@ -1,0 +1,39 @@
+<!-- @dsCard group="Content" viewport="1200x560" name="Project search row" subtitle="Code name: OpportunityCard · ListHeader, plain rows, new match with activeFilter, tenders accordion" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { OpportunityCard, Separator } = window.ByggfaktaDesignSystem_ec243f;
+const soon = new Date(); soon.setDate(soon.getDate() + 12);
+const projects = [
+  { id: 'pr-1', name: 'Nybyggnad av kontorshus i Hagastaden', city: 'Stockholm', countryCode: 'SE', client: { id: 'c1', legalName: 'Vasakronan AB' }, projectBudget: 850000000, valueCurrency: 'SEK', constructionStart: '2027-03-01', involvedCompanies: [{ company: { id: 'c1', legalName: 'Vasakronan AB' } }, { company: { id: 'c2', legalName: 'White Arkitekter' } }, { company: { id: 'c3', legalName: 'Skanska Sverige AB' } }], buildingUses: [{ parent: { code: 'BUG-COM' } }], newMatch: { isNewMatch: true },
+    procurementItems: [{ id: 't1', title: 'Elinstallation, etapp 1', tenderDeadline: soon.toISOString(), state: 'PUBLISHED', isOwner: false, contacts: [{ id: 'p1', firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com' }], tenders: [] }, { id: 't2', title: 'Ventilation och styr', tenderDeadline: null, state: 'PUBLISHED', isOwner: false, hasPendingInvitation: true, contacts: [], tenders: [] }] },
+  { id: 'pr-2', name: 'Om- och tillbyggnad av skola i Uppsala', city: 'Uppsala', countryCode: 'SE', client: { id: 'c4', legalName: 'Uppsala kommun' }, projectBudget: 120000000, valueCurrency: 'SEK', constructionStart: '2027-08-15', involvedCompanies: [{ company: { id: 'c4', legalName: 'Uppsala kommun' } }, { company: { id: 'c5', legalName: 'NCC Sverige AB' } }], buildingUses: [{ parent: { code: 'BUG-EDU' } }], isSaved: true },
+  { id: 'pr-3', name: 'Nytt vårdboende', city: null, client: null, projectBudget: null, constructionStart: null, involvedCompanies: [], buildingUses: [{ parent: { code: 'BUG-HLT' } }] },
+];
+function Demo(){
+  const [saved, setSaved] = React.useState({ 'pr-2': true });
+  const [seen, setSeen] = React.useState({});
+  const [activeFilter, setActiveFilter] = React.useState(true);
+  const rows = projects.map((p) => ({ ...p, isSaved: !!saved[p.id], newMatch: p.newMatch && !seen[p.id] ? p.newMatch : null }));
+  return (
+    <div style={{display:'flex',flexDirection:'column'}}>
+      <label style={{display:'flex',alignItems:'center',gap:8,marginBottom:16,font:'var(--type-body-sm)'}}><input type="checkbox" checked={activeFilter} onChange={(e) => setActiveFilter(e.target.checked)} /> activeFilter (saved search active)</label>
+      <OpportunityCard.ListHeader activeFilter={activeFilter} />
+      {rows.map((p, i) => (
+        <React.Fragment key={p.id}>
+          <OpportunityCard project={p} activeFilter={activeFilter} onMarkAsSeen={(id) => setSeen((s) => ({ ...s, [id]: true }))} onSave={(pr) => setSaved((s) => ({ ...s, [pr.id]: !s[pr.id] }))} href="#" />
+          {i < rows.length - 1 ? <Separator /> : null}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

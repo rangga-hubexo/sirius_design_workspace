@@ -1,0 +1,73 @@
+<!-- @dsCard group="Charts" viewport="900x960" name="Bar chart" subtitle="Code name: BarChart · Single, grouped, stacked, horizontal" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--background);font:var(--type-body-sm)}.section{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}.label{font:var(--type-h5);color:var(--foreground)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { BarChart, Card } = window.ByggfaktaDesignSystem_ec243f;
+
+const monthly = [
+  { month: 'Jan', leads: 186 }, { month: 'Feb', leads: 305 }, { month: 'Mar', leads: 237 },
+  { month: 'Apr', leads: 273 }, { month: 'May', leads: 209 }, { month: 'Jun', leads: 314 },
+];
+const twoSeries = [
+  { month: 'Jan', tenders: 186, projects: 240 }, { month: 'Feb', tenders: 305, projects: 139 },
+  { month: 'Mar', tenders: 237, projects: 380 }, { month: 'Apr', tenders: 273, projects: 190 },
+  { month: 'May', tenders: 209, projects: 289 }, { month: 'Jun', tenders: 314, projects: 220 },
+];
+
+function Demo(){
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:32,maxWidth:820}}>
+      <div className="section">
+        <div className="label">Single series</div>
+        <Card.Content px="sm">
+          <BarChart index="month" data={monthly} series={[{ key: 'leads', label: 'Leads' }]} />
+        </Card.Content>
+      </div>
+      <div className="section">
+        <div className="label">Grouped multi-series</div>
+        <Card.Content px="sm">
+          <BarChart index="month" data={twoSeries} series={[
+            { key: 'tenders', label: 'Tenders' },
+            { key: 'projects', label: 'Projects' },
+          ]} />
+        </Card.Content>
+      </div>
+      <div className="section">
+        <div className="label">Stacked</div>
+        <Card.Content px="sm">
+          <BarChart index="month" data={twoSeries} stacked series={[
+            { key: 'tenders', label: 'Tenders' },
+            { key: 'projects', label: 'Projects' },
+          ]} />
+        </Card.Content>
+      </div>
+      <div className="section">
+        <div className="label">Horizontal</div>
+        <Card.Content px="sm">
+          <BarChart layout="horizontal" index="county" height={200} labelWidth={150} data={[
+            { county: 'Stockholms län', value: 940 },
+            { county: 'Västra Götalands län', value: 610 },
+            { county: 'Skåne län', value: 380 },
+            { county: 'Norrbottens län', value: 240 },
+            { county: 'Uppsala län', value: 150 },
+          ]} series={[{ key: 'value', label: 'Project value' }]} />
+        </Card.Content>
+      </div>
+      <div className="section">
+        <div className="label">With axis, square corners</div>
+        <Card.Content px="sm">
+          <BarChart index="month" data={monthly} showYAxis barRadius={0} series={[{ key: 'leads', label: 'Leads' }]} />
+        </Card.Content>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

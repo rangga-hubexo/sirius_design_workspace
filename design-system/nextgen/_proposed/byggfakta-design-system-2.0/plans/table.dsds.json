@@ -1,0 +1,154 @@
+{
+  "$schema": "https://designsystemdocspec.org/v0.15.2/dsds.bundled.schema.json",
+  "dsdsVersion": "0.15.2",
+  "entity": {
+    "kind": "component",
+    "identifier": "table",
+    "name": "Table",
+    "description": "The data table — one component for projects, companies and tenders. The page writes the rows, so column sets are free; the table owns sorting, the sticky header, the sticky first column, scroll-edge fades, selection, loading and empty. Paging and the display-columns menu are composed next to it, never inside. No zebra striping.",
+    "metadata": {
+      "status": { "overall": "stable", "platforms": { "react": { "status": "stable" } } },
+      "category": "layout",
+      "summary": "The data table: sorting, sticky header and first column, selection, loading, empty.",
+      "tags": ["table", "data", "grid", "layout", "sort", "selection", "sticky"],
+      "lastUpdated": {
+        "date": "2026-09-04",
+        "note": "Table v2 (FOUN-2265 — My Projects enhancement). Replaces the v1 primitive and DataTable; authored from the Byggfakta Design System 2.0 project, which is authoritative. See its divergences.md #16."
+      }
+    },
+    "documentBlocks": [
+      {
+        "kind": "imports",
+        "items": [
+          { "platform": "react", "package": "@hubexo/ui", "code": "import { Table } from '@hubexo/ui/components/table';", "language": "tsx" }
+        ]
+      },
+      {
+        "kind": "api",
+        "properties": [
+          { "identifier": "size", "type": "string", "values": ["default", "md", "lg"], "description": "Minimum row height: 48px, 64px and 96px. Entity rows are 80px regardless.", "required": false, "defaultValue": "default" },
+          { "identifier": "stickyHeader", "type": "boolean", "description": "Pins the header row while the page scrolls — a mirrored header in its own sticky layer, native position:sticky, no scroll-driven transforms. Sits 8px under the nearest sticky page header, or at the top of an element scroll region.", "required": false, "defaultValue": "true" },
+          { "identifier": "stickyFirstColumn", "type": "boolean", "description": "The first cell of every row (and the selection checkbox before it) pins at left:0 during horizontal scroll.", "required": false, "defaultValue": "true" },
+          { "identifier": "fade", "type": "boolean", "description": "48px background-to-transparent edge fades while horizontally scrollable; the left fade starts at the sticky column's right edge.", "required": false, "defaultValue": "true" },
+          { "identifier": "selectable", "type": "boolean", "description": "Adds a 40px Checkbox column before the first cell and a select-all head (indeterminate when some rows are selected).", "required": false, "defaultValue": "false" },
+          { "identifier": "selected", "type": "string[]", "description": "Controlled selection; rows are identified by Table.Row rowId.", "required": false },
+          { "identifier": "onSelectionChange", "type": "function", "description": "(ids: string[]) => void", "required": false },
+          { "identifier": "defaultSort", "type": "object", "description": "{ key, dir } — initial uncontrolled sort.", "required": false },
+          { "identifier": "onSortChange", "type": "function", "description": "Notification only; sorting state stays internal. Receives null when the cycle reaches off.", "required": false },
+          { "identifier": "loading", "type": "boolean", "description": "Five Skeleton rows under the real header, shaped by the header (Table.Head entity gives a 48px tile and two lines).", "required": false, "defaultValue": "false" },
+          { "identifier": "empty", "type": "object", "description": "{ title, description, action? } — ContentEmptyState inside the table frame, under the header, when the body has no rows and not loading.", "required": false },
+          { "identifier": "stickyTop", "type": "number", "description": "Overrides the measured offset the pinned header sits under.", "required": false },
+          { "identifier": "children", "type": "node", "description": "Table.Header, .Body, .Footer and their rows and cells.", "required": false }
+        ]
+      },
+      {
+        "kind": "anatomy",
+        "description": "A semantic table with header, body and optional footer, wrapped in a horizontal scroller with a mirrored sticky header above it.",
+        "parts": [
+          { "identifier": "header", "name": "Table.Header", "description": "The thead. Its first row defines the columns: sortKey, align and entity per Table.Head.", "required": true },
+          { "identifier": "body", "name": "Table.Body", "description": "The tbody. Sorts its rows by the active column; renders skeletons when loading and ContentEmptyState when empty.", "required": true },
+          { "identifier": "row", "name": "Table.Row", "description": "One tr. rowId for selection, href for whole-row navigation, isNew for the --active fill. Only rows with href or onClick hover.", "required": true },
+          { "identifier": "head", "name": "Table.Head", "description": "A th. sortKey renders the sort button and aria-sort; align=\"right\" for numeric columns; entity marks the entity column.", "required": true },
+          { "identifier": "cell", "name": "Table.Cell", "description": "A td. sortValue (number, string or Date) feeds the sort, falling back to the cell's text; align=\"right\".", "required": true },
+          { "identifier": "entity-cell", "name": "Table.EntityCell", "description": "The first-column cell for projects and companies: 48px icon tile (Lucide name, BUG-* category code or image URL — omitted for companies), title with optional Badge, subtitle, link. sortValue defaults to the title.", "required": false },
+          { "identifier": "caption", "name": "Table.Caption", "description": "The table's accessible summary.", "required": false }
+        ]
+      },
+      {
+        "kind": "variants",
+        "items": [
+          {
+            "kind": "enum", "identifier": "size", "name": "Size", "description": "Three minimum row heights.",
+            "values": [
+              { "identifier": "default", "name": "Default", "description": "48px rows." },
+              { "identifier": "md", "name": "Medium", "description": "64px rows." },
+              { "identifier": "lg", "name": "Large", "description": "96px rows." }
+            ]
+          },
+          {
+            "kind": "boolean", "identifier": "entity-icon", "name": "Entity variant", "description": "Table.EntityCell with icon is the project row; without icon it is the company row. Tenders use a free Table.Cell."
+          }
+        ]
+      },
+      {
+        "kind": "states",
+        "items": [
+          { "identifier": "hover", "name": "Hover", "description": "Rows with href or onClick only: all cells --muted, the row's and the previous row's bottom borders go --background, first and last cell round at --radius-xl so the row reads as a pill; the EntityCell icon tile goes --background." },
+          { "identifier": "selected", "name": "Selected", "description": "Cells fill --muted, flat." },
+          { "identifier": "new", "name": "New", "description": "isNew rows fill --active." },
+          { "identifier": "loading", "name": "Loading", "description": "Header renders normally; body is five Skeleton rows sized to each column." },
+          { "identifier": "empty", "name": "Empty", "description": "ContentEmptyState centred in one full-width row, padding 48px 16px." },
+          { "identifier": "pinned", "name": "Pinned header", "description": "The mirrored header takes a --background fill only while pinned; the page's header protection gradient ([data-header-gradient]) is hidden meanwhile." }
+        ]
+      },
+      {
+        "kind": "use-cases",
+        "purpose": "Present projects, companies or tenders as rows with comparable columns.",
+        "items": [
+          { "description": "Find projects, My projects, Folder detail, Find companies, Tenders and Procurement invites — the same component, the page decides the columns.", "stance": "recommended" },
+          { "description": "Page layout.", "stance": "discouraged", "alternative": { "identifier": "layout", "rationale": "A table announces rows and columns of data. Using one for layout tells screen-reader users a relationship that is not there." } },
+          { "description": "A compact linked stack with no comparable columns.", "stance": "discouraged", "alternative": { "identifier": "entity-list", "rationale": "EntityList is the dense linked stack; a table with one real column is a list wearing a grid." } },
+          { "description": "Paging or a display-columns menu inside the table.", "stance": "discouraged", "alternative": { "identifier": "pagination", "rationale": "Pages compose Pagination and a Popover + Checkbox columns menu next to the table; the table deliberately owns neither." } }
+        ]
+      },
+      {
+        "kind": "guidelines",
+        "items": [
+          { "guidance": "Use Table.EntityCell for the first column of a project or company row — with icon for projects, without it for companies.", "rationale": "The two entity variants are one prop, not two components.", "level": "must", "category": "usage" },
+          { "guidance": "Keep a real link in every row that has href.", "rationale": "Row click is onClick on the tr; the EntityCell title (or a link in a cell) is the keyboard and screen-reader path.", "level": "must", "category": "accessibility" },
+          { "guidance": "Never give an inert row a hover.", "rationale": "Hover applies only to rows with href or onClick. A hover that promises a click going nowhere is the failure TendererTableRow was written to avoid.", "level": "must-not", "category": "interaction" },
+          { "guidance": "Right-align numeric columns on both head and cells, and give them a numeric sortValue.", "rationale": "Digits compare by their right edge; formatted strings such as 520 MSEK do not sort as numbers.", "level": "must", "category": "usage" },
+          { "guidance": "Never add zebra striping.", "rationale": "Row states are --muted (hover, selected) and --active (isNew); a third fill competes with both.", "level": "must-not", "category": "visual-design" },
+          { "guidance": "Give every table a caption or an accessible name.", "rationale": "A screen-reader user landing in a table needs to know what it holds before navigating its cells.", "level": "must", "category": "accessibility" }
+        ]
+      },
+      {
+        "kind": "accessibility",
+        "items": [
+          { "description": "Sortable heads render a button inside the th and set aria-sort to ascending, descending or none." },
+          { "description": "The mirrored header is aria-hidden; its focusables carry tabindex=-1 and clicks forward to the real header cell." },
+          { "description": "Selection checkboxes are labelled Select row and Select all rows; the header checkbox reports mixed when some rows are selected." }
+        ]
+      }
+    ],
+    "agentDocumentBlocks": [
+      {
+        "kind": "guidelines",
+        "items": [
+          { "guidance": "Always use Table.EntityCell for the first column of a project or company row — with icon for projects, without it for companies.", "level": "must" },
+          { "guidance": "Never pass icon to a company's EntityCell.", "level": "must-not" },
+          { "guidance": "Always keep a real link in a row that has href — the EntityCell title, or a link in a cell.", "level": "must", "evidence": "Row click is onClick on the tr; the link is the keyboard and screen-reader path." },
+          { "guidance": "Never add hover to an inert row.", "level": "must-not", "evidence": "Hover applies only to rows with href or onClick." },
+          { "guidance": "Always give numeric columns align=\"right\" on both the head and its cells, and a numeric sortValue.", "level": "must" },
+          { "guidance": "Never put paging or a display-columns menu inside the table.", "level": "must-not", "evidence": "Pages compose Pagination and Popover + Checkbox next to it." },
+          { "guidance": "Never add zebra striping to a Table.", "level": "must-not" },
+          { "guidance": "Always give a Table a caption or accessible name.", "level": "must" },
+          { "guidance": "Always mark the entity column's head with entity so the loading skeleton takes its shape.", "level": "must" }
+        ]
+      },
+      {
+        "kind": "checklist",
+        "title": "Table emission checklist",
+        "items": [
+          { "label": "First column is Table.EntityCell (icon for projects, none for companies) or a free Cell for tenders.", "level": "must", "category": "usage" },
+          { "label": "Rows with href carry a real link; inert rows have no href.", "level": "must", "category": "accessibility" },
+          { "label": "Sortable heads have sortKey; their cells have sortValue when the text is not the sort order.", "level": "must", "category": "usage" },
+          { "label": "Numeric columns right-aligned on head and cells.", "level": "must", "category": "visual-design" },
+          { "label": "Pagination and the columns menu sit beside the table, not inside.", "level": "must", "category": "usage" },
+          { "label": "The table has a caption or accessible name.", "level": "must", "category": "accessibility" }
+        ]
+      }
+    ],
+    "$extensions": {
+      "com.hubexo.drift": {
+        "downstream": "nextgen-monorepo/packages/ui/src/components/table",
+        "status": "diverged",
+        "verifiedAgainstSource": "2026-09-04",
+        "notes": [
+          "The shipped table.tsx is still the v1 primitive (thead/tbody/tr/th/td with class overrides). Sorting, the mirrored sticky header, the sticky column, edge fades, selection, loading, empty and Table.EntityCell are authoritative-only until the Hubexo Rise rollout lands and each page drops its local .of-* CSS and ghost/fade JS.",
+          "data-table.dsds.json should be deleted alongside this rewrite: DataTable no longer exists in the authoritative system."
+        ]
+      }
+    }
+  }
+}

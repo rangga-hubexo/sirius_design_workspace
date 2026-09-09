@@ -1,0 +1,52 @@
+<!-- @dsCard group="Layout" viewport="720x440" name="Table" subtitle="Code name: Table · Sortable heads, sticky first column with edge fades, selection, isNew row — the project variant" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { Table, Badge } = window.ByggfaktaDesignSystem_ec243f;
+const rows = [
+  { id: 'p-1', icon: 'hotel', name: 'Kvarteret Sågen bostäder', place: 'Stockholm', stage: ['Tender', 'active'], budget: 520, client: 'Stockholmshem', contractor: '', start: '2027-03-01', startLabel: 'Mar 2027', isNew: true },
+  { id: 'p-2', icon: 'train-track', name: 'Slussen bussterminal', place: 'Stockholm', stage: ['Construction', 'information'], budget: 1850, client: 'Region Stockholm', contractor: 'Skanska', start: '2025-09-01', startLabel: 'Sep 2025' },
+  { id: 'p-3', icon: 'factory', name: 'Torslanda måleri', place: 'Göteborg', stage: ['Planning', 'outline'], budget: 1200, client: 'Volvo Cars', contractor: '', start: '2027-01-01', startLabel: 'Jan 2027' },
+  { id: 'p-4', icon: 'store', name: 'Ica Maxi Barkarby', place: 'Järfälla', stage: ['Tender', 'active'], budget: 310, client: 'Ica Fastigheter', contractor: '', start: '2026-11-01', startLabel: 'Nov 2026' },
+  { id: 'p-5', icon: 'hospital', name: 'Sahlgrenska bild- och interventionscentrum', place: 'Göteborg', stage: ['Construction', 'information'], budget: 2400, client: 'Västfastigheter', contractor: 'NCC', start: '2024-05-01', startLabel: 'May 2024' },
+  { id: 'p-6', icon: 'graduation-cap', name: 'Campus Albano hus 4', place: 'Stockholm', stage: ['Planning', 'outline'], budget: 640, client: 'Akademiska Hus', contractor: '', start: '2027-06-01', startLabel: 'Jun 2027' },
+];
+const msek = (n) => n.toLocaleString('sv-SE') + ' MSEK';
+function Demo(){
+  const [selected, setSelected] = React.useState(['p-2']);
+  return (
+    <Table selectable selected={selected} onSelectionChange={setSelected} defaultSort={{ key: 'budget', dir: 'desc' }} aria-label="Projects">
+      <Table.Header>
+        <Table.Row>
+          <Table.Head sortKey="name" entity>Project</Table.Head>
+          <Table.Head>Stage</Table.Head>
+          <Table.Head sortKey="budget" align="right">Budget</Table.Head>
+          <Table.Head>Client</Table.Head>
+          <Table.Head>Main contractor</Table.Head>
+          <Table.Head sortKey="start">Start</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {rows.map((r) => (
+          <Table.Row key={r.id} rowId={r.id} href="#" isNew={r.isNew}>
+            <Table.EntityCell icon={r.icon} title={r.name} subtitle={r.place} href="#" badge={r.isNew ? 'New' : undefined} />
+            <Table.Cell><Badge variant={r.stage[1]}>{r.stage[0]}</Badge></Table.Cell>
+            <Table.Cell sortValue={r.budget} align="right">{msek(r.budget)}</Table.Cell>
+            <Table.Cell>{r.client}</Table.Cell>
+            <Table.Cell sortValue={r.contractor || null} style={{ color: r.contractor ? undefined : 'var(--muted-foreground)' }}>{r.contractor || 'Not set'}</Table.Cell>
+            <Table.Cell sortValue={new Date(r.start)}>{r.startLabel}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

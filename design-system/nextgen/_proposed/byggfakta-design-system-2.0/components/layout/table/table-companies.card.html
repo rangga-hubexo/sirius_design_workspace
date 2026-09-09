@@ -1,0 +1,48 @@
+<!-- @dsCard group="Layout" viewport="620x320" name="Table — companies" subtitle="Code name: Table · The company variant: Table.EntityCell without icon, numeric columns right-aligned" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { Table } = window.ByggfaktaDesignSystem_ec243f;
+const rows = [
+  { id: 'c-1', name: 'Skanska Sverige AB', place: 'Stockholm', roles: 'Main contractor', projects: 412, turnover: 38400, employees: 9200 },
+  { id: 'c-2', name: 'NCC Building Sweden AB', place: 'Solna', roles: 'Main contractor', projects: 287, turnover: 24100, employees: 6100 },
+  { id: 'c-3', name: 'Nordström Bygg AB', place: 'Uppsala', roles: 'Contractor', projects: 36, turnover: 620, employees: 140 },
+  { id: 'c-4', name: 'Svea Mark & Anläggning', place: 'Västerås', roles: 'Groundworks', projects: 58, turnover: 910, employees: 210 },
+  { id: 'c-5', name: 'Berg & Dahl Entreprenad', place: 'Örebro', roles: 'Contractor, developer', projects: 21, turnover: 340, employees: 85 },
+];
+const msek = (n) => n.toLocaleString('sv-SE') + ' MSEK';
+function Demo(){
+  return (
+    <Table defaultSort={{ key: 'projects', dir: 'desc' }} aria-label="Companies">
+      <Table.Header>
+        <Table.Row>
+          <Table.Head sortKey="name" entity>Company</Table.Head>
+          <Table.Head>Roles</Table.Head>
+          <Table.Head sortKey="projects" align="right">Projects</Table.Head>
+          <Table.Head sortKey="turnover" align="right">Turnover</Table.Head>
+          <Table.Head sortKey="employees" align="right">Employees</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {rows.map((r) => (
+          <Table.Row key={r.id} rowId={r.id} href="#">
+            <Table.EntityCell title={r.name} subtitle={r.place} href="#" />
+            <Table.Cell>{r.roles}</Table.Cell>
+            <Table.Cell sortValue={r.projects} align="right">{r.projects}</Table.Cell>
+            <Table.Cell sortValue={r.turnover} align="right">{msek(r.turnover)}</Table.Cell>
+            <Table.Cell sortValue={r.employees} align="right">{r.employees.toLocaleString('sv-SE')}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

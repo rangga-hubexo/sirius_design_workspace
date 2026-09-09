@@ -1,0 +1,61 @@
+/* Elevation & motion.
+   Hierarchy comes from flat color and 1px borders, not shadow. White
+   components on warm-paper shell. No gradients, hero imagery, or texture.
+
+   Two shadows, and only two. Every other name is an alias onto them. */
+
+:root {
+  /* The two real values. */
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.05);
+  --shadow-popover: 0 12px 40px rgba(17, 17, 17, 0.16);
+  /* No inner shadows anywhere in the system. */
+
+  /* Deprecated stock shadcn names — aliases only, kept so repo CSS compiles
+     during migration. Do not use in new components; delete once migrated. */
+  --shadow-2xs: var(--shadow-card);
+  --shadow-xs: var(--shadow-card);
+  --shadow-sm: var(--shadow-card);
+  --shadow: var(--shadow-card);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-popover);
+  --shadow-xl: var(--shadow-popover);
+  --shadow-2xl: var(--shadow-popover);
+
+  /* Focus — box-shadow, never outline. 3px, 0 offset, ring at 50%. */
+  --focus-ring: 0 0 0 3px rgba(186, 187, 183, 0.5);
+  --focus-ring-destructive: 0 0 0 3px rgba(255, 89, 94, 0.2);
+
+  /* ── Motion ────────────────────────────────────────────────────────────
+     Quiet, but complete. Every component reads these — never hardcode a ms
+     value. Transform and opacity only; layout properties are never animated.
+     See readme.md → Motion for the full contract. */
+  /* colour / border / background only */
+  --duration-color: 120ms; /* @kind other */
+  /* what code ships today (duration-150) */
+  --duration-fast: 150ms; /* @kind other */
+  /* press-down — snaps */
+  --duration-press: 80ms; /* @kind other */
+  /* press-release — settles */
+  --duration-release: 150ms; /* @kind other */
+  /* overlays, toasts and popovers appearing */
+  --duration-enter: 200ms; /* @kind other */
+  /* the same, leaving — always faster than enter */
+  --duration-exit: 150ms; /* @kind other */
+  /* drawers and sheets */
+  --duration-slide: 180ms; /* @kind other */
+  /* the one spinner speed in the system */
+  --spin-duration: 800ms; /* @kind other */
+  /* the single sanctioned spring — Toggle indicator only. 220ms, not 320:
+     a segmented control is clicked repeatedly and overshoot past ~250ms
+     reads as lag rather than bounce. */
+  --duration-spring: 220ms; /* @kind other */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  /* symmetric — for size/width changes that have no clear "arrival",
+     e.g. the sidebar collapse. Entering/exiting elements use --ease-out. */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  /* mild overshoot — Toggle only */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */
+
+  /* Press — buttons scale to 0.97 and drop shadow. */
+  --press-scale: 0.97; /* @kind other */
+}

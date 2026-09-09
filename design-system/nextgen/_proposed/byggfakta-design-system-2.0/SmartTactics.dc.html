@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- Design file: Smart Tactics — market-development analytics dashboard (filter sidebar, top nav, chart-card grid). Not a template. -->
+<helmet><link rel="stylesheet" href="./styles.css"><script src="./_ds_bundle.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>*{box-sizing:border-box}body{margin:0;background:var(--background)}</style></helmet>
+<div style="display:flex;min-height:100vh;min-width:1280px;font-family:var(--font-sans);color:var(--foreground);background:var(--background)">
+<aside style="position:sticky;top:0;align-self:flex-start;height:100vh;width:264px;flex-shrink:0;display:flex;flex-direction:column;background:var(--sidebar-background);border-right:1px solid var(--sidebar-border)">
+<div style="display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px">
+<div style="display:flex;flex-direction:column;line-height:1.1"><span style="font:500 24px/1.1 var(--font-sans)">Smart</span><span style="font:500 24px/1.1 var(--font-sans)">Tactics</span></div>
+<button style="display:flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 12px;border-radius:9999px;border:1px solid var(--border);background:var(--background);color:var(--secondary-foreground);font:var(--type-button);cursor:pointer" style-hover="background:var(--secondary)"><i data-lucide="rotate-ccw" style="width:16px;height:16px"></i>Återställ filter</button>
+</div>
+<div style="height:1px;background:var(--sidebar-border);opacity:.5"></div>
+<nav style="flex:1;overflow-y:auto;padding:4px 8px 24px;display:flex;flex-direction:column;gap:2px">
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="globe" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Land</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Sverige</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Norge</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Danmark</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Finland</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="map" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Län</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Stockholms län</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Västra Götalands län</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Skåne län</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Uppsala län</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Östergötlands län</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="map-pin" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Kommun</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Stockholm</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Göteborg</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Malmö</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Uppsala</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Linköping</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="layers" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Projektsegment</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Bostäder</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Kontor &amp; handel</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Industri</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Infrastruktur</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Samhällsfastigheter</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="hard-hat" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Konstruktion</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Nybyggnad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Ombyggnad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Tillbyggnad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Rivning</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="wrench" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Konstruktion detaljerad</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Stomme</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Fasad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Tak</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Installation</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Mark &amp; anläggning</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="building-2" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Byggnadsart</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Flerbostadshus</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Småhus</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Skola &amp; förskola</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Vårdbyggnad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Lager &amp; logistik</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="banknote" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Projektvärde</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Under 50 mkr</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>50–200 mkr</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>200–500 mkr</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Över 500 mkr</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="milestone" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Projektstadie</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Idé</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Projektering</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Upphandling</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Byggstart</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Färdigställt</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="gavel" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Upphandlingsform</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Totalentreprenad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Utförandeentreprenad</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Samverkan / partnering</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Ramavtal</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="git-branch" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Inkludera delprojekt</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Ja</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Nej</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="sparkles" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Endast nya projekt</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Ja</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Nej</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="landmark" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Offentlig/privat byggherre</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Offentlig</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Privat</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Kommunalt bolag</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Statligt bolag</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="calendar" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Projektstart</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Senaste 30 dagarna</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Senaste 6 månaderna</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Innevarande år</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Kommande 12 månader</label></div>
+</div>
+<div>
+<div onClick="{{ toggleFilter }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:9999px;font:var(--type-body-sm-medium);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i data-lucide="sliders-horizontal" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground)"></i>Värdeintervall</span><i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0;color:var(--muted-foreground);transition:transform 160ms var(--ease-in-out)"></i></div>
+<div style="display:none;flex-direction:column;gap:2px;padding:2px 4px 8px 14px"><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>0–10 mdr</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>10–50 mdr</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>50–100 mdr</label><label style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:var(--type-body-sm);color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Checkbox" hint-size="16px,16px"></x-import>Över 100 mdr</label></div>
+</div>
+</nav>
+</aside>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;background:var(--background)">
+<header style="position:sticky;top:0;z-index:20;background:var(--background);border-bottom:1px solid var(--border)">
+<div style="display:flex;align-items:center;gap:4px;padding:10px 24px">
+<button style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:8px;border-radius:8px;border:0;background:none;color:var(--foreground);cursor:pointer" style-hover="background:var(--tabs-background-dark)"><i data-lucide="panel-left" style="width:20px;height:20px"></i></button>
+<a href="#" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;background:var(--select);color:var(--secondary-foreground);font:var(--type-body-sm-medium);text-decoration:none">Marknadsutveckling<i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+<a href="#" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;color:var(--foreground);font:var(--type-body-sm-medium);text-decoration:none" style-hover="background:var(--tabs-background-dark)">Projektöversikt<i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+<a href="#" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;color:var(--foreground);font:var(--type-body-sm-medium);text-decoration:none" style-hover="background:var(--tabs-background-dark)">Aktörsanalys<i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+<a href="#" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;color:var(--foreground);font:var(--type-body-sm-medium);text-decoration:none" style-hover="background:var(--tabs-background-dark)">Byggprognos<i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+<a href="#" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;color:var(--foreground);font:var(--type-body-sm-medium);text-decoration:none" style-hover="background:var(--tabs-background-dark)">Rapporter<i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+<a href="#" style="display:flex;align-items:center;padding:8px 14px;border-radius:9999px;color:var(--foreground);font:var(--type-body-sm-medium);text-decoration:none" style-hover="background:var(--tabs-background-dark)">Användarhandledning</a>
+<a href="#" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;color:var(--foreground);font:var(--type-body-sm-medium);text-decoration:none" style-hover="background:var(--tabs-background-dark)">Bokmärken<i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+</div>
+</header>
+<div style="padding:16px 24px 0;display:flex;align-items:center;gap:8px;font:var(--type-body-sm);color:var(--muted-foreground)"><a href="#" style="color:var(--muted-foreground);text-decoration:none">Marknadsutveckling</a><span>/</span><span style="color:var(--foreground);font-weight:500">Marknadsbeskrivning</span></div>
+<main style="padding:16px 24px 40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:stretch">
+
+<section style="grid-column:span 3;display:flex;flex-direction:column;gap:20px;height:100%;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Värde av påbörjat för alla projekt i SMART</h3>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Button" variant="select" size="sm" hint-size="130px,32px">Projektvärde<i data-lucide="chevron-down" style="width:14px;height:14px"></i></x-import>
+</div>
+<div style="flex:1;min-height:0">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.AreaChart" index="year" data="{{ valueByYear }}" series="{{ valueSeries }}" height="{{ hArea }}" show-y-axis="{{ true }}" axis-width="{{ awMdr }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,300px"></x-import>
+</div>
+</section>
+
+
+<section style="grid-column:span 3;display:flex;flex-direction:column;gap:20px;height:100%;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Värde av påbörjat per aktivitetstyp</h3>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Button" variant="select" size="sm" hint-size="130px,32px">Aktivitetstyp<i data-lucide="chevron-down" style="width:14px;height:14px"></i></x-import>
+</div>
+<div style="flex:1;min-height:0">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.AreaChart" index="year" data="{{ activityByYear }}" series="{{ activitySeries }}" stacked="{{ true }}" gradient="{{ true }}" height="{{ hLine }}" show-y-axis="{{ true }}" axis-width="{{ awMdr }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,320px"></x-import>
+</div>
+</section>
+
+<div style="grid-column:span 3;position:relative;min-height:320px">
+<section style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;padding:24px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<h3 style="margin:0;padding:0 24px;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Största byggherrar</h3>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:0 24px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table" hint-size="100%,300px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Header" hint-size="100%,32px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Head" hint-size="60%,32px">Byggherre</x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Head" dc-props="{{ alignRight }}" hint-size="40%,32px">Projektvärde</x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Body" hint-size="100%,260px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Trafikverket</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">184,2 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">E.ON Energidistribution AB</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">96,4 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Vattenfall Eldistribution AB</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">88,1 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">HSB (konsoliderad)</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">61,7 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Ellevio Sverige AB</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">54,9 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Nordvästra Skånes Vatten &amp; Avlopp</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">42,3 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">VA Syd</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">38,6 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Malmö Stad Fastighets- &amp; Gatukontor</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">31,8 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Nordiska Inglasningar &amp; Profilsystem</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">27,4 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Helsingborgs Stad</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">24,1 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Stadsfastighetsförvaltningen</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">21,9 mdr</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Fortifikationsverket</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">19,5 mdr</x-import></x-import>
+</x-import>
+</x-import>
+</div>
+</section>
+</div>
+
+<div style="grid-column:span 3;position:relative;min-height:320px">
+<section style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;padding:24px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<h3 style="margin:0;padding:0 24px;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Största entreprenörer</h3>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:0 24px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table" hint-size="100%,320px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Header" hint-size="100%,32px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Head" hint-size="60%,32px">Entreprenör</x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Head" dc-props="{{ alignRight }}" hint-size="40%,32px">Antal projekt</x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Body" hint-size="100%,280px">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Peab</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">1 284</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Skanska</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">1 142</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">NCC</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">986</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Svevia AB (publ)</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">742</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Veidekke</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">618</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">MVB</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">512</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Brixly AB</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">438</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Bygg Dialog</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">396</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">AF Gruppen</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">352</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">Nyab</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">318</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">GBJ Bygg</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">274</x-import></x-import>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Row" hint-size="100%,32px"><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" hint-size="60%,32px">JSB Gruppen AB</x-import><x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Table.Cell" dc-props="{{ alignRight }}" hint-size="40%,32px">241</x-import></x-import>
+</x-import>
+</x-import>
+</div>
+</section>
+</div>
+
+<section style="grid-column:span 2;display:flex;flex-direction:column;gap:20px;height:100%;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Aktivitetstyp</h3>
+<div style="flex:1;min-height:0">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.BarChart" layout="horizontal" index="type" data="{{ activityTypes }}" series="{{ valueSeries }}" height="{{ hActivity }}" label-width="{{ lwWide }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,240px"></x-import>
+</div>
+</section>
+
+<section style="grid-column:span 2;display:flex;flex-direction:column;gap:20px;height:100%;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Entreprenadform</h3>
+<div style="flex:1;min-height:0">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.BarChart" layout="horizontal" index="form" data="{{ contractForms }}" series="{{ valueSeries }}" height="{{ hContract }}" label-width="{{ lwWide }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,280px"></x-import>
+</div>
+</section>
+
+<section style="grid-column:span 2;display:flex;flex-direction:column;gap:20px;height:100%;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Projektvärde per byggnadsart</h3>
+<div style="flex:1;min-height:0">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.BarChart" layout="horizontal" index="kind" data="{{ buildingKinds }}" series="{{ valueSeries }}" height="{{ hBuilding }}" label-width="{{ lwWide }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,260px"></x-import>
+</div>
+</section>
+
+<section style="grid-column:span 3;display:flex;flex-direction:column;gap:20px;height:100%;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Projektvärde per kategori</h3>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Button" variant="select" size="sm" hint-size="130px,32px">Projektvärde<i data-lucide="chevron-down" style="width:14px;height:14px"></i></x-import>
+</div>
+<div style="flex:1;min-height:0">
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.BarChart" layout="horizontal" index="category" data="{{ categories }}" series="{{ valueSeries }}" height="{{ hCategory }}" label-width="{{ lwXWide }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,420px"></x-import>
+</div>
+</section>
+
+
+<section style="grid-column:span 3;display:flex;flex-direction:column;gap:20px;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Projektvärde per län</h3>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Button" variant="select" size="sm" hint-size="130px,32px">Projektvärde<i data-lucide="chevron-down" style="width:14px;height:14px"></i></x-import>
+</div>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.BarChart" layout="horizontal" index="county" data="{{ counties }}" series="{{ valueSeries }}" height="{{ hCounty }}" label-width="{{ lwXWide }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,600px"></x-import>
+</section>
+
+<section style="grid-column:1/-1;display:flex;flex-direction:column;gap:20px;min-width:0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<h3 style="margin:0;font:500 16px/1 var(--font-sans);color:var(--card-foreground)">Årligt projektvärde fördelat</h3>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.Button" variant="select" size="sm" hint-size="130px,32px">Län<i data-lucide="chevron-down" style="width:14px;height:14px"></i></x-import>
+</div>
+<x-import component-from-global-scope="ByggfaktaDesignSystem_ec243f.BarChart" index="year" data="{{ yearlyByCounty }}" series="{{ countySeries }}" stacked="{{ yearlyStacked }}" height="{{ hYearly }}" show-y-axis="{{ true }}" axis-width="{{ awMdr }}" show-grid="{{ showGrid }}" value-formatter="{{ formatMdr }}" hint-size="100%,360px"></x-import>
+</section>
+
+</main>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200},&quot;showGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Charts&quot;},&quot;yearlyStacked&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Charts&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() { this.icons(); }
+  componentDidUpdate() { this.icons(); }
+  icons() { if (window.lucide) window.lucide.createIcons(); }
+  toggleFilter = (e) => {
+    const row = e.currentTarget;
+    const panel = row.nextElementSibling;
+    if (!panel) return;
+    const open = panel.style.display === 'none';
+    panel.style.display = open ? 'flex' : 'none';
+    const chev = row.lastElementChild;
+    if (chev) chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+  };
+
+  renderVals() {
+    const formatMdr = (v) => `${v.toLocaleString('sv-SE')} mdr`;
+    return {
+      showGrid: this.props.showGrid ?? true,
+      toggleFilter: this.toggleFilter,
+      yearlyStacked: this.props.yearlyStacked ?? true,
+      formatMdr,
+      hArea: 280, hLine: 300, hActivity: 240, hContract: 280, hCategory: 420, hBuilding: 260, hCounty: 580, hYearly: 340,
+      lwWide: 150, lwXWide: 180, awMdr: 78,
+      alignRight: { style: { textAlign: 'right' } },
+      valueSeries: [{ key: 'value', label: 'Projektvärde' }],
+      valueByYear: [
+        { year: '2020', value: 280 }, { year: '2021', value: 340 }, { year: '2022', value: 345 },
+        { year: '2023', value: 330 }, { year: '2024', value: 300 }, { year: '2025', value: 320 },
+        { year: '2026', value: 620 }, { year: '2027', value: 810 },
+      ],
+      activitySeries: [
+        { key: 'nybyggnad', label: 'Nybyggnad', color: 'var(--chart-green-4)' },
+        { key: 'rot', label: 'ROT', color: 'var(--chart-green-2)' },
+        { key: 'rivning', label: 'Rivning', color: 'var(--chart-green-1)' },
+      ],
+      activityByYear: [
+        { year: '2020', nybyggnad: 150, rot: 210, rivning: 40 },
+        { year: '2021', nybyggnad: 480, rot: 150, rivning: 95 },
+        { year: '2022', nybyggnad: 610, rot: 90, rivning: 60 },
+        { year: '2023', nybyggnad: 280, rot: 260, rivning: 130 },
+        { year: '2024', nybyggnad: 140, rot: 330, rivning: 75 },
+        { year: '2025', nybyggnad: 330, rot: 180, rivning: 190 },
+        { year: '2026', nybyggnad: 640, rot: 240, rivning: 100 },
+        { year: '2027', nybyggnad: 420, rot: 390, rivning: 160 },
+      ],
+      activityTypes: [
+        { type: 'Nybyggnad', value: 940 }, { type: 'Ombyggnad', value: 210 }, { type: 'Tillbyggnad', value: 90 },
+        { type: 'Utvändigt underhåll', value: 12 }, { type: 'Invändigt underhåll', value: 8 },
+        { type: 'Rivning', value: 6 }, { type: 'Sanering', value: 3 },
+      ],
+      contractForms: [
+        { form: 'Totalentreprenad', value: 520 }, { form: 'Delad entreprenad', value: 300 }, { form: 'Okänd', value: 250 },
+        { form: 'Samverkansentreprenad', value: 190 }, { form: 'Egen regi', value: 90 }, { form: 'Generalentreprenad', value: 70 },
+        { form: 'Delad generalentreprenad', value: 40 }, { form: 'Construction Management', value: 20 },
+        { form: 'Funktionsentreprenad', value: 10 },
+      ],
+      categories: [
+        { category: 'Affärs- & kontorshus', value: 940 }, { category: 'Flerbostadshus', value: 210 },
+        { category: 'Gruppbyggda småhus', value: 60 }, { category: 'Hotell & restauranger', value: 120 },
+        { category: 'Idrottsanläggningar', value: 460 }, { category: 'Industri', value: 140 },
+        { category: 'Kommunikation', value: 220 }, { category: 'Kraft och energi', value: 90 },
+        { category: 'Mark', value: 40 }, { category: 'Samlingslokaler', value: 110 },
+        { category: 'Sjuk- och hälsovård', value: 150 }, { category: 'Skolor', value: 520 },
+        { category: 'Vägar/vatten/avlopp', value: 180 }, { category: 'Övrigt', value: 70 },
+      ],
+      buildingKinds: [
+        { kind: 'VA och energianläggningar', value: 1250 }, { kind: 'Annat', value: 950 },
+        { kind: 'Jordbruksbyggnader', value: 380 }, { kind: 'Industribyggnader', value: 160 },
+        { kind: 'Övriga byggnader', value: 150 }, { kind: 'Hushållsbyggnader', value: 30 },
+      ],
+      counties: [
+        { county: 'Stockholms län', value: 940 }, { county: 'Västra Götalands län', value: 610 },
+        { county: 'Skåne län', value: 380 }, { county: 'Norrbottens län', value: 300 },
+        { county: 'Uppsala län', value: 180 }, { county: 'Västernorrlands län', value: 160 },
+        { county: 'Östergötlands län', value: 150 }, { county: 'Västerbottens län', value: 140 },
+        { county: 'Jönköpings län', value: 130 }, { county: 'Södermanlands län', value: 120 },
+        { county: 'Örebro län', value: 110 }, { county: 'Hallands län', value: 100 },
+        { county: 'Dalarnas län', value: 95 }, { county: 'Västmanlands län', value: 90 },
+        { county: 'Gävleborgs län', value: 85 }, { county: 'Kalmar län', value: 80 },
+        { county: 'Jämtlands län', value: 70 }, { county: 'Värmlands län', value: 65 },
+        { county: 'Kronobergs län', value: 55 }, { county: 'Blekinge län', value: 40 },
+        { county: 'Gotlands län', value: 20 },
+      ],
+      countySeries: [
+        { key: 'stockholm', label: 'Stockholms län', color: 'var(--chart-green-4)' },
+        { key: 'vastraGotaland', label: 'Västra Götalands län', color: 'var(--chart-green-2)' },
+        { key: 'skane', label: 'Skåne län', color: 'var(--chart-green-1)' },
+        { key: 'uppsala', label: 'Uppsala län', color: 'var(--chart-green-5)' },
+        { key: 'ovriga', label: 'Övriga län', color: 'var(--chart-green-6)' },
+      ],
+      yearlyByCounty: [
+        { year: '2023', stockholm: 14, vastraGotaland: 9, skane: 6, uppsala: 4, ovriga: 17 },
+        { year: '2024', stockholm: 18, vastraGotaland: 12, skane: 8, uppsala: 5, ovriga: 21 },
+        { year: '2025', stockholm: 24, vastraGotaland: 15, skane: 10, uppsala: 6, ovriga: 26 },
+        { year: '2026', stockholm: 42, vastraGotaland: 26, skane: 16, uppsala: 9, ovriga: 38 },
+        { year: '2027', stockholm: 78, vastraGotaland: 46, skane: 28, uppsala: 14, ovriga: 54 },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

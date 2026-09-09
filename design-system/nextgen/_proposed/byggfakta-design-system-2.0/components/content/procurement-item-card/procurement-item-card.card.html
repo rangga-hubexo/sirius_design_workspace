@@ -1,0 +1,42 @@
+<!-- @dsCard group="Content" viewport="1000x520" name="Tender card" subtitle="Code name: ProcurementItemCard · default (owner, tenderer, invited, accepted) and small" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { ProcurementItemCard, Caption } = window.ByggfaktaDesignSystem_ec243f;
+const project = { id: 'pr-1', name: 'Nybyggnad av kontorshus i Hagastaden', city: 'Stockholm', countryCode: 'SE' };
+const contacts = [{ id: 'c1', firstName: 'Jane', lastName: 'Doe', email: 'jane.doe@example.com' }];
+const soon = new Date(); soon.setDate(soon.getDate() + 12);
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+const items = {
+  owner: { id: 't1', title: 'Elinstallation, etapp 1', tenderDeadline: soon.toISOString(), state: 'PUBLISHED', isOwner: true, contacts, tenders: [{ id: 'b1', state: 'SUBMITTED', tendererCompanyId: 'x' }, { id: 'b2', state: 'SUBMITTED', tendererCompanyId: 'y' }, { id: 'b3', state: 'DRAFT', tendererCompanyId: 'z' }] },
+  tenderer: { id: 't2', title: 'Ventilation och styr', tenderDeadline: tomorrow.toISOString(), state: 'PUBLISHED', isOwner: false, contacts, tenders: [{ id: 'b4', state: 'SUBMITTED', tendererCompanyId: 'me' }] },
+  invited: { id: 't3', title: '', tenderDeadline: null, state: 'PUBLISHED', isOwner: false, hasPendingInvitation: true, contacts: [], tenders: [] },
+  accepted: { id: 't4', title: 'Stomme och grund', tenderDeadline: '2026-01-15', state: 'CLOSED', isOwner: true, contacts, tenders: [{ id: 'b5', state: 'ACCEPTED', tendererCompanyId: 'me' }] },
+  draft: { id: 't5', title: 'Målning', tenderDeadline: null, state: 'DRAFT', isOwner: true, contacts: [], tenders: [] },
+};
+const Label = ({ children }) => <Caption color="muted" text={children} />;
+function Demo(){
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:16}}>
+      <Label>default · owner, three received bids</Label>
+      <ProcurementItemCard project={project} procurementItem={items.owner} showProjectTitle href="#" />
+      <Label>default · tenderer, own bid submitted, deadline tomorrow</Label>
+      <ProcurementItemCard project={project} procurementItem={items.tenderer} showProjectTitle currentUserCompanyIds={['me']} href="#" />
+      <Label>default · invited, no title, no date</Label>
+      <ProcurementItemCard project={project} procurementItem={items.invited} showProjectTitle={false} href="#" />
+      <Label>default · accepted (select fill, no hover)</Label>
+      <ProcurementItemCard project={project} procurementItem={items.accepted} showProjectTitle currentUserCompanyIds={['me']} href="#" />
+      <Label>small · draft</Label>
+      <ProcurementItemCard variant="small" project={project} procurementItem={items.draft} href="#" />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>
