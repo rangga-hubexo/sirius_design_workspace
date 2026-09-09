@@ -1,0 +1,129 @@
+/* Byggfakta colors.
+   Two layers: raw palette (`5. Brand` in Figma) and semantic `base/*` tokens.
+   ALWAYS bind the semantic layer. Never apply a --brand-* primitive directly.
+   Light only — the product ships no dark mode.
+   Hex values from docs/design/design.md frontmatter (Branded / Light). */
+
+:root {
+  /* ── Raw palette — collection `5. Brand`. Never bind these. ──────────────── */
+  --brand-black-01: #111111;
+  --brand-white-01: #ffffff;
+
+  /* Earth — warm neutrals. The paper the product is printed on. */
+  --brand-earth-01: #f7f7f2; /* app shell, muted/secondary surfaces */
+  --brand-earth-02: #d9d9d5; /* borders, inputs, disabled */
+  --brand-earth-03: #babbb7; /* focus ring */
+  --brand-earth-04: #9c9d9a;
+  --brand-earth-05: #7e7f7c;
+  --brand-earth-06: #60615f; /* muted text */
+  --brand-earth-07: #424342;
+  --brand-earth-08: #242524;
+
+  /* Green — the brand. One ramp, light -> dark. (Was two overlapping ramps:
+     green-* and green-two-*; consolidated, order preserved by lightness.) */
+  --brand-green-01: #70e77f; /* bright accent, active tab */
+  --brand-green-02: #5abc66; /* success, notification */
+  --brand-green-03: #306b37; /* link, accent foreground */
+  --brand-green-04: #225728;
+  --brand-green-05: #0f3b25; /* success foreground, pin */
+  --brand-green-06: #0b240e; /* primary CTA — near-black forest green */
+
+  /* Mint — its own hue, NOT a step of the green ramp. */
+  --brand-mint-01: #d8f2d7; /* light text on dark green; selected fills */
+
+  /* Red — matches the green ramp step for step (same lightness rhythm). */
+  --brand-red-01: #ffb2ac;
+  --brand-red-02: #ff595e; /* destructive */
+  --brand-red-03: #9e2a46;
+  --brand-red-04: #931c3f; /* error foreground */
+  --brand-red-05: #4c0f21; /* destructive foreground + hover */
+  --brand-red-06: #390917;
+
+  /* Orange — six steps on the same lightness rhythm as green, red and blue.
+     Was a 3-step ramp; the old 01/02/03 are now 01/03/05 (same hexes). */
+  --brand-orange-01: #f4af69; /* warning */
+  --brand-orange-02: #ed8012;
+  --brand-orange-03: #884705;
+  --brand-orange-04: #7a3a05;
+  --brand-orange-05: #492512; /* warning foreground */
+  --brand-orange-06: #31170c;
+
+  /* Blue — six steps on the same lightness rhythm as green and red.
+     Was a 3-step ramp; the old 01/02/03 are now 03/05/06 (same hexes). */
+  --brand-blue-01: #b8c1f9;
+  --brand-blue-02: #8695f3;
+  --brand-blue-03: #465ceb; /* info */
+  --brand-blue-04: #263bc5;
+  --brand-blue-05: #192493;
+  --brand-blue-06: #0c1146;
+
+  /* ── Semantic tokens — collection `3. Mode`, `base/*`. Bind THESE. ───────── */
+
+  /* Surfaces */
+  --background: var(--brand-white-01);
+  --card: var(--brand-white-01);
+  --popover: var(--brand-white-01);
+  --muted: var(--brand-earth-01);
+  --accent: var(--brand-earth-01);
+  --secondary: var(--brand-earth-01);
+  --tabs-background-dark: #edede5; /* no `5. Brand` source — a direct value */
+  --sidebar-background: var(--brand-earth-01);
+
+  /* Foreground / text */
+  --foreground: var(--brand-black-01);
+  --card-foreground: var(--brand-black-01);
+  --popover-foreground: var(--brand-black-01);
+  --muted-foreground: var(--brand-earth-06);
+  --secondary-foreground: var(--brand-green-06);
+  --primary-foreground: var(--brand-mint-01);
+  --link: var(--brand-green-03); /* Figma: base/Foreground/link-foreground */
+  --accent-foreground: var(--brand-green-03);
+  --sidebar-foreground: var(--brand-black-01);
+  --sidebar-accent-foreground: var(--brand-green-06);
+  --sidebar-primary-foreground: var(--brand-earth-01);
+  --disabled-foreground: var(--brand-earth-06);
+  --destructive-foreground: var(--brand-red-05);
+  --error-foreground: var(--brand-red-04);
+  --success-foreground: var(--brand-green-05);
+  --warning-foreground: var(--brand-orange-05);
+  --placeholder: var(--brand-mint-01); /* a placeholder SURFACE fill, not input text */
+  --info-foreground: var(--brand-white-01);
+
+  /* Interactive */
+  --primary: var(--brand-green-06);
+  --active: var(--brand-mint-01);
+  --select: var(--brand-mint-01); /* Figma: base/selected */
+  --tabs-active: var(--brand-green-01);
+  /* Map markers — two values: near-black stroke, mint fill. Figma's base/pin
+     (green-05) was never shipped; these are the values the product draws. */
+  --pin: var(--primary);
+  --pin-fill: var(--brand-mint-01);
+  --sidebar-primary: var(--brand-green-06);
+  --sidebar-accent: var(--brand-mint-01); /* nav item ACTIVE fill */
+  --sidebar-hover: var(--brand-earth-02); /* nav item HOVER fill — one earth step above the rail */
+
+  /* Borders, input & ring */
+  --border: var(--brand-earth-02);
+  --input: var(--brand-earth-02);
+  --ring: var(--brand-earth-03);
+  --ring-offset: var(--brand-white-01);
+  --sidebar-border: var(--brand-earth-02);
+  --sidebar-ring: var(--brand-earth-03);
+
+  /* States */
+  --disabled: var(--brand-earth-02);
+  --card-hover: var(--brand-earth-01);
+  --destructive-hover: var(--brand-red-05);
+  --primary-hover: var(--brand-mint-01); /* default button INVERTS on hover */
+  --secondary-hover: var(--brand-earth-02);
+  --destructive-hover-foreground: var(--brand-red-02);
+  --active-foreground: var(--brand-green-06);
+
+  /* Feedback & status */
+  --destructive: var(--brand-red-02);
+  --success: var(--brand-green-02);
+  --base-success: var(--brand-green-02); /* code alias of --success; both ship */
+  --warning: var(--brand-orange-01);
+  --info: var(--brand-blue-03);
+  --notification-new: var(--brand-green-02);
+}

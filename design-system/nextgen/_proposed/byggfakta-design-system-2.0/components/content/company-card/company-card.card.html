@@ -1,0 +1,47 @@
+<!-- @dsCard group="Content" viewport="1320x820" name="Company card" subtitle="Code name: CompanyCard · default, small, list and contact variants, plus skeletons" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { CompanyCard, Caption } = window.ByggfaktaDesignSystem_ec243f;
+const workplace = {
+  isHeadquarters: true,
+  addresses: [{ country: { name: 'Sweden' }, addressData: { adminLevel2: 'Stockholm' } }],
+  preferredProjectRoles: [{ id: 'role-1', name: 'General Contractor' }, { id: 'role-2', name: 'Subcontractor' }, { id: 'role-3', name: 'Electrical' }],
+  people: [
+    { id: 'p1', firstName: 'Jane', lastName: 'Doe', jobTitle: 'Project Manager', email: 'jane.doe@example.com', phone: '+46701234567' },
+    { id: 'p2', firstName: 'Erik', lastName: 'Lindgren', jobTitle: 'Site manager', email: 'erik.lindgren@example.com' },
+  ],
+};
+const base = { id: 'company-1', legalName: 'Example Construction AB', logo: null, isSaved: false, workplaces: [workplace], segmentation: { revenue: 5000000, revenueCurrency: 'SEK', employeeCountCategory: '11-50' } };
+const skanska = { ...base, id: 'company-2', legalName: 'Skanska Sverige AB', logo: '../../../assets/logo-skanska.png', segmentation: { revenue: 33000000000, revenueCurrency: 'SEK', employeeCountCategory: '1000+' } };
+const bare = { id: 'company-3', legalName: 'Nystartad Bygg AB', logo: null, isSaved: false, workplaces: [{ isHeadquarters: true, addresses: [], preferredProjectRoles: [], people: [] }], segmentation: null };
+const Label = ({ children }) => <Caption color="muted" text={children} />;
+function Demo(){
+  const [saved, setSaved] = React.useState({ 'company-2': true });
+  const withSaved = (c) => ({ ...c, isSaved: !!saved[c.id] });
+  const toggle = (c) => setSaved((s) => ({ ...s, [c.id]: !s[c.id] }));
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:24}}>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24,alignItems:'stretch'}}>
+        <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>default · showSaveIcon · showProjectRoleLabels</Label><CompanyCard company={withSaved(base)} showSaveIcon showProjectRoleLabels onSave={toggle} href="#" /></div>
+        <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>default · saved · with logo</Label><CompanyCard company={withSaved(skanska)} showSaveIcon showProjectRoleLabels onSave={toggle} href="#" /></div>
+        <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>contact</Label><CompanyCard variant="contact" company={withSaved(base)} contacts={workplace.people} assignedRoles={['General Contractor','Subcontractor']} showSaveIcon onSave={toggle} onShowAll={() => {}} href="#" /></div>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24,alignItems:'stretch'}}>
+        <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>default · missing data</Label><CompanyCard company={withSaved(bare)} showSaveIcon showProjectRoleLabels onSave={toggle} href="#" /></div>
+        <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>small · assignedRoles</Label><CompanyCard variant="small" company={withSaved(base)} assignedRoles={['General Contractor','Subcontractor','Electrical']} showSaveIcon onSave={toggle} href="#" /><CompanyCard variant="small" company={withSaved(skanska)} href="#" /></div>
+        <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>Skeleton</Label><CompanyCard.Skeleton /></div>
+      </div>
+      <div style={{display:'flex',flexDirection:'column',gap:8}}><Label>list · showProjectRoleLabels (seven columns from 1280px)</Label><CompanyCard variant="list" company={withSaved(base)} showProjectRoleLabels assignedRoles={['General Contractor']} onSave={toggle} href="#" /><CompanyCard variant="list" company={withSaved(skanska)} showProjectRoleLabels onSave={toggle} href="#" /><CompanyCard.ListSkeleton /></div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

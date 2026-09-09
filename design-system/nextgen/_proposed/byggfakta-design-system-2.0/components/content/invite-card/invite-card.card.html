@@ -1,0 +1,41 @@
+<!-- @dsCard group="Content" viewport="1000x460" name="Invite card" subtitle="Code name: InviteCard · select and removable actions, default and small" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--background);font:var(--type-body-sm)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { InviteCard, Caption } = window.ByggfaktaDesignSystem_ec243f;
+const workplaces = [{ isHeadquarters: true, addresses: [{ country: { name: 'Sweden' }, addressData: { adminLevel2: 'Stockholm' } }], preferredProjectRoles: [{ id: 'r1', name: 'General Contractor' }, { id: 'r2', name: 'Subcontractor' }, { id: 'r3', name: 'Electrical' }] }];
+const companies = [
+  { id: 'c1', legalName: 'Example Construction AB', logo: null, isSaved: false, workplaces, segmentation: { revenue: 5000000, revenueCurrency: 'SEK', employeeCountCategory: '11-50' } },
+  { id: 'c2', legalName: 'Skanska Sverige AB', logo: '../../../assets/logo-skanska.png', isSaved: false, workplaces, segmentation: { revenue: 33000000000, revenueCurrency: 'SEK', employeeCountCategory: '1000+' } },
+  { id: 'c3', legalName: 'Nystartad Bygg AB', logo: null, isSaved: false, workplaces: [{ isHeadquarters: true, addresses: [], preferredProjectRoles: [] }], segmentation: null },
+];
+const Label = ({ children }) => <Caption color="muted" text={children} />;
+function Demo(){
+  const [selected, setSelected] = React.useState({ c2: true });
+  const [removed, setRemoved] = React.useState({});
+  const toggle = (id) => setSelected((s) => ({ ...s, [id]: !s[id] }));
+  return (
+    <div style={{display:'grid',gridTemplateColumns:'2fr 1fr',gap:24,alignItems:'start'}}>
+      <div style={{display:'flex',flexDirection:'column',gap:8}}>
+        <Label>actionType="select" · click the card to toggle</Label>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
+          {companies.slice(0,2).map((c) => <InviteCard key={c.id} company={c} actionType="select" isSelected={!!selected[c.id]} onClick={() => toggle(c.id)} />)}
+        </div>
+      </div>
+      <div style={{display:'flex',flexDirection:'column',gap:8}}>
+        <Label>actionType="removable" · small and default</Label>
+        {companies.filter((c) => !removed[c.id]).map((c, i) => <InviteCard key={c.id} variant={i < 2 ? 'small' : 'default'} company={c} actionType="removable" onRemove={(id) => setRemoved((r) => ({ ...r, [id]: true }))} />)}
+        <InviteCard.Skeleton />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

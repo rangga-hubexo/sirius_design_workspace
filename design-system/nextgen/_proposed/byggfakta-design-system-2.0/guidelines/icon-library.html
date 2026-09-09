@@ -1,0 +1,114 @@
+<!-- @dsCard group="Brand" viewport="1280x860" name="Icon library" subtitle="Every Lucide icon, categorised and searchable. Click to copy the name." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icon library — Byggfakta Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../styles.css">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--background);color:var(--foreground);font:var(--type-body-sm);font-family:var(--font-sans)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:4px;text-decoration-color:currentColor;transition:color var(--duration-color) var(--ease-out),text-decoration-color var(--duration-color) var(--ease-out)}a:hover{color:var(--brand-green-06);text-decoration-color:transparent}
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.side{background:var(--sidebar-background);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side-head{padding:20px 16px 12px;display:flex;flex-direction:column;gap:4px}
+.side-title{font:var(--type-h4);font-family:var(--font-sans)}
+.side-sub{font:var(--type-caption);font-family:var(--font-sans);color:var(--muted-foreground)}
+.search{margin:4px 16px 12px;position:relative}
+.search input{width:100%;height:36px;padding:0 32px 0 32px;border:1px solid var(--input);border-radius:var(--radius-md);background:var(--background);color:var(--foreground);font:var(--type-body-sm);font-family:var(--font-sans);outline:none}
+.search input:focus{border-color:var(--ring)}
+.search .si{position:absolute;left:9px;top:9px;width:18px;height:18px;color:var(--muted-foreground);pointer-events:none}
+.search .sx{position:absolute;right:6px;top:6px;width:24px;height:24px;border:0;background:none;color:var(--muted-foreground);cursor:pointer;display:none;align-items:center;justify-content:center;border-radius:var(--radius-sm);padding:0}
+.search .sx:hover{background:var(--secondary-hover);color:var(--foreground)}
+.cats{flex:1;overflow-y:auto;padding:0 8px 20px;display:flex;flex-direction:column;gap:1px}
+.cat{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:7px 8px;border-radius:var(--radius-md);color:var(--sidebar-foreground);font:var(--type-body-sm);font-family:var(--font-sans);line-height:1}
+.cat:hover{background:var(--secondary-hover)}
+.cat[aria-current="true"]{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground)}
+.cat .ci{width:16px;height:16px;flex:none;opacity:.75}
+.cat .cn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat .cc{font:var(--type-caption);font-family:var(--font-sans);color:var(--muted-foreground);flex:none}
+.cat[aria-current="true"] .cc{color:var(--sidebar-accent-foreground)}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{padding:32px 40px 0;max-width:1400px}
+.crumb{font:var(--type-caption);font-family:var(--font-sans);color:var(--muted-foreground);margin-bottom:8px}
+h1{font:var(--type-h1);font-family:var(--font-sans);margin:0 0 6px}
+.lede{font:var(--type-body-sm);font-family:var(--font-sans);color:var(--muted-foreground);max-width:70ch;margin:0}
+.grid{padding:24px 40px 64px;max-width:1400px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 6px 10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);cursor:pointer;color:var(--foreground);font:inherit;transition:background .12s,border-color .12s}
+.tile:hover{background:var(--card-hover);border-color:var(--ring)}
+.tile svg{width:22px;height:22px;stroke-width:1.75}
+.tile .nm{font:var(--type-caption);font-family:var(--font-sans);color:var(--muted-foreground);text-align:center;line-height:1.25;word-break:break-word;max-width:100%}
+.empty{padding:40px;color:var(--muted-foreground)}
+.more{padding:0 40px 48px;color:var(--muted-foreground);font:var(--type-caption);font-family:var(--font-sans)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--primary);color:var(--primary-foreground);padding:9px 16px;border-radius:var(--radius-md);font:var(--type-body-sm);font-family:var(--font-sans);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.cats{max-height:220px}.top,.grid,.more{padding-left:20px;padding-right:20px}}
+</style></head><body>
+<div class="shell">
+<nav class="side">
+<div class="side-head"><div class="side-title">Icon library</div><div class="side-sub">Lucide — the only icon set in the system</div></div>
+<div class="search"><i data-lucide="search" class="si"></i><input id="q" type="search" placeholder="Search icons…" autocomplete="off" spellcheck="false"><button class="sx" id="clear" aria-label="Clear search"><i data-lucide="x" style="width:14px;height:14px"></i></button></div>
+<div class="cats" id="cats"></div>
+</nav>
+<main class="main">
+<div class="top"><div class="crumb"><a href="../thumbnail.html">Byggfakta Design System</a> / Brand / Iconography</div><h1 id="h">Icon library</h1><p class="lede" id="lede">Every icon in the Lucide set, grouped so you can find one by intent rather than by name. Click any icon to copy its kebab-case name — that string is what goes into <code>data-lucide</code> in HTML, or PascalCased into a <code>lucide-react</code> import.</p></div>
+<div class="grid" id="grid"></div>
+<div class="more" id="more"></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+const RULES=[
+["Construction & property","building|house|home|warehouse|factory|construction|crane|hammer|wrench|drill|screwdriver|brick|fence|door|roof|blinds|ladder|hard-hat|shovel|pickaxe|tent|church|castle|landmark|hotel|store|school|university|hospital|dam|scaffold|paint-roller|toolbox|toolcase|ruler|traffic-cone|caravan|barn|cabin|garage"],
+["Arrows & navigation","arrow|chevron|caret|move|corner-|redo|undo|refresh|rotate|repeat|shuffle|expand|shrink|maximize|minimize|fullscreen|external-link|log-in|log-out|import|export|navigation|compass|pointer|mouse-pointer|step-|skip-|fold|unfold|scroll|drag"],
+["Text & editing","text|font|type|bold|italic|underline|strikethrough|heading|paragraph|list|indent|align|case|quote|pen|pencil|edit|eraser|highlight|subscript|superscript|spell|whole-word|wrap|remove-format|baseline|letter|signature|marker"],
+["Files & folders","file|folder|archive|paperclip|clipboard|book|notebook|note|sticky|page|document|inbox|package|box|library|newspaper|scroll-text|receipt|binder"],
+["Media & playback","play|pause|stop|rewind|fast-forward|volume|music|audio|video|film|camera|image|photo|picture|mic|headphone|speaker|radio|tv|disc|cast|podcast|subtitle|captions|aperture|clapperboard|gallery|frame|focus|projector|guitar|piano|drum"],
+["Communication","mail|message|chat|send|phone|call|bell|megaphone|speech|voicemail|at-sign|reply|forward|rss|share|contact|conversation|inbox|announce"],
+["Users & people","user|users|person|people|contact|group|team|baby|accessib|smile|frown|meh|angry|laugh|annoyed|footprints|hand|handshake|身|venus|mars|transgender|id-card|badge-check|crown|graduation"],
+["Commerce & finance","cart|shopping|store|shop|tag|price|credit-card|wallet|coin|banknote|dollar|euro|pound|yen|bitcoin|currency|receipt|percent|piggy|gift|ticket|barcode|qr|invoice|hand-coins|landmark|vault|scale|trending"],
+["Charts & data","chart|graph|analytic|trending|activity|gauge|sigma|calculator|table|database|binary|hash|variable|function|pi|infinity|dice|abacus|waypoint|spline|axis"],
+["Time & calendar","clock|calendar|time|alarm|timer|hourglass|watch|history|schedule|date"],
+["Maps & travel","map|pin|globe|earth|location|route|plane|train|car|bus|truck|bike|ship|sail|anchor|fuel|road|signpost|milestone|luggage|suitcase|passport|taxi|tram|subway|ferris|parking|traffic|navigation|flag|mountain-snow|tent-tree"],
+["Weather & nature","sun|moon|cloud-rain|cloud-snow|cloud-drizzle|cloud-light|cloud-fog|cloud-sun|cloud-moon|cloudy|rainbow|snow|wind|tornado|thermometer|umbrella|droplet|waves|flame|leaf|tree|flower|sprout|seedling|shrub|palm|clover|wheat|mountain|sunrise|sunset|haze|zap|star|sparkle|orbit|telescope|volcano"],
+["Animals","cat|dog|bird|fish|rabbit|turtle|snail|bug|worm|squirrel|rat|panda|origami|feather|paw|egg|shell|beef|ham|drumstick|whale|shrimp|dove"],
+["Food & drink","coffee|cup|beer|wine|martini|milk|soup|salad|pizza|sandwich|burger|croissant|cake|cookie|candy|ice-cream|apple|banana|cherry|grape|carrot|popcorn|donut|dessert|utensils|chef|refrigerator|microwave|blender|bottle|glass-water|nut|bean|citrus|melon|torte|waffle|lollipop|popsicle|wheat"],
+["Health & science","heart|pulse|activity|pill|syringe|stethoscope|bandage|hospital|ambulance|dna|microscope|atom|flask|test-tube|brain|bone|tooth|eye|ear|lungs|virus|biohazard|cross|first-aid|thermometer|wheelchair|baby|clipboard-plus|scan-heart"],
+["Devices & hardware","phone|tablet|laptop|monitor|computer|desktop|smartphone|keyboard|mouse|printer|scanner|server|hard-drive|cpu|memory|usb|battery|plug|power|cable|router|webcam|projector|watch|gamepad|joystick|microchip|sd-card|floppy|disc|antenna|satellite|radio-tower|air-vent|fan|lamp|lightbulb|washing|refrigerator|speaker|headphones|bluetooth|wifi|nfc|cast|screen"],
+["Development & code","code|terminal|command|git|github|gitlab|braces|brackets|bug|binary|api|webhook|regex|component|puzzle|blocks|package|container|docker|cloud-cog|server|database|sql|json|xml|html|css|file-code|square-code|variable|function|pipette|test-tube-diagonal"],
+["Security & privacy","lock|unlock|key|shield|eye-off|fingerprint|scan|verified|badge|ban|alert|siren|cctv|user-lock|user-check|user-x|vault|safe|encrypt|password|incognito|spy"],
+["Layout & UI","layout|grid|columns|rows|panel|sidebar|window|app|dashboard|kanban|table|split|separator|menu|more-|ellipsis|dock|tabs|card|gallery|proportions|ratio|between|align-|justify|stretch|distribute|group|ungroup|layer|stack|filter|search|zoom|settings|sliders|toggle|switch|check|circle-check|square-check|x-circle|plus|minus|trash|copy|paste|save|download|upload|refresh|loader|spinner|ellipsis|list|rss"],
+["Shapes & symbols","circle|square|triangle|hexagon|octagon|pentagon|diamond|star|heart|shapes|spline|slash|asterisk|dot|equal|divide|percent|plus|minus|x$|check|ampersand|copyright|trademark|registered|omega|sigma|pi$|infinity|radical|ligature|dashed|rounded"],
+["Sports & leisure","trophy|medal|award|target|dumbbell|bike|swim|goal|volleyball|football|basketball|baseball|tennis|golf|bowling|dice|gamepad|puzzle|joystick|flag-triangle|whistle|tent|backpack|guitar|piano|palette|brush|drama|theater|ferris|rollercoaster"]
+];
+const CATICON={"Construction & property":"building-2","Arrows & navigation":"arrow-right","Text & editing":"type","Files & folders":"folder","Media & playback":"play","Communication":"mail","Users & people":"users","Commerce & finance":"shopping-cart","Charts & data":"chart-column","Time & calendar":"calendar","Maps & travel":"map-pin","Weather & nature":"cloud-sun","Animals":"bird","Food & drink":"coffee","Health & science":"heart-pulse","Devices & hardware":"monitor","Development & code":"code","Security & privacy":"shield","Layout & UI":"layout-dashboard","Shapes & symbols":"shapes","Sports & leisure":"trophy","Everything else":"circle-dashed"};
+const COMPILED=RULES.map(([n,p])=>[n,new RegExp(p)]);
+const kebab=s=>s.replace(/([a-z0-9])([A-Z])/g,"$1-$2").replace(/([A-Z])([A-Z][a-z])/g,"$1-$2").toLowerCase();
+const pascal=s=>s.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join("");
+const src=(window.lucide&&(lucide.icons||lucide.iconNodes))||{};
+const names=[...new Set(Object.keys(src).filter(k=>/^[A-Z]/.test(k)&&k!=="createIcons"&&k!=="createElement").map(kebab))].sort();
+const buckets=new Map();COMPILED.forEach(([n])=>buckets.set(n,[]));buckets.set("Everything else",[]);
+for(const n of names){let hit="Everything else";for(const [cat,re] of COMPILED){if(re.test(n)){hit=cat;break}}buckets.get(hit).push(n)}
+const cats=[["All icons",names]].concat([...buckets].filter(([,v])=>v.length));
+let active="All icons",query="";
+const $cats=document.getElementById("cats"),$grid=document.getElementById("grid"),$h=document.getElementById("h"),$more=document.getElementById("more"),$q=document.getElementById("q"),$clear=document.getElementById("clear"),$toast=document.getElementById("toast");
+$cats.innerHTML=cats.map(([n,v])=>`<button class="cat" data-cat="${n}"><i data-lucide="${n==="All icons"?"grid-2x2":CATICON[n]||"circle"}" class="ci"></i><span class="cn">${n}</span><span class="cc">${v.length}</span></button>`).join("");
+const LIMIT=600;
+function render(){
+  const list=(cats.find(c=>c[0]===active)||cats[0])[1];
+  const filtered=query?list.filter(n=>n.includes(query)):list;
+  $h.textContent=query?`“${query}” — ${filtered.length} icon${filtered.length===1?"":"s"}`:active;
+  const shown=filtered.slice(0,LIMIT);
+  $grid.innerHTML=shown.length?shown.map(n=>`<button class="tile" data-n="${n}"><i data-lucide="${n}"></i><span class="nm">${n}</span></button>`).join(""):"";
+  document.querySelector(".empty")&&document.querySelector(".empty").remove();
+  if(!shown.length)$grid.insertAdjacentHTML("afterend",'<div class="empty">No icon matches that. Try a broader word — Lucide names things literally.</div>');
+  $more.textContent=filtered.length>LIMIT?`Showing the first ${LIMIT} of ${filtered.length}. Narrow it with search or pick a category.`:"";
+  [...$cats.children].forEach(b=>b.setAttribute("aria-current",String(b.dataset.cat===active)));
+  lucide.createIcons();
+}
+$cats.addEventListener("click",e=>{const b=e.target.closest(".cat");if(!b)return;active=b.dataset.cat;render();document.querySelector(".main").scrollTo?window.scrollTo(0,0):0});
+$q.addEventListener("input",()=>{query=$q.value.trim().toLowerCase().replace(/\s+/g,"-");$clear.style.display=query?"flex":"none";render()});
+$clear.addEventListener("click",()=>{$q.value="";query="";$clear.style.display="none";$q.focus();render()});
+let t;
+$grid.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const n=b.dataset.n;navigator.clipboard&&navigator.clipboard.writeText(n);$toast.textContent=`Copied “${n}”  ·  <${pascal(n)} /> in React`;$toast.classList.add("on");clearTimeout(t);t=setTimeout(()=>$toast.classList.remove("on"),1800)});
+render();
+</script>
+</body></html>

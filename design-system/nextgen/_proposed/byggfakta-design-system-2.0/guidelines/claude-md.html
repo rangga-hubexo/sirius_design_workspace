@@ -1,0 +1,40 @@
+<!-- @dsCard group="Docs" viewport="900x860" name="CLAUDE.md" subtitle="Standing decisions — rendered live from the project root file." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CLAUDE.md — Byggfakta Design System</title><link rel="stylesheet" href="../styles.css"><style>
+*{box-sizing:border-box}body{margin:0;padding:32px;background:var(--background);font:var(--type-body,400 14px/22px var(--font-sans));color:var(--foreground)}
+main{max-width:760px;margin:0 auto}
+h1{font:500 26px/1.15 var(--font-sans);margin:0 0 8px}
+h2{font:500 19px/1.2 var(--font-sans);margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--border)}
+h3{font:500 15px/1.2 var(--font-sans);margin:18px 0 6px}
+p{margin:0 0 10px}
+blockquote{margin:0 0 12px;padding:10px 14px;background:var(--muted);border-radius:var(--radius-md);color:var(--foreground)}
+code{font:400 12.5px/1.5 var(--font-mono,ui-monospace,monospace);background:var(--muted);padding:1px 5px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:13px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:500;color:var(--muted-foreground)}
+ul{margin:0 0 10px;padding-left:20px}
+a{color:var(--foreground)}a:hover{color:var(--muted-foreground)}
+.note{font:var(--type-caption,400 12px/16px var(--font-sans));color:var(--muted-foreground);margin-bottom:20px}
+</style></head><body><main>
+<div class="note">Rendered from <code>CLAUDE.md</code> at the project root. To change it, edit that file (or ask in chat) — this card updates on reload.</div>
+<div id="md">Loading…</div>
+<script>
+fetch('../CLAUDE.md').then(function(r){return r.text()}).then(function(src){
+var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var inline=function(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/&gt;/g,'>').replace(/>/g,'&gt;').replace(/&amp;gt;/g,'&gt;')};
+inline=function(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code>$1</code>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');return s};
+var lines=src.split('\n'),out=[],i=0;
+while(i<lines.length){var l=lines[i];
+if(/^###\s/.test(l)){out.push('<h3>'+inline(l.slice(4))+'</h3>');i++;continue}
+if(/^##\s/.test(l)){out.push('<h2>'+inline(l.slice(3))+'</h2>');i++;continue}
+if(/^#\s/.test(l)){out.push('<h1>'+inline(l.slice(2))+'</h1>');i++;continue}
+if(/^\s*>/.test(l)){var b=[];while(i<lines.length&&/^\s*>/.test(lines[i])){b.push(lines[i].replace(/^\s*>\s?/,''));i++}out.push('<blockquote>'+inline(b.join(' '))+'</blockquote>');continue}
+if(/^\|/.test(l)){var rows=[];while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++}
+var html='<table>';rows.forEach(function(r,ri){if(/^\|\s*-/.test(r.replace(/[^|\s-]/g,'')))return;var cells=r.split('|').slice(1,-1);var tag=ri===0?'th':'td';html+='<tr>'+cells.map(function(c){return '<'+tag+'>'+inline(c.trim())+'</'+tag+'>'}).join('')+'</tr>'});html+='</table>';out.push(html);continue}
+if(/^\s*[-*]\s/.test(l)){var items=[];while(i<lines.length&&/^\s*[-*]\s/.test(lines[i])){items.push('<li>'+inline(lines[i].replace(/^\s*[-*]\s/,''))+'</li>');i++}out.push('<ul>'+items.join('')+'</ul>');continue}
+if(l.trim()===''){i++;continue}
+var p=[];while(i<lines.length&&lines[i].trim()!==''&&!/^(#|\||\s*>|\s*[-*]\s)/.test(lines[i])){p.push(lines[i]);i++}
+out.push('<p>'+inline(p.join(' '))+'</p>')}
+document.getElementById('md').innerHTML=out.join('');
+}).catch(function(){document.getElementById('md').textContent='Could not load CLAUDE.md.'});
+</script>
+</main></body></html>

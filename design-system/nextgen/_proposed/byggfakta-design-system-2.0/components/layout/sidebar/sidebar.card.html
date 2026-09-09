@@ -1,0 +1,82 @@
+<!-- @dsCard group="Layout" viewport="900x560" name="Sidebar" subtitle="Code name: Sidebar · App shell rail — 256px card, 80px icon rail, mobile drawer" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="../../../_ds_bundle.js"></script>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--background);font:var(--type-body-sm)}#root{height:100%}
+/* The card is a 560px window, not a viewport — pin the rail to it. */
+.demo .hbx-sidebar{height:calc(100% - 32px)}
+</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { Sidebar, DropdownMenu } = window.ByggfaktaDesignSystem_ec243f;
+const items = [
+  { g:'Projects', rows:[['file-search','Find projects',true],['file','My projects']] },
+  { rows:[['pencil-line','Tenders']] },
+  { g:'Company directory', rows:[['search','Find companies'],['folder-open','Company lists']] },
+  { rows:[['chart-bar-increasing','Analytics']] }
+];
+function Demo(){
+  const [open,setOpen] = React.useState(true);
+  React.useEffect(()=>{ window.lucide && window.lucide.createIcons(); });
+  // Menu content commits after its open callback fires, so one frame is too early.
+  const icons = ()=>{ const go=()=>window.lucide&&window.lucide.createIcons();
+    requestAnimationFrame(()=>requestAnimationFrame(go)); setTimeout(go,140); };
+  return (
+    <div className="demo" style={{height:'100%'}}>
+      <Sidebar.Provider open={open} onOpenChange={setOpen}>
+        <Sidebar>
+          <Sidebar.Logo src="../../../assets/byggfakta-logo.svg" alt="Byggfakta"/>
+          <Sidebar.Content>
+            {items.map((s,i)=>(
+              <React.Fragment key={i}>
+                {i>0 && <Sidebar.Separator/>}
+                <Sidebar.Group>
+                  {s.g && <Sidebar.GroupLabel>{s.g}</Sidebar.GroupLabel>}
+                  <Sidebar.Menu>
+                    {s.rows.map(([ic,label,active])=>(
+                      <Sidebar.MenuItem key={label}>
+                        <Sidebar.MenuButton href="#" isActive={active} iconName={ic}>{label}</Sidebar.MenuButton>
+                      </Sidebar.MenuItem>
+                    ))}
+                  </Sidebar.Menu>
+                </Sidebar.Group>
+              </React.Fragment>
+            ))}
+          </Sidebar.Content>
+          <Sidebar.Separator/>
+          <Sidebar.Footer>
+            <DropdownMenu onOpenChange={icons}>
+              <DropdownMenu.Trigger asChild>
+                <Sidebar.Account name="Anna Svensson" meta="PEAB Sverige" initials="AS" count={3}/>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Content align="start">
+                <DropdownMenu.Item><i data-lucide="circle-user"></i>User profile</DropdownMenu.Item>
+                <DropdownMenu.Item><i data-lucide="message-square-text"></i>Leave feedback</DropdownMenu.Item>
+                <DropdownMenu.Item><i data-lucide="bell"></i>Notifications<span style={{marginLeft:'auto',display:'flex',alignItems:'center',justifyContent:'center',minWidth:18,height:18,padding:'0 5px',boxSizing:'border-box',borderRadius:9999,background:'var(--warning)',color:'var(--warning-foreground)',fontSize:10,fontWeight:500,lineHeight:1}}>3</span></DropdownMenu.Item>
+                <DropdownMenu.Separator/>
+                <DropdownMenu.Item variant="destructive"><i data-lucide="log-out"></i>Log out</DropdownMenu.Item>
+              </DropdownMenu.Content>
+            </DropdownMenu>
+          </Sidebar.Footer>
+        </Sidebar>
+        <Sidebar.Inset>
+          <div style={{display:'flex',alignItems:'center',gap:12,padding:16}}>
+            <Sidebar.Trigger/>
+            <button type="button" onClick={()=>setOpen(o=>!o)} style={{border:'1px solid var(--border)',background:'var(--background)',borderRadius:'var(--radius-full)',padding:'6px 12px',font:'var(--type-body-sm-medium)',cursor:'pointer'}}>
+              {open ? 'Collapse rail' : 'Expand rail'}
+            </button>
+            <span style={{color:'var(--muted-foreground)'}}>or Cmd/Ctrl + B</span>
+          </div>
+          <div style={{padding:'0 16px',color:'var(--muted-foreground)'}}>Page content area. Narrow the window below 768px and the rail becomes a drawer behind the hamburger.</div>
+        </Sidebar.Inset>
+      </Sidebar.Provider>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>
