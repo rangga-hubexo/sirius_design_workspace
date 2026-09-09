@@ -276,6 +276,7 @@
       <div class="menu">
         <a class="mtop" href="#components">Design System<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
         <div class="mpanel">
+          <a class="mitem" href="#designmd"><b>DESIGN.md</b><span>The context agents read before they build</span></a>
           <a class="mitem" href="#components"><b>Components</b><span>Every reference across all handoffs</span></a>
           <a class="mitem" href="#tokens"><b>Tokens</b><span>Captured values vs the design system build</span></a>
         </div>
@@ -287,7 +288,7 @@
         </div>
       </div>
     </nav>
-    <span class="barmeta"><span class="prod"><i></i>Hubexo Rise</span>Coverage Console 2026-09-07
+    <span class="barmeta"><span class="prod"><i></i>Hubexo Rise</span>Coverage Console 2026-09-10
       <button class="tbtn" id="theme" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
         <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7 7 0 0 1 8.5 3 7 7 0 1 0 17 11.5z"/></svg>
         <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
@@ -308,6 +309,7 @@
       <a href="../../design-system/nextgen/components/index.html">Parts Galleries ↗</a>
     </div>
     <div class="rgroup"><b>Design System</b>
+      <a href="#designmd">DESIGN.md</a>
       <a href="#components">Components</a>
       <a href="#tokens">Tokens</a>
     </div>
@@ -420,8 +422,8 @@
             <th title="Handoff Manifest version + readiness.agent_ready.">Handoff</th>
             <th title="Lite coverage at this tier.">Lite</th>
             <th title="Core coverage at this tier.">Core</th>
-            <th title="Tokenised Whether CSS resolves through design system tokens or writes literal values.">Tokenised</th>
-            <th title="Last update on origin/main.">Last Update</th>
+            <th title="Three states. tokenised = meta.tokenized is true, the full no-raw-hex rule. :root → DS = tokenise-master.mjs has aliased the master's :root onto the DS build, proven at 0% pixel change, with literals still present outside :root (Rule B, out of that script's scope). debt = neither.">Tokenised</th>
+            <th title="The master's meta.json updated_at, or the capture's captured_at for a route with no master yet. Not a git date.">Last Update</th>
             <th style="text-align:right">Score</th>
           </tr></thead>
           <tbody>
@@ -1511,6 +1513,25 @@
     </div>
   </section>
 
+    <section class="blk" id="designmd">
+    <div class="shead">
+      <span class="over">Design System</span>
+      <h2>DESIGN.md</h2>
+      <p>What an agent reads before it builds: the token values together with the rules for using them, in the
+         <code>google-labs-code/design.md</code> format. Front matter is generated from the files that govern
+         <code>nextgen</code>, so it is never a second source; the prose carries the intent.</p>
+    </div>
+    <div class="tokrow">
+      <div class="tokbig"><b>67</b><span>Governed Components Described</span></div>
+      <div class="tokdet">
+        <p><span class="kchip ok"><i class="dt ok"></i>Verified</span> Every value traces to a governing file. Last proved <b>2026-09-09</b> against the authored <code>globals.css</code> &mdash; 77 values compared, 4 derived and proved by evaluating their <code>calc()</code>, 0 unaccounted.</p>
+        <p><code>design-system/nextgen/DESIGN.md</code> &middot; 64 colours &middot; 20 typography &middot; 5 radii &middot; 1 spacing &middot; 7 elevation &middot; 13 sections</p>
+        <p>Icons: <b>55</b> lucide names indexed in <code>design-system/nextgen/icons.json</code>, files in <code>design-system/nextgen/assets/icons/</code>. Assets: <b>4</b> in <code>design-system/nextgen/media.json</code>.</p>
+        <p><code class="wd">python3 scripts/capture-production/verify_design_md.py --product hubexo-rise --globals &lt;globals.css&gt;</code></p>
+      </div>
+    </div>
+  </section>
+
   <section class="blk" id="components">
     <div class="shead">
       <span class="over">Design System</span>
@@ -1532,12 +1553,9 @@
       <p>Captured production values measured against the governed design system build.</p>
     </div>
     <div class="tokrow">
-      <div class="tokbig"><b>13/22</b><span>Colours Already Governed</span></div>
+      <div class="tokbig"><b>0/0</b><span>Colours Already Governed</span></div>
       <div class="tokdet">
-        <p>Palette aggregated across all 30 captures, matched against
-           <code>design-system/nextgen/build/tokens.flat.json</code> (121 tokens).
-           Ungoverned values are third-party defaults or component literals awaiting a governance decision.</p>
-        <span class="swx"><i style="background:oklab(0.1776 0 0 / 0.7)"></i>oklab(0.1776 0 0 / 0.7)</span><span class="swx"><i style="background:oklch(0.1776 0 0)"></i>--color-foreground</span><span class="swx"><i style="background:oklch(0.4911 0.0034 128.54)"></i>--color-muted-foreground</span><span class="swx"><i style="background:oklch(1 0 0)"></i>--color-background</span><span class="swx"><i style="background:oklab(0 0 0 / 0.4)"></i>oklab(0 0 0 / 0.4)</span><span class="swx"><i style="background:oklch(0.5459 0.2153 270.7)"></i>--color-info</span><span class="swx"><i style="background:oklch(0.8842 0.0054 106.51)"></i>--color-disabled</span><span class="swx"><i style="background:oklch(0.9748 0.0066 106.52)"></i>--color-secondary</span><span class="swx"><i style="background:oklch(0.2336 0.0515 146.07)"></i>--color-primary</span><span class="swx"><i style="background:oklch(0.9349 0.0452 144.2)"></i>--color-primary-foreground</span><span class="swx"><i style="background:oklch(0.8346 0.1787 146.32)"></i>--color-tabs-active</span><span class="swx"><i style="background:oklch(0.4745 0.1024 146.13)"></i>--color-accent-foreground</span><span class="swx"><i style="background:oklch(0.6879 0.2015 22.48)"></i>--color-destructive</span><span class="swx"><i style="background:rgb(0, 0, 0)"></i>#000000</span><span class="swx"><i style="background:rgb(255, 255, 255)"></i>#ffffff</span><span class="swx"><i style="background:rgb(229, 227, 223)"></i>#e5e3df</span><span class="swx"><i style="background:rgb(230, 230, 230)"></i>#e6e6e6</span><span class="swx"><i style="background:rgb(232, 234, 237)"></i>#e8eaed</span>
+        <p>Awaiting first captures to analyze palette and reconcile against the design system tokens.</p>
       </div>
     </div>
   </section>
@@ -1561,7 +1579,7 @@
       </li>
       <li>
         <span class="wn">03</span>
-        <div><b>Tokenise the seeded masters</b><code class="wd">all capture-seeded pages carry the no-raw-hex seed debt</code><span>Starts when a page first changes through design-creation.</span></div>
+        <div><b>Tokenise 12 of 24 masters</b><code class="wd">12 already resolve their :root from the DS build</code><span>node tokenise-master.mjs --product &lt;p&gt; --page &lt;pg&gt; --verify — aliases production&#x27;s own variables onto the token layer and proves 0% pixel change.</span></div>
         <span class="sev pri">Medium</span>
       </li>
     </ol>
@@ -1633,8 +1651,55 @@
  "product": "hubexo-rise",
  "manifest": "3.1",
  "design_system": "nextgen",
+ "design_system_context": {
+  "design_md": "design-system/nextgen/DESIGN.md",
+  "format": "google-labs-code/design.md",
+  "sections": [
+   "Overview",
+   "Colors",
+   "Typography",
+   "Layout & Spacing",
+   "Elevation & Depth",
+   "Shapes",
+   "Components",
+   "Do's and Don'ts",
+   "Interactive states",
+   "Motion",
+   "Iconography",
+   "Assets",
+   "Sources and authority"
+  ],
+  "colors": 64,
+  "typography": 20,
+  "rounded": 5,
+  "spacing": 1,
+  "components": 67,
+  "elevation": 7,
+  "icons": {
+   "library": "lucide",
+   "count": 55,
+   "index": "design-system/nextgen/icons.json",
+   "files": "design-system/nextgen/assets/icons/"
+  },
+  "assets": {
+   "count": 4,
+   "index": "design-system/nextgen/media.json"
+  },
+  "verification": {
+   "state": "verified",
+   "verified_at": "2026-09-09",
+   "stamp": "design-system/nextgen/design-md-verified.json",
+   "source_check": {
+    "globals_css": "globals.css",
+    "values_compared": 77,
+    "derived_proved_by_arithmetic": 4,
+    "generated_by_tailwind": 0
+   },
+   "command": "python3 scripts/capture-production/verify_design_md.py --product hubexo-rise --globals \u003cglobals.css>"
+  }
+ },
  "origin": "https://byggfakta.hubexo.com",
- "timestamp": "2026-09-07T11:56:05.325487+00:00",
+ "timestamp": "2026-09-09T22:00:52.763771+00:00",
  "updated_at": "2026-09-07T11:54:30.579Z",
  "tiers": [
   "core"

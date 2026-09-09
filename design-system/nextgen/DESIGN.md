@@ -929,6 +929,12 @@ and three of them were wrong or incomplete:
 | "Lucide is the only icon dependency" | `packages/ui/package.json` | **Wrong as written.** `@radix-ui/react-icons` is also declared. It renders nothing in 30 baselines, so Lucide remains the only measured source — but the sentence was false and is fixed. |
 | Sidebar collapses to 80px | `sidebar/sidebar.tsx` | **Confirmed drift.** `SIDEBAR_WIDTH_ICON = '3.5rem'` = 56px ships. |
 
+**The open decisions live in [`RECONCILIATION.md`](./RECONCILIATION.md)** — one row per decision, with what each
+side says, what adopting it costs, and who signs. Four naming-shaped differences are recorded there as *already*
+settled and need no signature; the rest are value or behaviour calls that change what renders or cost front-end work.
+Until a row is signed, this file describes both sides and the island carries a `deviations[]` entry — an agent must
+never pick a winner on its own.
+
 Known disagreements between the three sources, kept visible on purpose (details in
 `_proposed/byggfakta-design-system-2.0/PROVENANCE.md`): the design document claims authority over the repo; `--success`
 rounding; tokens the document adds that the code lacks (`pin`, `pin-fill`, `sidebar-hover`, `success-foreground`,
