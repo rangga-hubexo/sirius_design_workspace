@@ -194,9 +194,6 @@ components:
   button:
     backgroundColor: "{colors.color-card}"
     textColor: "{colors.color-active-foreground}"
-  pill:
-    backgroundColor: "{colors.color-card}"
-    textColor: "{colors.color-active-foreground}"
   field:
     textColor: "{colors.color-foreground}"
   field-group:
@@ -688,6 +685,14 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
   *(export: Table.prompt.md, divergences.md #16)*
 - **Sidebar** — 256px rail, hover `earth-02`, active mint; the repo collapses to 56px and hovers on mint (hover == active),
   the defect the export's #9 was raised to fix. *(export: divergences.md #9, drift ledger)*
+- **A row with no values is not an omission.** Five slots are named by the component layer and assert
+  nothing. Four have no visible instance in any offline render, so nothing was measured. `pill` is the
+  interesting one: it appears on exactly two pages and they **disagree 1-1** on background, colour and
+  font-size, so there is no modal value and the generator refuses to invent one by tie-break. Use
+  `pill-variants.ts` for its truth (`rounded-full`, bordered, `default` and `secondary`, 12px Medium) and
+  measure the instance you are actually designing. A declaration here used to exist and was a tie-break
+  wearing a measurement's clothes — it flipped when the page folders were renamed, which is how it was
+  caught.
 - **How to read the table** — `governed background` / `governed text` are the computed `background` and `color` every
   instance of that slot agreed on, resolved to a token byte-for-byte. `color` on a slot with no text of its own
   (`avatar` tile, `progress-indicator`, `switch-thumb`) is inherited and says nothing about contrast — the linter's two
@@ -700,7 +705,6 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | slot (`data-slot`) | governed background | governed text | border | radius | pages measured | not yet governed (measured) | front-end file |
 |---|---|---|---|---|---|---|---|
 | `button` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 12 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/button/button.tsx` |
-| `pill` | `{colors.color-card}` | `{colors.color-active-foreground}` |  |  | 2 | border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/pill/pill.tsx` |
 | `field` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px | `packages/ui/src/components/field/field.tsx` |
 | `field-group` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px | `packages/ui/src/components/field/field.tsx` |
 | `field-label` |  | `{colors.color-foreground}` |  |  | 2 | font-size 14px | `packages/ui/src/components/field/field.tsx` |
@@ -766,6 +770,11 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | `dropdown-menu-trigger` |  | `{colors.color-foreground}` |  |  | 24 | font-size 14px | `packages/ui/src/components/dropdown-menu/dropdown-menu.tsx` |
 | `tooltip-trigger` |  | `{colors.color-foreground}` |  |  | 5 | font-size 16px | `packages/ui/src/components/tooltip/tooltip.tsx` |
 | `rich-text-editor` |  | `{colors.color-foreground}` |  |  | 2 | font-size 14px | `packages/ui/src/components/rich-text-editor/rich-text-editor.tsx` |
+| `pill` | — | — | — | — | — | **nothing asserted. no majority: background oklch(1 0 0) vs oklch(0.2336 0.0515 146.07), color oklch(0.2336 0.0515 146.07) vs oklch(0.9349 0.0452 144.2), font-size 14px vs 12px. ungoverned: border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px** | `packages/ui/src/components/pill/pill.tsx` |
+| `separator` | — | — | — | — | — | **present on 8 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/separator/separator.tsx` |
+| `sidebar` | — | — | — | — | — | **present on 24 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/sidebar/sidebar.tsx` |
+| `sidebar-gap` | — | — | — | — | — | **present on 24 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/sidebar/sidebar.tsx` |
+| `sidebar-separator` | — | — | — | — | — | **present on 24 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/sidebar/sidebar.tsx` |
 <!-- gen:components:end -->
 
 ## Do's and Don'ts
