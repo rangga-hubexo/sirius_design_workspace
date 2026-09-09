@@ -213,12 +213,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "version": "0.1.0",
   "status": "ready-for-build",
   "ticket": "NIM-96598",
-  "contract_split": "This island covers the whole-section restore capability on the Lattira Spec Deleted Content (Trash) page: the trash grid with permission-gated restore action, the blocking progress modal, and the success/failure/no-valid-parent outcome notices. Data behaviour (FUNC-*) is backend-owned and referenced for acceptance only.",
+  "branch": "sprint-01/NIM-96312",
+  "updated": "2026-09-09",
+  "contract_split": "This island covers the whole-section restore capability on the Lattira Spec Deleted Content (Trash) page: the trash grid with permission-gated restore action, the blocking progress modal, and the success/failure/no-valid-parent outcome notices, plus the restored view of the Specification Contents panel. Data behaviour (FUNC-*) is backend-owned and referenced for acceptance only. All visual parts reuse the existing Lattira Spec / nimbus design system.",
   "resolve_from_ds": "nimbus",
   "translation_rules": [
     "Every visual value written in new markup references a legal token via var(--token, fallback).",
     "Pre-existing raw values in untouched Base HTML regions are preserved verbatim as inherited debt.",
-    "Modal sizing (~300x200px) applies to progress, no-valid-parent and failure notices for consistency.",
+    "Grid, contents panel and notice chrome reuse the existing Lattira Spec design system (nb-table, nb-modal, nb-badge-*) rather than introducing new visual language.",
+    "Modal sizing (~300x200px) applies to progress, no-valid-parent and failure notices for consistency with the existing Lattira Spec modal pattern.",
     "Permission gating is expressed by conditionally mounting the restore action, never a disabled button or access-denied message."
   ],
   "readiness": {
@@ -230,91 +233,111 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "VIS-01",
       "statement": "Deleted Content grid lists one row per deleted section with name, deletion date and actions columns, reusing SpecOverviewDeletedContentComponent; descendants are not separate rows; header row + scrollable body; read-only until a row action.",
-      "acceptance": "Grid renders one row per deleted section with name/date/actions columns via the updated component; descendants absent; trash header/scrollable pattern; read-only until action."
+      "acceptance": "Grid renders one row per deleted section with name/date/actions columns via the updated component; descendants absent; existing Lattira Spec trash header/scrollable pattern; read-only until action."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "The page resolves at the deleted-content route within the specification context and shows section entries at the level they were deleted with descendants not listed separately.",
+      "acceptance": "Jira AC — correct route resolution and entry-level display of deleted sections without listing descendants. Not verified in this handoff."
     },
     {
       "id": "VIS-02",
       "statement": "A SectionRestoreActionMenuComponent adds a labelled 'Restore' control in each row's far-right actions column with no confirmation step; on click it disables and shows the blocking progress modal immediately.",
-      "acceptance": "Each row shows a labelled restore control in the actions column; click disables it and opens the blocking progress modal with no 'are you sure' step."
+      "acceptance": "Each row shows a labelled restore control in the actions column; click disables it and opens the blocking progress modal with no 'are you sure' step; styling follows the existing Lattira Spec design system."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Restore is triggered without confirmation and a blocking indicator prevents the user acting on or navigating away from the specification until restore completes or fails.",
+      "acceptance": "Jira AC — synchronous blocking behaviour, no 'are you sure', interaction prevented until completion/failure. Not verified in this handoff."
     },
     {
       "id": "VIS-03",
-      "statement": "Section Restore Progress is a ~300x200px centred modal over Trash with semi-transparent backdrop, spinner/progress bar, 'Restoring section' heading and brief text, no close button, non-dismissible until success/failure.",
-      "acceptance": "Centred backdropped modal ~300x200px with spinner, 'Restoring section' heading, brief text, no close control; stays blocking for full duration then replaced by outcome notice."
+      "statement": "Section Restore Progress is a ~300x200px centred modal over Trash with semi-transparent backdrop, spinner/progress bar, 'Restoring section' heading and brief text, no close button, non-dismissible until success/failure, rendered via SectionRestoreProgressComponent.",
+      "acceptance": "Centred backdropped modal ~300x200px with spinner, 'Restoring section' heading, brief text, no close control; stays blocking for full duration then replaced by outcome notice; styling follows the existing Lattira Spec design system."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "The blocking synchronous progress indicator remains visible for the entire duration of the restore regardless of section size and prevents interaction/navigation.",
+      "acceptance": "Jira AC — indicator persists for full duration at all sizes and blocks interaction. Not verified in this handoff."
     },
     {
       "id": "VIS-04",
-      "statement": "Specification Contents panel shows the restored section in its original position in the existing hierarchy; parked clauses visually distinguished from live; no 'newly restored' badge.",
-      "acceptance": "Restored section appears in original position via existing components; parked clauses distinguished; no restored badge/highlight."
+      "statement": "Specification Contents panel shows the restored section in its original position in the existing hierarchy; parked clauses visually distinguished from live; no 'newly restored' badge; rendered with existing components.",
+      "acceptance": "Restored section appears in original position via existing Lattira Spec components; parked clauses distinguished (icon/label/muted); no restored badge/highlight."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "On success the hierarchy and parked/live states are reconstructed from stored deletion metadata and clause instance state flags as they stood at deletion; separately deleted children excluded; current-state edits do not affect restored content.",
+      "acceptance": "Jira AC — hierarchy/parked reconstruction, exclusion of separately deleted children, deletion-time snapshot fidelity. Not verified in this handoff."
     },
     {
       "id": "VIS-05",
-      "statement": "SectionRestoreOutcomeComponent success notice (toast/banner/modal) after progress closes: success icon, 'Section restored' heading, one-unit summary text, positive cue, user- or auto-dismissible.",
-      "acceptance": "Success confirmation with checkmark, 'Section restored' heading, one-unit text, positive cue, dismissible or auto-dismissing."
+      "statement": "SectionRestoreOutcomeComponent success notice (toast/banner/modal) after progress closes: success icon, 'Section restored' heading, one-unit summary text, positive/green cue, user- or auto-dismissible.",
+      "acceptance": "Success confirmation with checkmark, 'Section restored' heading, one-unit text, positive green cue, dismissible or auto-dismissing; styling follows the existing Lattira Spec design system."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "The confirmation is shown only on successful completion and confirms parked state, provenance and separately-deleted-child rules were honoured, with the blocking progress modal dismissed.",
+      "acceptance": "Jira AC — confirmation on success, one-unit and rule-honouring statement, progress modal dismissed. Not verified in this handoff."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "Parked child clauses remain parked and non-parked children come back live; the restore never unparks anything, reading each clause's parked flag from the database and preserving it.",
+      "acceptance": "Jira AC — parked children restored parked, non-parked restored live, nothing unparked. Not verified in this handoff."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "Restore returns the deletion-time snapshot from stored provenance, not a reconstruction from the current specification, so post-deletion edits do not affect restored content.",
+      "acceptance": "Jira AC — restored content equals content at deletion; post-deletion edits excluded; snapshot not reconstruction. Not verified in this handoff."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "Very large sections restore atomically with no artificial size ceiling, committing the entire tree in one transaction; if it cannot complete nothing is restored.",
+      "acceptance": "Jira AC — no size ceiling, single atomic transaction, nothing restored on failure, no partial restore. Not verified in this handoff."
     },
     {
       "id": "VIS-06",
       "statement": "No Valid Clause Parent Available Notice: centred backdropped modal with warning icon, 'No valid clause parent available' heading, explanatory text, single dismiss button, no destination picker; sized like the other modals via NoValidClauseParentNoticeComponent.",
-      "acceptance": "Centred backdropped warning modal with heading, explanatory text and single dismiss button; no destination picker; sizing matches other modals."
-    },
-    {
-      "id": "VIS-07",
-      "statement": "Restore Failed Notice: centred backdropped modal with error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, single dismiss button; sized like the other modals via RestoreFailedNoticeComponent.",
-      "acceptance": "Centred backdropped error modal with heading, nothing-restored/retry text and single dismiss button; sizing matches other modals."
-    },
-    {
-      "id": "VIS-08",
-      "statement": "SectionRestoreActionMenuComponent is conditionally rendered by permission: below Contributor the restore control is absent on every row while the grid stays visible; no disabled button or access-denied message; row layout stays consistent.",
-      "acceptance": "For below-Contributor users the restore control is absent on all rows, grid visible, no disabled/denied UI, layout consistent."
-    },
-    {
-      "id": "VIS-09",
-      "statement": "A child clause whose parent section is still deleted does not appear as a separate restorable row; only restorable/section-level entries are listed and descendants travel with the section.",
-      "acceptance": "Child of a still-deleted parent is not a separate restorable row; only restorable entries listed."
-    },
-    {
-      "id": "FUNC-01",
-      "statement": "On success the hierarchy is reconstructed from deletion metadata; each child's parked state is read from the clause instance state flag; separately deleted children excluded; content matches the deletion-time state, not current spec.",
-      "acceptance": "Jira AC — hierarchy reconstruction, parked-state preservation, exclusion of separately deleted children, deletion-time snapshot fidelity. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-02",
-      "statement": "Backend reads the stored parked flag per child at restore time and preserves it (parked stays parked, unparked stays live); restore never unparks and only reverses the deletion.",
-      "acceptance": "Jira AC — parked-state preservation; restore never unparks. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-03",
-      "statement": "Deletion-time provenance is stored with the deleted section; restore reads the deletion-time snapshot, ignoring post-deletion edits, so the restored section is what was lost, not a current-data reconstruction.",
-      "acceptance": "Jira AC — deletion-time snapshot unaffected by later edits. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-04",
-      "statement": "Restore handles any section size with no ceiling, committing the whole tree in one atomic transaction; if it cannot complete, nothing is restored and the spec is untouched; no partial restore offered.",
-      "acceptance": "Jira AC — atomic all-or-nothing restore at any size, no partial restore. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-05",
-      "statement": "Backend validates a valid clause parent before restore (original container or suitable replacement); a merely-still-deleted parent is not this case; on failure the restore does not proceed and the UI shows the no-valid-parent notice.",
-      "acceptance": "Jira AC — pre-restore parent validation, distinction from still-deleted case, failure signalled to UI. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-06",
-      "statement": "Each deletion event is tracked separately; a child with its own deletion event is excluded from the section's restore; restore reads only the section's event and its content at that moment; separately deleted children stay in Trash.",
-      "acceptance": "Jira AC — separately deleted children excluded and remain in Trash. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-07",
-      "statement": "Backend checks whether a deleted child's parent is also deleted; if so, child restore is withheld and no action is shown, distinct from the no-valid-parent case; user must restore the parent section first.",
-      "acceptance": "Jira AC — child restore withheld while parent deleted, distinct from no-valid-parent. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-08",
-      "statement": "Restore runs as a single atomic transaction; any failure rolls it back, writes nothing, consumes no Trash entry, and signals failure to the UI to show the restore-failed notice.",
-      "acceptance": "Jira AC — atomic rollback on failure, untouched spec, unconsumed entry, failure signalled to UI. Not verified in this handoff."
+      "acceptance": "Centred backdropped warning modal with heading, explanatory text and single dismiss button; no destination picker; sizing matches the other Lattira Spec modals."
     },
     {
       "id": "FUNC-09",
-      "statement": "Frontend checks permission on page load / row render; below Contributor the restore action component is not mounted, applying the restore-time permission rule to UI visibility.",
+      "statement": "A backend validation check confirms a valid clause parent (original container or suitable replacement) before restore; on failure restore is withheld, no picker shown, Trash entry retained; a merely-still-deleted parent is distinct.",
+      "acceptance": "Jira AC — pre-restore parent validation, no picker, Trash entry retained, distinct from still-deleted case. Not verified in this handoff."
+    },
+    {
+      "id": "FUNC-10",
+      "statement": "A separately deleted child clause (its own earlier deletion event) remains deleted and stays in Trash after section restore; restore reverses only the section's deletion.",
+      "acceptance": "Jira AC — separately deleted children excluded and remain in Trash. Not verified in this handoff."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "In the Trash grid, a child clause whose parent is still deleted does not appear as a separate restorable row and no restore action is shown for it; descendants of a deleted section are not listed separately and travel with the section.",
+      "acceptance": "Child of a still-deleted parent is not a separate restorable row; only restorable entries listed; descendants not separate rows; styling follows the existing Lattira Spec design system."
+    },
+    {
+      "id": "FUNC-11",
+      "statement": "The backend checks whether a deleted child's parent is also deleted and withholds the child restore (no UI action) when so; this is distinct from the no-valid-parent case and the user is not asked to nominate a destination.",
+      "acceptance": "Jira AC — child restore withheld while parent deleted, no destination prompt, distinct from no-valid-parent. Not verified in this handoff."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Restore Failed Notice: centred backdropped modal with error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, single dismiss button; sized like the other modals via RestoreFailedNoticeComponent.",
+      "acceptance": "Centred backdropped error modal with heading, nothing-restored/retry text and single dismiss button; sizing matches the other Lattira Spec modals."
+    },
+    {
+      "id": "FUNC-12",
+      "statement": "The restore runs as a single atomic transaction; on any failure the entire transaction rolls back, writes nothing, consumes no Trash entry, and signals failure to the UI to show the failed notice; only a successful restore consumes an entry.",
+      "acceptance": "Jira AC — atomic rollback on failure, untouched spec, unconsumed entry, failure signalled to UI. Not verified in this handoff."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "SectionRestoreActionMenuComponent is conditionally rendered by permission: below Contributor the restore control is absent on every row while the grid stays visible; no disabled button or access-denied message; row layout stays consistent.",
+      "acceptance": "For below-Contributor users the restore control is absent on all rows, grid and entries visible, no disabled/denied UI, layout consistent; styling follows the existing Lattira Spec design system."
+    },
+    {
+      "id": "FUNC-13",
+      "statement": "The frontend checks permission on page load / row render and does not mount the restore action component for users below Contributor, applying the externally-owned restore-time permission rule to UI visibility.",
       "acceptance": "Jira AC — permission check gates whether the restore action mounts for below-Contributor users. Not verified in this handoff."
     }
   ],
@@ -329,8 +352,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "requirements": [
           "VIS-01",
           "VIS-02",
-          "VIS-08",
-          "VIS-09"
+          "VIS-07",
+          "VIS-09",
+          "FUNC-01",
+          "FUNC-02",
+          "FUNC-10",
+          "FUNC-11",
+          "FUNC-13"
         ]
       },
       {
@@ -340,7 +368,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p8-progress-indicator"
         ],
         "requirements": [
-          "VIS-03"
+          "VIS-03",
+          "FUNC-03",
+          "FUNC-08"
         ]
       },
       {
@@ -349,7 +379,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p4-contents-panel"
         ],
         "requirements": [
-          "VIS-04"
+          "VIS-04",
+          "FUNC-04",
+          "FUNC-06",
+          "FUNC-07"
         ]
       },
       {
@@ -358,7 +391,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p5-success-notice"
         ],
         "requirements": [
-          "VIS-05"
+          "VIS-05",
+          "FUNC-05"
         ]
       },
       {
@@ -367,7 +401,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p6-no-parent-notice"
         ],
         "requirements": [
-          "VIS-06"
+          "VIS-06",
+          "FUNC-09"
         ]
       },
       {
@@ -376,7 +411,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p7-failed-notice"
         ],
         "requirements": [
-          "VIS-07"
+          "VIS-08",
+          "FUNC-12"
         ]
       }
     ]
@@ -388,11 +424,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Deleted Content trash grid",
       "classification": "EXTENSION",
       "component": "nb-table",
-      "change": "Reuse the existing SpecOverviewDeletedContentComponent trash pattern; add an actions column holding the restore control. One row per deleted section; descendants and children of still-deleted parents are not listed as separate rows.",
+      "change": "Reuse the existing Lattira Spec SpecOverviewDeletedContentComponent trash pattern; add an actions column holding the restore control. One row per deleted section; descendants and children of still-deleted parents are not listed as separate rows.",
       "spec": [
         {
           "prop": "layout",
-          "value": "header row (nb-grid-header) plus scrollable body of nb-grid-row entries",
+          "value": "nb-grid-header row plus scrollable body of nb-grid-row entries, per existing trash pattern",
           "token": null
         },
         {
@@ -406,16 +442,21 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "token": "spacing-single"
         },
         {
-          "prop": "text",
-          "value": "color-text-primary for name, color-text-secondary for date",
+          "prop": "name-text",
+          "value": "color-text-primary",
           "token": "color-text-primary"
+        },
+        {
+          "prop": "date-text",
+          "value": "color-text-secondary",
+          "token": "color-text-secondary"
         }
       ],
       "states": {
         "normal": "Rows of deleted sections with name, deletion date and a Restore control per row.",
         "empty": "nb-empty-state-heading/body: no deleted content to restore.",
         "zero-data": "Same as empty — no rows, empty-state message only.",
-        "long-text": "Very long section name truncates/wraps within the name column; row height grows, actions stay aligned right.",
+        "long-text": "Very long section name wraps within the name column; row height grows, actions stay right-aligned.",
         "keyboard-focus": "Row and its restore control are tab-reachable; focus ring visible on the control."
       },
       "copy": {
@@ -429,7 +470,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SpecOverviewDeletedContentComponent",
-        "rules": "Extend existing trash grid to render an actions column; one row per deleted section entry only (VIS-01, VIS-09, FUNC-06, FUNC-07)."
+        "rules": "Extend existing trash grid with an actions column; one row per deleted section entry only (VIS-01, VIS-07, FUNC-01, FUNC-10, FUNC-11)."
       }
     },
     {
@@ -438,7 +479,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Section restore action",
       "classification": "NET-NEW",
       "component": "_proposed/section-restore-action-menu",
-      "change": "New per-row restore control in the far-right actions column. Labelled 'Restore', no confirmation step; on click disables itself and opens the progress modal immediately. Conditionally mounted by permission.",
+      "change": "New per-row restore control in the far-right actions column. Labelled 'Restore', no confirmation step; on click disables itself and opens the progress modal immediately. Conditionally mounted by permission. Styled as an nb-btn-secondary-style control consistent with the existing Lattira Spec row actions.",
       "spec": [
         {
           "prop": "label",
@@ -465,7 +506,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "normal": "Enabled 'Restore' button on a default trash row.",
         "mid-action": "Disabled immediately on click; progress modal shown.",
         "keyboard-focus": "Focus ring visible; Enter/Space triggers restore.",
-        "permission-hidden": "Below-Contributor: control not mounted at all; actions column empty, grid unchanged (VIS-08, FUNC-09)."
+        "permission-hidden": "Below-Contributor: control not mounted at all; actions column empty, grid unchanged (VIS-09, FUNC-13)."
       },
       "copy": {
         "label": "Restore"
@@ -477,7 +518,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreActionMenuComponent",
-        "rules": "Mount only for Contributor+; click disables control and invokes restore mutation, opening progress modal (VIS-02, VIS-08, FUNC-09)."
+        "rules": "Mount only for Contributor+; click disables control and invokes restore mutation, opening progress modal (VIS-02, VIS-09, FUNC-02, FUNC-13)."
       }
     },
     {
@@ -486,7 +527,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Section Restore Progress modal",
       "classification": "EXTENSION",
       "component": "nb-modal",
-      "change": "Configure nb-modal as a small (~300x200px) centred, backdropped, non-dismissible blocking dialog with no close control, held for the full synchronous restore duration at any section size.",
+      "change": "Configure the existing Lattira Spec nb-modal as a small (~300x200px) centred, backdropped, non-dismissible blocking dialog with no close control, held for the full synchronous restore duration at any section size.",
       "spec": [
         {
           "prop": "size",
@@ -530,7 +571,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreProgressComponent",
-        "rules": "Show on restore start, block until outcome, then replace with success/failure/no-parent notice (VIS-03, FUNC-04)."
+        "rules": "Show on restore start, block until outcome, then replace with success/failure/no-parent notice (VIS-03, FUNC-03, FUNC-08)."
       }
     },
     {
@@ -539,7 +580,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Restore progress spinner/indicator",
       "classification": "NET-NEW",
       "component": "_proposed/progress-indicator",
-      "change": "New spinner/progress-bar indicator rendered inside the progress modal; no such primitive exists in the governed pack.",
+      "change": "New spinner/progress-bar indicator rendered inside the progress modal; no such primitive exists in the governed nimbus pack.",
       "spec": [
         {
           "prop": "accent",
@@ -571,7 +612,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreProgressComponent",
-        "rules": "Indeterminate indicator hosted by the progress modal; runs until backend outcome (VIS-03, FUNC-04)."
+        "rules": "Indeterminate indicator hosted by the progress modal; runs until backend outcome (VIS-03, FUNC-03)."
       }
     },
     {
@@ -580,7 +621,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Specification Contents panel (restored view)",
       "classification": "REUSE",
       "component": "nb-table",
-      "change": "Reuse the existing Contents tree/outline as-is; the restored section appears in its original position. Parked child clauses are visually distinguished (muted styling / marker) from live clauses; no 'newly restored' badge.",
+      "change": "Reuse the existing Lattira Spec Contents tree/outline as-is; the restored section appears in its original position. Parked child clauses are visually distinguished (muted styling / marker) from live clauses; no 'newly restored' badge.",
       "spec": [
         {
           "prop": "layout",
@@ -609,7 +650,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "SpecificationContentsComponent",
-        "rules": "No changes to structure; restored content flows in via existing rendering; parked cue reuses existing muted style (VIS-04, FUNC-01, FUNC-02, FUNC-03)."
+        "rules": "No changes to structure; restored content flows in via existing rendering; parked cue reuses existing muted style (VIS-04, FUNC-04, FUNC-06, FUNC-07)."
       }
     },
     {
@@ -618,7 +659,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Section restore success notice",
       "classification": "EXTENSION",
       "component": "nb-modal",
-      "change": "Small notice (nb-modal + nb-badge-success) shown after the progress modal closes: checkmark, 'Section restored' heading, one-unit summary; user- or auto-dismissible after a few seconds.",
+      "change": "Small notice (existing nb-modal + nb-badge-success) shown after the progress modal closes: checkmark, 'Section restored' heading, one-unit summary; user- or auto-dismissible after a few seconds.",
       "spec": [
         {
           "prop": "accent",
@@ -627,7 +668,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "size",
-          "value": "small, consistent with other notices",
+          "value": "small, consistent with other Lattira Spec notices",
           "token": null
         },
         {
@@ -649,7 +690,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "SectionRestoreOutcomeComponent",
-        "rules": "Render on success path after progress modal closes; user- or auto-dismiss (VIS-05)."
+        "rules": "Render on success path after progress modal closes; user- or auto-dismiss (VIS-05, FUNC-05)."
       }
     },
     {
@@ -658,7 +699,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "No Valid Clause Parent Available notice",
       "classification": "EXTENSION",
       "component": "nb-modal",
-      "change": "Small centred backdropped notice (nb-modal + nb-badge-warning) shown when pre-restore validation finds no valid parent: warning icon, heading, explanatory text, single dismiss button, no destination picker.",
+      "change": "Small centred backdropped notice (existing nb-modal + nb-badge-warning) shown when pre-restore validation finds no valid parent: warning icon, heading, explanatory text, single dismiss button, no destination picker.",
       "spec": [
         {
           "prop": "accent",
@@ -693,7 +734,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "NoValidClauseParentNoticeComponent",
-        "rules": "Render when parent validation fails; single dismiss returns to Trash with entry intact (VIS-06, FUNC-05)."
+        "rules": "Render when parent validation fails; single dismiss returns to Trash with entry intact (VIS-06, FUNC-09)."
       }
     },
     {
@@ -702,7 +743,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Restore Failed notice",
       "classification": "EXTENSION",
       "component": "nb-modal",
-      "change": "Small centred backdropped notice (nb-modal + nb-badge-failure) shown when the restore transaction fails: error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, single dismiss button.",
+      "change": "Small centred backdropped notice (existing nb-modal + nb-badge-failure) shown when the restore transaction fails: error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, single dismiss button.",
       "spec": [
         {
           "prop": "accent",
@@ -737,7 +778,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "RestoreFailedNoticeComponent",
-        "rules": "Render on transaction failure/rollback; single dismiss returns to Trash with entry intact (VIS-07, FUNC-08)."
+        "rules": "Render on transaction failure/rollback; single dismiss returns to Trash with entry intact (VIS-08, FUNC-12)."
       }
     }
   ],
@@ -749,22 +790,20 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-09",
       "changes": [
-        "First version: whole-section restore-from-Trash flow for Lattira Spec — trash grid restore action, blocking progress modal, and success/failure/no-valid-parent outcome notices.",
-        "Fixed validator failure: 'p8-progress-indicator.fe_mapping.target is empty' — target now set to SectionRestoreProgressComponent (the modal that hosts the indicator).",
-        "Restore action, progress indicator, success/failure/no-parent notices classified NET-NEW/EXTENSION against nimbus with honest _proposed/ names for the two net-new primitives."
+        "Applied Rework 'consider existing lattira spec design system': every visual part (trash grid, progress/success/failure/no-valid-parent modals, restored contents panel) now explicitly reuses the existing Lattira Spec / nimbus components and modal pattern — nb-table, nb-modal, nb-badge-* — rather than introducing new visual language.",
+        "Added all outstanding FUNC-10 through FUNC-13 requirement rows and completed FUNC ids so requirements carries every VIS-* and FUNC-* handed over, and mapped them across the overview screens.",
+        "Kept the two genuinely net-new primitives (per-row restore action, progress indicator) honestly NET-NEW under _proposed/ names as no governed equivalent exists."
       ]
     }
   ],
   "deviations": [
     {
       "rule": "REUSE/EXTENSION only against governed components",
-      "reason": "No spinner/progress-bar or toast primitive exists in the nimbus pack; the progress indicator (p8) is honestly NET-NEW under a _proposed/ name and the outcome notices reuse nb-modal + nb-badge-* rather than a dedicated toast.",
+      "reason": "No spinner/progress-bar or toast primitive exists in the nimbus pack; the progress indicator (p8) is honestly NET-NEW under a _proposed/ name and the outcome notices reuse the existing nb-modal + nb-badge-* pattern rather than a dedicated toast.",
       "follow_up": "Promote a governed progress-indicator (and optionally a toast) primitive into nimbus, then reclassify p8 to REUSE/EXTENSION and swap the notice modals to the toast form if adopted."
     }
   ],
-  "open": [],
-  "branch": "sprint-01/NIM-96312",
-  "updated": "2026-09-09"
+  "open": []
 }
 </script>
 
