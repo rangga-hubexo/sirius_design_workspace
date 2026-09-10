@@ -296,10 +296,11 @@ components:
     textColor: "{colors.color-foreground}"
   avatar-fallback:
     textColor: "{colors.color-foreground}"
+  avatar-group:
+    textColor: "{colors.color-foreground}"
   badge:
-    backgroundColor: "{colors.color-muted}"
-    textColor: "{colors.color-active-foreground}"
-    rounded: "{rounded.radius-md}"
+    backgroundColor: "{colors.color-primary}"
+    textColor: "{colors.color-primary-foreground}"
   chart:
     textColor: "{colors.color-foreground}"
   progress:
@@ -343,6 +344,20 @@ components:
     textColor: "{colors.color-foreground}"
   tooltip-trigger:
     textColor: "{colors.color-foreground}"
+  carousel:
+    textColor: "{colors.color-foreground}"
+  carousel-content:
+    textColor: "{colors.color-foreground}"
+  carousel-controls:
+    textColor: "{colors.color-foreground}"
+  carousel-item:
+    textColor: "{colors.color-foreground}"
+  carousel-next:
+    backgroundColor: "{colors.color-card}"
+    textColor: "{colors.color-active-foreground}"
+  carousel-previous:
+    backgroundColor: "{colors.color-secondary-hover}"
+    textColor: "{colors.color-muted-foreground}"
   rich-text-editor:
     textColor: "{colors.color-foreground}"
 elevation:
@@ -357,7 +372,7 @@ icons:
   library: "lucide"
   index: "icons.json"
   files: "assets/icons/<name>.svg"
-  count: 55
+  count: 56
   names:
     - bell
     - chart-bar-increasing
@@ -371,29 +386,30 @@ icons:
     - chevron-down
     - bookmark
     - map-pin
-    - briefcase-business
     - calendar
     - external-link
-    - plus
-    - ellipsis
-    - arrow-up-down
     - chevron-left
+    - ellipsis
+    - plus
+    - arrow-up-down
+    - briefcase-business
     - copy
-    - hotel
     - box
     - building
     - calendar-check
     - calendar-clock
+    - hotel
+    - user-round
     - arrow-up
     - ferris-wheel
     - file-up
+    - folder-dot
     - hospital
     - layout-grid
     - list
     - settings2
     - sparkles
     - store
-    - user-round
     - arrow-down
     - arrow-right-left
     - bell-dot
@@ -401,7 +417,6 @@ icons:
     - check-check
     - factory
     - file-check2
-    - folder-dot
     - funnel
     - graduation-cap
     - info
@@ -409,6 +424,7 @@ icons:
     - list-plus
     - mail
     - message-square-text
+    - pencil
     - plug-zap
     - rotate-cw
     - settings
@@ -716,7 +732,7 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | `switch` | `{colors.color-secondary-hover}` | `{colors.color-foreground}` |  |  | 3 | border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px, font-size 16px | `packages/ui/src/components/switch/switch.tsx` |
 | `switch-thumb` | `{colors.color-card}` | `{colors.color-foreground}` |  |  | 3 | border-radius 3.35544e+07px, font-size 16px | `packages/ui/src/components/switch/switch.tsx` |
 | `textarea` |  | `{colors.color-foreground}` | `{colors.color-border}` | `{rounded.radius-md}` | 3 | font-size 14px | `packages/ui/src/components/textarea/textarea.tsx` |
-| `card` | `{colors.color-card}` | `{colors.color-foreground}` | `{colors.color-border}` | `{rounded.radius-xl}` | 12 | font-size 16px | `packages/ui/src/components/card/card.tsx` |
+| `card` | `{colors.color-card}` | `{colors.color-foreground}` | `{colors.color-border}` | `{rounded.radius-xl}` | 11 | font-size 16px | `packages/ui/src/components/card/card.tsx` |
 | `card-content` |  | `{colors.color-foreground}` |  |  | 11 | font-size 16px | `packages/ui/src/components/card/card.tsx` |
 | `popover-anchor` | `{colors.color-card}` | `{colors.color-foreground}` |  | `{rounded.radius-md}` | 24 | font-size 16px | `packages/ui/src/components/popover/popover.tsx` |
 | `popover-trigger` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 7 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/popover/popover.tsx` |
@@ -727,11 +743,11 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | `breadcrumb-list` |  | `{colors.color-muted-foreground}` |  |  | 12 | font-size 14px | `packages/ui/src/components/breadcrumb/breadcrumb.tsx` |
 | `breadcrumb-page` |  | `{colors.color-foreground}` |  |  | 12 | font-size 14px | `packages/ui/src/components/breadcrumb/breadcrumb.tsx` |
 | `breadcrumb-separator` |  | `{colors.color-muted-foreground}` |  |  | 12 | font-size 14px | `packages/ui/src/components/breadcrumb/breadcrumb.tsx` |
-| `pagination` |  | `{colors.color-foreground}` |  |  | 4 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
-| `pagination-content` |  | `{colors.color-foreground}` |  |  | 4 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
+| `pagination` |  | `{colors.color-foreground}` |  |  | 5 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
+| `pagination-content` |  | `{colors.color-foreground}` |  |  | 5 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
 | `pagination-ellipsis` |  | `{colors.color-foreground}` |  |  | 4 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
-| `pagination-item` |  | `{colors.color-foreground}` |  |  | 4 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
-| `pagination-link` |  | `{colors.color-active-foreground}` |  |  | 4 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/pagination/pagination.tsx` |
+| `pagination-item` |  | `{colors.color-foreground}` |  |  | 5 | font-size 16px | `packages/ui/src/components/pagination/pagination.tsx` |
+| `pagination-link` |  | `{colors.color-active-foreground}` |  |  | 5 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/pagination/pagination.tsx` |
 | `sidebar-container` |  | `{colors.color-sidebar-foreground}` |  |  | 24 | font-size 16px | `packages/ui/src/components/sidebar/sidebar.tsx` |
 | `sidebar-content` |  | `{colors.color-sidebar-foreground}` |  |  | 24 | font-size 16px | `packages/ui/src/components/sidebar/sidebar.tsx` |
 | `sidebar-footer` |  | `{colors.color-sidebar-foreground}` | `{colors.color-sidebar-border}` |  | 24 | font-size 16px | `packages/ui/src/components/sidebar/sidebar.tsx` |
@@ -749,8 +765,9 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | `tabs-list` | `{colors.color-muted}` | `{colors.color-muted-foreground}` |  |  | 15 | border-radius 3.35544e+07px, font-size 16px | `packages/ui/src/components/tabs/tabs.tsx` |
 | `tabs-trigger` |  | `{colors.color-muted-foreground}` |  |  | 15 | border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/tabs/tabs.tsx` |
 | `avatar` | `{colors.color-info}` | `{colors.color-foreground}` |  |  | 24 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/avatar/avatar.tsx` |
-| `avatar-fallback` |  | `{colors.color-foreground}` |  |  | 7 | border-radius 3.35544e+07px, font-size 16px | `packages/ui/src/components/avatar/avatar.tsx` |
-| `badge` | `{colors.color-muted}` | `{colors.color-active-foreground}` |  | `{rounded.radius-md}` | 4 | font-size 12px | `packages/ui/src/components/badge/badge.tsx` |
+| `avatar-fallback` |  | `{colors.color-foreground}` |  |  | 10 | border-radius 3.35544e+07px, font-size 16px | `packages/ui/src/components/avatar/avatar.tsx` |
+| `avatar-group` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px |  |
+| `badge` | `{colors.color-primary}` | `{colors.color-primary-foreground}` |  |  | 14 | border-radius 3.35544e+07px, font-size 12px | `packages/ui/src/components/badge/badge.tsx` |
 | `chart` |  | `{colors.color-foreground}` |  |  | 1 | font-size 12px | `packages/ui/src/components/shadcn/chart.tsx` |
 | `progress` | `{colors.color-muted}` | `{colors.color-foreground}` |  |  | 1 | border-radius 3.35544e+07px, font-size 16px | `packages/ui/src/components/progress/progress.tsx` |
 | `progress-indicator` | `{colors.color-primary}` | `{colors.color-foreground}` |  |  | 1 | font-size 16px | `packages/ui/src/components/progress/progress.tsx` |
@@ -765,13 +782,19 @@ Behaviours that decide REUSE vs. NET-NEW, from the design team's document and ch
 | `accordion-content` |  | `{colors.color-foreground}` |  |  | 1 | font-size 14px | `packages/ui/src/components/accordion/accordion.tsx` |
 | `accordion-item` |  | `{colors.color-foreground}` |  |  | 3 | font-size 16px | `packages/ui/src/components/accordion/accordion.tsx` |
 | `accordion-trigger` |  | `{colors.color-foreground}` |  | `{rounded.radius-md}` | 3 | font-size 14px | `packages/ui/src/components/accordion/accordion.tsx` |
-| `dialog-trigger` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 2 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/dialog/dialog.tsx` |
+| `dialog-trigger` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 3 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/dialog/dialog.tsx` |
 | `drawer-trigger` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 2 | border-radius 3.35544e+07px, font-size 14px | `packages/ui/src/components/drawer/drawer.tsx` |
 | `dropdown-menu-trigger` |  | `{colors.color-foreground}` |  |  | 24 | font-size 14px | `packages/ui/src/components/dropdown-menu/dropdown-menu.tsx` |
 | `tooltip-trigger` |  | `{colors.color-foreground}` |  |  | 5 | font-size 16px | `packages/ui/src/components/tooltip/tooltip.tsx` |
+| `carousel` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px |  |
+| `carousel-content` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px |  |
+| `carousel-controls` |  | `{colors.color-foreground}` |  |  | 1 | font-size 16px |  |
+| `carousel-item` |  | `{colors.color-foreground}` |  |  | 2 | font-size 16px |  |
+| `carousel-next` | `{colors.color-card}` | `{colors.color-active-foreground}` | `{colors.color-border}` |  | 1 | border-radius 3.35544e+07px, font-size 14px |  |
+| `carousel-previous` | `{colors.color-secondary-hover}` | `{colors.color-muted-foreground}` | `{colors.color-border}` |  | 1 | border-radius 3.35544e+07px, font-size 14px |  |
 | `rich-text-editor` |  | `{colors.color-foreground}` |  |  | 2 | font-size 14px | `packages/ui/src/components/rich-text-editor/rich-text-editor.tsx` |
 | `pill` | — | — | — | — | — | **nothing asserted. no majority: background oklch(1 0 0) vs oklch(0.2336 0.0515 146.07), color oklch(0.2336 0.0515 146.07) vs oklch(0.9349 0.0452 144.2), font-size 14px vs 12px. ungoverned: border 1px rgba(0, 0, 0, 0), border-radius 3.35544e+07px** | `packages/ui/src/components/pill/pill.tsx` |
-| `separator` | — | — | — | — | — | **present on 8 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/separator/separator.tsx` |
+| `separator` | — | — | — | — | — | **present on 10 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/separator/separator.tsx` |
 | `sidebar` | — | — | — | — | — | **present on 24 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/sidebar/sidebar.tsx` |
 | `sidebar-gap` | — | — | — | — | — | **present on 24 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/sidebar/sidebar.tsx` |
 | `sidebar-separator` | — | — | — | — | — | **present on 24 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** | `packages/ui/src/components/sidebar/sidebar.tsx` |
@@ -835,7 +858,7 @@ commercial, `arrow-right-left` other). Emoji: never; `×` and the breadcrumb arr
 *(repo; export: readme.md → Iconography)*
 
 <!-- gen:icons:start — generated by scripts/capture-production/gen_design_md.py; do not edit inside this region -->
-Library **lucide**, rendered inline SVG, stroke currentColor, 24x24 viewBox; sized by CSS (16px inline · 20px avatar chips · 24px section icons per the design system doc). 55 icons measured across 30 baselines; files in `assets/icons/`, index in `icons.json`.
+Library **lucide**, rendered inline SVG, stroke currentColor, 24x24 viewBox; sized by CSS (16px inline · 20px avatar chips · 24px section icons per the design system doc). 56 icons measured across 30 baselines; files in `assets/icons/`, index in `icons.json`.
 
 | name | pages | instances | file |
 |---|---|---|---|
@@ -844,36 +867,37 @@ Library **lucide**, rendered inline SVG, stroke currentColor, 24x24 viewBox; siz
 | `chevrons-up-down` | 30 | 30 | `assets/icons/chevrons-up-down.svg` |
 | `file` | 30 | 30 | `assets/icons/file.svg` |
 | `file-search` | 30 | 31 | `assets/icons/file-search.svg` |
-| `folder-open` | 30 | 32 | `assets/icons/folder-open.svg` |
+| `folder-open` | 30 | 39 | `assets/icons/folder-open.svg` |
 | `pencil-line` | 30 | 31 | `assets/icons/pencil-line.svg` |
-| `search` | 30 | 60 | `assets/icons/search.svg` |
-| `chevron-right` | 23 | 26 | `assets/icons/chevron-right.svg` |
-| `chevron-down` | 18 | 62 | `assets/icons/chevron-down.svg` |
-| `bookmark` | 16 | 1055 | `assets/icons/bookmark.svg` |
-| `map-pin` | 13 | 1041 | `assets/icons/map-pin.svg` |
-| `briefcase-business` | 9 | 15 | `assets/icons/briefcase-business.svg` |
-| `calendar` | 8 | 1023 | `assets/icons/calendar.svg` |
+| `search` | 30 | 61 | `assets/icons/search.svg` |
+| `chevron-right` | 24 | 39 | `assets/icons/chevron-right.svg` |
+| `chevron-down` | 19 | 70 | `assets/icons/chevron-down.svg` |
+| `bookmark` | 16 | 1063 | `assets/icons/bookmark.svg` |
+| `map-pin` | 13 | 1049 | `assets/icons/map-pin.svg` |
+| `calendar` | 8 | 1031 | `assets/icons/calendar.svg` |
 | `external-link` | 8 | 8 | `assets/icons/external-link.svg` |
+| `chevron-left` | 7 | 7 | `assets/icons/chevron-left.svg` |
+| `ellipsis` | 7 | 11 | `assets/icons/ellipsis.svg` |
 | `plus` | 7 | 21 | `assets/icons/plus.svg` |
-| `ellipsis` | 6 | 6 | `assets/icons/ellipsis.svg` |
 | `arrow-up-down` | 5 | 5 | `assets/icons/arrow-up-down.svg` |
-| `chevron-left` | 5 | 5 | `assets/icons/chevron-left.svg` |
+| `briefcase-business` | 5 | 11 | `assets/icons/briefcase-business.svg` |
 | `copy` | 4 | 28 | `assets/icons/copy.svg` |
-| `hotel` | 4 | 1003 | `assets/icons/hotel.svg` |
-| `box` | 3 | 1016 | `assets/icons/box.svg` |
-| `building` | 3 | 1002 | `assets/icons/building.svg` |
+| `box` | 3 | 1024 | `assets/icons/box.svg` |
+| `building` | 3 | 1010 | `assets/icons/building.svg` |
 | `calendar-check` | 3 | 3 | `assets/icons/calendar-check.svg` |
 | `calendar-clock` | 3 | 3 | `assets/icons/calendar-clock.svg` |
+| `hotel` | 3 | 3 | `assets/icons/hotel.svg` |
+| `user-round` | 3 | 7 | `assets/icons/user-round.svg` |
 | `arrow-up` | 2 | 6 | `assets/icons/arrow-up.svg` |
 | `ferris-wheel` | 2 | 4 | `assets/icons/ferris-wheel.svg` |
 | `file-up` | 2 | 2 | `assets/icons/file-up.svg` |
+| `folder-dot` | 2 | 4 | `assets/icons/folder-dot.svg` |
 | `hospital` | 2 | 5 | `assets/icons/hospital.svg` |
 | `layout-grid` | 2 | 2 | `assets/icons/layout-grid.svg` |
 | `list` | 2 | 2 | `assets/icons/list.svg` |
 | `settings2` | 2 | 2 | `assets/icons/settings2.svg` |
 | `sparkles` | 2 | 2 | `assets/icons/sparkles.svg` |
 | `store` | 2 | 4 | `assets/icons/store.svg` |
-| `user-round` | 2 | 4 | `assets/icons/user-round.svg` |
 | `arrow-down` | 1 | 3 | `assets/icons/arrow-down.svg` |
 | `arrow-right-left` | 1 | 2 | `assets/icons/arrow-right-left.svg` |
 | `bell-dot` | 1 | 1 | `assets/icons/bell-dot.svg` |
@@ -881,7 +905,6 @@ Library **lucide**, rendered inline SVG, stroke currentColor, 24x24 viewBox; siz
 | `check-check` | 1 | 1 | `assets/icons/check-check.svg` |
 | `factory` | 1 | 1 | `assets/icons/factory.svg` |
 | `file-check2` | 1 | 1 | `assets/icons/file-check2.svg` |
-| `folder-dot` | 1 | 1 | `assets/icons/folder-dot.svg` |
 | `funnel` | 1 | 1 | `assets/icons/funnel.svg` |
 | `graduation-cap` | 1 | 2 | `assets/icons/graduation-cap.svg` |
 | `info` | 1 | 3 | `assets/icons/info.svg` |
@@ -889,6 +912,7 @@ Library **lucide**, rendered inline SVG, stroke currentColor, 24x24 viewBox; siz
 | `list-plus` | 1 | 1 | `assets/icons/list-plus.svg` |
 | `mail` | 1 | 1 | `assets/icons/mail.svg` |
 | `message-square-text` | 1 | 1 | `assets/icons/message-square-text.svg` |
+| `pencil` | 1 | 2 | `assets/icons/pencil.svg` |
 | `plug-zap` | 1 | 4 | `assets/icons/plug-zap.svg` |
 | `rotate-cw` | 1 | 4 | `assets/icons/rotate-cw.svg` |
 | `settings` | 1 | 1 | `assets/icons/settings.svg` |
