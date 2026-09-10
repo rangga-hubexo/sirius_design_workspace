@@ -221,6 +221,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "Every visual value written in new markup references a legal token via var(--token, fallback).",
     "Pre-existing raw values in untouched Base HTML regions are preserved verbatim as inherited debt.",
     "The restore action mirrors the existing deleted-project-list 'restore project' UI: a 3-dots (kebab) button on the right of the actions column that reveals the restore action on click.",
+    "The success notice follows the existing platform toast pattern rather than a dedicated modal.",
     "Grid, contents panel and notice chrome reuse the existing Lattira Spec design system (nb-table, nb-modal, nb-badge-*).",
     "Modal sizing (~300x200px) applies to progress, no-valid-parent and failure notices for consistency with the existing Lattira Spec modal pattern.",
     "Permission gating is expressed by conditionally mounting the restore action, never a disabled button or access-denied message."
@@ -273,8 +274,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-07",
-      "statement": "SectionRestoreOutcomeComponent success notice (toast/banner/small modal) shown after the progress modal closes: success icon (checkmark), 'Section restored' heading, one-unit summary text, positive/green cue, user- or auto-dismissible.",
-      "acceptance": "Success confirmation with checkmark, 'Section restored' heading, one-unit text, positive green cue, dismissible or auto-dismissing; styling follows the existing Lattira Spec design system."
+      "statement": "SectionRestoreOutcomeComponent success notice follows the existing platform toast pattern shown after the progress modal closes: success icon (checkmark), 'Section restored' heading, one-unit summary text, positive/green cue, user- or auto-dismissible.",
+      "acceptance": "Success confirmation follows the existing platform toast pattern with checkmark, 'Section restored' heading, one-unit text, positive green cue, dismissible or auto-dismissing."
     },
     {
       "id": "FUNC-03",
@@ -660,20 +661,25 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "p5-success-notice",
       "callout": 5,
-      "name": "Section restore success notice",
+      "name": "Section restore success toast",
       "classification": "EXTENSION",
-      "component": "nb-modal",
-      "change": "Small notice (existing nb-modal + nb-badge-success) shown after the progress modal closes: checkmark, 'Section restored' heading, one-unit summary; user- or auto-dismissible after a few seconds.",
+      "component": "nb-badge-success",
+      "change": "Success notice follows the existing platform toast pattern (per Rework) rather than a dedicated modal: shown after the progress modal closes with a checkmark, 'Section restored' heading, one-unit summary; user- or auto-dismissible after a few seconds.",
       "spec": [
+        {
+          "prop": "pattern",
+          "value": "existing platform toast pattern (transient banner), not a modal",
+          "token": null
+        },
         {
           "prop": "accent",
           "value": "color-add-success success cue",
           "token": "color-add-success"
         },
         {
-          "prop": "size",
-          "value": "small, consistent with other Lattira Spec notices",
-          "token": null
+          "prop": "text",
+          "value": "color-overlay-text-success",
+          "token": "color-overlay-text-success"
         },
         {
           "prop": "auto-dismiss",
@@ -682,9 +688,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "normal": "Checkmark, heading and one-unit summary text with a dismiss control.",
+        "normal": "Toast with checkmark, 'Section restored' heading and one-unit summary text plus a dismiss control.",
         "keyboard-focus": "Dismiss control focusable; Esc/Enter dismisses.",
-        "long-text": "Longer section name in the summary wraps within the notice."
+        "long-text": "Longer section name in the summary wraps within the toast."
       },
       "copy": {
         "heading": "Section restored",
@@ -694,7 +700,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "SectionRestoreOutcomeComponent",
-        "rules": "Render on success path after progress modal closes; user- or auto-dismiss (VIS-07)."
+        "rules": "Render on success path after progress modal closes using the existing platform toast pattern; user- or auto-dismiss (VIS-07)."
       }
     },
     {
@@ -794,17 +800,17 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'the restore action should follow existing component we have to restore project in deleter project page ... its a 3 dots button placed on the right side of the column, clickable to then show restore action': p2 is now a 3-dots (kebab) button on the right of the actions column that opens a menu revealing the Restore action, and VIS-02/VIS-03 were rewritten to require that kebab-menu pattern rather than a plain labelled button.",
-        "Applied Rework 'consider existing lattira spec design system, the deleted content page UI should follow the pattern we have implemented earlier (deleted tab)': p1 now explicitly follows the existing Lattira Spec deleted-content (deleted tab) grid pattern rather than a generic trash grid.",
-        "Kept the two genuinely net-new primitives (per-row restore kebab action, progress indicator) honestly NET-NEW under _proposed/ names as no governed equivalent exists."
+        "Applied Rework 'the success notice toast message should follow existing pattern available on the platform': p5 is reclassified from a small nb-modal notice to the existing platform toast pattern (transient success banner via nb-badge-success), and VIS-07 was rewritten to require that toast pattern rather than a dedicated modal.",
+        "Kept the two genuinely net-new primitives (per-row restore kebab action p2, progress indicator p8) honestly NET-NEW under _proposed/ names as no governed equivalent exists.",
+        "Preserved the existing kebab-menu restore pattern (p2) and Lattira Spec deleted-content grid pattern (p1) established in prior Rework."
       ]
     }
   ],
   "deviations": [
     {
       "rule": "REUSE/EXTENSION only against governed components",
-      "reason": "No spinner/progress-bar or toast primitive exists in the nimbus pack; the progress indicator (p8) is honestly NET-NEW under a _proposed/ name and the outcome notices reuse the existing nb-modal + nb-badge-* pattern rather than a dedicated toast.",
-      "follow_up": "Promote a governed progress-indicator (and optionally a toast) primitive into nimbus, then reclassify p8 to REUSE/EXTENSION and swap the notice modals to the toast form if adopted."
+      "reason": "No spinner/progress-bar primitive exists in the nimbus pack; the progress indicator (p8) is honestly NET-NEW under a _proposed/ name, and the success notice reuses the existing platform toast pattern (nb-badge-success) rather than a dedicated governed toast component.",
+      "follow_up": "Promote a governed progress-indicator and a governed toast primitive into nimbus, then reclassify p8 to REUSE/EXTENSION and bind p5 to the governed toast component."
     },
     {
       "rule": "Every visual value references a token",
