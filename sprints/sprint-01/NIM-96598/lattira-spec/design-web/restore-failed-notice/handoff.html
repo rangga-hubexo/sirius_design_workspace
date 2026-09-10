@@ -235,7 +235,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Deleted Content grid lists one row per deleted section with name, deletion date and actions columns, following the existing Lattira Spec deleted-content pattern; descendants are not separate rows; header row + scrollable body; read-only until a row action.",
+      "statement": "Deleted Content grid lists one row per deleted section with name, deletion date and actions columns, following the existing Lattira Spec deleted-content pattern (clauses/deleted-content); descendants are not separate rows; header row + scrollable body; read-only until a row action.",
       "acceptance": "Grid renders one row per deleted section with name/date/actions columns following the existing Lattira Spec deleted-content pattern; descendants absent; header/scrollable body; read-only until action."
     },
     {
@@ -265,18 +265,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-07",
-      "statement": "In the Trash grid a child clause whose parent is still deleted does not appear as a separate restorable row and shows no restore action; only restorable entries are listed and descendants of a deleted section travel with the section.",
-      "acceptance": "Child of a still-deleted parent is not a separate restorable row and shows no restore action; only restorable entries listed; descendants not separate rows."
-    },
-    {
-      "id": "VIS-08",
-      "statement": "Restore Failed Notice: centred backdropped modal (via RestoreFailedNoticeComponent) with error icon, 'Restore failed' heading, text that the restore did not complete and nothing was restored, text that the Trash entry remains and the user can try again, single dismiss button; sized like the progress/no-valid-parent modals.",
+      "statement": "The Restore Failed Notice is a centred backdropped modal (via RestoreFailedNoticeComponent) shown after the progress modal when the restore transaction fails: error icon, 'Restore failed' heading, text that the restore did not complete and nothing was restored, text that the Trash entry remains and the user can try again, single dismiss button; sized like the progress/no-valid-parent modals.",
       "acceptance": "Centred backdropped error modal with heading, nothing-restored/retry text and single dismiss button; sizing matches the other Lattira Spec notice modals."
     },
     {
-      "id": "VIS-09",
+      "id": "VIS-08",
       "statement": "The restore trigger is conditionally rendered by permission: below Contributor it is absent on every row while the grid and rows stay visible with the actions column empty or showing only other permitted actions; no disabled button or access-denied message.",
       "acceptance": "For below-Contributor users the restore trigger is absent on all rows, grid and entries visible, no disabled/denied UI, layout consistent."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "In the Trash grid a child clause whose parent is still deleted does not appear as a separate restorable row and shows no restore action; only restorable entries are listed and descendants of a deleted section travel with the section.",
+      "acceptance": "Child of a still-deleted parent is not a separate restorable row and shows no restore action; only restorable entries listed; descendants not separate rows."
     },
     {
       "id": "FUNC-01",
@@ -335,7 +335,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "requirements": [
           "VIS-01",
           "VIS-02",
-          "VIS-07",
+          "VIS-08",
           "VIS-09",
           "FUNC-01",
           "FUNC-06",
@@ -391,7 +391,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p7-failed-notice"
         ],
         "requirements": [
-          "VIS-08",
+          "VIS-07",
           "FUNC-08"
         ]
       }
@@ -438,7 +438,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "zero-data": "Same as empty — no rows, empty-state message only.",
         "long-text": "Very long section name wraps in the name column; row height grows, actions stay right-aligned.",
         "keyboard-focus": "Row and its restore trigger are tab-reachable; focus ring visible on the control.",
-        "permission-hidden": "Below-Contributor: rows still visible, actions column empty (VIS-09)."
+        "permission-hidden": "Below-Contributor: rows still visible, actions column empty (VIS-08)."
       },
       "copy": {
         "title": "Deleted content",
@@ -451,7 +451,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SpecOverviewDeletedContentComponent",
-        "rules": "Extend existing deleted-content grid with an actions column; one row per deleted section entry only (VIS-01, VIS-07, FUNC-01, FUNC-06, FUNC-07)."
+        "rules": "Extend existing deleted-content grid with an actions column; one row per deleted section entry only (VIS-01, VIS-09, FUNC-01, FUNC-06, FUNC-07)."
       }
     },
     {
@@ -493,7 +493,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "open-menu": "Kebab clicked: small menu open revealing the Restore action.",
         "mid-action": "On invoking Restore the control is disabled immediately and the progress modal shown.",
         "keyboard-focus": "Kebab focusable; Enter/Space opens menu; menu items tab-reachable.",
-        "permission-hidden": "Below-Contributor: control not mounted; actions column empty, grid unchanged (VIS-09, FUNC-09)."
+        "permission-hidden": "Below-Contributor: control not mounted; actions column empty, grid unchanged (VIS-08, FUNC-09)."
       },
       "copy": {
         "trigger-aria": "Row actions",
@@ -506,7 +506,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreActionMenuComponent",
-        "rules": "Mirror deleted-project-list kebab/menu; mount only for Contributor+; invoking Restore disables the control and calls the restore mutation, opening the progress modal (VIS-02, VIS-09, FUNC-09)."
+        "rules": "Mirror deleted-project-list kebab/menu; mount only for Contributor+; invoking Restore disables the control and calls the restore mutation, opening the progress modal (VIS-02, VIS-08, FUNC-09)."
       }
     },
     {
@@ -771,7 +771,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "RestoreFailedNoticeComponent",
-        "rules": "Render on transaction failure/rollback; single dismiss returns to Trash with entry intact (VIS-08, FUNC-08)."
+        "rules": "Render on transaction failure/rollback; single dismiss returns to Trash with entry intact (VIS-07, FUNC-08)."
       }
     }
   ],
@@ -783,8 +783,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype ...spec-clauses-content/prototype, now I need that to be enhanced by adding a restore trigger (mirrorring the existing deleted project page), progress/loading state, success notice, restore failed': collapsed the six separate prototype/handoff URLs down to the single spec-clauses-content prototype with an in-page state switcher so all states are reviewable in one place.",
-        "Enhanced that single prototype by adding a per-row restore trigger to the trash grid (p2) that mirrors the existing deleted-project page restore UI (a 3-dots kebab button on the right of the actions column revealing the Restore action), opening the blocking progress/loading modal (p3) with no confirmation, then the success toast (p5), and the restore-failed notice (p7); no-valid-parent notice (p6) retained. Restore trigger is conditionally mounted by permission (Contributor+)."
+        "Applied Rework 'consider existing lattira spec design system, the deleted content page UI should follow the pattern we have implemented earlier (clauses/deleted-content) then for the restore action should follow existing component we have to \"restore project\" in deleter project page — its a 3 dots button placed on the right side of the column, clickable to then show restore action': made the trash grid (p1) follow the existing Lattira Spec clauses/deleted-content pattern, and made the per-row restore trigger (p2) mirror the deleted-project page 'restore project' UI as a 3-dots kebab button on the right of the actions column that reveals the Restore action on click.",
+        "Kept the single spec-clauses-content prototype with an in-page state switcher: invoking Restore disables the kebab and opens the blocking progress/loading modal (p3) with no confirmation, then the success toast (p5) or the restore-failed (p7)/no-valid-parent (p6) notices; restore trigger conditionally mounted for Contributor+ only."
       ]
     }
   ],

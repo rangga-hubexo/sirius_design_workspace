@@ -274,6 +274,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "For below-Contributor users the restore control is absent on all rows; grid and entries visible; consistent layout; no disabled control or access-denied message."
     },
     {
+      "id": "VIS-09",
+      "statement": "For a deleted child clause whose parent is still deleted, no restorable row or restore action is shown in the Trash grid; only restorable section-level entries are listed and descendants travel with the section rather than appearing as separate rows.",
+      "acceptance": "A deleted child under a still-deleted parent does not appear as a restorable row and no restore action is offered; the grid lists only restorable entries."
+    },
+    {
       "id": "FUNC-01",
       "statement": "Restored content is reconstructed from stored deletion metadata: the section hierarchy and each child clause's parked state are read from the clause instance state flag; separately deleted children are excluded, and the returned content matches the state at the moment the section was deleted, not the current specification.",
       "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
@@ -331,6 +336,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "VIS-01",
           "VIS-02",
           "VIS-08",
+          "VIS-09",
           "FUNC-01",
           "FUNC-02",
           "FUNC-06",
@@ -440,7 +446,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SpecOverviewDeletedContentComponent",
-        "rules": "VIS-01, FUNC-01, FUNC-06, FUNC-07 — list only restorable section-level entries; descendants travel with the section."
+        "rules": "VIS-01, VIS-09, FUNC-01, FUNC-06, FUNC-07 — list only restorable section-level entries; descendants and still-deleted-parent children travel with the section, not as separate rows."
       }
     },
     {
@@ -741,10 +747,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework: 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype .../spec-clauses-content/prototype , now I need that to be enhanced by adding a restore trigger (mirroring the existing deleted project page), progress/loading state, success notice, restore failed'.",
-        "Consolidated to a SINGLE prototype built on the spec-clauses-content base with an in-page state switcher — no more per-state prototype/handoff URL fragmentation.",
-        "Added the per-row restore trigger (p2) as a far-right 3-dots kebab restore action mirroring the existing deleted project 'restore project' UI, plus the progress/loading modal (p3), success toast (p4), no-valid-parent notice (p5) and restore-failed notice (p6), over the reused Specification Contents panel (p7).",
-        "No parts added or removed versus the prior draft — patch-level rework confirming base, single-prototype delivery, and the mirrored restore-trigger affordance."
+        "Applied Rework (TOP PRIORITY): 'consider existing lattira spec design system, the deleted content page UI should follow the pattern we have implemented earlier (…/clauses/deleted-content) then for the restore action should follow existing component we have to 'restore project' in deleter project page (…/dashboard/deleted) its a 3 dots button placed on the right side of the column, clickable to then show restore action.'",
+        "Deleted Content grid (p1) follows the existing Lattira Spec deleted-content pattern (header row + scrollable body, name/date/actions columns); the restore action (p2) is a far-right 3-dots kebab button mirroring the deleted project list 'restore project' affordance, clickable to reveal the Restore action.",
+        "Single prototype on the spec-clauses-content base with an in-page state switcher covers the blocking progress modal (p3), success toast (p4), no-valid-parent notice (p5) and restore-failed notice (p6) over the reused Specification Contents panel (p7).",
+        "Added VIS-09 coverage: children of a still-deleted parent are not listed as restorable rows; descendants travel with the section. No parts added or removed — patch-level rework."
       ]
     }
   ],

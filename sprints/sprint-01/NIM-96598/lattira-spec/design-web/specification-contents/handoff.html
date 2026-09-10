@@ -215,13 +215,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "ticket": "NIM-96598",
   "branch": "sprint-01/NIM-96312",
   "updated": "2026-09-10",
-  "contract_split": "This island covers the visual/interaction contract (VIS-01..VIS-09) built on the existing Lattira Spec design system (nimbus), delivered as ONE enhanced prototype based on the spec-clauses-content deleted-content view with an in-page state switcher. The only relevant prototype/handoff is the spec-clauses-content one; the notice-specific URLs are not separate deliverables. FUNC-01..FUNC-09 are backend/data behaviours referenced against the Jira ACs and not verified in this handoff. Developers build from the manifest; the prototype is a visual/interaction reference.",
+  "contract_split": "This island covers the visual/interaction contract (VIS-01..VIS-09) built on the existing Lattira Spec design system (nimbus), delivered as ONE enhanced prototype based on the spec-clauses-content deleted-content view with an in-page state switcher. FUNC-01..FUNC-09 are backend/data behaviours referenced against the Jira ACs and not verified in this handoff. Developers build from the manifest; the prototype is a visual/interaction reference.",
   "resolve_from_ds": "nimbus",
   "translation_rules": [
     "Every value written in new/changed regions references a legal token via var(--token, fallback).",
     "Untouched Base HTML regions are preserved verbatim; pre-existing raw hex there is inherited debt, not migrated.",
-    "One prototype and one handoff only — the spec-clauses-content prototype at run 4fcb2f69 — with an in-page state switcher to reach each state (per Rework); not a separate prototype/handoff per notice.",
-    "Deleted Content grid follows the existing Lattira Spec deleted-content pattern; the restore control mirrors the existing 'restore project' control on the deleted project page.",
+    "One prototype and one handoff — the spec-clauses-content deleted-content view — with an in-page state switcher to reach each state (per Rework); not a separate prototype per notice.",
+    "Deleted Content grid follows the existing Lattira Spec deleted-content pattern (clauses/deleted-content); the restore control mirrors the existing 'restore project' 3-dots menu on the deleted project page.",
     "Modals are new markup layered onto the existing Deleted Content grid following existing Lattira Spec trash and modal patterns.",
     "Success outcome notice follows the existing platform toast pattern rather than a bespoke modal.",
     "Modal sizing (~300x200px) shared across progress, failure and no-valid-parent notices for visual consistency."
@@ -234,18 +234,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Deleted Content grid lists one row per deleted section (name, deletion date, actions) reusing SpecOverviewDeletedContentComponent; descendants not listed separately; header row + scrollable body; read-only until a row action.",
-      "acceptance": "Grid renders one row per deleted section entry with name/date/actions columns following the existing pattern; descendants absent as separate rows; header + scrollable body at the deleted-content route; read-only until a row action."
+      "statement": "Deleted Content grid lists one row per deleted section (name, deletion date, actions) reusing SpecOverviewDeletedContentComponent and following the existing Lattira Spec deleted-content pattern; descendants not listed separately; header row + scrollable body; read-only until a row action.",
+      "acceptance": "Grid renders one row per deleted section entry with name/date/actions columns following the existing deleted-content pattern; descendants absent as separate rows; header + scrollable body at the deleted-content route; read-only until a row action."
     },
     {
       "id": "VIS-02",
-      "statement": "Per-row restore action mirrors the existing 'restore project' control: a right-aligned 'Restore' control in the actions column that on invoke disables and immediately shows the blocking progress modal with no confirmation step; enabled in default state, disabled until completion or dismissal.",
-      "acceptance": "Each row shows a right-aligned Restore control; invoking it disables the control and immediately shows the blocking progress modal with no 'are you sure' step; enabled by default, disabled through completion/failure/dismiss."
+      "statement": "Per-row restore action mirrors the existing 'restore project' control: a 3-dots menu button on the right of the actions column that opens to reveal a 'Restore' action; on invoke the control disables and immediately shows the blocking progress modal with no confirmation step.",
+      "acceptance": "Each restorable row shows a right-aligned 3-dots menu button; opening it reveals a 'Restore' action; invoking Restore disables the control and immediately shows the blocking progress modal with no 'are you sure' step."
     },
     {
       "id": "VIS-03",
-      "statement": "Section Restore Progress is a ~300x200px centred blocking modal over Trash with semi-transparent backdrop, spinner/progress bar, 'Restoring section' heading and brief text, no close button, non-dismissible, via SectionRestoreProgressComponent; replaced by the success/failure notice on completion.",
-      "acceptance": "Centred blocking modal (~300x200px) with backdrop, spinner/progress bar, 'Restoring section' heading, text, no close button; replaced by success/failure on completion."
+      "statement": "Section Restore Progress is a ~300x200px centred blocking modal over Trash with semi-transparent backdrop, spinner/progress bar, 'Restoring section' heading and brief text, no close button, non-dismissible, via SectionRestoreProgressComponent; replaced by the success/failure/no-valid-parent notice on completion.",
+      "acceptance": "Centred blocking modal (~300x200px) with backdrop, spinner/progress bar, 'Restoring section' heading, text, no close button; replaced by outcome notice on completion."
     },
     {
       "id": "VIS-04",
@@ -254,7 +254,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-05",
-      "statement": "SectionRestoreOutcomeComponent success notice shows after the progress modal closes, following the existing platform toast pattern, with success icon, 'Section restored' heading, one-unit summary text, positive green cue, user- or auto-dismissible after a few seconds.",
+      "statement": "SectionRestoreOutcomeComponent success notice shows after the progress modal closes, following the existing platform toast pattern, with checkmark icon, 'Section restored' heading, one-unit summary text, positive green cue, user- or auto-dismissible after a few seconds.",
       "acceptance": "Success notice follows the existing platform toast pattern with success icon, 'Section restored' heading, one-unit summary, positive green cue, dismissible/auto-dismiss behaviour."
     },
     {
@@ -274,7 +274,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-09",
-      "statement": "The restore control is conditionally rendered by permission: below Contributor the control is absent on every row while the grid and rows stay visible with the actions column empty or showing only other permitted actions; no disabled button or access-denied message.",
+      "statement": "The restore control (3-dots restore) is conditionally rendered by permission: below Contributor the control is absent on every row while the grid and rows stay visible with the actions column empty or showing only other permitted actions; no disabled button or access-denied message.",
       "acceptance": "For below-Contributor users no restore control renders on any row, grid remains visible, no disabled control/access-denied message shown."
     },
     {
@@ -416,7 +416,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "normal": "One row per deleted section; name, deletion timestamp, restore control in actions column.",
+        "normal": "One row per deleted section; name, deletion timestamp, 3-dots restore control in actions column.",
         "empty": "Zero deleted sections: empty-state heading + body, no rows.",
         "zero-data": "Reuse empty state; grid chrome and header row remain.",
         "long-text": "Long section names truncate with ellipsis; row height stays fixed.",
@@ -442,25 +442,30 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "p2",
       "callout": 2,
-      "name": "Section restore action",
+      "name": "Section restore action menu",
       "classification": "NET-NEW",
       "component": "_proposed/section-restore-action-menu",
-      "change": "Add a right-aligned restore control in each row's actions column (new SectionRestoreActionMenuComponent) mirroring the existing 'restore project' control; invoking Restore disables the control and immediately opens the blocking progress modal with no confirmation step; conditionally mounted so it is absent for below-Contributor users.",
+      "change": "Add a right-aligned 3-dots menu button in each row's actions column (new SectionRestoreActionMenuComponent) mirroring the existing 'restore project' control on the deleted project page; opening it reveals a 'Restore' action; invoking Restore disables the control and immediately opens the blocking progress modal with no confirmation step; conditionally mounted so it is absent for below-Contributor users.",
       "spec": [
         {
           "prop": "trigger",
-          "value": "Restore control, right of actions column",
+          "value": "3-dots menu button, right of actions column",
           "token": null
         },
         {
           "prop": "icon-size",
-          "value": "restore icon sizing",
+          "value": "3-dots / menu icon sizing",
           "token": "element-icon-size"
         },
         {
-          "prop": "label",
+          "prop": "menu-item",
           "value": "Restore",
           "token": null
+        },
+        {
+          "prop": "menu-shadow",
+          "value": "open menu elevation",
+          "token": "border-shadow-menu"
         },
         {
           "prop": "disabled-fill",
@@ -474,14 +479,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "normal": "Enabled Restore control aligned right in the actions column.",
+        "normal": "3-dots menu button aligned right in the actions column; menu closed.",
+        "menu-open": "Menu opened revealing a single 'Restore' action.",
         "mid-action": "On invoking Restore the control is disabled and the progress modal opens.",
-        "keyboard-focus": "Visible focus ring; Enter/Space triggers Restore.",
-        "hidden-no-permission": "Below Contributor: control not mounted; actions column empty, grid intact (VIS-09).",
-        "long-text": "Control placement unchanged regardless of row name length."
+        "keyboard-focus": "Visible focus ring; Enter/Space opens the menu, Enter triggers Restore.",
+        "hidden-no-permission": "Below Contributor: control not mounted; actions column empty, grid intact (VIS-09)."
       },
       "copy": {
-        "label": "Restore"
+        "menu-item": "Restore",
+        "trigger-aria": "Row actions"
       },
       "relationships": {
         "opens": [
@@ -493,7 +499,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreActionMenuComponent",
-        "rules": "Mount only when user is Contributor or above; on invoke disable and open p3 with no confirmation."
+        "rules": "Mount only when user is Contributor or above; 3-dots menu reveals Restore; on invoke disable and open p3 with no confirmation."
       }
     },
     {
@@ -779,10 +785,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework: 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype …/runs/4fcb2f69…/spec-clauses-content/prototype , now I need that to be enhanced by adding a restore trigger (mirrorring the existing deleted project page), progress/loading state, success notice, restore failed'. The deliverable is now anchored to the single spec-clauses-content prototype/handoff at run 4fcb2f69 with an in-page state switcher; the other notice-specific prototype/handoff URLs are dropped as separate deliverables.",
-        "Enhanced the spec-clauses-content deleted-content view with a per-row restore trigger (p2) mirroring the existing 'restore project' control on the deleted project page, plus the progress/loading modal (p3), success toast (p4) and restore-failed notice (p6) requested in the Rework; the no-valid-parent notice (p5) and restored Contents view (p7) are reachable through the same state switcher.",
-        "Deleted Content grid extends SpecOverviewDeletedContentComponent to one row per deleted section, excluding descendants and still-deleted-child rows (VIS-01, VIS-07); restore control permission-gated (VIS-09).",
-        "Success notice follows the existing platform toast pattern; modal sizing (~300x200px) shared across progress, failure and no-valid-parent notices."
+        "Applied Rework (TOP PRIORITY): 'consider existing lattira spec design system, the deleted content page UI should follow the pattern we have implemented earlier (clauses/deleted-content) then for the restore action should follow existing component we have to \"restore project\" in deleted project page … its a 3 dots button placed on the right side of the column, clickable to then show restore action.'",
+        "Reworked the Deleted Content grid (p1) to follow the existing Lattira Spec deleted-content pattern (clauses/deleted-content) with one row per deleted section, excluding descendants and still-deleted-child rows (VIS-01, VIS-07).",
+        "Reworked the restore action (p2) to mirror the existing 'restore project' control on the deleted project page: a right-aligned 3-dots menu button that opens to reveal a single 'Restore' action; permission-gated so it is absent below Contributor (VIS-02, VIS-09).",
+        "Enhanced the single spec-clauses-content prototype with the blocking progress modal (p3), success toast (p4), no-valid-parent notice (p5) and restore-failed notice (p6), plus the restored Contents view (p7), all reachable via an in-page state switcher; success notice follows the existing platform toast pattern and modal sizing (~300x200px) is shared across progress, failure and no-valid-parent notices."
       ]
     }
   ],

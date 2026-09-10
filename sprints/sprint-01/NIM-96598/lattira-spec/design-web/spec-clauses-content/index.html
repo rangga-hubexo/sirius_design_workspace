@@ -7174,88 +7174,6 @@ div.mat-mdc-select-panel .mat-mdc-option { --mdc-list-list-item-container-color:
 .mat-pseudo-checkbox-full.mat-pseudo-checkbox-indeterminate::after { top: 6px; width: 12px; }
 </style></head>
 <body class="mat-typography mat-app-background color-scheme-light"><div class="cc-revoke cc-bottom cc-animate cc-color-override--862399558" style="display: none;">Cookie Policy</div><div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window cc-banner cc-type-opt-out cc-theme-classic cc-bottom cc-color-override--862399558 " style=""><span id="cookieconsent:desc" class="cc-message">Cookies help us provide you with a good experience when you use our website. Read our <a aria-label="learn more about cookies" role="button" tabindex="0" class="cc-link" href="/cookies-policy" rel="noopener noreferrer nofollow" target="_blank">cookie policy</a></span><div class="cc-compliance cc-highlight"><a aria-label="deny cookies" role="button" tabindex="0" class="cc-btn cc-deny">Reject cookies</a><a aria-label="allow cookies" role="button" tabindex="0" class="cc-btn cc-allow">Allow cookies</a></div></div>
-<!-- HiFi PROTOTYPE — visual & interaction reference only. The Design Manifest (island, kind:"parts") is the source of truth developers build from, not this HTML. NIM-96598: whole-section restore from Trash. Use the state switcher (top-left) to reach every state. -->
-<style>
-.nim96598-switcher{position:fixed;top:var(--spacing-half,8px);left:var(--spacing-half,8px);z-index:99999;background:var(--color-basic-white,#fff);border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);box-shadow:var(--border-shadow-menu,0 3px 6px rgba(51,51,51,.2));padding:var(--spacing-half,8px);font-family:var(--font-family-base,azo-sans-web,Arial);font-size:var(--font-size-smaller,12px);max-width:280px}
-.nim96598-switcher b{display:block;margin-bottom:var(--spacing-quarter,4px)}
-.nim96598-switcher button{display:block;width:100%;text-align:left;margin:2px 0;padding:var(--spacing-quarter,4px) var(--spacing-half,8px);border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);background:var(--color-basic-white,#fff);cursor:pointer;color:var(--color-text-primary,#333);font-size:var(--font-size-smaller,12px)}
-.nim96598-switcher button:hover{background:var(--color-utility-grey-20,#f5f5f5)}
-.nim96598-restore-scrim{position:fixed;inset:0;z-index:9000;background:var(--color-overlay-scrim,rgba(51,51,51,.5));display:flex;align-items:center;justify-content:center}
-.nim96598-modal{width:300px;height:200px;box-sizing:border-box;background:var(--color-basic-white,#fff);border-radius:var(--border-radius-modal,4px);box-shadow:var(--border-shadow-heavy,0 3px 6px rgba(51,51,51,.3));padding:var(--spacing-single-large,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--font-family-base,azo-sans-web,Arial);color:var(--color-text-primary,#333)}
-.nim96598-modal h2{font-size:var(--font-size-medium,18px);font-weight:var(--font-weight-bold,600);margin:var(--spacing-half,8px) 0}
-.nim96598-modal p{font-size:var(--font-size-small,14px);margin:0 0 var(--spacing-single,16px)}
-.nim96598-spinner{width:var(--element-icon-size,40px);height:var(--element-icon-size,40px);border:4px solid var(--color-utility-grey,#dbe0de);border-top-color:var(--color-brand-secondary,#5f0087);border-radius:50%;animation:nim96598spin 1s linear infinite}
-@keyframes nim96598spin{to{transform:rotate(360deg)}}
-.nim96598-modal-icon{font-size:var(--font-size-largest,32px);width:var(--element-icon-size,40px);height:var(--element-icon-size,40px);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--color-basic-white,#fff);font-weight:var(--font-weight-bold,600);margin-bottom:var(--spacing-half,8px)}
-.nim96598-icon-success{background:var(--color-add-success,#4bb45a)}
-.nim96598-icon-fail{background:var(--color-add-failure,#af130e)}
-.nim96598-icon-warn{background:var(--color-add-warning,#fb8b02)}
-.nim96598-modal button{min-width:80px;padding:var(--spacing-half,8px) var(--spacing-single,16px);border:none;border-radius:var(--border-radius-base,4px);background:var(--color-cta-primary,#007d9e);color:var(--color-basic-white,#fff);font-weight:var(--font-weight-medium,500);cursor:pointer}
-.nim96598-toast{position:fixed;left:50%;bottom:var(--spacing-double,24px);transform:translateX(-50%);z-index:9500;background:var(--color-basic-white,#fff);border-left:4px solid var(--color-add-success,#4bb45a);border-radius:var(--border-radius-base,4px);box-shadow:var(--border-shadow-heavy,0 3px 6px rgba(51,51,51,.3));padding:var(--spacing-single,16px);display:flex;gap:var(--spacing-half,8px);align-items:flex-start;max-width:420px;font-family:var(--font-family-base,azo-sans-web,Arial);color:var(--color-text-primary,#333)}
-.nim96598-toast .ic{color:var(--color-add-success,#4bb45a);font-weight:var(--font-weight-bold,600)}
-.nim96598-toast h3{margin:0 0 var(--spacing-quarter,4px);font-size:var(--font-size-regular,16px)}
-.nim96598-toast p{margin:0;font-size:var(--font-size-small,14px)}
-.nim96598-trashrow{display:flex;align-items:center;padding:var(--spacing-single,16px);border-bottom:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);font-family:var(--font-family-base,azo-sans-web,Arial);color:var(--color-text-primary,#333)}
-.nim96598-trashrow .nm{flex:1 0 40%;font-weight:var(--font-weight-medium,500)}
-.nim96598-trashrow .dt{flex:1 0 30%;color:var(--color-text-secondary,#226d7c);font-size:var(--font-size-small,14px)}
-.nim96598-trashrow .act{flex:0 0 auto;display:flex;justify-content:flex-end;min-width:120px}
-.nim96598-restore-btn{display:inline-flex;align-items:center;gap:var(--spacing-quarter,4px);padding:var(--spacing-half,8px) var(--spacing-single,16px);border:var(--border-width-base,1px) solid var(--color-cta-primary,#007d9e);border-radius:var(--border-radius-base,4px);background:var(--color-basic-white,#fff);color:var(--color-cta-primary,#007d9e);font-weight:var(--font-weight-medium,500);cursor:pointer}
-.nim96598-restore-btn:hover{background:var(--color-cta-secondary,#cce5ec)}
-.nim96598-restore-btn:disabled{color:var(--color-text-disabled,#999);border-color:var(--color-utility-grey,#dbe0de);cursor:default}
-.nim96598-restore-btn:focus-visible{outline:2px solid var(--color-add-outline,#b4cfff);outline-offset:2px}
-.nim96598-parked{font-style:italic;color:var(--color-text-hint,rgba(51,51,51,.7));text-decoration:line-through}
-.nim96598-hint{color:var(--color-text-hint,rgba(51,51,51,.7));font-size:var(--font-size-small,14px)}
-</style>
-<div class="nim96598-switcher" data-req="VIS-01">
-  <b>NIM-96598 state switcher</b>
-  <button onclick="nim96598show('trash')" data-req="VIS-01">Trash listing — deleted section (normal)</button>
-  <button onclick="nim96598show('empty')">Trash — empty / zero data</button>
-  <button onclick="nim96598show('loading')">Trash — loading</button>
-  <button onclick="nim96598show('nocontrib')" data-req="VIS-08">Trash — below-Contributor (no restore control)</button>
-  <button onclick="nim96598show('longtext')">Trash — very long section name</button>
-  <button onclick="nim96598show('progress')" data-req="VIS-03">Progress modal (blocking)</button>
-  <button onclick="nim96598show('success')" data-req="VIS-05">Success notice + Contents panel</button>
-  <button onclick="nim96598show('contents')" data-req="VIS-04">Specification Contents (restored, parked)</button>
-  <button onclick="nim96598show('failed')" data-req="VIS-07">Restore failed notice</button>
-  <button onclick="nim96598show('noparent')" data-req="VIS-06">No valid clause parent notice</button>
-  <button onclick="nim96598show('keyboard')">Keyboard-focus on restore control</button>
-</div>
-<div id="nim96598-overlays"></div>
-<script>
-(function(){
-  function panel(bodyHtml){
-    return '<section style="font-family:var(--font-family-base,azo-sans-web,Arial);color:var(--color-text-primary,#333);width:100%;max-width:960px;margin:80px auto;padding:0 var(--spacing-double,24px)">'+bodyHtml+'</section>';
-  }
-  function row(name,date,opts){
-    opts=opts||{};
-    var btn = opts.hideBtn
-      ? '<span class="nim96598-hint">&nbsp;</span>'
-      : '<button class="nim96598-restore-btn" data-req="VIS-02"'+(opts.disabled?' disabled':'')+(opts.focus?' autofocus style="outline:2px solid var(--color-add-outline,#b4cfff);outline-offset:2px"':'')+' onclick="nim96598show(\'progress\')"><span aria-hidden="true">&#8635;</span> Restore</button>';
-    return '<div class="nim96598-trashrow"><span class="nm"'+(opts.longClass?' style="white-space:normal;word-break:break-word"':'')+'>'+name+'</span><span class="dt">'+date+'</span><span class="act">'+btn+'</span></div>';
-  }
-  function trashHeader(){
-    return '<div class="nim96598-trashrow" style="font-weight:var(--font-weight-bold,600);background:var(--color-utility-grey-20,#f5f5f5)" data-req="VIS-01"><span class="nm">Section name</span><span class="dt">Deleted</span><span class="act" style="justify-content:flex-end">Actions</span></div>';
-  }
-  var states = {
-    trash: function(){ return panel('<h1 data-req="VIS-01">Deleted Content</h1><p class="nim96598-hint">Restore a deleted section and everything beneath it as one unit.</p><div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);overflow:hidden;max-height:420px;overflow-y:auto" data-req="VIS-01">'+trashHeader()+row("A2 Concrete works","14 Feb 2026, 09:32")+row("E10 Electrical distribution","12 Feb 2026, 16:05")+row("L20 Windows &amp; rooflights","09 Feb 2026, 11:47")+'</div>'); },
-    empty: function(){ return panel('<h1 data-req="VIS-01">Deleted Content</h1><div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);padding:var(--spacing-triple,32px);text-align:center"><h2 class="nb-empty-state-heading" style="margin:0 0 var(--spacing-half,8px)">Nothing in Trash</h2><p class="nb-empty-state-body nim96598-hint">Deleted sections will appear here so you can restore them.</p></div>'); },
-    loading: function(){ return panel('<h1 data-req="VIS-01">Deleted Content</h1><div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);padding:var(--spacing-triple,32px);text-align:center"><div class="nim96598-spinner" style="margin:0 auto"></div><p class="nim96598-hint" style="margin-top:var(--spacing-single,16px)">Loading deleted content…</p></div>'); },
-    nocontrib: function(){ return panel('<h1 data-req="VIS-08">Deleted Content</h1><p class="nim96598-hint">You are viewing as a reader. The restore action is not shown — no disabled button, no access-denied message.</p><div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);overflow:hidden" data-req="VIS-08">'+trashHeader()+row("A2 Concrete works","14 Feb 2026, 09:32",{hideBtn:true})+row("E10 Electrical distribution","12 Feb 2026, 16:05",{hideBtn:true})+'</div>'); },
-    longtext: function(){ return panel('<h1 data-req="VIS-01">Deleted Content</h1><div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);overflow:hidden">'+trashHeader()+row("A2 In-situ reinforced concrete works to substructure, superstructure, retaining walls, ground beams, pile caps and associated formwork, reinforcement and finishing operations across all zones","14 Feb 2026, 09:32",{longClass:true})+'</div>'); },
-    keyboard: function(){ return panel('<h1 data-req="VIS-01">Deleted Content</h1><p class="nim96598-hint">The restore control has keyboard focus (visible focus ring).</p><div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);overflow:hidden">'+trashHeader()+row("A2 Concrete works","14 Feb 2026, 09:32",{focus:true})+'</div>'); },
-    progress: function(){ return '<div class="nim96598-restore-scrim" data-req="VIS-03"><div class="nim96598-modal" role="dialog" aria-modal="true" aria-label="Restoring section"><div class="nim96598-spinner" data-req="FUNC-04"></div><h2>Restoring section</h2><p>Restoring the section and everything beneath it. This may take longer for larger sections — please wait.</p></div></div>'; },
-    success: function(){ return states.contents(true)+'<div class="nim96598-toast" data-req="VIS-05" role="status"><span class="ic" aria-hidden="true">&#10003;</span><div><h3>Section restored</h3><p data-req="FUNC-01">The section and everything beneath it at deletion were restored as one unit. Parked content stayed parked and separately deleted children remain in Trash.</p><button style="margin-top:var(--spacing-half,8px)" onclick="nim96598show(\'contents\')">Dismiss</button></div></div>'; },
-    contents: function(noHeading){ return panel((noHeading?'':'<h1 data-req="VIS-04">Specification Contents</h1><p class="nim96598-hint">The restored section appears in its original position. No "newly restored" badge is shown.</p>')+'<div style="border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);padding:var(--spacing-single,16px)" data-req="VIS-04"><ul style="list-style:none;margin:0;padding:0"><li style="padding:var(--spacing-half,8px) 0;font-weight:var(--font-weight-bold,600)">A1 Preliminaries</li><li style="padding:var(--spacing-half,8px) 0;font-weight:var(--font-weight-bold,600)">A2 Concrete works</li><li style="padding:var(--spacing-quarter,4px) 0 var(--spacing-quarter,4px) var(--spacing-double,24px)" data-req="FUNC-02">A2/110 Ready-mixed concrete — <span style="color:var(--color-add-success,#4bb45a)">live</span></li><li style="padding:var(--spacing-quarter,4px) 0 var(--spacing-quarter,4px) var(--spacing-double,24px)" class="nim96598-parked" data-req="FUNC-02"><span aria-hidden="true">&#9210;</span> A2/120 Formwork — parked (came back still parked)</li><li style="padding:var(--spacing-half,8px) 0;font-weight:var(--font-weight-bold,600)">A3 Masonry</li></ul></div>'); },
-    failed: function(){ return '<div class="nim96598-restore-scrim" data-req="VIS-07"><div class="nim96598-modal" role="dialog" aria-modal="true" aria-label="Restore failed"><div class="nim96598-modal-icon nim96598-icon-fail" aria-hidden="true">!</div><h2>Restore failed</h2><p data-req="FUNC-08">The restore did not complete and nothing was restored. The Trash entry remains in place, so you can try again.</p><button onclick="nim96598show(\'trash\')">Close</button></div></div>'; },
-    noparent: function(){ return '<div class="nim96598-restore-scrim" data-req="VIS-06"><div class="nim96598-modal" role="dialog" aria-modal="true" aria-label="No valid clause parent available"><div class="nim96598-modal-icon nim96598-icon-warn" aria-hidden="true">!</div><h2>No valid clause parent available</h2><p data-req="FUNC-05">The original location no longer exists and the restore cannot proceed. The Trash entry remains so you can revisit it later.</p><button onclick="nim96598show(\'trash\')">OK</button></div></div>'; }
-  };
-  window.nim96598show = function(name){
-    var el = document.getElementById('nim96598-overlays');
-    el.innerHTML = (states[name]||states.trash)();
-  };
-  document.addEventListener('DOMContentLoaded', function(){ nim96598show('trash'); });
-})();
-</script>
 <app-root ng-version="19.2.9" _nghost-ng-c2159391056="" class="contained"><nbs-toolbar _ngcontent-ng-c2159391056="" _nghost-ng-c1116162308="" class="ng-tns-c1116162308-0 ng-star-inserted"><section _ngcontent-ng-c1116162308="" class="container ng-tns-c1116162308-0 ng-star-inserted"><div _ngcontent-ng-c1116162308="" class="inner-container ng-tns-c1116162308-0 ng-star-inserted"><a _ngcontent-ng-c1116162308="" class="logo-wrapper push-right ng-tns-c1116162308-0" aria-label="Go to NBS Chorus home page'"><mat-icon _ngcontent-ng-c1116162308="" role="img" aria-hidden="true" svgicon="nbs:symbol" class="mat-icon notranslate logo ng-tns-c1116162308-0 mat-icon-no-color" ng-reflect-svg-icon="nbs:symbol" data-mat-icon-type="svg" data-mat-icon-name="symbol" data-mat-icon-namespace="nbs"><svg viewBox="0 0 31 32" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <title>nbs-symbol</title>
 <path d="M17.911-0c-1.238 2.145-1.948 4.634-1.948 7.289 0 1.998 0.401 3.901 1.126 5.634 4.602-0.583 8.534-3.319 10.757-7.172l-9.935-5.752zM12.595 0.001l-9.938 5.75c2.225 3.852 6.156 6.589 10.757 7.172 0.726-1.733 1.127-3.636 1.127-5.633 0-2.657-0.708-5.146-1.947-7.289zM0 10.368v11.498c4.722 0 8.916-2.256 11.572-5.749-2.657-3.495-6.85-5.749-11.572-5.749zM30.505 10.368c-4.722 0-8.916 2.255-11.571 5.749 2.655 3.493 6.849 5.749 11.571 5.749v-11.498zM13.415 19.309c-4.602 0.583-8.532 3.321-10.757 7.172v0.001l9.535 5.518h0.528c1.158-2.092 1.822-4.495 1.822-7.057 0-1.997-0.401-3.9-1.127-5.634zM17.090 19.309c-0.726 1.734-1.127 3.637-1.127 5.635 0 2.56 0.666 4.964 1.822 7.055h0.528l9.535-5.519c-2.223-3.851-6.155-6.589-10.757-7.172z"></path>
@@ -7283,7 +7201,287 @@ div.mat-mdc-select-panel .mat-mdc-option { --mdc-list-list-item-container-color:
 <path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path>
 </svg></mat-icon></button></header><div _ngcontent-ng-c2619416451="" class="two-column-1-3 ng-tns-c2619416451-3"><section _ngcontent-ng-c2619416451="" class="column-one-quarter ng-tns-c2619416451-3 spec-overview ng-animate-disabled ng-trigger ng-trigger-oneQuarterColumnAnimation"><div _ngcontent-ng-c2619416451="" class="spec-meta ng-tns-c2619416451-3 ng-trigger ng-trigger-addRemoveAnimation ng-star-inserted" style=""><h1 _ngcontent-ng-c2619416451="" id="spec-title" class="ng-tns-c2619416451-3" title="Australia - SpeedSpec (restored)"> Australia - SpeedSpec (restored) </h1><p _ngcontent-ng-c2619416451="" class="sub-title break-word ng-tns-c2619416451-3">{Project code - Scratchpad) - {Project title} - Australia - SpeedSpec</p><article _ngcontent-ng-c2619416451="" class="small-card ng-tns-c2619416451-3 ng-star-inserted" style=""><h2 _ngcontent-ng-c2619416451="" class="ng-tns-c2619416451-3">Spec notes</h2><p _ngcontent-ng-c2619416451="" class="ng-tns-c2619416451-3">You haven't added any spec notes to this specification yet.</p></article></div></section><section _ngcontent-ng-c2619416451="" class="expansion-control ng-tns-c2619416451-3 ng-star-inserted" style=""><button _ngcontent-ng-c2619416451="" class="expansion-button ng-tns-c2619416451-3" title="Hide specification details"><mat-icon _ngcontent-ng-c2619416451="" role="img" svgicon="far:chevron-left" class="mat-icon notranslate compress-icon ng-tns-c2619416451-3 mat-icon-no-color" aria-hidden="true" ng-reflect-svg-icon="far:chevron-left" data-mat-icon-type="svg" data-mat-icon-name="chevron-left" data-mat-icon-namespace="far"><svg viewBox="0 0 256 512" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <path d="M231.293 473.899l19.799-19.799c4.686-4.686 4.686-12.284 0-16.971L70.393 256 251.092 74.87c4.686-4.686 4.686-12.284 0-16.971L231.293 38.1c-4.686-4.686-12.284-4.686-16.971 0L4.908 247.515c-4.686 4.686-4.686 12.284 0 16.971L214.322 473.9c4.687 4.686 12.285 4.686 16.971-.001z"></path>
-</svg></mat-icon></button></section><section _ngcontent-ng-c2619416451="" class="column-three-quarter ng-tns-c2619416451-3 spec-overview ng-trigger ng-trigger-threeQuarterColumnAnimation"><nav _ngcontent-ng-c2619416451="" mat-tab-nav-bar="" mat-align-tabs="start" class="mat-mdc-tab-nav-bar mat-mdc-tab-header ng-tns-c2619416451-3 mat-primary ng-star-inserted" ng-reflect-tab-panel="[object Object]" ng-reflect-disable-ripple="true" ng-reflect-stretch-tabs="false" role="tablist" style=""><div mat-ripple="" class="mat-ripple mat-mdc-tab-header-pagination mat-mdc-tab-header-pagination-before mat-mdc-tab-header-pagination-disabled" ng-reflect-disabled="true"><div class="mat-mdc-tab-header-pagination-chevron"></div></div><div class="mat-mdc-tab-link-container"><div class="mat-mdc-tab-list" style="transform: translateX(0px);"><div class="mat-mdc-tab-links"><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="specContentsTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger mdc-tab-indicator--active mdc-tab--active" ng-reflect-router-link-active="" aria-label="View a list of content in the current specification" ng-reflect-router-link="content" ng-reflect-active="true" ng-reflect-message="Search and filter the content " ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/content" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="true" id="mat-tab-link-0" tabindex="0" role="tab" aria-describedby="cdk-describedby-message-ng-1-2" cdk-describedby-host="ng-1"><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Contents (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="schedulesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of content in the summary schedule of this specification" ng-reflect-router-link="schedules" ng-reflect-query-params="[object Object]" ng-reflect-active="false" ng-reflect-message="View the summary schedule of t" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/schedules" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-1" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-3" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Schedules (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="updatesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of content with pending updates in this specification" ng-reflect-router-link="updates" ng-reflect-active="false" ng-reflect-message="No updates to show" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/updates" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-2" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-8" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Updates (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="specNotesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of spec notes in this specification" ng-reflect-router-link="spec-notes" ng-reflect-active="false" ng-reflect-message="View the spec notes of this sp" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/spec-notes" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-3" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-5" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Spec notes (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="publishChangesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of the publish history of this specification" ng-reflect-router-link="publish-history" ng-reflect-active="false" ng-reflect-message="View the publish history of th" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/publish-history" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-4" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-6" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Publish history (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="deletedContentTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger mat-tab-label-pull-right ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of the deleted items of this specification" ng-reflect-router-link="deleted-content" ng-reflect-active="false" ng-reflect-message="View the deleted items of this" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/deleted-content" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-5" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-7" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Deleted</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a></div></div></div><div mat-ripple="" class="mat-ripple mat-mdc-tab-header-pagination mat-mdc-tab-header-pagination-after mat-mdc-tab-header-pagination-disabled" ng-reflect-disabled="true"><div class="mat-mdc-tab-header-pagination-chevron"></div></div></nav><mat-tab-nav-panel _ngcontent-ng-c2619416451="" role="tabpanel" class="mat-mdc-tab-nav-panel ng-tns-c2619416451-3 ng-star-inserted" id="mat-tab-nav-panel-0" aria-labelledby="mat-tab-link-0" style=""></mat-tab-nav-panel><router-outlet _ngcontent-ng-c2619416451="" class="ng-tns-c2619416451-3"></router-outlet><app-spec-overview-contents _nghost-ng-c1234837902="" class="ng-star-inserted" style=""><nbs-clause-list-overview _ngcontent-ng-c1234837902="" _nghost-ng-c3014104489="" ng-reflect-mark-as-complete-enabled="true" ng-reflect-show-actions-menu="true" ng-reflect-show-check-boxes="true" class="ng-star-inserted" style=""><nbs-ag-grid _ngcontent-ng-c3014104489="" _nghost-ng-c1989905722="" class="ng-tns-c1989905722-4 ng-star-inserted" ng-reflect-filter-field-options="[object Object]" ng-reflect-allow-maximise="true"><section _ngcontent-ng-c1989905722="" class="ng-tns-c1989905722-4"><div _ngcontent-ng-c1989905722="" class="grid-controls margin-bottom-small mobile-filter-refresh ng-tns-c1989905722-4 ng-trigger ng-trigger-expandCollapseAnimation ng-star-inserted" ng-reflect-ng-class="[object Object]"><nbs-mat-filter-field _ngcontent-ng-c1989905722="" class="filter ng-tns-c1989905722-4" _nghost-ng-c3264654133="" ng-reflect-aria-label="Filter specification contents " ng-reflect-placeholder="Filter by title, code, etc." ng-reflect-filter-cy="searchClauseInput"><mat-form-field _ngcontent-ng-c3264654133="" appearance="outline" class="mat-mdc-form-field filter no-hint mat-mdc-form-field-type-mat-input mat-form-field-appearance-outline mat-primary ng-untouched ng-pristine ng-valid mat-form-field-animations-enabled" ng-reflect-appearance="outline" aria-label="Filter specification contents list by title, code, prefix, suffix, type" data-cy="searchClauseInput"><div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--no-label"><div class="mat-mdc-form-field-flex"><div matformfieldnotchedoutline="" class="mdc-notched-outline mdc-notched-outline--no-label ng-star-inserted" ng-reflect-open="false" style=""><div class="mat-mdc-notch-piece mdc-notched-outline__leading"></div><div class="mat-mdc-notch-piece mdc-notched-outline__notch"></div><div class="mat-mdc-notch-piece mdc-notched-outline__trailing"></div></div><div class="mat-mdc-form-field-infix"><input _ngcontent-ng-c3264654133="" matinput="" class="mat-mdc-input-element ng-untouched ng-pristine ng-valid mat-mdc-form-field-input-control mdc-text-field__input cdk-text-field-autofill-monitored" ng-reflect-placeholder="Filter by title, code, etc." ng-reflect-form="[object Object]" placeholder="Filter by title, code, etc." id="mat-input-2" aria-invalid="false" aria-required="false"></div></div></div><div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"><div aria-atomic="true" aria-live="polite" class="mat-mdc-form-field-hint-wrapper"><div class="mat-mdc-form-field-hint-spacer ng-star-inserted" style=""></div></div></div></mat-form-field></nbs-mat-filter-field><nbs-tags-filter _ngcontent-ng-c3014104489="" class="filter ng-star-inserted" _nghost-ng-c2419647605="" ng-reflect-context="filter" style=""><div _ngcontent-ng-c2419647605="" title="No tags" ng-reflect-ng-class="[object Object]" class="vertical-layout"><mat-form-field _ngcontent-ng-c2419647605="" appearance="outline" class="mat-mdc-form-field mat-form-field-full-width mat-form-field-no-hint no-hint mat-mdc-form-field-type-mat-select mat-form-field-disabled mat-form-field-appearance-outline mat-primary ng-untouched ng-pristine mat-form-field-animations-enabled" ng-reflect-appearance="outline" aria-label="Change tags filter for specification"><div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--no-label mdc-text-field--disabled"><div class="mat-mdc-form-field-flex"><div matformfieldnotchedoutline="" class="mdc-notched-outline mdc-notched-outline--no-label ng-star-inserted" ng-reflect-open="false"><div class="mat-mdc-notch-piece mdc-notched-outline__leading"></div><div class="mat-mdc-notch-piece mdc-notched-outline__notch"></div><div class="mat-mdc-notch-piece mdc-notched-outline__trailing"></div></div><div class="mat-mdc-form-field-infix"><mat-select _ngcontent-ng-c2419647605="" role="combobox" aria-haspopup="listbox" id="tag-select" multiple="" data-cy="tagsDropdown" class="mat-mdc-select mat-mdc-select-disabled mat-mdc-select-empty mat-mdc-select-multiple ng-untouched ng-pristine" ng-reflect-id="tag-select" ng-reflect-multiple="" ng-reflect-placeholder="No tags" ng-reflect-form="[object Object]" aria-labelledby="mat-select-value-1" tabindex="-1" aria-expanded="false" aria-required="false" aria-disabled="true" aria-invalid="false"><div cdk-overlay-origin="" class="mat-mdc-select-trigger"><div class="mat-mdc-select-value" id="mat-select-value-1"><span class="mat-mdc-select-placeholder mat-mdc-select-min-line ng-star-inserted">No tags</span></div><div class="mat-mdc-select-arrow-wrapper"><div class="mat-mdc-select-arrow"><svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true"><path d="M7 10l5 5 5-5z"></path></svg></div></div></div></mat-select></div></div></div><div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"><div aria-atomic="true" aria-live="polite" class="mat-mdc-form-field-hint-wrapper"><div class="mat-mdc-form-field-hint-spacer ng-star-inserted"></div></div></div></mat-form-field></div></nbs-tags-filter><div _ngcontent-ng-c1989905722="" class="icon-buttons ng-tns-c1989905722-4"><button _ngcontent-ng-c1989905722="" title="Maximise grid button" data-cy="maximiseGrdButton" class="icon-button icon-buttons ng-tns-c1989905722-4 ng-star-inserted" style=""><mat-icon _ngcontent-ng-c1989905722="" role="img" svgicon="fas:up-right-and-down-left-from-center" class="mat-icon notranslate ng-tns-c1989905722-4 mat-icon-no-color" aria-hidden="true" ng-reflect-svg-icon="fas:up-right-and-down-left-fro" data-mat-icon-type="svg" data-mat-icon-name="up-right-and-down-left-from-center" data-mat-icon-namespace="fas"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
+</svg></mat-icon></button></section><section _ngcontent-ng-c2619416451="" class="column-three-quarter ng-tns-c2619416451-3 spec-overview ng-trigger ng-trigger-threeQuarterColumnAnimation"><nav _ngcontent-ng-c2619416451="" mat-tab-nav-bar="" mat-align-tabs="start" class="mat-mdc-tab-nav-bar mat-mdc-tab-header ng-tns-c2619416451-3 mat-primary ng-star-inserted" ng-reflect-tab-panel="[object Object]" ng-reflect-disable-ripple="true" ng-reflect-stretch-tabs="false" role="tablist" style=""><div mat-ripple="" class="mat-ripple mat-mdc-tab-header-pagination mat-mdc-tab-header-pagination-before mat-mdc-tab-header-pagination-disabled" ng-reflect-disabled="true"><div class="mat-mdc-tab-header-pagination-chevron"></div></div><div class="mat-mdc-tab-link-container"><div class="mat-mdc-tab-list" style="transform: translateX(0px);"><div class="mat-mdc-tab-links"><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="specContentsTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger mdc-tab-indicator--active mdc-tab--active" ng-reflect-router-link-active="" aria-label="View a list of content in the current specification" ng-reflect-router-link="content" ng-reflect-active="true" ng-reflect-message="Search and filter the content " ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/content" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="true" id="mat-tab-link-0" tabindex="0" role="tab" aria-describedby="cdk-describedby-message-ng-1-2" cdk-describedby-host="ng-1"><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Contents (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="schedulesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of content in the summary schedule of this specification" ng-reflect-router-link="schedules" ng-reflect-query-params="[object Object]" ng-reflect-active="false" ng-reflect-message="View the summary schedule of t" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/schedules" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-1" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-3" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Schedules (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="updatesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of content with pending updates in this specification" ng-reflect-router-link="updates" ng-reflect-active="false" ng-reflect-message="No updates to show" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/updates" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-2" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-8" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Updates (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="specNotesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of spec notes in this specification" ng-reflect-router-link="spec-notes" ng-reflect-active="false" ng-reflect-message="View the spec notes of this sp" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/spec-notes" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-3" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-5" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Spec notes (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="publishChangesTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of the publish history of this specification" ng-reflect-router-link="publish-history" ng-reflect-active="false" ng-reflect-message="View the publish history of th" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/publish-history" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-4" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-6" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Publish history (0)</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a><a _ngcontent-ng-c2619416451="" mat-tab-link="" routerlinkactive="" data-cy="deletedContentTab" class="mdc-tab mat-mdc-tab-link mat-focus-indicator mat-mdc-tooltip-trigger mat-tab-label-pull-right ng-tns-c2619416451-3 ng-star-inserted" ng-reflect-router-link-active="" aria-label="View a list of the deleted items of this specification" ng-reflect-router-link="deleted-content" ng-reflect-active="false" ng-reflect-message="View the deleted items of this" ng-reflect-position="above" ng-reflect-tooltip-class="arrow-bottom" href="/org/8e56ba00-9d57-11f1-ad03-df2061f6fc90/project/25627b50-9d58-11f1-a9b2-434449a75f6d/spec/5366b980-9d58-11f1-a9b2-434449a75f6d/clauses/deleted-content" aria-controls="mat-tab-nav-panel-0" aria-disabled="false" aria-selected="false" id="mat-tab-link-5" tabindex="-1" role="tab" aria-describedby="cdk-describedby-message-ng-1-7" cdk-describedby-host="ng-1" style=""><span class="mdc-tab__ripple"></span><div mat-ripple="" class="mat-ripple mat-mdc-tab-ripple" ng-reflect-trigger="https://app-dev.nimbus.thenbs." ng-reflect-disabled="true"></div><span class="mdc-tab__content"><span class="mdc-tab__text-label"><span _ngcontent-ng-c2619416451="">Deleted</span><!-- NIM-96598 whole-section restore from Trash. This prototype is a VISUAL & INTERACTION REFERENCE ONLY; the Design Manifest is the source of truth developers build from. State switcher below drives the deleted-content grid + restore modals. --></span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a></div></div></div><div mat-ripple="" class="mat-ripple mat-mdc-tab-header-pagination mat-mdc-tab-header-pagination-after mat-mdc-tab-header-pagination-disabled" ng-reflect-disabled="true"><div class="mat-mdc-tab-header-pagination-chevron"></div></div></nav><mat-tab-nav-panel _ngcontent-ng-c2619416451="" role="tabpanel" class="mat-mdc-tab-nav-panel ng-tns-c2619416451-3 ng-star-inserted" id="mat-tab-nav-panel-0" aria-labelledby="mat-tab-link-0" style=""></mat-tab-nav-panel><router-outlet _ngcontent-ng-c2619416451="" class="ng-tns-c2619416451-3"></router-outlet><app-spec-overview-contents _nghost-ng-c1234837902="" class="ng-star-inserted" style="">
+<!-- ============================ NIM-96598 RESTORE REFERENCE (prototype only) ============================ -->
+<style>
+  .nim96598-ref{padding:var(--spacing-double,24px);font-family:var(--font-family-base,azo-sans-web),Arial;color:var(--color-text-primary,#333)}
+  .nim96598-ref .nim-state-switcher{display:flex;flex-wrap:wrap;gap:var(--spacing-half,8px);margin:0 0 var(--spacing-single,16px)}
+  .nim96598-ref .nim-state-switcher button{font-family:var(--font-family-base,azo-sans-web),Arial;font-size:var(--font-size-small,0.875rem);padding:var(--spacing-half,8px) var(--spacing-three-quarters,12px);border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);background:var(--color-basic-white,#fff);color:var(--color-text-primary,#333);cursor:pointer}
+  .nim96598-ref .nim-state-switcher button[aria-pressed="true"]{background:var(--color-cta-primary,#007d9e);color:var(--color-basic-white,#fff);border-color:var(--color-cta-primary,#007d9e)}
+  .nim96598-ref .nim-panel{display:none}
+  .nim96598-ref .nim-panel.nim-active{display:block}
+  .nim96598-ref .nim-note{font-size:var(--font-size-small,0.875rem);color:var(--color-text-hint,rgba(51,51,51,0.7));margin:0 0 var(--spacing-single,16px)}
+  /* Deleted Content grid (follows existing Lattira clauses/deleted-content trash pattern) */
+  .nim-trash-grid{border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);overflow:hidden}
+  .nim-trash-head,.nim-trash-row{display:grid;grid-template-columns:minmax(0,1fr) 180px 56px;align-items:center}
+  .nim-trash-head{background:var(--color-utility-grey-40,#eff0ef);font-weight:var(--font-weight-medium,500);border-bottom:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de)}
+  .nim-trash-head>div,.nim-trash-row>div{padding:var(--spacing-single,16px)}
+  .nim-trash-body{max-height:320px;overflow:auto}
+  .nim-trash-row{border-bottom:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de)}
+  .nim-trash-row:last-child{border-bottom:0}
+  .nim-sec-name{font-weight:var(--font-weight-medium,500)}
+  .nim-sec-date{color:var(--color-text-secondary,#226d7c);font-size:var(--font-size-small,0.875rem)}
+  .nim-actions-col{display:flex;justify-content:flex-end}
+  /* 3-dots restore menu button (follows deleted-project 'restore project' pattern) */
+  .nim-dots-btn{width:var(--element-icon-size,24px);height:var(--element-icon-size,24px);display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--color-text-primary,#333);border-radius:var(--border-radius-base,4px);cursor:pointer;font-size:var(--font-size-large,1.25rem);line-height:1}
+  .nim-dots-btn:hover,.nim-dots-btn:focus{color:var(--color-cta-primary,#007d9e);background:var(--color-utility-grey-20,#f5f5f5);outline:2px solid var(--color-add-outline,#b4cfff)}
+  .nim-dots-btn:disabled{color:var(--color-text-disabled,rgba(51,51,51,0.7));cursor:default}
+  .nim-row-menu{position:relative}
+  .nim-menu{position:absolute;right:0;top:calc(var(--element-icon-size,24px) + var(--spacing-quarter,4px));background:var(--color-basic-white,#fff);border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);box-shadow:var(--border-shadow-menu,0 3px 6px rgba(51,51,51,0.075));min-width:160px;z-index:5}
+  .nim-menu button{display:block;width:100%;text-align:left;padding:var(--spacing-three-quarters,12px) var(--spacing-single,16px);border:0;background:transparent;color:var(--color-text-primary,#333);cursor:pointer;font-size:var(--font-size-regular,1rem);font-family:inherit}
+  .nim-menu button:hover{background:var(--color-utility-grey-20,#f5f5f5)}
+  /* Modals */
+  .nim-scrim{position:fixed;inset:0;background:var(--color-overlay-scrim,rgba(51,51,51,0.5));display:flex;align-items:center;justify-content:center;z-index:1000}
+  .nim-modal{width:300px;min-height:200px;box-sizing:border-box;background:var(--color-basic-white,#fff);border-radius:var(--border-radius-modal,4px);box-shadow:var(--border-shadow-heavy,0 11px 15px -7px rgba(0,0,0,0.2));padding:var(--spacing-double,24px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--spacing-single,16px)}
+  .nim-modal h2{margin:0;font-family:var(--font-family-heading,azo-sans-web),Arial;font-size:var(--font-size-medium,1.125rem);font-weight:var(--font-weight-medium,500);color:var(--color-text-primary,#333)}
+  .nim-modal p{margin:0;font-size:var(--font-size-regular,1rem);color:var(--color-text-secondary,#226d7c);line-height:var(--font-line-height-base,1.5em)}
+  .nim-spinner{width:var(--element-icon-size,24px);height:var(--element-icon-size,24px);border:3px solid var(--color-utility-grey,#dbe0de);border-top-color:var(--color-brand-secondary,#5f0087);border-radius:50%;animation:nim-spin 1s linear infinite}
+  @keyframes nim-spin{to{transform:rotate(360deg)}}
+  .nim-icon-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--font-size-large,1.25rem);font-weight:var(--font-weight-bold,700)}
+  .nim-success{background:var(--color-add-success-soft,rgba(75,180,90,0.2));color:var(--color-add-success-strong,#3c9048)}
+  .nim-warning{background:var(--color-add-warning-soft,rgba(251,139,2,0.2));color:var(--color-add-warning-strong,#c86f02)}
+  .nim-failure{background:var(--color-add-failure-soft,rgba(175,19,14,0.2));color:var(--color-add-failure-strong,#801e0e)}
+  .nim-modal-btn{padding:var(--spacing-half,8px) var(--spacing-single,16px);border:0;border-radius:var(--border-radius-base,4px);background:var(--color-cta-primary,#007d9e);color:var(--color-basic-white,#fff);font-family:inherit;font-size:var(--font-size-regular,1rem);font-weight:var(--font-weight-medium,500);cursor:pointer}
+  /* Success toast */
+  .nim-toast{display:flex;align-items:flex-start;gap:var(--spacing-half,8px);border:var(--border-width-base,1px) solid var(--color-add-success,#4bb45a);border-left:4px solid var(--color-add-success,#4bb45a);background:var(--color-add-success-soft,rgba(75,180,90,0.2));border-radius:var(--border-radius-base,4px);padding:var(--spacing-single,16px);max-width:420px}
+  .nim-toast .nim-check{color:var(--color-add-success-strong,#3c9048);font-weight:var(--font-weight-bold,700)}
+  .nim-toast h3{margin:0 0 var(--spacing-quarter,4px);font-size:var(--font-size-medium,1.125rem);font-weight:var(--font-weight-medium,500);color:var(--color-text-primary,#333)}
+  .nim-toast p{margin:0;font-size:var(--font-size-small,0.875rem);color:var(--color-text-primary,#333)}
+  .nim-toast button{margin-left:auto;border:0;background:transparent;cursor:pointer;color:var(--color-text-secondary,#226d7c);font-size:var(--font-size-regular,1rem)}
+  /* Contents panel tree */
+  .nim-tree{border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);padding:var(--spacing-single,16px)}
+  .nim-tree ul{list-style:none;margin:0;padding-left:var(--spacing-single,16px)}
+  .nim-tree>ul{padding-left:0}
+  .nim-tree li{padding:var(--spacing-quarter,4px) 0;color:var(--color-text-primary,#333)}
+  .nim-parked{color:var(--color-text-hint,rgba(51,51,51,0.7));font-style:oblique}
+  .nim-parked-tag{font-size:var(--font-size-smallest,0.75rem);color:var(--color-text-hint,rgba(51,51,51,0.7));border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);padding:0 var(--spacing-quarter,4px);margin-left:var(--spacing-quarter,4px)}
+  .nim-empty{text-align:center;color:var(--color-text-hint,rgba(51,51,51,0.7));padding:var(--spacing-double,24px)}
+</style>
+<section class="nim96598-ref" aria-label="NIM-96598 restore-from-Trash reference">
+  <p class="nim-note">Reference only — pick a scenario to preview each state. The manifest is authoritative for build.</p>
+  <div class="nim-state-switcher" role="group" aria-label="Preview state">
+    <button type="button" aria-pressed="true" onclick="nimShow('locate',this)">Trash listing (Contributor)</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('menu',this)">Restore menu open</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('progress',this)">Restore progress (blocking)</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('largeprogress',this)">Very large restore</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('contents',this)">Contents panel (restored)</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('success',this)">Success confirmation</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('failure',this)">Restore failed</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('noparent',this)">No valid clause parent</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('separate',this)">Separately deleted child stays</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('childparent',this)">Child under deleted parent</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('viewer',this)">Below-Contributor (no restore)</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('empty',this)">Empty Trash</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('focus',this)">Keyboard focus</button>
+    <button type="button" aria-pressed="false" onclick="nimShow('longtext',this)">Very long section name</button>
+  </div>
+
+  <!-- normal: Contributor trash listing (VIS-01, VIS-02, VIS-08 baseline) -->
+  <div class="nim-panel nim-active" id="nim-locate" data-req="VIS-01">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section A3 — External walls</div>
+          <div class="nim-sec-date">12 Feb 2025, 09:14</div>
+          <div class="nim-actions-col"><button class="nim-dots-btn" data-req="VIS-02" aria-label="More actions for External walls" aria-haspopup="menu" title="More actions">⋮</button></div>
+        </div>
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section B1 — Roof coverings</div>
+          <div class="nim-sec-date">08 Feb 2025, 16:40</div>
+          <div class="nim-actions-col"><button class="nim-dots-btn" data-req="VIS-02" aria-label="More actions for Roof coverings" aria-haspopup="menu" title="More actions">⋮</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="nim-note" data-req="VIS-09">Descendants of a deleted section are not listed separately — they travel with the section.</p>
+  </div>
+
+  <!-- menu open on a row (VIS-02) -->
+  <div class="nim-panel" id="nim-menu" data-req="VIS-02">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section A3 — External walls</div>
+          <div class="nim-sec-date">12 Feb 2025, 09:14</div>
+          <div class="nim-actions-col nim-row-menu">
+            <button class="nim-dots-btn" aria-label="More actions for External walls" aria-haspopup="menu" aria-expanded="true" title="More actions">⋮</button>
+            <div class="nim-menu" role="menu"><button type="button" role="menuitem" onclick="nimShow('progress')">Restore</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- loading / mid-action: blocking progress (VIS-03) -->
+  <div class="nim-panel" id="nim-progress" data-req="VIS-03">
+    <div class="nim-scrim"><div class="nim-modal" role="dialog" aria-modal="true" aria-labelledby="nim-prog-h" aria-describedby="nim-prog-b">
+      <div class="nim-spinner" aria-hidden="true"></div>
+      <h2 id="nim-prog-h">Restoring section</h2>
+      <p id="nim-prog-b">Restoring the section and everything beneath it. Please wait — you can't act on the specification until this completes.</p>
+    </div></div>
+  </div>
+
+  <!-- very large restore (FUNC-04) — same blocking modal, no size ceiling -->
+  <div class="nim-panel" id="nim-largeprogress" data-req="VIS-03">
+    <div class="nim-scrim"><div class="nim-modal" role="dialog" aria-modal="true" aria-labelledby="nim-lp-h" aria-describedby="nim-lp-b">
+      <div class="nim-spinner" aria-hidden="true"></div>
+      <h2 id="nim-lp-h">Restoring section</h2>
+      <p id="nim-lp-b">This is a very large section (4,120 clauses). Larger sections take longer but will complete — the indicator stays until it finishes.</p>
+    </div></div>
+  </div>
+
+  <!-- restored content written back into Contents panel (VIS-04) -->
+  <div class="nim-panel" id="nim-contents" data-req="VIS-04">
+    <div class="nim-tree">
+      <ul>
+        <li>Section A — Substructure
+          <ul>
+            <li>A1 — Foundations</li>
+            <li>A2 — Basement</li>
+          </ul>
+        </li>
+        <li>Section A3 — External walls
+          <ul>
+            <li>A3.1 — Masonry (live)</li>
+            <li class="nim-parked">A3.2 — Rendered finish <span class="nim-parked-tag">Parked</span></li>
+            <li>A3.3 — Cavity insulation (live)</li>
+          </ul>
+        </li>
+        <li>Section B — Superstructure</li>
+      </ul>
+    </div>
+    <p class="nim-note">Restored section returned to its original position; parked children stay parked, live children stay live. No 'newly restored' badge.</p>
+  </div>
+
+  <!-- success confirmation (VIS-05) -->
+  <div class="nim-panel" id="nim-success" data-req="VIS-05">
+    <div class="nim-toast" role="status">
+      <span class="nim-check" aria-hidden="true">✓</span>
+      <div><h3>Section restored</h3><p>The section and everything beneath it at deletion were restored as one unit. Parked state, provenance and separately-deleted-child rules were honoured.</p></div>
+      <button type="button" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
+  <!-- error: restore failed (VIS-07) -->
+  <div class="nim-panel" id="nim-failure" data-req="VIS-07">
+    <div class="nim-scrim"><div class="nim-modal" role="alertdialog" aria-modal="true" aria-labelledby="nim-fail-h" aria-describedby="nim-fail-b">
+      <div class="nim-icon-circle nim-failure" aria-hidden="true">!</div>
+      <h2 id="nim-fail-h">Restore failed</h2>
+      <p id="nim-fail-b">The restore did not complete and nothing was restored. The Trash entry remains in place — you can try again.</p>
+      <button type="button" class="nim-modal-btn" onclick="nimShow('locate')">Close</button>
+    </div></div>
+  </div>
+
+  <!-- no valid clause parent (VIS-06) -->
+  <div class="nim-panel" id="nim-noparent" data-req="VIS-06">
+    <div class="nim-scrim"><div class="nim-modal" role="alertdialog" aria-modal="true" aria-labelledby="nim-np-h" aria-describedby="nim-np-b">
+      <div class="nim-icon-circle nim-warning" aria-hidden="true">!</div>
+      <h2 id="nim-np-h">No valid clause parent available</h2>
+      <p id="nim-np-b">The section's original location no longer exists and the specification has been restructured, so the restore cannot proceed. No destination picker is offered.</p>
+      <button type="button" class="nim-modal-btn" onclick="nimShow('locate')">Close</button>
+    </div></div>
+  </div>
+
+  <!-- negative: separately deleted child stays deleted (FUNC-06) -->
+  <div class="nim-panel" id="nim-separate" data-req="VIS-01">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">A3.4 — Parapet detail (deleted in its own right)</div>
+          <div class="nim-sec-date">05 Feb 2025, 11:02</div>
+          <div class="nim-actions-col nim-row-menu">
+            <button class="nim-dots-btn" aria-label="More actions for Parapet detail" aria-haspopup="menu" title="More actions">⋮</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="nim-note">Restoring Section A3 brings back what was beneath it at deletion — but this child, deleted separately beforehand, stays deleted and remains in Trash.</p>
+  </div>
+
+  <!-- permission/access: child under still-deleted parent not offered (FUNC-07, VIS-09) -->
+  <div class="nim-panel" id="nim-childparent" data-req="VIS-09">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section A3 — External walls</div>
+          <div class="nim-sec-date">12 Feb 2025, 09:14</div>
+          <div class="nim-actions-col"><button class="nim-dots-btn" aria-label="More actions for External walls" aria-haspopup="menu" title="More actions">⋮</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="nim-note">A child clause whose parent is still deleted is NOT listed as its own restorable row and no restore action is offered — restore the parent section first.</p>
+  </div>
+
+  <!-- permission: below-Contributor sees grid but no restore action (VIS-08) -->
+  <div class="nim-panel" id="nim-viewer" data-req="VIS-08">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section A3 — External walls</div>
+          <div class="nim-sec-date">12 Feb 2025, 09:14</div>
+          <div class="nim-actions-col"><!-- restore action not mounted for below-Contributor users; no disabled button, no access-denied message --></div>
+        </div>
+      </div>
+    </div>
+    <p class="nim-note">Below-Contributor: rows stay visible, actions column empty. No disabled control, no access-denied message.</p>
+  </div>
+
+  <!-- empty / zero data -->
+  <div class="nim-panel" id="nim-empty" data-req="VIS-01">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body"><div class="nim-empty">Nothing in Trash. Deleted sections will appear here.</div></div>
+    </div>
+  </div>
+
+  <!-- keyboard-focus -->
+  <div class="nim-panel" id="nim-focus" data-req="VIS-02">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section A3 — External walls</div>
+          <div class="nim-sec-date">12 Feb 2025, 09:14</div>
+          <div class="nim-actions-col"><button class="nim-dots-btn" style="outline:2px solid var(--color-add-outline,#b4cfff);color:var(--color-cta-primary,#007d9e);background:var(--color-utility-grey-20,#f5f5f5)" aria-label="More actions for External walls" aria-haspopup="menu" title="More actions">⋮</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="nim-note">3-dots control shown with visible keyboard focus ring.</p>
+  </div>
+
+  <!-- long text / edge -->
+  <div class="nim-panel" id="nim-longtext" data-req="VIS-01">
+    <div class="nim-trash-grid">
+      <div class="nim-trash-head"><div>Name</div><div>Deleted</div><div class="nim-actions-col">Actions</div></div>
+      <div class="nim-trash-body">
+        <div class="nim-trash-row">
+          <div class="nim-sec-name">Section A3 — External walls, rainscreen cladding, cavity barriers, weep vents, movement joints and associated ancillary fixings for the full envelope package</div>
+          <div class="nim-sec-date">12 Feb 2025, 09:14</div>
+          <div class="nim-actions-col"><button class="nim-dots-btn" aria-label="More actions" aria-haspopup="menu" title="More actions">⋮</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function nimShow(id, btn){
+      var root=document.querySelector('.nim96598-ref');
+      var panels=root.querySelectorAll('.nim-panel');
+      for(var i=0;i<panels.length;i++){panels[i].classList.remove('nim-active');}
+      var target=document.getElementById('nim-'+id);
+      if(target){target.classList.add('nim-active');}
+      var btns=root.querySelectorAll('.nim-state-switcher button');
+      for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed','false');}
+      if(btn){btn.setAttribute('aria-pressed','true');}
+    }
+  </script>
+</section>
+<!-- ============================ /NIM-96598 RESTORE REFERENCE ============================ -->
+<nbs-clause-list-overview _ngcontent-ng-c1234837902="" _nghost-ng-c3014104489="" ng-reflect-mark-as-complete-enabled="true" ng-reflect-show-actions-menu="true" ng-reflect-show-check-boxes="true" class="ng-star-inserted" style=""><nbs-ag-grid _ngcontent-ng-c3014104489="" _nghost-ng-c1989905722="" class="ng-tns-c1989905722-4 ng-star-inserted" ng-reflect-filter-field-options="[object Object]" ng-reflect-allow-maximise="true"><section _ngcontent-ng-c1989905722="" class="ng-tns-c1989905722-4"><div _ngcontent-ng-c1989905722="" class="grid-controls margin-bottom-small mobile-filter-refresh ng-tns-c1989905722-4 ng-trigger ng-trigger-expandCollapseAnimation ng-star-inserted" ng-reflect-ng-class="[object Object]"><nbs-mat-filter-field _ngcontent-ng-c1989905722="" class="filter ng-tns-c1989905722-4" _nghost-ng-c3264654133="" ng-reflect-aria-label="Filter specification contents " ng-reflect-placeholder="Filter by title, code, etc." ng-reflect-filter-cy="searchClauseInput"><mat-form-field _ngcontent-ng-c3264654133="" appearance="outline" class="mat-mdc-form-field filter no-hint mat-mdc-form-field-type-mat-input mat-form-field-appearance-outline mat-primary ng-untouched ng-pristine ng-valid mat-form-field-animations-enabled" ng-reflect-appearance="outline" aria-label="Filter specification contents list by title, code, prefix, suffix, type" data-cy="searchClauseInput"><div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--no-label"><div class="mat-mdc-form-field-flex"><div matformfieldnotchedoutline="" class="mdc-notched-outline mdc-notched-outline--no-label ng-star-inserted" ng-reflect-open="false" style=""><div class="mat-mdc-notch-piece mdc-notched-outline__leading"></div><div class="mat-mdc-notch-piece mdc-notched-outline__notch"></div><div class="mat-mdc-notch-piece mdc-notched-outline__trailing"></div></div><div class="mat-mdc-form-field-infix"><input _ngcontent-ng-c3264654133="" matinput="" class="mat-mdc-input-element ng-untouched ng-pristine ng-valid mat-mdc-form-field-input-control mdc-text-field__input cdk-text-field-autofill-monitored" ng-reflect-placeholder="Filter by title, code, etc." ng-reflect-form="[object Object]" placeholder="Filter by title, code, etc." id="mat-input-2" aria-invalid="false" aria-required="false"></div></div></div><div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"><div aria-atomic="true" aria-live="polite" class="mat-mdc-form-field-hint-wrapper"><div class="mat-mdc-form-field-hint-spacer ng-star-inserted" style=""></div></div></div></mat-form-field></nbs-mat-filter-field><nbs-tags-filter _ngcontent-ng-c3014104489="" class="filter ng-star-inserted" _nghost-ng-c2419647605="" ng-reflect-context="filter" style=""><div _ngcontent-ng-c2419647605="" title="No tags" ng-reflect-ng-class="[object Object]" class="vertical-layout"><mat-form-field _ngcontent-ng-c2419647605="" appearance="outline" class="mat-mdc-form-field mat-form-field-full-width mat-form-field-no-hint no-hint mat-mdc-form-field-type-mat-select mat-form-field-disabled mat-form-field-appearance-outline mat-primary ng-untouched ng-pristine mat-form-field-animations-enabled" ng-reflect-appearance="outline" aria-label="Change tags filter for specification"><div class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--no-label mdc-text-field--disabled"><div class="mat-mdc-form-field-flex"><div matformfieldnotchedoutline="" class="mdc-notched-outline mdc-notched-outline--no-label ng-star-inserted" ng-reflect-open="false"><div class="mat-mdc-notch-piece mdc-notched-outline__leading"></div><div class="mat-mdc-notch-piece mdc-notched-outline__notch"></div><div class="mat-mdc-notch-piece mdc-notched-outline__trailing"></div></div><div class="mat-mdc-form-field-infix"><mat-select _ngcontent-ng-c2419647605="" role="combobox" aria-haspopup="listbox" id="tag-select" multiple="" data-cy="tagsDropdown" class="mat-mdc-select mat-mdc-select-disabled mat-mdc-select-empty mat-mdc-select-multiple ng-untouched ng-pristine" ng-reflect-id="tag-select" ng-reflect-multiple="" ng-reflect-placeholder="No tags" ng-reflect-form="[object Object]" aria-labelledby="mat-select-value-1" tabindex="-1" aria-expanded="false" aria-required="false" aria-disabled="true" aria-invalid="false"><div cdk-overlay-origin="" class="mat-mdc-select-trigger"><div class="mat-mdc-select-value" id="mat-select-value-1"><span class="mat-mdc-select-placeholder mat-mdc-select-min-line ng-star-inserted">No tags</span></div><div class="mat-mdc-select-arrow-wrapper"><div class="mat-mdc-select-arrow"><svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true"><path d="M7 10l5 5 5-5z"></path></svg></div></div></div></mat-select></div></div></div><div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"><div aria-atomic="true" aria-live="polite" class="mat-mdc-form-field-hint-wrapper"><div class="mat-mdc-form-field-hint-spacer ng-star-inserted"></div></div></div></mat-form-field></div></nbs-tags-filter><div _ngcontent-ng-c1989905722="" class="icon-buttons ng-tns-c1989905722-4"><button _ngcontent-ng-c1989905722="" title="Maximise grid button" data-cy="maximiseGrdButton" class="icon-button icon-buttons ng-tns-c1989905722-4 ng-star-inserted" style=""><mat-icon _ngcontent-ng-c1989905722="" role="img" svgicon="fas:up-right-and-down-left-from-center" class="mat-icon notranslate ng-tns-c1989905722-4 mat-icon-no-color" aria-hidden="true" ng-reflect-svg-icon="fas:up-right-and-down-left-fro" data-mat-icon-type="svg" data-mat-icon-name="up-right-and-down-left-from-center" data-mat-icon-namespace="fas"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <title id="up-right-and-down-left-from-center">Up Right And Down Left From Center</title>
 <path d="M10.75 8.34465e-07H15.25C15.6562 8.34465e-07 16 0.343751 16 0.750001V5.25C16 5.5625 15.8125 5.84375 15.5312 5.96875C15.25 6.0625 14.9062 6 14.7187 5.78125L13.5 4.5625L10.7812 7.28125C10.4687 7.59375 10 7.59375 9.71875 7.28125L8.71875 6.28125C8.40625 6 8.40625 5.53125 8.71875 5.25L11.4375 2.53125L10.2187 1.28125C10 1.09375 9.9375 0.750001 10.0312 0.468751C10.1562 0.187501 10.4375 8.34465e-07 10.75 8.34465e-07ZM5.25 16H0.75C0.3125 16 4.76837e-07 15.6875 4.76837e-07 15.25V10.75C4.76837e-07 10.4688 0.15625 10.1875 0.4375 10.0625C0.71875 9.96875 1.0625 10.0313 1.28125 10.2188L2.5 11.4375L5.21875 8.71875C5.5 8.4375 5.96875 8.4375 6.25 8.71875L7.25 9.71875C7.5625 10.0313 7.5625 10.5 7.25 10.7813L4.53125 13.5L5.75 14.7187C5.96875 14.9375 6.03125 15.2812 5.9375 15.5625C5.8125 15.8437 5.53125 16 5.21875 16H5.25Z"></path>
 </svg></mat-icon></button></div><div _ngcontent-ng-c3014104489="" class="action-buttons ng-tns-c1989905722-4 ng-star-inserted" style=""><nbs-nested-menu _ngcontent-ng-c3014104489=""><button mat-flat-button="" color="accent" class="mat-badge mat-mdc-menu-trigger mdc-button mdc-button--unelevated mat-mdc-unelevated-button actions-button mat-accent mat-mdc-button-base mat-badge-overlap mat-badge-above mat-badge-after mat-badge-medium mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" ng-reflect-hidden="true" ng-reflect-position="above after" title="Open actions menu" ng-reflect-menu="[object Object]" data-cy="actionsButton" aria-haspopup="menu" aria-expanded="false"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><span class="mdc-button__label"><span class="ng-star-inserted">Actions</span></span><mat-icon role="img" aria-hidden="true" iconpositionend="" class="mat-icon notranslate mat-icon-no-color ng-star-inserted" ng-reflect-svg-icon="fas:bars" data-mat-icon-type="svg" data-mat-icon-name="bars" data-mat-icon-namespace="fas"><svg viewBox="0 0 448 512" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
