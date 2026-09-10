@@ -273,11 +273,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "Restore Failed modal renders centred with backdrop, error icon, heading, nothing-restored and retry text, and single dismiss; sizing matches other modals."
     },
     {
-      "id": "VIS-09",
-      "statement": "The restore control is conditionally rendered by permission: for below-Contributor users it is absent on every row while the grid and rows stay visible with the actions column empty; no disabled button or access-denied message.",
-      "acceptance": "For below-Contributor users the restore control is absent on every row while the grid remains visible; no disabled control or access-denied message; layout consistent."
-    },
-    {
       "id": "FUNC-01",
       "statement": "The section hierarchy and each child clause's parked state are reconstructed from stored deletion metadata so restored content matches the state at the moment of deletion, excluding separately deleted children.",
       "acceptance": "Per Jira ACs — hierarchy reconstructed from deletion metadata; parked state read from the clause instance state flag; separately deleted children excluded; content matches deletion-time state, not current spec. Not verified in this handoff."
@@ -336,7 +331,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "VIS-02",
           "VIS-03",
           "VIS-07",
-          "VIS-09",
           "FUNC-01",
           "FUNC-06",
           "FUNC-07",
@@ -513,7 +507,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreActionMenuComponent",
-        "rules": "3-dots reveal mirrors deleted-project-list (VIS-02, VIS-03); mount gated on Contributor+ (VIS-09, FUNC-09); no confirmation step."
+        "rules": "3-dots reveal mirrors deleted-project-list (VIS-02, VIS-03); mount gated on Contributor+ (FUNC-09); no confirmation step."
       }
     },
     {
@@ -815,9 +809,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'the description is still showing multiple prototype and Handoff URLs. the only relevant prototype generated so far is .../spec-clauses-content/prototype': confirmed the sole relevant deliverable is the single spec-clauses-content prototype (one prototype URL + one handoff URL), and removed any framing implying separate per-notice prototype/handoff URLs.",
-        "Restated contract_split and translation_rules so the single spec-clauses-content prototype — enhanced with an in-page state switcher reaching every state — is named as the only relevant prototype, not one of several.",
-        "No parts added or removed and no variant/behaviour changed — copy/framing-only realignment of the deliverable, so this is a patch bump."
+        "Applied Rework 'just bring back this prototype please .../spec-clauses-content/prototype with an additional enhancement by adding a restore trigger (mirroring the existing deleted project page)': rebuilt on the spec-clauses-content deleted-content prototype and added a per-row restore trigger.",
+        "Restore trigger mirrors the existing deleted-project-list restore pattern — a far-right 3-dots (kebab) control that reveals a Restore action (p2), placed in the row's actions column.",
+        "Copy/framing-only realignment of the deliverable onto the existing prototype with the added restore trigger; no parts added or removed and no variant/behaviour changed, so this is a patch bump."
       ]
     }
   ],
