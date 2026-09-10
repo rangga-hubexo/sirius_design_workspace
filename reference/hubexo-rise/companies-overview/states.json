@@ -6,31 +6,12 @@
     "generated_at": "2026-09-10",
     "baseline": "hubexo-rise/companies-overview/baseline.html",
     "design_system": "nextgen",
-    "slot_families_in_baseline": 15,
-    "distinct_slots": 43
+    "slot_families_in_baseline": 14,
+    "distinct_slots": 39
   },
   "product": "hubexo-rise",
   "page": "companies-overview",
   "states": [
-    {
-      "id": "accordion-expanded",
-      "category": "trigger",
-      "what": "one section expanded",
-      "component": "accordion",
-      "from_slots": [
-        "accordion",
-        "accordion-content",
-        "accordion-item",
-        "accordion-trigger"
-      ],
-      "instances_in_baseline": 25,
-      "trigger": "button[data-slot=\"accordion-trigger\"] @1",
-      "safety": "read-only",
-      "proposed_safety": "read-only",
-      "status": "pending",
-      "_evidence": "8 address accordions. INDEX 0 IS ALREADY data-state=\"open\" in the baseline (\"Kristineholmsvägen 10 D, Alingsås\"), so expanding it would capture no change. Index 1 (\"Åsboholmsgatan 6, Borås\") is closed. The generator could not see this — it knew the component was present, not which instance was open. Radix disclosure primitive: the element is a <button data-slot=\"accordion-trigger\"> carrying data-state=\"closed\", so the trigger's only job is to reveal a surface. Opening it cannot mutate. This is the evidence the tracker-folder incident lacked — those were plain <button>s with no data-slot and no data-state, assumed to be tabs.",
-      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it."
-    },
     {
       "id": "dropdown-menu-open",
       "category": "trigger",
@@ -195,6 +176,26 @@
       "proposed_safety": "read-only",
       "status": "waived",
       "waived_reason": "Already covered, no capture needed: capture-live inlines the whole CSSOM, so the :hover / :active / :focus-visible / [disabled] rules survive into baseline.html and behave live in the offline file. Recorded explicitly because it is undocumented otherwise and every reviewer re-reports it as missing."
+    },
+    {
+      "id": "accordion-expanded",
+      "category": "trigger",
+      "what": "one section expanded",
+      "component": "accordion",
+      "from_slots": [
+        "accordion",
+        "accordion-content",
+        "accordion-item",
+        "accordion-trigger"
+      ],
+      "instances_in_baseline": 25,
+      "trigger": "button[data-slot=\"accordion-trigger\"] @1",
+      "safety": "read-only",
+      "proposed_safety": "read-only",
+      "status": "waived",
+      "_classifiedBy": "Proposed from the baseline markup 2026-09-10 — element, label, index and resting data-state are quoted in _evidence. AWAITING THE DESIGN OWNER: nothing has been fired. Change safety to \"write\" on any row whose evidence you do not accept, and no capture will touch it.",
+      "waived_reason": "NO LONGER ARRANGEABLE ON THIS PAGE. The row was targeted at button[data-slot=\"accordion-trigger\"] @1 (\"Åsboholmsgatan 6, Borås\") on the 2026-09-06 baseline, which carried 8 address accordions. The 2026-09-10 re-capture of the same company (Kungälvs Rörläggeri AB) renders none: accordion, accordion-item and accordion-content are all absent, while tooltip-trigger went 10 -> 122 and avatar 19 -> 110 and the page gained real content (\"Involved in 612 projects\"). The section was replaced, not hidden. The accordion family is NOT lost to the design system — projects (22 instances) and projects-overview (2) still render it. Re-open this row only if a later capture shows an accordion here.",
+      "_supersededEvidence": "8 address accordions. INDEX 0 IS ALREADY data-state=\"open\" in the baseline (\"Kristineholmsvägen 10 D, Alingsås\"), so expanding it would capture no change. Index 1 (\"Åsboholmsgatan 6, Borås\") is closed. The generator could not see this — it knew the component was present, not which instance was open. Radix disclosure primitive: the element is a <button data-slot=\"accordion-trigger\"> carrying data-state=\"closed\", so the trigger's only job is to reveal a surface. Opening it cannot mutate. This is the evidence the tracker-folder incident lacked — those were plain <button>s with no data-slot and no data-state, assumed to be tabs."
     }
   ]
 }
