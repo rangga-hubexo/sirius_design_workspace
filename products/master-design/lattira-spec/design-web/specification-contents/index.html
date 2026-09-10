@@ -1,446 +1,660 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Specification Contents — Lattira Spec</title>
 <!--
-  PROTOTYPE — visual & interaction reference ONLY.
+  HiFi PROTOTYPE — visual & interaction reference only.
   Developers build from the Design Manifest (island), NOT from this file.
   Page: lattira-spec/design-web/specification-contents (route /main/specification-contents)
-  Every visual value references a nimbus token via var(--token, fallback).
+  Ticket NIM-96598 — whole-section restore from Trash into Specification Contents.
+  Deleted-content grid follows the existing Lattira Spec deleted-content (deleted tab)
+  pattern; the restore control follows the existing 'restore project' 3-dots kebab
+  pattern from the deleted-project page. Every state below is reachable via the
+  state switcher at the top.
 -->
 <style>
-  :root { font-size: var(--font-size-root, 16px); }
+  :root {
+    color-scheme: light;
+  }
   * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
   body {
-    margin: 0;
-    font-family: var(--font-family-base, system-ui, sans-serif);
-    color: var(--color-text-primary, #1c1b1f);
-    background: var(--color-basic-white-soft, #f7f7f8);
+    font-family: var(--font-family-base, "Inter", system-ui, sans-serif);
+    font-size: var(--font-size-regular, 14px);
     line-height: var(--font-line-height-base, 1.5);
+    color: var(--color-text-primary, #1c1b22);
+    background: var(--color-basic-white-soft, #f6f6f8);
   }
-  main { padding: 0; }
+  main { display: block; }
 
-  /* State switcher */
-  .state-switcher {
-    position: sticky; top: 0; z-index: 60;
-    display: flex; flex-wrap: wrap; gap: var(--spacing-quarter, 4px);
+  /* ---- State switcher (prototype affordance, not shipped UI) ---- */
+  .proto-switcher {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-half, 8px);
+    align-items: center;
     padding: var(--spacing-half, 8px) var(--spacing-single, 16px);
-    background: var(--color-basic-black-soft, #2b2b2b);
-    border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-dark, #555);
+    background: var(--color-basic-black-soft, #23222b);
+    color: var(--color-basic-white, #ffffff);
+    font-size: var(--font-size-smaller, 12px);
   }
-  .state-switcher span { color: var(--color-basic-white, #fff); font-size: var(--font-size-smaller, 12px); align-self: center; margin-right: var(--spacing-half, 8px); }
-  .state-switcher button {
-    font-size: var(--font-size-smallest, 11px);
+  .proto-switcher strong { margin-right: var(--spacing-half, 8px); font-weight: var(--font-weight-bold, 700); }
+  .proto-switcher button {
+    font: inherit;
     padding: var(--spacing-quarter, 4px) var(--spacing-half, 8px);
-    border: var(--border-width-base, 1px) solid var(--color-utility-grey-60, #999);
-    border-radius: var(--border-radius-base, 4px);
-    background: var(--color-basic-white, #fff);
-    color: var(--color-text-primary, #1c1b1f);
+    border: var(--border-width-base, 1px) solid var(--color-utility-grey-60, #6f6e78);
+    border-radius: var(--border-radius-base, 6px);
+    background: transparent;
+    color: var(--color-basic-white, #ffffff);
     cursor: pointer;
   }
-  .state-switcher button[aria-pressed="true"] { background: var(--color-cta-primary, #6b2d8b); color: var(--color-basic-white, #fff); border-color: var(--color-cta-primary, #6b2d8b); }
+  .proto-switcher button[aria-pressed="true"] {
+    background: var(--color-brand-primary, #5b2a86);
+    border-color: var(--color-brand-primary, #5b2a86);
+  }
 
-  .page-shell { max-width: 1100px; margin: 0 auto; padding: var(--spacing-single-large, 24px) var(--spacing-single, 16px) var(--spacing-triple, 48px); }
-
-  .nb-page-header { font-family: var(--font-family-heading, Georgia, serif); font-size: var(--font-size-larger, 28px); font-weight: var(--font-weight-bold, 700); margin: 0 0 var(--spacing-quarter, 4px); }
-  .nb-page-subtitle { color: var(--color-text-secondary, #555); font-size: var(--font-size-regular, 16px); margin: 0 0 var(--spacing-single-large, 24px); }
-
-  /* App bar */
-  .nb-app-bar {
-    display: flex; align-items: center; gap: var(--spacing-single, 16px);
+  /* ---- App shell ---- */
+  .app-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-single, 16px);
     height: var(--element-nav-height, 56px);
-    padding: 0 var(--spacing-single, 16px);
-    background: var(--color-brand-primary, #3a1050);
-    color: var(--color-basic-white, #fff);
+    padding: 0 var(--spacing-single-large, 20px);
+    background: var(--color-basic-white, #ffffff);
+    border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e4e3e8);
   }
-  .nb-brand { font-family: var(--font-family-heading, Georgia, serif); font-weight: var(--font-weight-bold, 700); font-size: var(--font-size-medium, 18px); }
-  .nb-tab-nav { display: flex; gap: var(--spacing-single, 16px); margin-left: auto; }
-  .nb-tab { color: var(--color-basic-white-soft, #eee); text-decoration: none; font-size: var(--font-size-small, 14px); padding: var(--spacing-half, 8px) 0; border-bottom: 2px solid transparent; }
-  .nb-tab-active { border-bottom-color: var(--color-basic-white, #fff); font-weight: var(--font-weight-medium, 500); }
-
-  .nb-card { background: var(--color-basic-white, #fff); border: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e2e2e2); border-radius: var(--border-radius-base, 4px); box-shadow: var(--border-shadow-light, 0 1px 3px rgba(0,0,0,.08)); }
-
-  /* Trash grid */
-  .trash-grid { width: 100%; border-collapse: collapse; }
-  .nb-grid-header th {
-    text-align: left; font-size: var(--font-size-smaller, 12px); text-transform: uppercase; letter-spacing: .04em;
-    color: var(--color-text-secondary, #555); font-weight: var(--font-weight-medium, 500);
-    padding: var(--spacing-three-quarters, 12px) var(--spacing-single, 16px);
-    border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e2e2e2);
-    background: var(--color-basic-white-soft, #f7f7f8);
+  .brand { font-family: var(--font-family-heading, "Inter", sans-serif); font-weight: var(--font-weight-bold, 700); color: var(--color-brand-primary, #5b2a86); }
+  .app-bar .spacer { flex: 1; }
+  .app-bar .user-pill {
+    display: inline-flex; align-items: center; gap: var(--spacing-half, 8px);
+    font-size: var(--font-size-smaller, 12px); color: var(--color-text-secondary, #55545e);
   }
-  .grid-body-scroll { max-height: 420px; overflow: auto; }
-  .nb-grid-row td { padding: var(--spacing-single, 16px); border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e2e2e2); font-size: var(--font-size-small, 14px); vertical-align: middle; }
-  .nb-grid-row .row-name { font-weight: var(--font-weight-medium, 500); color: var(--color-text-primary, #1c1b1f); }
-  .nb-grid-row .row-sub { color: var(--color-text-hint, #888); font-size: var(--font-size-smaller, 12px); }
-  .col-actions { text-align: right; white-space: nowrap; }
 
-  .nb-btn-secondary, .restore-btn {
-    display: inline-flex; align-items: center; gap: var(--spacing-quarter, 4px);
-    font-size: var(--font-size-small, 14px); font-weight: var(--font-weight-medium, 500);
-    padding: var(--element-button-padding, 6px 14px);
-    border: var(--border-width-base, 1px) solid var(--color-cta-secondary, #6b2d8b);
-    border-radius: var(--border-radius-base, 4px);
-    background: var(--color-basic-white, #fff); color: var(--color-cta-secondary, #6b2d8b);
+  .page-wrap { max-width: 1120px; margin: 0 auto; padding: var(--spacing-single-large, 20px); }
+  .page-header { margin-bottom: var(--spacing-single, 16px); }
+  .page-header h1 {
+    font-family: var(--font-family-heading, "Inter", sans-serif);
+    font-size: var(--font-size-larger, 24px);
+    font-weight: var(--font-weight-bold, 700);
+    margin: 0 0 var(--spacing-quarter, 4px);
+    color: var(--color-text-primary, #1c1b22);
+  }
+  .page-subtitle { color: var(--color-text-secondary, #55545e); margin: 0; }
+
+  /* ---- Tab nav (existing spec clauses pattern) ---- */
+  .tab-nav {
+    display: flex;
+    gap: var(--spacing-single, 16px);
+    border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e4e3e8);
+    margin-bottom: var(--spacing-single, 16px);
+  }
+  .tab {
+    padding: var(--spacing-half, 8px) var(--spacing-quarter, 4px);
+    color: var(--color-text-secondary, #55545e);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
     cursor: pointer;
   }
-  .restore-btn:hover { background: var(--color-cta-primary-soft, #f0e6f6); }
-  .restore-btn:focus-visible { outline: 3px solid var(--color-add-outline, #7aa7ff); outline-offset: 2px; }
-  .restore-btn[disabled] { color: var(--color-cta-disabled, #b9b9b9); border-color: var(--color-cta-disabled, #b9b9b9); cursor: not-allowed; background: var(--color-basic-white-soft, #f7f7f8); }
-  .restore-btn .ico { font-size: var(--font-size-regular, 16px); line-height: 1; }
-
-  .nb-btn-primary {
-    display: inline-flex; align-items: center; gap: var(--spacing-quarter, 4px);
-    font-size: var(--font-size-small, 14px); font-weight: var(--font-weight-medium, 500);
-    padding: var(--element-button-padding, 6px 14px);
-    border: var(--border-width-base, 1px) solid var(--color-cta-primary, #6b2d8b);
-    border-radius: var(--border-radius-base, 4px);
-    background: var(--color-cta-primary, #6b2d8b); color: var(--color-basic-white, #fff); cursor: pointer;
+  .tab.is-active {
+    color: var(--color-brand-primary, #5b2a86);
+    border-bottom-color: var(--color-brand-primary, #5b2a86);
+    font-weight: var(--font-weight-medium, 500);
   }
 
-  /* Contents panel tree */
-  .contents-panel { margin-top: var(--spacing-double, 32px); }
-  .tree { list-style: none; margin: 0; padding: 0; }
-  .tree li { border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e2e2e2); }
-  .tree .node { display: flex; align-items: center; gap: var(--spacing-half, 8px); padding: var(--spacing-three-quarters, 12px) var(--spacing-single, 16px); font-size: var(--font-size-small, 14px); }
-  .tree .lvl-1 { padding-left: var(--spacing-double, 32px); }
-  .tree .lvl-2 { padding-left: var(--spacing-triple, 48px); }
-  .node .tico { width: var(--element-icon-size, 20px); text-align: center; color: var(--color-int-primary, #6b2d8b); }
-  .node.section .label { font-weight: var(--font-weight-bold, 700); }
-  .node.parked { color: var(--color-text-disabled, #9a9a9a); font-style: italic; }
-  .node.parked .tico { color: var(--color-text-disabled, #9a9a9a); }
-  .parked-tag { font-size: var(--font-size-smallest, 11px); text-transform: uppercase; letter-spacing: .04em; color: var(--color-add-warning-strong, #8a5a00); background: var(--color-add-warning-soft, #fdf3e0); padding: 0 var(--spacing-half, 8px); border-radius: var(--border-radius-base, 4px); margin-left: var(--spacing-half, 8px); }
+  /* ---- Trash grid ---- */
+  .card {
+    background: var(--color-basic-white, #ffffff);
+    border: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e4e3e8);
+    border-radius: var(--border-radius-base, 6px);
+    box-shadow: var(--border-shadow-light, 0 1px 2px rgba(0,0,0,.06));
+    overflow: hidden;
+  }
+  .grid-header, .grid-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 96px;
+    align-items: center;
+    gap: var(--spacing-single, 16px);
+    padding: var(--spacing-three-quarters, 12px) var(--spacing-single, 16px);
+  }
+  .grid-header {
+    background: var(--color-basic-white-soft, #f6f6f8);
+    border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e4e3e8);
+    font-size: var(--font-size-smaller, 12px);
+    font-weight: var(--font-weight-bold, 700);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-text-secondary, #55545e);
+    position: sticky;
+    top: 0;
+  }
+  .grid-body { max-height: 380px; overflow-y: auto; }
+  .grid-row { border-bottom: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e4e3e8); }
+  .grid-row:last-child { border-bottom: none; }
+  .grid-row .name { font-weight: var(--font-weight-medium, 500); color: var(--color-text-primary, #1c1b22); }
+  .grid-row .date { color: var(--color-text-secondary, #55545e); font-size: var(--font-size-small, 13px); }
+  .grid-row .actions { display: flex; justify-content: flex-end; }
 
-  /* Empty / loading */
-  .nb-empty-state-heading { font-family: var(--font-family-heading, Georgia, serif); font-size: var(--font-size-medium, 18px); font-weight: var(--font-weight-bold, 700); margin: 0 0 var(--spacing-half, 8px); }
-  .nb-empty-state-body { color: var(--color-text-secondary, #555); font-size: var(--font-size-small, 14px); }
-  .center-block { text-align: center; padding: var(--spacing-triple, 48px) var(--spacing-single, 16px); }
-  .skeleton { height: var(--font-size-regular, 16px); background: var(--color-utility-grey-20, #e2e2e2); border-radius: var(--border-radius-base, 4px); animation: pulse 1.2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
-  .spinner { width: 40px; height: 40px; border: 4px solid var(--color-utility-grey-20, #e2e2e2); border-top-color: var(--color-cta-primary, #6b2d8b); border-radius: 50%; animation: spin .9s linear infinite; margin: 0 auto var(--spacing-single, 16px); }
+  .kebab-btn {
+    width: var(--element-icon-size, 32px);
+    height: var(--element-icon-size, 32px);
+    border-radius: var(--border-radius-base, 6px);
+    border: var(--border-width-base, 1px) solid transparent;
+    background: transparent;
+    color: var(--color-text-secondary, #55545e);
+    font-size: var(--font-size-medium, 18px);
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .kebab-btn:hover { background: var(--color-utility-grey-light, #efeef2); }
+  .kebab-btn:focus-visible {
+    outline: 2px solid var(--color-int-primary, #5b2a86);
+    outline-offset: 2px;
+    border-color: var(--color-int-primary, #5b2a86);
+  }
+  .kebab-btn:disabled { color: var(--color-text-disabled, #a3a2ab); cursor: not-allowed; }
+
+  .kebab-wrap { position: relative; }
+  .kebab-menu {
+    position: absolute;
+    right: 0;
+    top: calc(var(--element-icon-size, 32px) + var(--spacing-quarter, 4px));
+    min-width: 160px;
+    background: var(--color-basic-white, #ffffff);
+    border: var(--border-width-base, 1px) solid var(--color-utility-grey-20, #e4e3e8);
+    border-radius: var(--border-radius-base, 6px);
+    box-shadow: var(--border-shadow-menu, 0 6px 20px rgba(0,0,0,.14));
+    z-index: 20;
+    padding: var(--spacing-quarter, 4px);
+  }
+  .kebab-menu[hidden] { display: none; }
+  .kebab-menu button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-half, 8px);
+    width: 100%;
+    padding: var(--spacing-half, 8px) var(--spacing-three-quarters, 12px);
+    border: none;
+    background: transparent;
+    color: var(--color-text-primary, #1c1b22);
+    font: inherit;
+    text-align: left;
+    border-radius: var(--border-radius-base, 6px);
+    cursor: pointer;
+  }
+  .kebab-menu button:hover { background: var(--color-utility-grey-light, #efeef2); }
+
+  .empty-state, .loading-state {
+    padding: var(--spacing-triple, 48px) var(--spacing-single, 16px);
+    text-align: center;
+  }
+  .empty-state h2 {
+    font-size: var(--font-size-medium, 18px);
+    font-weight: var(--font-weight-bold, 700);
+    margin: 0 0 var(--spacing-half, 8px);
+    color: var(--color-text-primary, #1c1b22);
+  }
+  .empty-state p { color: var(--color-text-secondary, #55545e); margin: 0; }
+  .skeleton {
+    height: 16px;
+    border-radius: var(--border-radius-base, 6px);
+    background: var(--color-utility-grey-light, #efeef2);
+    margin: var(--spacing-half, 8px) auto;
+  }
+
+  .banner-error {
+    padding: var(--spacing-three-quarters, 12px) var(--spacing-single, 16px);
+    background: var(--color-add-failure-soft, #fbe9e9);
+    color: var(--color-add-failure-strong, #8c1d1d);
+    border: var(--border-width-base, 1px) solid var(--color-add-failure, #d64545);
+    border-radius: var(--border-radius-base, 6px);
+    margin-bottom: var(--spacing-single, 16px);
+  }
+
+  /* ---- Contents panel (existing hierarchical outline) ---- */
+  .contents-panel { padding: var(--spacing-single, 16px); }
+  .tree { list-style: none; margin: 0; padding: 0; }
+  .tree ul { list-style: none; margin: 0; padding-left: var(--spacing-single-large, 20px); }
+  .tree-node {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-half, 8px);
+    padding: var(--spacing-half, 8px) var(--spacing-half, 8px);
+    border-radius: var(--border-radius-base, 6px);
+  }
+  .tree-node:hover { background: var(--color-utility-grey-light, #efeef2); }
+  .tree-node .glyph { color: var(--color-int-secondary, #7a5aa0); }
+  .tree-node.parked { color: var(--color-text-hint, #8a8992); }
+  .tree-node.parked .glyph { color: var(--color-text-hint, #8a8992); }
+  .parked-tag {
+    font-size: var(--font-size-smallest, 11px);
+    font-weight: var(--font-weight-medium, 500);
+    color: var(--color-add-warning-strong, #8a5a00);
+    background: var(--color-add-warning-soft, #fdf1dc);
+    border-radius: var(--border-radius-base, 6px);
+    padding: 0 var(--spacing-half, 8px);
+    margin-left: var(--spacing-half, 8px);
+  }
+
+  /* ---- Modals / notices ---- */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: var(--color-overlay-scrim, rgba(28,27,34,.55));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+    padding: var(--spacing-single, 16px);
+  }
+  .scrim[hidden] { display: none; }
+  .modal {
+    background: var(--color-basic-white, #ffffff);
+    border-radius: var(--border-radius-modal, 10px);
+    box-shadow: var(--border-shadow-heavy, 0 12px 40px rgba(0,0,0,.24));
+    width: 300px;
+    min-height: 200px;
+    padding: var(--spacing-single-large, 20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--spacing-half, 8px);
+  }
+  .modal h2 {
+    font-size: var(--font-size-medium, 18px);
+    font-weight: var(--font-weight-bold, 700);
+    margin: 0;
+    color: var(--color-text-primary, #1c1b22);
+  }
+  .modal p { margin: 0; color: var(--color-text-secondary, #55545e); font-size: var(--font-size-small, 13px); }
+  .modal .icon { font-size: 28px; line-height: 1; }
+  .modal .icon.success { color: var(--color-add-success, #2e8b57); }
+  .modal .icon.warning { color: var(--color-add-warning-strong, #8a5a00); }
+  .modal .icon.failure { color: var(--color-add-failure, #d64545); }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid var(--color-utility-grey-20, #e4e3e8);
+    border-top-color: var(--color-brand-primary, #5b2a86);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Modal system */
-  .scrim {
-    position: fixed; inset: 0; z-index: 80;
-    background: var(--color-overlay-scrim, rgba(0,0,0,.5));
-    display: flex; align-items: center; justify-content: center;
-    padding: var(--spacing-single, 16px);
+  .btn-primary {
+    font: inherit;
+    padding: var(--element-button-padding, 8px 16px);
+    border: none;
+    border-radius: var(--border-radius-base, 6px);
+    background: var(--color-cta-primary, #5b2a86);
+    color: var(--color-basic-white, #ffffff);
+    cursor: pointer;
+    margin-top: var(--spacing-half, 8px);
   }
-  .nb-modal {
-    width: 300px; min-height: 200px;
-    background: var(--color-basic-white, #fff);
-    border-radius: var(--border-radius-modal, 8px);
-    box-shadow: var(--border-shadow-heavy, 0 8px 32px rgba(0,0,0,.24));
-    padding: var(--spacing-single-large, 24px);
-    text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-half, 8px);
-  }
-  .nb-modal h2 { font-family: var(--font-family-heading, Georgia, serif); font-size: var(--font-size-medium, 18px); font-weight: var(--font-weight-bold, 700); margin: 0; }
-  .nb-modal p { color: var(--color-text-secondary, #555); font-size: var(--font-size-small, 14px); margin: var(--spacing-quarter, 4px) 0 var(--spacing-single, 16px); }
-  .modal-icon { font-size: 40px; line-height: 1; }
-  .icon-warn { color: var(--color-add-warning-strong, #8a5a00); }
-  .icon-fail { color: var(--color-add-failure, #c62828); }
-  .icon-success { color: var(--color-add-success, #2e7d32); }
+  .btn-primary:focus-visible { outline: 2px solid var(--color-int-primary, #5b2a86); outline-offset: 2px; }
 
-  /* Success toast */
+  /* ---- Success toast ---- */
   .toast {
-    position: fixed; right: var(--spacing-single-large, 24px); bottom: var(--spacing-single-large, 24px); z-index: 90;
-    display: flex; align-items: flex-start; gap: var(--spacing-half, 8px);
+    position: fixed;
+    right: var(--spacing-single-large, 20px);
+    bottom: var(--spacing-single-large, 20px);
+    z-index: 45;
     max-width: 360px;
-    background: var(--color-overlay-background-success, #edf7ed);
-    border: var(--border-width-base, 1px) solid var(--color-overlay-border-success, #2e7d32);
-    border-left: 4px solid var(--color-add-success-strong, #1b5e20);
-    color: var(--color-overlay-text-success, #1b5e20);
-    border-radius: var(--border-radius-base, 4px);
-    padding: var(--spacing-single, 16px);
-    box-shadow: var(--border-shadow-menu, 0 4px 16px rgba(0,0,0,.16));
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-half, 8px);
+    padding: var(--spacing-three-quarters, 12px) var(--spacing-single, 16px);
+    background: var(--color-overlay-background-success, #eaf6ef);
+    border: var(--border-width-base, 1px) solid var(--color-overlay-border-success, #2e8b57);
+    border-left-width: 4px;
+    border-radius: var(--border-radius-base, 6px);
+    box-shadow: var(--border-shadow-menu, 0 6px 20px rgba(0,0,0,.14));
+    color: var(--color-overlay-text-success, #1d5d3a);
   }
-  .toast strong { font-family: var(--font-family-heading, Georgia, serif); display: block; font-size: var(--font-size-regular, 16px); }
-  .toast .tbody { font-size: var(--font-size-small, 14px); }
-  .toast button { margin-left: auto; background: none; border: none; color: inherit; cursor: pointer; font-size: var(--font-size-medium, 18px); line-height: 1; }
+  .toast[hidden] { display: none; }
+  .toast .icon.success { color: var(--color-add-success-strong, #1d5d3a); font-size: var(--font-size-medium, 18px); }
+  .toast strong { display: block; font-weight: var(--font-weight-bold, 700); }
+  .toast .dismiss {
+    margin-left: auto; background: transparent; border: none;
+    color: var(--color-overlay-text-success, #1d5d3a); cursor: pointer; font-size: var(--font-size-medium, 18px);
+  }
 
-  .hidden { display: none !important; }
-  .note-banner { background: var(--color-add-highlight, #fff8e1); border: var(--border-width-base, 1px) solid var(--color-add-warning-40, #f2d48a); color: var(--color-text-primary, #1c1b1f); font-size: var(--font-size-smaller, 12px); padding: var(--spacing-half, 8px) var(--spacing-single, 16px); }
+  .state-panel { display: none; }
+  .state-panel.is-active { display: block; }
+  .hint { font-size: var(--font-size-smaller, 12px); color: var(--color-text-hint, #8a8992); margin: var(--spacing-half,8px) 0 0; }
 </style>
 </head>
 <body>
 <main>
 
-  <div class="state-switcher" role="tablist" aria-label="Prototype state switcher">
-    <span>State:</span>
-    <button aria-pressed="true"  onclick="showState('normal')">Trash listing (normal)</button>
-    <button aria-pressed="false" onclick="showState('midaction')">Restore triggered</button>
-    <button aria-pressed="false" onclick="showState('progress')">Restore progress</button>
-    <button aria-pressed="false" onclick="showState('contents')">Contents (restored)</button>
-    <button aria-pressed="false" onclick="showState('success')">Success confirm</button>
-    <button aria-pressed="false" onclick="showState('novalid')">No valid parent</button>
-    <button aria-pressed="false" onclick="showState('failed')">Restore failed</button>
-    <button aria-pressed="false" onclick="showState('noperm')">No permission</button>
-    <button aria-pressed="false" onclick="showState('loading')">Loading</button>
-    <button aria-pressed="false" onclick="showState('empty')">Empty</button>
-    <button aria-pressed="false" onclick="showState('error')">Load error</button>
-    <button aria-pressed="false" onclick="showState('longzero')">Long text / zero data</button>
-    <button aria-pressed="false" onclick="showState('focus')">Keyboard focus</button>
+  <!-- STATE SWITCHER — prototype affordance only -->
+  <div class="proto-switcher" role="tablist" aria-label="Prototype state switcher">
+    <strong>State:</strong>
+    <button aria-pressed="true"  data-state="normal">Trash listing (normal)</button>
+    <button aria-pressed="false" data-state="menu">Restore menu open</button>
+    <button aria-pressed="false" data-state="loading">Loading</button>
+    <button aria-pressed="false" data-state="empty">Empty trash</button>
+    <button aria-pressed="false" data-state="error">Load error</button>
+    <button aria-pressed="false" data-state="progress">Restore progress</button>
+    <button aria-pressed="false" data-state="success">Success + contents</button>
+    <button aria-pressed="false" data-state="failed">Restore failed</button>
+    <button aria-pressed="false" data-state="noparent">No valid parent</button>
+    <button aria-pressed="false" data-state="noperm">No permission</button>
+    <button aria-pressed="false" data-state="longdata">Long text / large section</button>
   </div>
 
-  <div class="note-banner">Prototype — visual &amp; interaction reference only. Developers build from the Design Manifest, not this file.</div>
+  <!-- APP BAR (shell) -->
+  <div class="app-bar">
+    <span class="brand">Lattira Spec</span>
+    <span class="spacer"></span>
+    <span class="user-pill" id="user-role">Signed in · Contributor</span>
+  </div>
 
-  <div class="nb-app-bar">
-    <span class="nb-brand">Lattira Spec</span>
-    <nav class="nb-tab-nav" aria-label="Specification sections">
-      <a href="#" class="nb-tab">Overview</a>
-      <a href="#" class="nb-tab nb-tab-active" aria-current="page">Contents</a>
-      <a href="#" class="nb-tab">Deleted Content</a>
+  <div class="page-wrap">
+    <header class="page-header">
+      <h1>Specification Contents</h1>
+      <p class="page-subtitle">Sections, clauses and deleted content for this specification.</p>
+    </header>
+
+    <!-- TAB NAV — existing spec clauses pattern; Deleted content is the active tab here -->
+    <nav class="tab-nav" aria-label="Specification sections">
+      <a class="tab" href="#contents">Contents</a>
+      <a class="tab is-active" href="#deleted-content" aria-current="page">Deleted content</a>
     </nav>
-  </div>
 
-  <div class="page-shell">
+    <!-- ===================== TRASH / DELETED CONTENT ===================== -->
 
-    <!-- ============ DELETED CONTENT / TRASH LISTING ============ -->
-    <section id="deleted-content" data-req="VIS-01">
-      <h1 class="nb-page-header">Deleted Content</h1>
-      <p class="nb-page-subtitle">Restore a deleted section and everything beneath it as one unit, directly back into the specification.</p>
-
-      <!-- NORMAL trash grid -->
-      <div id="trash-normal" class="nb-card">
-        <table class="trash-grid">
-          <thead class="nb-grid-header">
-            <tr><th scope="col">Section name</th><th scope="col">Deleted</th><th scope="col" class="col-actions">Actions</th></tr>
-          </thead>
-          <tbody class="grid-body-scroll" id="trash-body">
-            <tr class="nb-grid-row">
-              <td><div class="row-name">3. Structural Requirements</div><div class="row-sub">Section · 12 clauses beneath at deletion</div></td>
-              <td>14 Feb 2025, 10:22</td>
-              <td class="col-actions" data-req="VIS-02">
-                <button class="restore-btn" data-req="VIS-08" onclick="showState('progress')"><span class="ico" aria-hidden="true">↺</span> Restore</button>
-              </td>
-            </tr>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">5.2 Mechanical Services</div><div class="row-sub">Section · 4 clauses beneath at deletion</div></td>
-              <td>11 Feb 2025, 16:47</td>
-              <td class="col-actions">
-                <button class="restore-btn" onclick="showState('novalid')"><span class="ico" aria-hidden="true">↺</span> Restore</button>
-              </td>
-            </tr>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">7. Fire Safety Strategy</div><div class="row-sub">Section · 28 clauses beneath at deletion</div></td>
-              <td>03 Feb 2025, 09:05</td>
-              <td class="col-actions">
-                <button class="restore-btn" onclick="showState('failed')"><span class="ico" aria-hidden="true">↺</span> Restore</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- MID-ACTION: restore triggered, button disabled -->
-      <div id="trash-midaction" class="nb-card hidden">
-        <table class="trash-grid">
-          <thead class="nb-grid-header">
-            <tr><th scope="col">Section name</th><th scope="col">Deleted</th><th scope="col" class="col-actions">Actions</th></tr>
-          </thead>
-          <tbody>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">3. Structural Requirements</div><div class="row-sub">Section · 12 clauses beneath at deletion</div></td>
-              <td>14 Feb 2025, 10:22</td>
-              <td class="col-actions" data-req="VIS-02">
-                <button class="restore-btn" disabled><span class="ico" aria-hidden="true">↺</span> Restoring…</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- KEYBOARD-FOCUS demo -->
-      <div id="trash-focus" class="nb-card hidden">
-        <table class="trash-grid">
-          <thead class="nb-grid-header">
-            <tr><th scope="col">Section name</th><th scope="col">Deleted</th><th scope="col" class="col-actions">Actions</th></tr>
-          </thead>
-          <tbody>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">3. Structural Requirements</div><div class="row-sub">Section · 12 clauses beneath at deletion</div></td>
-              <td>14 Feb 2025, 10:22</td>
-              <td class="col-actions" data-req="VIS-02">
-                <button class="restore-btn" id="focus-btn"><span class="ico" aria-hidden="true">↺</span> Restore</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="nb-empty-state-body" style="padding:var(--spacing-single,16px)">The focused restore control shows a visible focus ring; the whole row is reachable by keyboard in tab order.</p>
-      </div>
-
-      <!-- NO-PERMISSION: grid visible, restore action absent (VIS-08 / FUNC-09) -->
-      <div id="trash-noperm" class="nb-card hidden" data-req="VIS-08">
-        <table class="trash-grid">
-          <thead class="nb-grid-header">
-            <tr><th scope="col">Section name</th><th scope="col">Deleted</th><th scope="col" class="col-actions">Actions</th></tr>
-          </thead>
-          <tbody>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">3. Structural Requirements</div><div class="row-sub">Section · 12 clauses beneath at deletion</div></td>
-              <td>14 Feb 2025, 10:22</td>
-              <td class="col-actions"><span class="row-sub">—</span></td>
-            </tr>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">5.2 Mechanical Services</div><div class="row-sub">Section · 4 clauses beneath at deletion</div></td>
-              <td>11 Feb 2025, 16:47</td>
-              <td class="col-actions"><span class="row-sub">—</span></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="nb-empty-state-body" style="padding:var(--spacing-single,16px)">You can view deleted content, but you do not have permission to restore. The restore action is not shown — no disabled button, no access-denied message.</p>
-      </div>
-
-      <!-- LOADING -->
-      <div id="trash-loading" class="nb-card hidden">
-        <table class="trash-grid">
-          <thead class="nb-grid-header">
-            <tr><th scope="col">Section name</th><th scope="col">Deleted</th><th scope="col" class="col-actions">Actions</th></tr>
-          </thead>
-          <tbody>
-            <tr class="nb-grid-row"><td><div class="skeleton" style="width:60%"></div></td><td><div class="skeleton" style="width:70%"></div></td><td class="col-actions"><div class="skeleton" style="width:70px;margin-left:auto"></div></td></tr>
-            <tr class="nb-grid-row"><td><div class="skeleton" style="width:45%"></div></td><td><div class="skeleton" style="width:70%"></div></td><td class="col-actions"><div class="skeleton" style="width:70px;margin-left:auto"></div></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- EMPTY -->
-      <div id="trash-empty" class="nb-card hidden">
-        <div class="center-block">
-          <h2 class="nb-empty-state-heading">Trash is empty</h2>
-          <p class="nb-empty-state-body">No deleted sections. When a section is deleted from the specification it will appear here so you can restore it.</p>
+    <!-- NORMAL: deleted section entries grid -->
+    <section class="state-panel is-active" data-panel="normal" id="deleted-content" aria-label="Deleted content">
+      <div class="card" data-req="VIS-01">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="grid-body">
+          <!-- Each row = one deleted whole section entry; descendants are NOT listed separately (FUNC-01, VIS-09) -->
+          <div class="grid-row" role="row" data-req="FUNC-01">
+            <span class="name" role="cell">3.2 Concrete Works</span>
+            <span class="date" role="cell">12 Feb 2025, 14:03</span>
+            <span class="actions" role="cell">
+              <span class="kebab-wrap">
+                <button class="kebab-btn" data-req="VIS-02" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for 3.2 Concrete Works" title="Actions">⋮</button>
+              </span>
+            </span>
+          </div>
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">4.1 Structural Steel</span>
+            <span class="date" role="cell">10 Feb 2025, 09:41</span>
+            <span class="actions" role="cell">
+              <span class="kebab-wrap">
+                <button class="kebab-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for 4.1 Structural Steel" title="Actions">⋮</button>
+              </span>
+            </span>
+          </div>
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">6.0 Finishes &amp; Fittings</span>
+            <span class="date" role="cell">03 Feb 2025, 16:20</span>
+            <span class="actions" role="cell">
+              <span class="kebab-wrap">
+                <button class="kebab-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for 6.0 Finishes and Fittings" title="Actions">⋮</button>
+              </span>
+            </span>
+          </div>
         </div>
       </div>
+      <p class="hint">Read-only listing until you act on a row. Descendants of a deleted section are not listed separately — they travel with the section (VIS-09 / FUNC-08).</p>
+    </section>
 
-      <!-- ERROR -->
-      <div id="trash-error" class="nb-card hidden">
-        <div class="center-block">
-          <div class="modal-icon icon-fail" aria-hidden="true">⚠</div>
-          <h2 class="nb-empty-state-heading">Couldn't load deleted content</h2>
-          <p class="nb-empty-state-body">We couldn't reach the trash listing just now. Check your connection and try again.</p>
-          <button class="nb-btn-primary" onclick="showState('normal')">Retry</button>
+    <!-- MENU OPEN + KEYBOARD FOCUS: kebab reveals Restore action (no confirmation) -->
+    <section class="state-panel" data-panel="menu" aria-label="Restore menu open">
+      <div class="card">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="grid-body">
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">3.2 Concrete Works</span>
+            <span class="date" role="cell">12 Feb 2025, 14:03</span>
+            <span class="actions" role="cell">
+              <span class="kebab-wrap">
+                <button class="kebab-btn" data-req="VIS-02" aria-haspopup="menu" aria-expanded="true" aria-label="Actions for 3.2 Concrete Works" style="outline:2px solid var(--color-int-primary,#5b2a86);outline-offset:2px;">⋮</button>
+                <div class="kebab-menu" role="menu" data-req="VIS-03">
+                  <button role="menuitem" onclick="Proto.show('progress')"><span aria-hidden="true">↩</span> Restore section</button>
+                </div>
+              </span>
+            </span>
+          </div>
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">4.1 Structural Steel</span>
+            <span class="date" role="cell">10 Feb 2025, 09:41</span>
+            <span class="actions" role="cell">
+              <span class="kebab-wrap">
+                <button class="kebab-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for 4.1 Structural Steel">⋮</button>
+              </span>
+            </span>
+          </div>
         </div>
       </div>
+      <p class="hint">Clicking “Restore section” disables the control and shows the blocking progress modal immediately — no “are you sure” step (VIS-02, VIS-03).</p>
+    </section>
 
-      <!-- LONG TEXT / ZERO DATA -->
-      <div id="trash-longzero" class="nb-card hidden">
-        <table class="trash-grid">
-          <thead class="nb-grid-header">
-            <tr><th scope="col">Section name</th><th scope="col">Deleted</th><th scope="col" class="col-actions">Actions</th></tr>
-          </thead>
-          <tbody>
-            <tr class="nb-grid-row">
-              <td><div class="row-name">12.4.7 Supplementary Environmental &amp; Sustainability Performance Requirements for External Envelope Assemblies Including Thermal Bridging and Air-Tightness Provisions</div><div class="row-sub">Section · 0 clauses beneath at deletion</div></td>
-              <td>01 Jan 2025, 00:00</td>
-              <td class="col-actions" data-req="VIS-02"><button class="restore-btn" onclick="showState('progress')"><span class="ico" aria-hidden="true">↺</span> Restore</button></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="nb-empty-state-body" style="padding:var(--spacing-single,16px)">A section with a very long name wraps within its cell; a section with zero descendants ("0 clauses beneath") still restores as one unit.</p>
+    <!-- LOADING -->
+    <section class="state-panel" data-panel="loading" aria-label="Loading deleted content">
+      <div class="card">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="loading-state" aria-busy="true" aria-live="polite">
+          <div class="skeleton" style="width:60%;"></div>
+          <div class="skeleton" style="width:45%;"></div>
+          <div class="skeleton" style="width:55%;"></div>
+          <p class="hint">Loading deleted content…</p>
+        </div>
       </div>
     </section>
 
-    <!-- ============ SPECIFICATION CONTENTS PANEL (restored) ============ -->
-    <section id="contents-panel" class="contents-panel hidden" data-req="VIS-04">
-      <h1 class="nb-page-header">Specification Contents</h1>
-      <p class="nb-page-subtitle">The restored section is back in its original place. Parked clauses stay parked; separately deleted children were not brought back.</p>
-      <div class="nb-card">
+    <!-- EMPTY / ZERO DATA -->
+    <section class="state-panel" data-panel="empty" aria-label="No deleted content">
+      <div class="card">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="empty-state">
+          <h2>Nothing in Trash</h2>
+          <p>Deleted sections will appear here. When a whole section is deleted, it can be restored from this list.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERROR: listing failed to load -->
+    <section class="state-panel" data-panel="error" aria-label="Deleted content failed to load">
+      <div class="banner-error" role="alert">Couldn’t load deleted content. Check your connection and try again.</div>
+      <div class="card">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="empty-state">
+          <p>No entries could be shown.</p>
+          <button class="btn-primary" onclick="Proto.show('normal')">Retry</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NO PERMISSION: grid visible, restore control absent (VIS-11) -->
+    <section class="state-panel" data-panel="noperm" aria-label="Deleted content without restore permission">
+      <div class="card" data-req="VIS-11">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="grid-body">
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">3.2 Concrete Works</span>
+            <span class="date" role="cell">12 Feb 2025, 14:03</span>
+            <!-- Actions column present but empty: restore control not mounted for below-Contributor users -->
+            <span class="actions" role="cell" aria-hidden="true"></span>
+          </div>
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">4.1 Structural Steel</span>
+            <span class="date" role="cell">10 Feb 2025, 09:41</span>
+            <span class="actions" role="cell" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Viewer role: the Trash listing stays visible but no restore control is rendered — no disabled button, no access-denied message (VIS-11 / FUNC-10).</p>
+    </section>
+
+    <!-- LONG TEXT / VERY LARGE SECTION -->
+    <section class="state-panel" data-panel="longdata" aria-label="Long section name and large section">
+      <div class="card">
+        <div class="grid-header" role="row">
+          <span role="columnheader">Section name</span>
+          <span role="columnheader">Deleted</span>
+          <span role="columnheader" style="text-align:right;">Actions</span>
+        </div>
+        <div class="grid-body">
+          <div class="grid-row" role="row">
+            <span class="name" role="cell">7.4 External Envelope, Cladding, Rainscreen Systems, Curtain Walling, Insulation and Weatherproofing to Elevations A through H (contains 1,240 clauses)</span>
+            <span class="date" role="cell">01 Feb 2025, 08:12</span>
+            <span class="actions" role="cell">
+              <span class="kebab-wrap">
+                <button class="kebab-btn" data-req="VIS-02" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for 7.4 External Envelope">⋮</button>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Any-size section restores atomically — the progress modal stays visible for the full duration with no ceiling (VIS-05 / FUNC-05).</p>
+    </section>
+
+    <!-- SUCCESS: restored section written back into Specification Contents panel + toast -->
+    <section class="state-panel" data-panel="success" aria-label="Restored content in Specification Contents">
+      <div class="card contents-panel" data-req="VIS-06">
         <ul class="tree">
-          <li><div class="node section"><span class="tico" aria-hidden="true">▸</span><span class="label">2. Site &amp; Context</span></div></li>
-          <li><div class="node section"><span class="tico" aria-hidden="true">▾</span><span class="label">3. Structural Requirements</span></div>
-            <ul class="tree">
-              <li><div class="node lvl-1"><span class="tico" aria-hidden="true">•</span><span class="label">3.1 Foundations design basis</span></div></li>
-              <li><div class="node lvl-1"><span class="tico" aria-hidden="true">•</span><span class="label">3.2 Frame &amp; superstructure</span></div></li>
-              <li><div class="node lvl-1 parked"><span class="tico" aria-hidden="true">◌</span><span class="label">3.3 Temporary works interface</span><span class="parked-tag">Parked</span></div></li>
-              <li><div class="node lvl-1 parked"><span class="tico" aria-hidden="true">◌</span><span class="label">3.4 Movement joints</span><span class="parked-tag">Parked</span></div></li>
+          <li>
+            <div class="tree-node"><span class="glyph" aria-hidden="true">▸</span> 3.2 Concrete Works</div>
+            <ul>
+              <li><div class="tree-node"><span class="glyph" aria-hidden="true">▪</span> 3.2.1 In-situ concrete</div></li>
+              <li>
+                <div class="tree-node parked" data-req="VIS-06">
+                  <span class="glyph" aria-hidden="true">▪</span> 3.2.2 Precast units
+                  <span class="parked-tag">Parked</span>
+                </div>
+              </li>
+              <li><div class="tree-node"><span class="glyph" aria-hidden="true">▪</span> 3.2.3 Reinforcement</div></li>
             </ul>
           </li>
-          <li><div class="node section"><span class="tico" aria-hidden="true">▸</span><span class="label">4. External Envelope</span></div></li>
+          <li><div class="tree-node"><span class="glyph" aria-hidden="true">▸</span> 4.1 Structural Steel</div></li>
         </ul>
       </div>
-      <p class="nb-empty-state-body" style="margin-top:var(--spacing-single,16px)">Restored content reflects the state at the moment of deletion (a snapshot, not current data) — parked children remain parked, live children live, separately deleted children stay in Trash. No "newly restored" badge is shown.</p>
-      <button class="nb-btn-secondary" style="margin-top:var(--spacing-single,16px)" onclick="showState('normal')">Back to Deleted Content</button>
+      <p class="hint">Restored section sits back in its original position, using the existing outline components; parked clauses stay parked and visually distinguished; no “newly restored” badge (VIS-06 / FUNC-02, FUNC-03, FUNC-04, FUNC-07).</p>
+
+      <!-- Success toast (VIS-07) -->
+      <div class="toast" role="status" data-req="VIS-07" style="position:static;margin-top:var(--spacing-single,16px);">
+        <span class="icon success" aria-hidden="true">✓</span>
+        <div>
+          <strong>Section restored</strong>
+          “3.2 Concrete Works” and everything beneath it at deletion were restored as one unit. Parked clauses stayed parked; separately deleted items were not brought back.
+        </div>
+        <button class="dismiss" aria-label="Dismiss" onclick="Proto.show('normal')">×</button>
+      </div>
     </section>
 
+  </div><!-- /page-wrap -->
+
+  <!-- ===================== MODALS (overlay the Trash page) ===================== -->
+
+  <!-- PROGRESS: blocking, no close button (VIS-04, VIS-05) -->
+  <div class="scrim" data-panel="progress" hidden role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="progress-h" aria-describedby="progress-d" data-req="VIS-04">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="progress-h">Restoring section</h2>
+      <p id="progress-d" data-req="VIS-05">Restoring “3.2 Concrete Works” and everything beneath it. Please wait — this can’t be cancelled and larger sections take longer.</p>
+    </div>
   </div>
+
+  <!-- FAILED (VIS-10) -->
+  <div class="scrim" data-panel="failed" hidden role="presentation">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="failed-h" aria-describedby="failed-d" data-req="VIS-10">
+      <span class="icon failure" aria-hidden="true">✕</span>
+      <h2 id="failed-h">Restore failed</h2>
+      <p id="failed-d">The restore didn’t complete and nothing was restored — your specification is untouched. The section is still in Trash, so you can try again.</p>
+      <button class="btn-primary" onclick="Proto.show('normal')">Close</button>
+    </div>
+  </div>
+
+  <!-- NO VALID PARENT (VIS-08) -->
+  <div class="scrim" data-panel="noparent" hidden role="presentation">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="noparent-h" aria-describedby="noparent-d" data-req="VIS-08">
+      <span class="icon warning" aria-hidden="true">⚠</span>
+      <h2 id="noparent-h">No valid clause parent available</h2>
+      <p id="noparent-d">This section’s original location no longer exists because the specification has been restructured, so the restore can’t proceed. The section stays in Trash — try again if the structure changes.</p>
+      <button class="btn-primary" onclick="Proto.show('normal')">Close</button>
+    </div>
+  </div>
+
 </main>
 
-<!-- ============ PROGRESS MODAL (VIS-03) ============ -->
-<div class="scrim hidden" id="modal-progress" role="dialog" aria-modal="true" aria-labelledby="progress-title" data-req="VIS-03">
-  <div class="nb-modal">
-    <div class="spinner" aria-hidden="true"></div>
-    <h2 id="progress-title">Restoring section</h2>
-    <p>Restoring “3. Structural Requirements” and everything beneath it. Please wait — this cannot be cancelled and may take longer for large sections.</p>
-  </div>
-</div>
-
-<!-- ============ SUCCESS CONFIRMATION (VIS-05) ============ -->
-<div class="hidden" id="outcome-success" data-req="VIS-05">
-  <div class="toast" role="status" aria-live="polite">
-    <div class="modal-icon icon-success" aria-hidden="true" style="font-size:24px">✓</div>
-    <div class="tbody">
-      <strong>Section restored</strong>
-      “3. Structural Requirements” and everything beneath it at deletion were restored as one unit. Parked clauses stayed parked and separately deleted children remain in Trash.
-    </div>
-    <button aria-label="Dismiss" onclick="showState('contents')">×</button>
-  </div>
-</div>
-
-<!-- ============ NO VALID PARENT NOTICE (VIS-06) ============ -->
-<div class="scrim hidden" id="modal-novalid" role="dialog" aria-modal="true" aria-labelledby="novalid-title" data-req="VIS-06">
-  <div class="nb-modal">
-    <div class="modal-icon icon-warn" aria-hidden="true">⚠</div>
-    <h2 id="novalid-title">No valid clause parent available</h2>
-    <p>The original location for this section no longer exists because the specification has been restructured. The restore can't proceed. The Trash entry stays in place so you can try again later.</p>
-    <button class="nb-btn-primary" onclick="showState('normal')">Close</button>
-  </div>
-</div>
-
-<!-- ============ RESTORE FAILED NOTICE (VIS-07) ============ -->
-<div class="scrim hidden" id="modal-failed" role="alertdialog" aria-modal="true" aria-labelledby="failed-title" data-req="VIS-07">
-  <div class="nb-modal">
-    <div class="modal-icon icon-fail" aria-hidden="true">✕</div>
-    <h2 id="failed-title">Restore failed</h2>
-    <p>The restore didn't complete and nothing was restored — your specification is untouched. The Trash entry is still here, so you can try again.</p>
-    <button class="nb-btn-primary" onclick="showState('normal')">Close</button>
-  </div>
-</div>
-
 <script>
-  // Prototype state switcher — reference only.
-  function hideAll(ids){ ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('hidden'); }); }
-  var trashVariants = ['trash-normal','trash-midaction','trash-focus','trash-noperm','trash-loading','trash-empty','trash-error','trash-longzero'];
-  var overlays = ['modal-progress','modal-novalid','modal-failed','outcome-success'];
-
-  function showState(state){
-    // reset
-    hideAll(trashVariants); hideAll(overlays);
-    document.getElementById('deleted-content').classList.remove('hidden');
-    document.getElementById('contents-panel').classList.add('hidden');
-
-    switch(state){
-      case 'normal':    document.getElementById('trash-normal').classList.remove('hidden'); break;
-      case 'midaction': document.getElementById('trash-midaction').classList.remove('hidden'); break;
-      case 'focus':     document.getElementById('trash-focus').classList.remove('hidden'); setTimeout(function(){var b=document.getElementById('focus-btn'); if(b) b.focus();},50); break;
-      case 'noperm':    document.getElementById('trash-noperm').classList.remove('hidden'); break;
-      case 'loading':   document.getElementById('trash-loading').classList.remove('hidden'); break;
-      case 'empty':     document.getElementById('trash-empty').classList.remove('hidden'); break;
-      case 'error':     document.getElementById('trash-error').classList.remove('hidden'); break;
-      case 'longzero':  document.getElementById('trash-longzero').classList.remove('hidden'); break;
-      case 'progress':  document.getElementById('trash-midaction').classList.remove('hidden'); document.getElementById('modal-progress').classList.remove('hidden'); break;
-      case 'novalid':   document.getElementById('trash-normal').classList.remove('hidden'); document.getElementById('modal-novalid').classList.remove('hidden'); break;
-      case 'failed':    document.getElementById('trash-normal').classList.remove('hidden'); document.getElementById('modal-failed').classList.remove('hidden'); break;
-      case 'contents':  document.getElementById('deleted-content').classList.add('hidden'); document.getElementById('contents-panel').classList.remove('hidden'); break;
-      case 'success':   document.getElementById('deleted-content').classList.add('hidden'); document.getElementById('contents-panel').classList.remove('hidden'); document.getElementById('outcome-success').classList.remove('hidden'); break;
+  // Prototype state switcher — reference only; not shipped behaviour.
+  var Proto = (function () {
+    var overlayStates = { progress: 1, failed: 1, noparent: 1 };
+    function clearOverlays() {
+      document.querySelectorAll('.scrim').forEach(function (s) { s.hidden = true; });
     }
-    // sync switcher pressed state
-    var btns = document.querySelectorAll('.state-switcher button');
-    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('onclick').indexOf("'"+state+"'")>-1 ? 'true':'false'); });
-  }
-  showState('normal');
+    function show(state) {
+      // switcher button pressed states
+      document.querySelectorAll('.proto-switcher button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-state') === state ? 'true' : 'false');
+      });
+      // role pill for permission demo
+      var pill = document.getElementById('user-role');
+      if (pill) pill.textContent = (state === 'noperm') ? 'Signed in · Viewer' : 'Signed in · Contributor';
+
+      clearOverlays();
+      if (overlayStates[state]) {
+        // overlays sit on top of the normal trash listing
+        setPanel('normal');
+        var scrim = document.querySelector('.scrim[data-panel="' + state + '"]');
+        if (scrim) scrim.hidden = false;
+      } else {
+        setPanel(state);
+      }
+    }
+    function setPanel(state) {
+      document.querySelectorAll('.state-panel').forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-panel') === state);
+      });
+    }
+    return { show: show };
+  })();
+
+  document.querySelectorAll('.proto-switcher button').forEach(function (b) {
+    b.addEventListener('click', function () { Proto.show(b.getAttribute('data-state')); });
+  });
+
+  // Live kebab behaviour on the normal listing (reference interaction)
+  document.querySelectorAll('.state-panel[data-panel="normal"] .kebab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { Proto.show('menu'); });
+  });
 </script>
 </body>
 </html>
