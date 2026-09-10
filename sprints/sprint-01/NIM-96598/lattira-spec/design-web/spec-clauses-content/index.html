@@ -7173,7 +7173,177 @@ div.mat-mdc-select-panel .mat-mdc-option { --mdc-list-list-item-container-color:
 .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked::after { width: 10px; height: 4px; transform-origin: center center; inset: -2.82843px 0px 0px; margin: auto; }
 .mat-pseudo-checkbox-full.mat-pseudo-checkbox-indeterminate::after { top: 6px; width: 12px; }
 </style></head>
-<body class="mat-typography mat-app-background color-scheme-light"><div class="cc-revoke cc-bottom cc-animate cc-color-override--862399558" style="display: none;">Cookie Policy</div><div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window cc-banner cc-type-opt-out cc-theme-classic cc-bottom cc-color-override--862399558 " style=""><span id="cookieconsent:desc" class="cc-message">Cookies help us provide you with a good experience when you use our website. Read our <a aria-label="learn more about cookies" role="button" tabindex="0" class="cc-link" href="/cookies-policy" rel="noopener noreferrer nofollow" target="_blank">cookie policy</a></span><div class="cc-compliance cc-highlight"><a aria-label="deny cookies" role="button" tabindex="0" class="cc-btn cc-deny">Reject cookies</a><a aria-label="allow cookies" role="button" tabindex="0" class="cc-btn cc-allow">Allow cookies</a></div></div>
+<!-- HiFi prototype for NIM-96598: this is a VISUAL & INTERACTION REFERENCE ONLY.
+     Developers build from the Design Manifest (island), not from this HTML.
+     Use the state switcher (top-right) to reach each wireframed state. -->
+<body class="mat-typography mat-app-background color-scheme-light">
+<!-- ============ NIM-96598 STATE SWITCHER (prototype only) ============ -->
+<style>
+#nim96598-switcher{position:fixed;top:var(--spacing-half,4px);right:var(--spacing-half,4px);z-index:100000;background:var(--color-basic-white,#fff);border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);box-shadow:var(--border-shadow-menu,0 3px 6px rgba(51,51,51,.075));font-family:var(--font-family-base,azo-sans-web,Arial);font-size:var(--font-size-small,.875rem);padding:var(--spacing-half,4px);max-width:15rem}
+#nim96598-switcher b{display:block;padding:var(--spacing-quarter,2px) var(--spacing-half,4px);color:var(--color-text-primary,#333);font-weight:var(--font-weight-bold,700)}
+#nim96598-switcher button{display:block;width:100%;text-align:left;margin:var(--spacing-quarter,2px) 0;padding:var(--spacing-half,4px);border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-radius:var(--border-radius-base,4px);background:var(--color-basic-white,#fff);color:var(--color-text-primary,#333);cursor:pointer;font-size:var(--font-size-smaller,.8125rem)}
+#nim96598-switcher button:hover,#nim96598-switcher button:focus{background:var(--color-utility-grey-20,#f5f5f5);outline:2px solid var(--color-add-outline,#b4cfff)}
+/* Trash grid (reuses SpecOverviewDeletedContentComponent visuals) */
+#nim96598-trash{padding:var(--spacing-double,16px) var(--spacing-double,16px) var(--spacing-quadruple,32px)}
+#nim96598-trash .nim-grid-header,#nim96598-trash .nim-grid-row{display:grid;grid-template-columns:minmax(0,1fr) 12rem 8rem;gap:var(--spacing-double,16px);align-items:center;padding:var(--spacing-single,8px) var(--spacing-double,16px)}
+#nim96598-trash .nim-grid-header{font-weight:var(--font-weight-medium,500);color:var(--color-text-primary,#333);border-bottom:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);background:var(--color-utility-grey-40,#eff0ef)}
+#nim96598-trash .nim-grid-body{max-height:22rem;overflow:auto;border:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);border-top:0}
+#nim96598-trash .nim-grid-row{border-bottom:var(--border-width-base,1px) solid var(--color-utility-grey,#dbe0de);color:var(--color-text-primary,#333)}
+#nim96598-trash .nim-actions-col{display:flex;justify-content:flex-end}
+#nim96598-trash .nim-restore-btn{display:inline-flex;align-items:center;gap:var(--spacing-half,4px);height:var(--element-chip-height,2.5rem);padding:0 var(--spacing-single,8px);font-family:var(--font-family-base,azo-sans-web,Arial);font-size:var(--font-size-regular,1rem);font-weight:var(--font-weight-medium,500);color:var(--color-basic-white,#fff);background:var(--color-cta-primary,#007d9e);border:var(--border-width-base,2px) solid transparent;border-radius:var(--border-radius-base,4px);cursor:pointer}
+#nim96598-trash .nim-restore-btn:hover,#nim96598-trash .nim-restore-btn:focus{border-color:var(--color-int-primary,#005167);outline:none}
+#nim96598-trash .nim-restore-btn:disabled{color:var(--color-text-disabled,rgba(51,51,51,.7));background:var(--color-cta-disabled,#f5f5f5);cursor:default}
+#nim96598-trash .nim-restore-icon{width:var(--element-icon-size,1rem);height:var(--element-icon-size,1rem)}
+/* Blocking modals */
+#nim96598-modal-layer{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;background:var(--color-overlay-scrim,rgba(51,51,51,.5))}
+#nim96598-modal-layer .nim-modal{width:300px;height:200px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--spacing-double,16px);background:var(--color-basic-white,#fff);border-radius:var(--border-radius-modal,4px);box-shadow:var(--border-shadow-heavy,0 11px 15px -7px rgba(0,0,0,.2));color:var(--color-text-primary,#333)}
+#nim96598-modal-layer .nim-modal h2{margin:var(--spacing-single,8px) 0 var(--spacing-half,4px);font-family:var(--font-family-heading,azo-sans-web,Arial);font-size:var(--font-size-medium,1.125rem);font-weight:var(--font-weight-medium,500)}
+#nim96598-modal-layer .nim-modal p{margin:0 0 var(--spacing-single,8px);font-size:var(--font-size-small,.875rem);color:var(--color-text-secondary,#226d7c)}
+#nim96598-modal-layer .nim-spinner{width:var(--element-icon-size,2.5rem);height:2.5rem;border:3px solid var(--color-utility-grey,#dbe0de);border-top-color:var(--color-brand-secondary,#5f0087);border-radius:50%;animation:nim96598-spin 1s linear infinite}
+@keyframes nim96598-spin{to{transform:rotate(360deg)}}
+#nim96598-modal-layer .nim-modal-icon{width:2.5rem;height:2.5rem}
+#nim96598-modal-layer .nim-modal-btn{margin-top:var(--spacing-single,8px);min-width:5rem;height:var(--element-chip-height,2.5rem);padding:0 var(--spacing-single,8px);font-weight:var(--font-weight-medium,500);color:var(--color-basic-white,#fff);background:var(--color-cta-primary,#007d9e);border:var(--border-width-base,2px) solid transparent;border-radius:var(--border-radius-base,4px);cursor:pointer}
+#nim96598-modal-layer .nim-modal-btn:hover,#nim96598-modal-layer .nim-modal-btn:focus{border-color:var(--color-int-primary,#005167);outline:none}
+/* Success toast */
+#nim96598-toast{position:fixed;left:50%;bottom:var(--spacing-double-large,24px);transform:translateX(-50%);z-index:99999;display:none;align-items:flex-start;gap:var(--spacing-single,8px);max-width:28rem;padding:var(--spacing-double,16px);background:var(--color-add-success-soft,rgba(75,180,90,.2));border-left:4px solid var(--color-add-success,#4bb45a);border-radius:var(--border-radius-base,4px);box-shadow:var(--border-shadow-heavy,0 3px 6px rgba(51,51,51,.075));color:var(--color-text-primary,#333)}
+#nim96598-toast .nim-toast-icon{width:var(--element-icon-size,1.25rem);height:1.25rem;color:var(--color-add-success,#4bb45a);flex:0 0 auto;margin-top:var(--spacing-quarter,2px)}
+#nim96598-toast h2{margin:0 0 var(--spacing-quarter,2px);font-size:var(--font-size-medium,1.125rem);font-weight:var(--font-weight-medium,500)}
+#nim96598-toast p{margin:0;font-size:var(--font-size-small,.875rem);color:var(--color-text-secondary,#226d7c)}
+#nim96598-toast button{margin-left:auto;background:none;border:0;color:var(--color-text-primary,#333);cursor:pointer;padding:var(--spacing-quarter,2px)}
+/* Contents-panel restored-section demo */
+#nim96598-contents{padding:var(--spacing-double,16px) var(--spacing-double,16px) var(--spacing-quadruple,32px);color:var(--color-text-primary,#333)}
+#nim96598-contents .nim-tree-node{display:flex;align-items:center;gap:var(--spacing-half,4px);padding:var(--spacing-half,4px) 0}
+#nim96598-contents .nim-tree-node.child{padding-left:var(--spacing-double,16px)}
+#nim96598-contents .nim-tree-node.parked{font-style:oblique;color:var(--color-text-hint,rgba(51,51,51,.7))}
+#nim96598-contents .nim-node-icon{width:var(--element-icon-size,1rem);height:1rem;color:var(--color-text-secondary,#226d7c)}
+#nim96598-contents .nim-parked-label{margin-left:var(--spacing-half,4px);font-size:var(--font-size-smaller,.8125rem);color:var(--color-text-hint,rgba(51,51,51,.7))}
+</style>
+<nav id="nim96598-switcher" aria-label="NIM-96598 prototype state switcher">
+  <b>Restore states</b>
+  <button type="button" onclick="nim96598('normal')">Trash listing (normal)</button>
+  <button type="button" onclick="nim96598('loading')">Restoring (progress)</button>
+  <button type="button" onclick="nim96598('success')">Success notice</button>
+  <button type="button" onclick="nim96598('error')">Restore failed</button>
+  <button type="button" onclick="nim96598('noparent')">No valid parent</button>
+  <button type="button" onclick="nim96598('midaction')">Mid-action (btn disabled)</button>
+  <button type="button" onclick="nim96598('focus')">Keyboard focus</button>
+  <button type="button" onclick="nim96598('contents')">Contents (restored)</button>
+  <button type="button" onclick="nim96598('longtext')">Very long text</button>
+  <button type="button" onclick="nim96598('empty')">Empty trash</button>
+  <button type="button" onclick="nim96598('noperm')">Below Contributor (no action)</button>
+</nav>
+
+<!-- ===== Specification Deleted Content: Trash grid (VIS-01, VIS-02, VIS-07, VIS-09) ===== -->
+<section id="nim96598-trash" data-req="VIS-01" aria-label="Deleted Content trash listing">
+  <div class="nim-grid-header" data-req="VIS-01">
+    <span>Section name</span><span>Deletion date</span><span style="text-align:right">Actions</span>
+  </div>
+  <div class="nim-grid-body">
+    <!-- Restorable whole-section entry; descendants NOT listed separately (VIS-01, VIS-07) -->
+    <div class="nim-grid-row" data-req="VIS-07">
+      <span id="nim-sec-name">Section 25 — External walls</span>
+      <span>14 Feb 2025, 09:41</span>
+      <span class="nim-actions-col" data-req="VIS-09">
+        <button type="button" id="nim-restore-btn" class="nim-restore-btn" data-req="VIS-02" onclick="nim96598('loading')" aria-label="Restore Section 25 — External walls">
+          <svg class="nim-restore-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+          Restore
+        </button>
+      </span>
+    </div>
+    <div class="nim-grid-row" data-req="VIS-01">
+      <span>Section 30 — Windows and external doors</span>
+      <span>13 Feb 2025, 16:02</span>
+      <span class="nim-actions-col">
+        <button type="button" class="nim-restore-btn" data-req="VIS-02" onclick="nim96598('noparent')" aria-label="Restore Section 30 — Windows and external doors">
+          <svg class="nim-restore-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+          Restore
+        </button>
+      </span>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:var(--spacing-single,8px)">Only restorable section entries are listed; child clauses whose parent is still deleted travel with the section and are not shown separately.</p>
+</section>
+
+<!-- Empty state (zero deleted sections) -->
+<section id="nim96598-trash-empty" style="display:none;padding:var(--spacing-quadruple,32px);text-align:center;color:var(--color-text-hint,rgba(51,51,51,.7))">
+  <h2 style="font-size:var(--font-size-large,1.25rem);font-weight:var(--font-weight-medium,500);color:var(--color-text-primary,#333)">Nothing in Trash</h2>
+  <p>No deleted sections are available to restore. Deleted whole sections will appear here.</p>
+</section>
+
+<!-- Contents panel with restored section back in place (VIS-04) -->
+<section id="nim96598-contents" style="display:none" data-req="VIS-04" aria-label="Specification Contents panel">
+  <h2 style="font-size:var(--font-size-large,1.25rem);font-weight:var(--font-weight-medium,500)">Specification Contents</h2>
+  <div class="nim-tree-node"><svg class="nim-node-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg><span>Section 25 — External walls</span></div>
+  <div class="nim-tree-node child"><svg class="nim-node-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg><span>25.10 Masonry cavity wall — live clause</span></div>
+  <div class="nim-tree-node child parked" data-req="VIS-04"><svg class="nim-node-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>25.20 Rainscreen cladding</span><span class="nim-parked-label">Parked</span></div>
+  <p class="hint" style="margin-top:var(--spacing-single,8px)">The section is returned to its original position exactly as it stood at deletion. Parked clauses stay parked (muted, struck, labelled); no “newly restored” badge is shown. Separately-deleted children are not brought back.</p>
+</section>
+
+<!-- Blocking progress / failure / no-valid-parent modals -->
+<div id="nim96598-modal-layer" aria-hidden="true">
+  <!-- Progress modal (VIS-03) — no close button, blocks all interaction -->
+  <div id="nim-modal-progress" class="nim-modal" style="display:none" role="dialog" aria-modal="true" aria-label="Restoring section" data-req="VIS-03">
+    <div class="nim-spinner" role="progressbar" aria-label="Restoring"></div>
+    <h2>Restoring section</h2>
+    <p>Please wait — the section and everything beneath it are being restored. This may take longer for larger sections.</p>
+  </div>
+  <!-- Restore failed notice (VIS-08) -->
+  <div id="nim-modal-error" class="nim-modal" style="display:none" role="alertdialog" aria-modal="true" aria-label="Restore failed" data-req="VIS-08">
+    <svg class="nim-modal-icon" viewBox="0 0 24 24" fill="var(--color-add-failure,#af130e)" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>
+    <h2>Restore failed</h2>
+    <p>The restore did not complete and nothing was restored. The Trash entry remains in place — you can try again.</p>
+    <button type="button" class="nim-modal-btn" onclick="nim96598('normal')">Close</button>
+  </div>
+  <!-- No valid clause parent notice (VIS-06) -->
+  <div id="nim-modal-noparent" class="nim-modal" style="display:none" role="alertdialog" aria-modal="true" aria-label="No valid clause parent available" data-req="VIS-06">
+    <svg class="nim-modal-icon" viewBox="0 0 24 24" fill="var(--color-add-warning,#fb8b02)" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>
+    <h2>No valid clause parent available</h2>
+    <p>The section’s original location no longer exists, so the restore cannot proceed. The Trash entry remains for later.</p>
+    <button type="button" class="nim-modal-btn" onclick="nim96598('normal')">Close</button>
+  </div>
+</div>
+
+<!-- Success confirmation toast (VIS-05) -->
+<div id="nim96598-toast" role="status" aria-live="polite" data-req="VIS-05">
+  <svg class="nim-toast-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+  <div>
+    <h2>Section restored</h2>
+    <p>The section and everything beneath it at deletion were restored as one unit. Parked clauses stayed parked; separately-deleted children were not brought back.</p>
+  </div>
+  <button type="button" aria-label="Dismiss" onclick="document.getElementById('nim96598-toast').style.display='none'">✕</button>
+</div>
+
+<script>
+(function(){
+  function show(id,disp){var e=document.getElementById(id);if(e)e.style.display=disp;}
+  function hideModals(){show('nim96598-modal-layer','none');['nim-modal-progress','nim-modal-error','nim-modal-noparent'].forEach(function(i){show(i,'none');});document.getElementById('nim96598-modal-layer').setAttribute('aria-hidden','true');}
+  function openModal(id){show('nim96598-modal-layer','flex');document.getElementById('nim96598-modal-layer').setAttribute('aria-hidden','false');['nim-modal-progress','nim-modal-error','nim-modal-noparent'].forEach(function(i){show(i,i===id?'flex':'none');});}
+  window.nim96598=function(state){
+    var btn=document.getElementById('nim-restore-btn');
+    show('nim96598-trash','none');show('nim96598-trash-empty','none');show('nim96598-contents','none');
+    document.getElementById('nim96598-toast').style.display='none';hideModals();
+    if(btn){btn.disabled=false;btn.querySelector&&null;}
+    var name=document.getElementById('nim-sec-name');
+    if(name)name.textContent='Section 25 — External walls';
+    switch(state){
+      case 'loading': if(btn)btn.disabled=true; show('nim96598-trash','block'); openModal('nim-modal-progress');
+        setTimeout(function(){nim96598('success');},2200); break;
+      case 'success': show('nim96598-contents','block'); document.getElementById('nim96598-toast').style.display='flex'; break;
+      case 'error': if(btn)btn.disabled=true; show('nim96598-trash','block'); openModal('nim-modal-error'); break;
+      case 'noparent': show('nim96598-trash','block'); openModal('nim-modal-noparent'); break;
+      case 'midaction': if(btn)btn.disabled=true; show('nim96598-trash','block'); break;
+      case 'focus': show('nim96598-trash','block'); if(btn)btn.focus(); break;
+      case 'contents': show('nim96598-contents','block'); break;
+      case 'longtext': show('nim96598-trash','block'); if(name)name.textContent='Section 25 — External walls, cavity construction, insulation, damp-proofing, movement joints, wall ties, cavity trays and associated flashings to the northern and southern elevations of the primary block'; break;
+      case 'empty': show('nim96598-trash-empty','block'); break;
+      case 'noperm': show('nim96598-trash','block'); var cells=document.querySelectorAll('#nim96598-trash .nim-actions-col');cells.forEach(function(c){c.innerHTML='';}); break;
+      default: show('nim96598-trash','block');
+    }
+  };
+  window.nim96598('normal');
+})();
+</script>
+<!-- ============ END NIM-96598 prototype additions ============ --><div class="cc-revoke cc-bottom cc-animate cc-color-override--862399558" style="display: none;">Cookie Policy</div><div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window cc-banner cc-type-opt-out cc-theme-classic cc-bottom cc-color-override--862399558 " style=""><span id="cookieconsent:desc" class="cc-message">Cookies help us provide you with a good experience when you use our website. Read our <a aria-label="learn more about cookies" role="button" tabindex="0" class="cc-link" href="/cookies-policy" rel="noopener noreferrer nofollow" target="_blank">cookie policy</a></span><div class="cc-compliance cc-highlight"><a aria-label="deny cookies" role="button" tabindex="0" class="cc-btn cc-deny">Reject cookies</a><a aria-label="allow cookies" role="button" tabindex="0" class="cc-btn cc-allow">Allow cookies</a></div></div>
 <app-root ng-version="19.2.9" _nghost-ng-c2159391056="" class="contained"><nbs-toolbar _ngcontent-ng-c2159391056="" _nghost-ng-c1116162308="" class="ng-tns-c1116162308-0 ng-star-inserted"><section _ngcontent-ng-c1116162308="" class="container ng-tns-c1116162308-0 ng-star-inserted"><div _ngcontent-ng-c1116162308="" class="inner-container ng-tns-c1116162308-0 ng-star-inserted"><a _ngcontent-ng-c1116162308="" class="logo-wrapper push-right ng-tns-c1116162308-0" aria-label="Go to NBS Chorus home page'"><mat-icon _ngcontent-ng-c1116162308="" role="img" aria-hidden="true" svgicon="nbs:symbol" class="mat-icon notranslate logo ng-tns-c1116162308-0 mat-icon-no-color" ng-reflect-svg-icon="nbs:symbol" data-mat-icon-type="svg" data-mat-icon-name="symbol" data-mat-icon-namespace="nbs"><svg viewBox="0 0 31 32" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <title>nbs-symbol</title>
 <path d="M17.911-0c-1.238 2.145-1.948 4.634-1.948 7.289 0 1.998 0.401 3.901 1.126 5.634 4.602-0.583 8.534-3.319 10.757-7.172l-9.935-5.752zM12.595 0.001l-9.938 5.75c2.225 3.852 6.156 6.589 10.757 7.172 0.726-1.733 1.127-3.636 1.127-5.633 0-2.657-0.708-5.146-1.947-7.289zM0 10.368v11.498c4.722 0 8.916-2.256 11.572-5.749-2.657-3.495-6.85-5.749-11.572-5.749zM30.505 10.368c-4.722 0-8.916 2.255-11.571 5.749 2.655 3.493 6.849 5.749 11.571 5.749v-11.498zM13.415 19.309c-4.602 0.583-8.532 3.321-10.757 7.172v0.001l9.535 5.518h0.528c1.158-2.092 1.822-4.495 1.822-7.057 0-1.997-0.401-3.9-1.127-5.634zM17.090 19.309c-0.726 1.734-1.127 3.637-1.127 5.635 0 2.56 0.666 4.964 1.822 7.055h0.528l9.535-5.519c-2.223-3.851-6.155-6.589-10.757-7.172z"></path>
@@ -7182,9 +7352,7 @@ div.mat-mdc-select-panel .mat-mdc-option { --mdc-list-list-item-container-color:
 </svg></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></div></div></div><div class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"><div aria-atomic="true" aria-live="polite" class="mat-mdc-form-field-hint-wrapper"><div class="mat-mdc-form-field-hint-spacer ng-star-inserted"></div></div></div></mat-form-field></form></nbs-search-bar><mat-menu _ngcontent-ng-c1116162308="" class="ng-tns-c1116162308-0" ng-reflect-overlap-trigger="false"></mat-menu><button _ngcontent-ng-c1116162308="" class="mat-mdc-menu-trigger ng-tns-c1116162308-0" aria-label="Get help using NBS Chorus" ng-reflect-menu="[object Object]" aria-haspopup="menu" aria-expanded="false"><span _ngcontent-ng-c1116162308="" class="ng-tns-c1116162308-0">Help</span><mat-icon _ngcontent-ng-c1116162308="" role="img" aria-hidden="true" svgicon="fas:caret-down" class="mat-icon notranslate ng-tns-c1116162308-0 mat-icon-no-color" ng-reflect-svg-icon="fas:caret-down" data-mat-icon-type="svg" data-mat-icon-name="caret-down" data-mat-icon-namespace="fas"><svg viewBox="0 0 320 512" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <title id="caret-down-title">Caret Down</title>
 <path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path>
-</svg></mat-icon></button>
-<!-- NIM-96598: This is a VISUAL + INTERACTION reference only. Developers build from the Design Manifest island, NOT from this HTML. Section-restore-from-Trash overlays (progress / success / failure / no-valid-parent) and the Deleted Content grid with per-row Restore controls are the states covered here. -->
-<nbs-quick-menu-panel _ngcontent-ng-c1116162308="" _nghost-ng-c594410750="" class="ng-tns-c1116162308-0 ng-star-inserted"><button _ngcontent-ng-c594410750="" title="View quick actions" aria-label="View quick actions" data-cy="viewQuickActionsButton" class="mat-mdc-menu-trigger quick-menu-trigger" ng-reflect-menu="[object Object]" aria-haspopup="menu" aria-expanded="false"><mat-icon _ngcontent-ng-c594410750="" role="img" aria-hidden="true" svgicon="far:folder-open" class="mat-icon notranslate mat-icon-no-color" ng-reflect-svg-icon="far:folder-open" data-mat-icon-type="svg" data-mat-icon-name="folder-open" data-mat-icon-namespace="far"><svg viewBox="0 0 19 16" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
+</svg></mat-icon></button><nbs-quick-menu-panel _ngcontent-ng-c1116162308="" _nghost-ng-c594410750="" class="ng-tns-c1116162308-0 ng-star-inserted"><button _ngcontent-ng-c594410750="" title="View quick actions" aria-label="View quick actions" data-cy="viewQuickActionsButton" class="mat-mdc-menu-trigger quick-menu-trigger" ng-reflect-menu="[object Object]" aria-haspopup="menu" aria-expanded="false"><mat-icon _ngcontent-ng-c594410750="" role="img" aria-hidden="true" svgicon="far:folder-open" class="mat-icon notranslate mat-icon-no-color" ng-reflect-svg-icon="far:folder-open" data-mat-icon-type="svg" data-mat-icon-name="folder-open" data-mat-icon-namespace="far"><svg viewBox="0 0 19 16" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <path d="M12.9822 15H3.70093H2.98218C1.85718 15 0.982178 14.125 0.982178 13V3C0.982178 1.90625 1.85718 1 2.98218 1H6.63843C7.16968 1 7.66968 1.21875 8.04468 1.59375L8.88843 2.4375C9.26343 2.8125 9.76343 3 10.2947 3H13.9822C15.0759 3 15.9822 3.90625 15.9822 5V6H14.4822V5C14.4822 4.75 14.2322 4.5 13.9822 4.5H10.2947C9.35718 4.5 8.48218 4.15625 7.82593 3.5L6.98218 2.65625C6.88843 2.5625 6.76343 2.5 6.63843 2.5H2.98218C2.70093 2.5 2.48218 2.75 2.48218 3V11.1875L4.60718 7.5C4.79468 7.1875 5.10718 7 5.48218 7H17.9822C18.3259 7 18.6697 7.1875 18.8259 7.5C19.0134 7.8125 19.0134 8.21875 18.8259 8.53125L15.3259 14.5312C15.1384 14.8125 14.8259 15 14.4822 15H12.9822Z"></path>
 </svg></mat-icon></button><mat-menu _ngcontent-ng-c594410750="" class=""></mat-menu></nbs-quick-menu-panel><mat-menu _ngcontent-ng-c1116162308="" class="ng-tns-c1116162308-0" ng-reflect-overlap-trigger="false"></mat-menu><nbs-notifications _ngcontent-ng-c1116162308="" _nghost-ng-c2094724779="" class="ng-tns-c2094724779-1 ng-tns-c1116162308-0 ng-star-inserted"><button _ngcontent-ng-c2094724779="" aria-label="Your pending notifications" title="Your pending notifications" data-cy="notificationListButton" class="mat-mdc-menu-trigger notifications ng-tns-c2094724779-1" ng-reflect-menu="[object Object]" aria-haspopup="menu" aria-expanded="false"><mat-icon _ngcontent-ng-c2094724779="" role="img" aria-hidden="true" svgicon="fas:bell" class="mat-icon notranslate noti-icon ng-tns-c2094724779-1 ng-trigger ng-trigger-ringAnimation mat-icon-no-color" ng-reflect-svg-icon="fas:bell" data-mat-icon-type="svg" data-mat-icon-name="bell" data-mat-icon-namespace="fas"><svg viewBox="0 0 448 512" fit="" height="100%" width="100%" preserveAspectRatio="xMidYMid meet" focusable="false">
 <title id="bell-title">bell</title>

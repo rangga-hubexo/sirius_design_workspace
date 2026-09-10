@@ -215,10 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "ticket": "NIM-96598",
   "branch": "sprint-01/NIM-96312",
   "updated": "2026-09-10",
-  "contract_split": "This page owns the UI surfaces for the restore flow: the Deleted Content trash grid with a permission-gated per-row restore action (a far-right 3-dots kebab menu mirroring the existing deleted project list 'restore project' UI), the blocking progress modal, the success outcome notice (a transient toast following the existing platform toast pattern), the no-valid-clause-parent notice, and the restore-failed notice. Backend restore transaction semantics (atomicity, deletion-time snapshot, parked-flag preservation, separately-deleted-child exclusion, parent validation, permission enforcement) are FUNC-* acceptance owned by the Jira ACs and verified server-side, not in this handoff. The Specification Contents panel is reused as-is; this page does not redefine its tree component.",
+  "contract_split": "This page owns the UI surfaces for the restore flow, delivered as ONE prototype (built on the spec-clauses-content base) with an in-page state switcher rather than separate per-state prototypes: the Deleted Content trash grid with a permission-gated per-row restore action (a far-right 3-dots kebab menu mirroring the existing deleted project list 'restore project' UI), the blocking progress modal, the success outcome notice (a transient toast following the existing platform toast pattern), the no-valid-clause-parent notice, and the restore-failed notice. Backend restore transaction semantics (atomicity, deletion-time snapshot, parked-flag preservation, separately-deleted-child exclusion, parent validation, permission enforcement) are FUNC-* acceptance owned by the Jira ACs and verified server-side, not in this handoff. The Specification Contents panel is reused as-is; this page does not redefine its tree component.",
   "resolve_from_ds": "nimbus",
   "translation_rules": [
     "Every new/changed visual value references a legal token via var(--token, fallback).",
+    "Ship a single prototype built on the spec-clauses-content base with an in-page state switcher; do not fragment the flow across separate per-state prototypes.",
     "The restore control is a far-right 3-dots (kebab) button that reveals a 'Restore' action, mirroring the existing deleted project list 'restore project' UI — same affordance and column placement, not a new pattern.",
     "The success outcome notice follows the existing platform toast pattern (transient, auto-dismiss with checkmark and positive cue), not a bespoke modal.",
     "Restore control mounts only for Contributor-or-above; below-Contributor renders the grid with no restore control and no disabled/access-denied affordance.",
@@ -769,9 +770,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'the success notice toast message should follow existing pattern available on the platform': p4 (SectionRestoreOutcomeComponent) is now specified as a transient toast following the existing platform toast pattern — success checkmark, 'Section restored' heading, one-unit summary, positive green cue and auto-dismiss — rather than an nb-modal fallback; recorded in VIS-05 and the p4 part, and the prior modal-fallback deviation removed.",
-        "Deleted-content trash grid (p1) follows the existing deleted-content (deleted tab) pattern; the restore action (p2) is a far-right 3-dots kebab button revealing 'Restore', mirroring the deleted-project-list 'restore project' UI.",
-        "New page for the whole-section Trash restore flow: blocking progress modal plus no-valid-clause-parent and restore-failed notice modals, and the reused Specification Contents panel (restored section in original position, parked clauses distinguished, no restored badge)."
+        "Applied Rework 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype .../spec-clauses-content/prototype, now I need that to be enhanced by adding a restore trigger (mirrorring the existing deleted project page), progress/loading state, success notice, restore failed': the flow now ships as ONE prototype built on the spec-clauses-content base with an in-page state switcher instead of separate per-state prototype/handoff URLs; recorded in contract_split and translation_rules.",
+        "Enhanced the spec-clauses-content base with the restore trigger (p2) as a far-right 3-dots kebab restore action mirroring the existing deleted project page 'restore project' UI, plus the blocking progress/loading modal (p3), the success outcome toast (p4), and the restore-failed notice (p6), all reachable via the switcher.",
+        "Retained the no-valid-clause-parent notice (p5) and the reused Specification Contents panel (p7, restored section in original position, parked clauses distinguished, no restored badge)."
       ]
     }
   ],

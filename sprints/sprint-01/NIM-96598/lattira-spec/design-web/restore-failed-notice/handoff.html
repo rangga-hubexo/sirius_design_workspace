@@ -215,13 +215,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "ticket": "NIM-96598",
   "branch": "sprint-01/NIM-96312",
   "updated": "2026-09-10",
-  "contract_split": "This island covers the whole-section restore capability on the Lattira Spec Deleted Content (Trash) page: the trash grid with permission-gated restore action, the blocking progress modal, and the success/failure/no-valid-parent outcome notices, plus the restored view of the Specification Contents panel. Data behaviour (FUNC-*) is backend-owned and referenced for acceptance only. All visual parts reuse the existing Lattira Spec / nimbus design system.",
+  "contract_split": "This island covers the whole-section restore capability on the Lattira Spec Deleted Content (Trash) page, delivered as a single enhanced spec-clauses-content prototype with a state switcher (per Rework): the trash grid with permission-gated restore action mirroring the existing deleted-project-list restore UI, the blocking progress modal, and the success/failure/no-valid-parent outcome notices, plus the restored view of the Specification Contents panel. Data behaviour (FUNC-*) is backend-owned and referenced for acceptance only. All visual parts reuse the existing Lattira Spec / nimbus design system.",
   "resolve_from_ds": "nimbus",
   "translation_rules": [
     "Every visual value written in new markup references a legal token via var(--token, fallback).",
     "Pre-existing raw values in untouched Base HTML regions are preserved verbatim as inherited debt.",
     "The restore action mirrors the existing deleted-project-list 'restore project' UI: a 3-dots (kebab) button on the right of the actions column that reveals the restore action on click.",
     "The success notice follows the existing platform toast pattern rather than a dedicated modal.",
+    "All states are reachable from a single prototype via an in-page state switcher, not separate prototype URLs (per Rework).",
     "Grid, contents panel and notice chrome reuse the existing Lattira Spec design system (nb-table, nb-modal, nb-badge-*).",
     "Modal sizing (~300x200px) applies to progress, no-valid-parent and failure notices for consistency with the existing Lattira Spec modal pattern.",
     "Permission gating is expressed by conditionally mounting the restore action, never a disabled button or access-denied message."
@@ -800,9 +801,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'the success notice toast message should follow existing pattern available on the platform': p5 is reclassified from a small nb-modal notice to the existing platform toast pattern (transient success banner via nb-badge-success), and VIS-07 was rewritten to require that toast pattern rather than a dedicated modal.",
-        "Kept the two genuinely net-new primitives (per-row restore kebab action p2, progress indicator p8) honestly NET-NEW under _proposed/ names as no governed equivalent exists.",
-        "Preserved the existing kebab-menu restore pattern (p2) and Lattira Spec deleted-content grid pattern (p1) established in prior Rework."
+        "Applied Rework 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype ...spec-clauses-content/prototype, now I need that to be enhanced by adding a restore trigger (mirrorring the existing deleted project page), progress/loading state, success notice, restore failed': consolidated all six screens into ONE spec-clauses-content-based prototype with an in-page state switcher instead of separate per-page prototype URLs.",
+        "Enhanced the spec-clauses-content base by adding the per-row restore trigger (p2) mirroring the existing deleted-project page restore UI, the blocking progress/loading modal (p3/p8), the success notice toast (p5), and the restore-failed notice (p7), with the no-valid-parent notice (p6) reachable from the same switcher.",
+        "Kept the two genuinely net-new primitives (per-row restore kebab action p2, progress indicator p8) honestly NET-NEW under _proposed/ names as no governed equivalent exists."
       ]
     }
   ],

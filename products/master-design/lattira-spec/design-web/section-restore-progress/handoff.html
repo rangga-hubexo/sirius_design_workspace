@@ -215,15 +215,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "ticket": "NIM-96598",
   "branch": "sprint-01/NIM-96312",
   "updated": "2026-09-10",
-  "contract_split": "Design Composer authors this island (manifest 3.1) and the HiFi prototype for the section-restore flow on Lattira Spec. Backend restore transaction, deletion-time snapshot, parked-flag preservation and permission enforcement are FUNC-only and owned by build/other tickets.",
+  "contract_split": "Design Composer authors this island (manifest 3.1) and ONE HiFi prototype (built on the existing spec-clauses-content deleted-content view) with an in-page state switcher covering the whole restore flow. Backend restore transaction, deletion-time snapshot, parked-flag preservation and permission enforcement are FUNC-only and owned by build/other tickets.",
   "resolve_from_ds": "nimbus",
   "translation_rules": [
     "Every visual value in newly authored markup references a legal token via var(--token, fallback); pre-existing untouched Base HTML regions are preserved verbatim as inherited debt.",
+    "Enhance the ONE existing spec-clauses-content deleted-content prototype rather than authoring separate per-notice prototypes: a single page with a state switcher reaches every state.",
     "Reuse the existing Lattira Spec / Nimbus components and patterns: the deleted-content grid extends nb-table, modals reuse nb-modal, buttons reuse nb-btn-secondary / nb-btn-primary.",
     "The restore control and its actions column mirror the existing deleted-project-list UI — a far-right 3-dots (kebab) nb-icon-button that reveals the restore action, same placement and alignment.",
-    "Modals reuse nb-modal as a centred, backdropped overlay; the progress modal is non-dismissible (no close control) and the three notices carry a single dismiss button.",
+    "Modals reuse nb-modal as a centred, backdropped overlay; the progress modal is non-dismissible (no close control) and the notices carry a single dismiss button.",
     "Restore control is conditionally mounted per permission — absent (not disabled) for below-Contributor users.",
-    "The success notice follows the existing platform toast pattern; warning/failure notices reuse nb-modal with nb-badge-warning / nb-badge-failure cues."
+    "The success notice follows the existing platform toast pattern; the failure notice reuses nb-modal with nb-badge-failure cues."
   ],
   "readiness": {
     "agent_ready": true,
@@ -237,19 +238,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "Grid renders one row per deleted section entry with name/date/actions following the existing deleted-content pattern; no descendant rows; header + scrollable body; read-only until a row action."
     },
     {
-      "id": "FUNC-01",
-      "statement": "Section entries are shown at the level they were deleted; descendants beneath the section at deletion are not listed separately — descendants travel with the parent section entry.",
-      "acceptance": "Per Jira ACs — descendants grouped under the parent section entry, not separate rows. Not verified in this handoff."
-    },
-    {
       "id": "VIS-02",
       "statement": "A restore control is added to each row following the deleted-project-list 'restore project' pattern: a far-right 3-dots (kebab) button that, when clicked, reveals the restore action; invoking restore disables the control and immediately shows the blocking progress modal with no confirmation step.",
       "acceptance": "Each row shows a far-right 3-dots button that reveals a Restore action; invoking it disables the control and shows the blocking progress modal with no 'are you sure' step."
     },
     {
       "id": "VIS-03",
-      "statement": "Restore control state handling: available in the default trash-entry state; on invocation enters a disabled state and the progress modal is shown; remains disabled until restore completes (success/failure) or the modal is dismissed.",
-      "acceptance": "Restore control default enabled; transitions to disabled with progress modal on invocation; remains disabled until completion or dismissal."
+      "statement": "Restore control state handling and progress modal: control available in the default trash-entry state; on invocation the control is disabled and a small (~300x200px) centred blocking modal with backdrop, spinner, 'Restoring section' heading and text appears with no close button; it blocks all interaction and is replaced by the success/failure notice on completion.",
+      "acceptance": "Restore control default enabled; on invocation it disables and a ~300x200px centred backdropped progress modal with spinner, heading and text appears with no close control, blocking interaction until replaced by the success/failure notice."
     },
     {
       "id": "VIS-04",
@@ -282,62 +278,52 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "For below-Contributor users the restore control is absent on every row while the grid remains visible; no disabled control or access-denied message; layout consistent."
     },
     {
-      "id": "FUNC-02",
+      "id": "FUNC-01",
       "statement": "The restore action is immediate with no confirmation step; the blocking progress indicator prevents navigation or other actions until the restore completes or fails, and the restore control stays disabled until completion or dismissal.",
       "acceptance": "Per Jira ACs — no confirmation, blocking until completion/failure, control re-enables per state rules. Not verified in this handoff."
     },
     {
-      "id": "FUNC-03",
-      "statement": "The progress modal enters the visible blocking state when the restore mutation is called, blocks interaction/navigation for the full duration regardless of section size, and is replaced by the success or failure notice on completion.",
-      "acceptance": "Per Jira ACs — modal visible from mutation start to completion at any size; then success/failure notice. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-04",
+      "id": "FUNC-02",
       "statement": "Hierarchy reconstructed from deletion metadata; each child's parked state read from the clause instance state flag; separately deleted children excluded; content returned matches the deletion snapshot, not current spec state.",
       "acceptance": "Per Jira ACs — deletion-snapshot fidelity with preserved parked state and excluded separately-deleted children. Not verified in this handoff."
     },
     {
-      "id": "FUNC-05",
-      "statement": "On successful restore the user receives a confirmation notice confirming the section and descendants were restored as one unit and that parked state, provenance and separately-deleted-child rules were honoured, and the blocking progress modal is dismissed.",
-      "acceptance": "Per Jira ACs — success confirmation after completion, conveys atomic unit and rule-honouring outcome, progress modal dismissed. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-06",
+      "id": "FUNC-03",
       "statement": "Parked child clauses remain parked after restore and non-parked children come back live; the parked flag is read per child and preserved; the restore never unparks anything and only reverses the deletion.",
       "acceptance": "Per Jira ACs — parked-state preservation; restore never unparks. Not verified in this handoff."
     },
     {
-      "id": "FUNC-07",
+      "id": "FUNC-04",
       "statement": "Restore returns the deletion-time snapshot from stored provenance, not a reconstruction from current data, so post-deletion edits do not affect the restored content.",
       "acceptance": "Per Jira ACs — deletion-time snapshot, unaffected by later edits. Not verified in this handoff."
     },
     {
-      "id": "FUNC-08",
-      "statement": "Very large sections restore atomically with no ceiling, committing the whole tree in one transaction; if it cannot complete nothing is restored and the specification is left untouched; no partial restore offered.",
+      "id": "FUNC-05",
+      "statement": "Very large sections restore atomically with no ceiling, committing the whole tree in one transaction; if it cannot complete nothing is restored and the specification is left untouched; no partial restore offered; the blocking indicator remains visible for the full duration at any size.",
       "acceptance": "Per Jira ACs — atomic all-or-nothing at any size, no limit, no partial; blocking indicator visible for full duration. Not verified in this handoff."
     },
     {
-      "id": "FUNC-09",
+      "id": "FUNC-06",
       "statement": "Before restore the backend validates a valid clause parent exists (original container or restructure replacement); a merely still-deleted parent is not this case; on failure the restore does not proceed, no picker is shown, the Trash entry remains, and the failure is signalled to show the notice.",
       "acceptance": "Per Jira ACs — pre-restore parent validation, distinction from still-deleted-parent, failure signalling, entry retained. Not verified in this handoff."
     },
     {
-      "id": "FUNC-10",
+      "id": "FUNC-07",
       "statement": "A separately deleted child clause (with its own deletion event) remains deleted and stays in Trash after section restore; the restore reads only the section's deletion event and reverses only the section's deletion.",
       "acceptance": "Per Jira ACs — separately deleted children excluded and remain in Trash. Not verified in this handoff."
     },
     {
-      "id": "FUNC-11",
-      "statement": "The backend checks whether a deleted child's parent is also deleted; if so the child restore is withheld and no action is shown, distinct from the no-valid-parent case; the user is not asked to nominate a destination.",
+      "id": "FUNC-08",
+      "statement": "The backend checks whether a deleted child's parent is also deleted; if so the child restore is withheld and no action is shown, distinct from the no-valid-parent case; the user must restore the parent section first, which brings back the child if not separately deleted.",
       "acceptance": "Per Jira ACs — child restore withheld while parent deleted, distinct from no-valid-parent, no destination prompt. Not verified in this handoff."
     },
     {
-      "id": "FUNC-12",
+      "id": "FUNC-09",
       "statement": "The restore runs as a single atomic transaction; on any failure it rolls back, no content is written, no Trash entry is consumed, and the failure is signalled to show the restore-failed notice; an entry is consumed only by a restore that succeeded.",
       "acceptance": "Per Jira ACs — atomic rollback with untouched spec, unconsumed entry, failure signalling. Not verified in this handoff."
     },
     {
-      "id": "FUNC-13",
+      "id": "FUNC-10",
       "statement": "The frontend checks permission on load/row render; below Contributor the restore action component is not mounted, applying the restore-time permission rule (owned elsewhere) to UI visibility.",
       "acceptance": "Per Jira ACs — permission check gating whether the restore action mounts. Not verified in this handoff."
     }
@@ -345,7 +331,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "overview": {
     "map": [
       {
-        "screen": "Deleted Content (Trash) grid",
+        "screen": "Deleted Content (Trash) grid — enhances the existing spec-clauses-content deleted view",
         "parts": [
           "p1",
           "p2"
@@ -357,10 +343,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "VIS-07",
           "VIS-09",
           "FUNC-01",
-          "FUNC-02",
-          "FUNC-10",
-          "FUNC-11",
-          "FUNC-13"
+          "FUNC-07",
+          "FUNC-08",
+          "FUNC-10"
         ]
       },
       {
@@ -370,8 +355,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p7"
         ],
         "requirements": [
-          "FUNC-03",
-          "FUNC-08"
+          "VIS-03",
+          "FUNC-05"
         ]
       },
       {
@@ -381,9 +366,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-04",
-          "FUNC-04",
-          "FUNC-06",
-          "FUNC-07"
+          "FUNC-02",
+          "FUNC-03",
+          "FUNC-04"
         ]
       },
       {
@@ -392,8 +377,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "p4"
         ],
         "requirements": [
-          "VIS-05",
-          "FUNC-05"
+          "VIS-05"
         ]
       },
       {
@@ -403,7 +387,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-06",
-          "FUNC-09"
+          "FUNC-06"
         ]
       },
       {
@@ -413,7 +397,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-08",
-          "FUNC-12"
+          "FUNC-09"
         ]
       }
     ]
@@ -425,7 +409,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Deleted Content trash grid",
       "classification": "EXTENSION",
       "component": "nb-table",
-      "change": "Extend the existing Lattira Spec deleted-content (deleted tab) grid to add a far-right actions column carrying the restore control; header row plus scrollable body, one row per deleted section entry, read-only until a row action.",
+      "change": "Extend the existing spec-clauses-content deleted-content grid to add a far-right actions column carrying the restore control; header row plus scrollable body, one row per deleted section, read-only until a row action.",
       "spec": [
         {
           "prop": "columns",
@@ -474,7 +458,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SpecOverviewDeletedContentComponent",
-        "rules": "Follows the deleted-content deleted-tab pattern (VIS-01); descendants and children of still-deleted parents are not separate rows (FUNC-01, VIS-07)."
+        "rules": "Follows the deleted-content deleted-tab pattern (VIS-01); descendants and children of still-deleted parents are not separate rows (VIS-07, FUNC-07, FUNC-08)."
       }
     },
     {
@@ -483,7 +467,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Restore action control",
       "classification": "NET-NEW",
       "component": "_proposed/section-restore-action-menu",
-      "change": "Far-right 3-dots (kebab) control in each row's actions column, mirroring the existing deleted-project-list 'restore project' pattern; clicking the kebab reveals the Restore action; invoking it disables the control and opens the blocking progress modal with no confirmation. Conditionally mounted — absent for below-Contributor users.",
+      "change": "Far-right 3-dots (kebab) control in each row's actions column mirroring the existing deleted-project-list 'restore project' pattern; clicking reveals the Restore action; invoking it disables the control and opens the blocking progress modal with no confirmation. Conditionally mounted — absent for below-Contributor users.",
       "spec": [
         {
           "prop": "trigger",
@@ -534,7 +518,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreActionMenuComponent",
-        "rules": "3-dots reveal mirrors deleted-project-list (VIS-02, VIS-03); mount gated on Contributor+ (VIS-09, FUNC-13); no confirmation (FUNC-02)."
+        "rules": "3-dots reveal mirrors deleted-project-list (VIS-02, VIS-03); mount gated on Contributor+ (VIS-09, FUNC-10); no confirmation (FUNC-01)."
       }
     },
     {
@@ -595,7 +579,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreProgressComponent",
-        "rules": "Blocking, non-dismissible for the full synchronous restore at any size (FUNC-03, FUNC-08)."
+        "rules": "Blocking, non-dismissible for the full synchronous restore at any size (VIS-03, FUNC-05)."
       }
     },
     {
@@ -643,7 +627,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Restore success toast",
       "classification": "NET-NEW",
       "component": "_proposed/restore-success-toast",
-      "change": "Rework applied: the success notice now follows the existing platform toast pattern rather than an nb-modal. Shown after the progress modal closes on success — checkmark cue, 'Section restored' heading, one-unit summary text, positive green accent; user-dismissible or auto-dismisses after a few seconds. No governed transient-toast primitive exists in the Nimbus pack, so it is NET-NEW.",
+      "change": "Success notice shown after the progress modal closes on success, following the existing platform toast pattern — checkmark cue, 'Section restored' heading, one-unit summary text, positive green accent; user-dismissible or auto-dismisses after a few seconds. No governed transient-toast primitive exists in the Nimbus pack, so NET-NEW.",
       "spec": [
         {
           "prop": "success cue",
@@ -662,7 +646,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "placement",
-          "value": "transient toast per existing platform pattern (e.g. bottom/top corner), not a centred modal",
+          "value": "transient toast per existing platform pattern, not a centred modal",
           "token": null
         },
         {
@@ -691,7 +675,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreOutcomeComponent",
-        "rules": "Follows existing platform toast pattern with positive success cue (VIS-05, FUNC-05)."
+        "rules": "Follows existing platform toast pattern with positive success cue (VIS-05)."
       }
     },
     {
@@ -734,7 +718,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "NoValidClauseParentNoticeComponent",
-        "rules": "No destination picker; distinct from still-deleted-parent case (VIS-06, FUNC-09)."
+        "rules": "No destination picker; distinct from still-deleted-parent case (VIS-06, FUNC-06)."
       }
     },
     {
@@ -777,7 +761,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "RestoreFailedNoticeComponent",
-        "rules": "Atomic rollback, entry not consumed (VIS-08, FUNC-12)."
+        "rules": "Atomic rollback, entry not consumed (VIS-08, FUNC-09)."
       }
     },
     {
@@ -824,7 +808,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "Specification Contents panel",
-        "rules": "Existing components/layout; parked vs live distinction preserved (VIS-04, FUNC-04/06/07)."
+        "rules": "Existing components/layout; parked vs live distinction preserved (VIS-04, FUNC-02/03/04)."
       }
     }
   ],
@@ -836,9 +820,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'the success notice toast message should follow existing pattern available on the platform': reshaped the success notice (p4) from an nb-modal into a transient toast that follows the existing platform toast pattern — checkmark cue, 'Section restored' heading and positive green accent, user-dismissible or auto-dismissing — classified NET-NEW as _proposed/restore-success-toast because the Nimbus pack has no governed transient-toast primitive.",
-        "Updated VIS-05 and the success-notice screen mapping to describe the toast form, and revised translation_rules to say the success notice follows the platform toast pattern while warning/failure notices stay on nb-modal.",
-        "Copy-and-pattern-only change to a single notice with no parts added or removed to the flow beyond reclassifying p4, so this is a patch bump."
+        "Applied Rework 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype .../spec-clauses-content/prototype, now I need that to be enhanced by adding a restore trigger (mirrorring the existing deleted project page), progress/loading state, success notice, restore failed': reframed the deliverable to ONE prototype built on the existing spec-clauses-content deleted-content view with an in-page state switcher reaching every state, instead of separate per-notice prototypes.",
+        "Updated contract_split and translation_rules to state the single prototype enhances the existing deleted-content view by adding the restore trigger (mirroring the deleted-project-list restore pattern, p2), the progress/loading modal (p3/p7), the success toast (p4) and the restore-failed notice (p6).",
+        "No parts added or removed and no variant/behaviour changed — copy/framing-only realignment of the deliverable, so this is a patch bump."
       ]
     }
   ],
@@ -862,7 +846,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-01",
-      "label": "The success notice now follows the existing platform toast pattern per Rework, but the Nimbus pack has no governed transient-toast primitive (p4 is _proposed/restore-success-toast). Confirm the exact platform toast placement/duration tokens and govern the primitive.",
+      "label": "Success notice follows the existing platform toast pattern per Rework, but the Nimbus pack has no governed transient-toast primitive (p4 is _proposed/restore-success-toast). Confirm the exact platform toast placement/duration tokens and govern the primitive.",
       "owner": "design-system",
       "blocking": false
     }
