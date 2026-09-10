@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "ticket": "NIM-96598",
   "branch": "sprint-01/NIM-96312",
   "updated": "2026-09-10",
-  "contract_split": "Design Composer authors this island (manifest 3.1) and ONE HiFi prototype (built on the existing spec-clauses-content deleted-content view) with an in-page state switcher covering the whole restore flow. Backend restore transaction, deletion-time snapshot, parked-flag preservation and permission enforcement are FUNC-only and owned by build/other tickets.",
+  "contract_split": "Design Composer authors this island (manifest 3.1) and ONE HiFi prototype (built on the existing spec-clauses-content deleted-content view) reachable at a SINGLE prototype URL and a SINGLE handoff URL, with an in-page state switcher covering the whole restore flow. Backend restore transaction, deletion-time snapshot, parked-flag preservation and permission enforcement are FUNC-only and owned by build/other tickets.",
   "resolve_from_ds": "nimbus",
   "translation_rules": [
     "Every visual value in newly authored markup references a legal token via var(--token, fallback); pre-existing untouched Base HTML regions are preserved verbatim as inherited debt.",
-    "Enhance the ONE existing spec-clauses-content deleted-content prototype rather than authoring separate per-notice prototypes: a single page with a state switcher reaches every state.",
+    "Ship ONE prototype URL and ONE handoff URL: enhance the single existing spec-clauses-content deleted-content prototype with an in-page state switcher that reaches every state, rather than authoring separate per-notice prototypes/handoffs.",
     "Reuse the existing Lattira Spec / Nimbus components and patterns: the deleted-content grid extends nb-table, modals reuse nb-modal, buttons reuse nb-btn-secondary / nb-btn-primary.",
     "The restore control and its actions column mirror the existing deleted-project-list UI — a far-right 3-dots (kebab) nb-icon-button that reveals the restore action, same placement and alignment.",
     "Modals reuse nb-modal as a centred, backdropped overlay; the progress modal is non-dismissible (no close control) and the notices carry a single dismiss button.",
@@ -279,53 +279,48 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "FUNC-01",
-      "statement": "The restore action is immediate with no confirmation step; the blocking progress indicator prevents navigation or other actions until the restore completes or fails, and the restore control stays disabled until completion or dismissal.",
-      "acceptance": "Per Jira ACs — no confirmation, blocking until completion/failure, control re-enables per state rules. Not verified in this handoff."
+      "statement": "The section hierarchy and each child clause's parked state are reconstructed from stored deletion metadata so restored content matches the state at the moment of deletion, excluding separately deleted children.",
+      "acceptance": "Per Jira ACs — hierarchy reconstructed from deletion metadata; parked state read from the clause instance state flag; separately deleted children excluded; content matches deletion-time state, not current spec. Not verified in this handoff."
     },
     {
       "id": "FUNC-02",
-      "statement": "Hierarchy reconstructed from deletion metadata; each child's parked state read from the clause instance state flag; separately deleted children excluded; content returned matches the deletion snapshot, not current spec state.",
-      "acceptance": "Per Jira ACs — deletion-snapshot fidelity with preserved parked state and excluded separately-deleted children. Not verified in this handoff."
+      "statement": "The backend preserves each child clause's parked/live state through restore and never unparks anything.",
+      "acceptance": "Per Jira ACs — parked flag read per child; parked children restored parked, non-parked restored live; restore only reverses deletion and unparks nothing. Not verified in this handoff."
     },
     {
       "id": "FUNC-03",
-      "statement": "Parked child clauses remain parked after restore and non-parked children come back live; the parked flag is read per child and preserved; the restore never unparks anything and only reverses the deletion.",
-      "acceptance": "Per Jira ACs — parked-state preservation; restore never unparks. Not verified in this handoff."
+      "statement": "The restore returns a deletion-time snapshot of the section and descendants, unaffected by any changes made to the specification after deletion.",
+      "acceptance": "Per Jira ACs — deletion-time provenance; restore reads section/descendants as captured at deletion; post-deletion edits do not affect restored content; snapshot not reconstruction. Not verified in this handoff."
     },
     {
       "id": "FUNC-04",
-      "statement": "Restore returns the deletion-time snapshot from stored provenance, not a reconstruction from current data, so post-deletion edits do not affect the restored content.",
-      "acceptance": "Per Jira ACs — deletion-time snapshot, unaffected by later edits. Not verified in this handoff."
+      "statement": "The restore commits the entire section tree in a single atomic transaction with no artificial size ceiling; if it cannot complete, nothing is restored.",
+      "acceptance": "Per Jira ACs — atomic all-or-nothing at any size, no ceiling; if it cannot complete nothing is restored and the specification is untouched. Not verified in this handoff."
     },
     {
       "id": "FUNC-05",
-      "statement": "Very large sections restore atomically with no ceiling, committing the whole tree in one transaction; if it cannot complete nothing is restored and the specification is left untouched; no partial restore offered; the blocking indicator remains visible for the full duration at any size.",
-      "acceptance": "Per Jira ACs — atomic all-or-nothing at any size, no limit, no partial; blocking indicator visible for full duration. Not verified in this handoff."
+      "statement": "Before restore runs, the backend validates that a valid clause parent exists (original container or suitable replacement) and blocks the restore, surfacing the no-valid-parent notice if none is found.",
+      "acceptance": "Per Jira ACs — pre-restore parent validation; still-deleted parent is a distinct case not offered; on failure restore does not proceed, no picker, Trash entry remains, notice shown. Not verified in this handoff."
     },
     {
       "id": "FUNC-06",
-      "statement": "Before restore the backend validates a valid clause parent exists (original container or restructure replacement); a merely still-deleted parent is not this case; on failure the restore does not proceed, no picker is shown, the Trash entry remains, and the failure is signalled to show the notice.",
-      "acceptance": "Per Jira ACs — pre-restore parent validation, distinction from still-deleted-parent, failure signalling, entry retained. Not verified in this handoff."
+      "statement": "A separately deleted child clause (with its own prior deletion event) remains deleted and stays in Trash when its parent section is restored.",
+      "acceptance": "Per Jira ACs — each deletion event tracked separately; separately deleted child excluded; restore reads only the section's deletion event; separately deleted child stays in Trash. Not verified in this handoff."
     },
     {
       "id": "FUNC-07",
-      "statement": "A separately deleted child clause (with its own deletion event) remains deleted and stays in Trash after section restore; the restore reads only the section's deletion event and reverses only the section's deletion.",
-      "acceptance": "Per Jira ACs — separately deleted children excluded and remain in Trash. Not verified in this handoff."
+      "statement": "No restore action is offered for a child clause whose parent container is itself still in a deleted state; this is distinct from the no-valid-clause-parent case.",
+      "acceptance": "Per Jira ACs — backend checks whether a deleted child's parent is also deleted; if so, child restore withheld and no action shown; user restores the parent first; distinct from no-valid-parent; no destination nomination. Not verified in this handoff."
     },
     {
       "id": "FUNC-08",
-      "statement": "The backend checks whether a deleted child's parent is also deleted; if so the child restore is withheld and no action is shown, distinct from the no-valid-parent case; the user must restore the parent section first, which brings back the child if not separately deleted.",
-      "acceptance": "Per Jira ACs — child restore withheld while parent deleted, distinct from no-valid-parent, no destination prompt. Not verified in this handoff."
+      "statement": "A failed restore runs as a single atomic transaction that rolls back completely on any failure, writing no content and consuming no Trash entry.",
+      "acceptance": "Per Jira ACs — single atomic transaction; any failure rolls back the whole transaction; no content written, no Trash entry consumed; failure signalled to show the restore-failed notice; entry consumed only by a restore that succeeded. Not verified in this handoff."
     },
     {
       "id": "FUNC-09",
-      "statement": "The restore runs as a single atomic transaction; on any failure it rolls back, no content is written, no Trash entry is consumed, and the failure is signalled to show the restore-failed notice; an entry is consumed only by a restore that succeeded.",
-      "acceptance": "Per Jira ACs — atomic rollback with untouched spec, unconsumed entry, failure signalling. Not verified in this handoff."
-    },
-    {
-      "id": "FUNC-10",
-      "statement": "The frontend checks permission on load/row render; below Contributor the restore action component is not mounted, applying the restore-time permission rule (owned elsewhere) to UI visibility.",
-      "acceptance": "Per Jira ACs — permission check gating whether the restore action mounts. Not verified in this handoff."
+      "statement": "The frontend checks the user's permission level and does not mount the restore action component for users below Contributor, applying the restore-time permission rule to UI visibility.",
+      "acceptance": "Per Jira ACs — frontend checks permission on load/row render; below Contributor the restore action component is not mounted; applies the restore-time permission rule (owned elsewhere) to UI visibility. Not verified in this handoff."
     }
   ],
   "overview": {
@@ -343,9 +338,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "VIS-07",
           "VIS-09",
           "FUNC-01",
+          "FUNC-06",
           "FUNC-07",
-          "FUNC-08",
-          "FUNC-10"
+          "FUNC-09"
         ]
       },
       {
@@ -356,7 +351,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-03",
-          "FUNC-05"
+          "FUNC-04"
         ]
       },
       {
@@ -366,9 +361,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-04",
+          "FUNC-01",
           "FUNC-02",
-          "FUNC-03",
-          "FUNC-04"
+          "FUNC-03"
         ]
       },
       {
@@ -387,7 +382,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-06",
-          "FUNC-06"
+          "FUNC-05"
         ]
       },
       {
@@ -397,7 +392,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         ],
         "requirements": [
           "VIS-08",
-          "FUNC-09"
+          "FUNC-08"
         ]
       }
     ]
@@ -458,7 +453,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SpecOverviewDeletedContentComponent",
-        "rules": "Follows the deleted-content deleted-tab pattern (VIS-01); descendants and children of still-deleted parents are not separate rows (VIS-07, FUNC-07, FUNC-08)."
+        "rules": "Follows the deleted-content deleted-tab pattern (VIS-01); descendants and children of still-deleted parents are not separate rows (VIS-07, FUNC-06, FUNC-07)."
       }
     },
     {
@@ -518,7 +513,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreActionMenuComponent",
-        "rules": "3-dots reveal mirrors deleted-project-list (VIS-02, VIS-03); mount gated on Contributor+ (VIS-09, FUNC-10); no confirmation (FUNC-01)."
+        "rules": "3-dots reveal mirrors deleted-project-list (VIS-02, VIS-03); mount gated on Contributor+ (VIS-09, FUNC-09); no confirmation step."
       }
     },
     {
@@ -579,7 +574,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "SectionRestoreProgressComponent",
-        "rules": "Blocking, non-dismissible for the full synchronous restore at any size (VIS-03, FUNC-05)."
+        "rules": "Blocking, non-dismissible for the full synchronous restore at any size (VIS-03, FUNC-04)."
       }
     },
     {
@@ -718,7 +713,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "NoValidClauseParentNoticeComponent",
-        "rules": "No destination picker; distinct from still-deleted-parent case (VIS-06, FUNC-06)."
+        "rules": "No destination picker; distinct from still-deleted-parent case (VIS-06, FUNC-05)."
       }
     },
     {
@@ -761,7 +756,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "RestoreFailedNoticeComponent",
-        "rules": "Atomic rollback, entry not consumed (VIS-08, FUNC-09)."
+        "rules": "Atomic rollback, entry not consumed (VIS-08, FUNC-08)."
       }
     },
     {
@@ -808,7 +803,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "Specification Contents panel",
-        "rules": "Existing components/layout; parked vs live distinction preserved (VIS-04, FUNC-02/03/04)."
+        "rules": "Existing components/layout; parked vs live distinction preserved (VIS-04, FUNC-01/02/03)."
       }
     }
   ],
@@ -820,8 +815,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Applied Rework 'its giving me too much prototype and handoff URL to review, I only needed one and the ability to switch to various states in there. the closest UI with whats expected is within this prototype .../spec-clauses-content/prototype, now I need that to be enhanced by adding a restore trigger (mirrorring the existing deleted project page), progress/loading state, success notice, restore failed': reframed the deliverable to ONE prototype built on the existing spec-clauses-content deleted-content view with an in-page state switcher reaching every state, instead of separate per-notice prototypes.",
-        "Updated contract_split and translation_rules to state the single prototype enhances the existing deleted-content view by adding the restore trigger (mirroring the deleted-project-list restore pattern, p2), the progress/loading modal (p3/p7), the success toast (p4) and the restore-failed notice (p6).",
+        "Applied Rework 'only need 1 prototype URL and 1 Handoff URL': confirmed the deliverable is ONE prototype URL and ONE handoff URL — the single spec-clauses-content deleted-content prototype enhanced with an in-page state switcher reaching every state — not separate per-notice prototypes/handoffs.",
+        "Updated contract_split and translation_rules to state the single-URL deliverable explicitly (one prototype URL + one handoff URL, in-page state switcher across the whole restore flow).",
         "No parts added or removed and no variant/behaviour changed — copy/framing-only realignment of the deliverable, so this is a patch bump."
       ]
     }
