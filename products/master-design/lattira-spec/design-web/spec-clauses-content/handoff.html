@@ -207,21 +207,28 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "design_system": "nimbus",
     "tiers": [
       "core"
-    ],
-    "title": "Specification — Clauses / Content"
+    ]
   },
-  "title": "Specification — Clauses / Content — seeded master (1:1 production capture)",
-  "version": "1.0.0",
-  "status": "approved",
-  "ticket": null,
-  "branch": "seed/lattira-spec-project-dashboard-specs",
-  "updated": "2026-09-03",
-  "contract_split": "SEED handoff — documents the page as production ships it (app-dev, verified capture). Behaviour owned by the live Angular app (nimbus-api@dev); ticket-less.",
+  "title": "Specification Deleted Content — deleted sections trash listing with whole-section restore flow",
+  "version": "1.3.5",
+  "status": "ready-for-build",
+  "ticket": "NIM-96598",
+  "branch": "sprint-01/NIM-96312",
+  "updated": "2026-09-10",
+  "contract_split": "Design owns the deleted-content table layout/columns/empty state following the existing Lattira Spec deleted-content pattern, the Contributor-gated per-row Restore action (a 3-dots kebab button on the right of the actions column that reveals the Restore action, mirroring the existing deleted project list UI), and the four restore-flow surfaces: progress modal, success notice, restore-failed notice, no-valid-parent notice (parts 5, 9, 10, 11, 12, 13, 14, 15, 16, 17). This ships as ONE prototype for spec-clauses-content with an in-page state switcher covering all listed states, and ONE handoff URL, per the Rework instruction. All restore data behaviour — atomic transaction, deletion-time snapshot, parked-flag preservation, valid-parent validation, still-deleted-parent withholding, separately-deleted-child exclusion, permission enforcement (FUNC-01..09) — is owned by the live Angular app (nimbus-api@dev). App-bar, tabs, search, spec header and cookie banner remain governed production truth.",
   "resolve_from_ds": "Everything not under parts resolves from design-system/nimbus.",
   "translation_rules": [
-    "Part fields are the contract; reference/lattira-spec/spec-clauses-content/ is pixel truth.",
+    "Part fields are the contract; reference/lattira-spec/spec-clauses-content/ is pixel truth for untouched regions.",
     "Token refs are css_vars from design-system/nimbus/build/tokens.flat.json.",
-    "fe_mapping.target names the real component in nimbus-api@dev."
+    "fe_mapping.target names the real component in nimbus-api@dev.",
+    "Untouched seed regions keep production CSS verbatim (inherited raw hex); only new/changed restore-flow markup is tokenised.",
+    "Blue text is reserved for hyperlinks; all non-link information renders in black text.",
+    "The deleted-content page UI follows the existing Lattira Spec deleted-content pattern at clauses/deleted-content.",
+    "The three notice modals (progress, failure, no-valid-parent) share one small centred ~300x200px nb-modal geometry and semi-transparent scrim; only icon/cue colour and copy differ per state.",
+    "The success outcome notice follows the existing platform toast pattern (not the small-modal geometry).",
+    "The per-row Restore control mirrors the existing deleted project list UI: a 3-dots kebab button on the right side of the actions column that, when clicked, reveals the Restore action — no inline confirmation.",
+    "There is ONE prototype URL and ONE handoff URL for this page, exposing every listed state via an in-page state switcher — no separate per-surface prototypes or handoffs.",
+    "Restore-flow surfaces adopt existing Lattira Spec design-system styling: same nb-modal shell, nb-btn-secondary/nb-btn-primary controls, nb-grid-header/nb-grid-row table pattern and nb-badge chips already used across the spec pages."
   ],
   "readiness": {
     "agent_ready": true,
@@ -231,25 +238,100 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Master renders 1:1 with the verified capture.",
-      "acceptance": "Offline render within the 3% pixel budget."
-    },
-    {
-      "id": "FUNC-*",
-      "statement": "Page behaviour (routing, data, spec/clause operations).",
-      "acceptance": "Owned by the production app — out of scope for a ticket-less seed."
+      "statement": "The Deleted Content page displays a grid listing all deleted sections following the existing Lattira Spec deleted-content pattern (clauses/deleted-content), one row per deleted section entry with name, deletion date, and actions columns. Section entries appear at the level they were deleted; descendant clauses are not separate rows. Header row + scrollable body; read-only until a row action.",
+      "acceptance": "Grid renders one row per deleted section entry with name/date/actions columns following the existing pattern; descendants not shown separately; header row and scrollable body present; read-only until a row action."
     },
     {
       "id": "VIS-02",
-      "statement": "Clause tab strip shows all six tabs with counts.",
-      "acceptance": "Contents active; Schedules/Updates/Spec notes/Publish history/Deleted present (callout 5)."
+      "statement": "A restore action is added to each trash grid row following the existing deleted project list pattern: a 3-dots kebab button on the right of the actions column that reveals the Restore action. Invoking restore disables the control and immediately shows the blocking progress modal; no confirmation step.",
+      "acceptance": "Each row shows a 3-dots button on the right of the actions column; clicking reveals the Restore action; invoking disables the control and immediately shows the blocking progress modal with no confirmation."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "The Section Restore Progress modal is a lightweight ~300x200px centred surface overlaying the Trash page with a semi-transparent backdrop, containing a spinner/progress bar, a 'Restoring section' heading and brief text, rendered via SectionRestoreProgressComponent, with no close button.",
+      "acceptance": "Centred blocking modal ~300x200px with backdrop, spinner/progress bar, 'Restoring section' heading, explanatory text, no manual dismiss control."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "The Specification Contents panel shows a hierarchical tree/outline of sections and clauses; the restored section appears in its original position, parked child clauses visually distinguished (icon/label/muted styling) from live clauses using existing panel components, with no 'newly restored' badge/highlight.",
+      "acceptance": "After restore, the section appears in its original hierarchical position using existing components; parked clauses visually distinguished from live; no restored badge/highlight."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "The SectionRestoreOutcomeComponent success confirmation is displayed after the progress modal closes as a toast/banner/small modal with a success icon (checkmark), a 'Section restored' heading, brief one-unit summary text, positive/green cues, and user- or auto-dismiss behaviour; it follows the existing platform toast pattern.",
+      "acceptance": "On success the outcome notice follows the existing platform toast pattern, shows a success icon, 'Section restored'-style heading, brief text, positive cues, and dismisses manually or automatically."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "The No Valid Clause Parent Available Notice is a lightweight centred modal with semi-transparent backdrop, warning icon, 'No valid clause parent available' heading, explanatory text that the original location no longer exists, a single dismiss button, sized like the other notice modals, rendered via NoValidClauseParentNoticeComponent; no destination picker.",
+      "acceptance": "When no valid parent exists, a centred modal with backdrop, warning icon, 'No valid clause parent available'-style heading, explanatory text and a single dismiss button is shown, with no destination picker."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "The Restore Failed Notice is a lightweight centred modal with semi-transparent backdrop shown after the progress modal when the restore transaction fails, containing an error icon, a 'Restore failed' heading, text stating the restore did not complete, nothing was restored and the Trash entry remains so the user can try again, a single dismiss button, sized like the other notice modals, rendered via RestoreFailedNoticeComponent.",
+      "acceptance": "On failure a centred modal with backdrop, error icon, 'Restore failed'-style heading, explanatory text about nothing restored and retry availability, and a single dismiss button is shown."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "The restore action control (3-dots kebab / Restore item) is conditionally rendered by permission level: for users below Contributor it is not displayed on any row while the grid and rows remain visible; the actions column is empty or shows only other permitted actions, with no disabled button or access-denied message.",
+      "acceptance": "For users below Contributor, no restore control renders on any row while the grid and entries stay visible; no disabled control or access-denied message."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "A child clause entry does not appear as a restorable item in the Trash grid while its parent is still deleted; the Trash listing shows only restorable entries and descendants of a deleted section are not listed separately but travel with the section.",
+      "acceptance": "In the Trash grid, a child whose parent is still deleted shows no separate restorable row or restore action; descendants are not listed separately."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "The section hierarchy and each child clause's parked state are reconstructed from stored deletion metadata so restored content matches the state at the moment of deletion, excluding separately deleted children.",
+      "acceptance": "Verified via Jira acceptance criteria: hierarchy reconstructed from stored deletion metadata; parked state read from the clause instance state flag; separately deleted children remain deleted and excluded; content matches deletion-time state, not current state."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "The backend preserves each child clause's parked/live state through restore and never unparks anything.",
+      "acceptance": "Verified via Jira acceptance criteria: parked flag read per child; parked children restore parked, non-parked restore live; restore only reverses deletion and unparks nothing."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "The restore returns a deletion-time snapshot of the section and descendants, unaffected by any changes made to the specification after deletion.",
+      "acceptance": "Verified via Jira acceptance criteria: deletion-time provenance stored; restore reads section/descendants as captured at deletion; post-deletion edits do not affect restored content; snapshot not reconstruction."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "The restore commits the entire section tree in a single atomic transaction with no artificial size ceiling; if it cannot complete, nothing is restored.",
+      "acceptance": "Verified via Jira acceptance criteria: any-size sections commit atomically with no ceiling; if the transaction cannot complete nothing is restored and the specification is untouched."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Before restore runs, the backend validates that a valid clause parent exists (original container or suitable replacement) and blocks the restore, surfacing the no-valid-parent notice if none is found.",
+      "acceptance": "Verified via Jira acceptance criteria: pre-restore validation confirms a valid parent; a still-deleted parent is a distinct case not offered; if none found, restore does not proceed, entry remains, and the no-valid-parent notice is shown; no destination picker."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "A separately deleted child clause (with its own prior deletion event) remains deleted and stays in Trash when its parent section is restored.",
+      "acceptance": "Verified via Jira acceptance criteria: each deletion event tracked separately; a child with its own deletion event is excluded from the section's restore; restore reads only the section's deletion event; separately deleted child stays deleted in Trash."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "No restore action is offered for a child clause whose parent container is itself still in a deleted state; this is distinct from the no-valid-clause-parent case.",
+      "acceptance": "Verified via Jira acceptance criteria: backend checks whether a deleted child's parent is also deleted; if so child restore is withheld and no action shown; user restores the parent section first; distinct from no-valid-parent; no destination nomination requested."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "A failed restore runs as a single atomic transaction that rolls back completely on any failure, writing no content and consuming no Trash entry.",
+      "acceptance": "Verified via Jira acceptance criteria: any failure rolls back the whole transaction; no content written, no Trash entry consumed; failure surfaced to frontend which shows the restore-failed notice; an entry is consumed only by a successful restore."
+    },
+    {
+      "id": "FUNC-09",
+      "statement": "The frontend checks the user's permission level and does not mount the restore action component for users below Contributor, applying the restore-time permission rule to UI visibility.",
+      "acceptance": "Verified via Jira acceptance criteria: frontend checks permission on page load or row render; below Contributor the restore action component is not mounted; applies the externally-owned restore-time permission rule to UI visibility."
     }
   ],
   "overview": {
     "frames": [
       {
         "label": "anatomy — see parts",
-        "html": "<div style='font-family:Arial,sans-serif;padding:8px;border:1px solid #dbe0de;border-radius:4px'>See parts[] for measured frames.</div>"
+        "html": "<div style='font-family:Arial,sans-serif;padding:8px;border:1px solid #dbe0de;border-radius:4px'>Deleted tab active; trash table (parts 9,11) follows the existing Lattira Spec deleted-content pattern and gains a far-right 3-dots kebab Restore action (part 12, Contributor-gated) mirroring the deleted project list. Clicking the kebab reveals Restore; invoking it opens the blocking progress modal (part 13) which resolves into the success toast notice (part 14), restore-failed notice (part 15) or no-valid-parent notice (part 16). Restored content lands in the Contents panel (part 17). Ships as ONE prototype URL and ONE handoff URL with an in-page state switcher covering every listed state. See parts[].</div>"
       }
     ],
     "map": [
@@ -257,57 +339,97 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "part": "part-1",
         "callout": 1,
         "name": "App bar",
-        "classification": "REUSE",
-        "trigger": "see relationships"
+        "classification": "REUSE"
       },
       {
         "part": "part-2",
         "callout": 2,
         "name": "Org-level tab navigation",
-        "classification": "REUSE",
-        "trigger": "see relationships"
+        "classification": "REUSE"
       },
       {
         "part": "part-3",
         "callout": 3,
         "name": "Global search field",
-        "classification": "REUSE",
-        "trigger": "see relationships"
+        "classification": "REUSE"
       },
       {
         "part": "part-4",
         "callout": 4,
         "name": "Spec detail header",
-        "classification": "EXTENSION",
-        "trigger": "see relationships"
+        "classification": "EXTENSION"
       },
       {
         "part": "part-5",
         "callout": 5,
-        "name": "Clause tab strip (counted)",
-        "classification": "EXTENSION",
-        "trigger": "see relationships"
+        "name": "Clause tab strip (Deleted active)",
+        "classification": "EXTENSION"
       },
       {
         "part": "part-6",
         "callout": 6,
         "name": "Spec notes panel",
-        "classification": "EXTENSION",
-        "trigger": "see relationships"
+        "classification": "EXTENSION"
       },
       {
-        "part": "part-7",
-        "callout": 7,
-        "name": "Contents table + controls",
-        "classification": "REUSE",
-        "trigger": "see relationships"
+        "part": "part-9",
+        "callout": 9,
+        "name": "Deleted content table header",
+        "classification": "EXTENSION"
+      },
+      {
+        "part": "part-11",
+        "callout": 11,
+        "name": "Deleted content row",
+        "classification": "EXTENSION"
+      },
+      {
+        "part": "part-10",
+        "callout": 10,
+        "name": "Deleted content empty state",
+        "classification": "REUSE"
+      },
+      {
+        "part": "part-12",
+        "callout": 12,
+        "name": "Section restore action (per-row kebab)",
+        "classification": "NET-NEW"
+      },
+      {
+        "part": "part-13",
+        "callout": 13,
+        "name": "Section restore progress modal",
+        "classification": "NET-NEW"
+      },
+      {
+        "part": "part-14",
+        "callout": 14,
+        "name": "Section restore success notice",
+        "classification": "NET-NEW"
+      },
+      {
+        "part": "part-15",
+        "callout": 15,
+        "name": "Restore failed notice",
+        "classification": "NET-NEW"
+      },
+      {
+        "part": "part-16",
+        "callout": 16,
+        "name": "No valid clause parent notice",
+        "classification": "NET-NEW"
+      },
+      {
+        "part": "part-17",
+        "callout": 17,
+        "name": "Specification Contents restored view",
+        "classification": "EXTENSION"
       },
       {
         "part": "part-8",
         "callout": 8,
         "name": "Cookie consent banner",
-        "classification": "REUSE",
-        "trigger": "see relationships"
+        "classification": "REUSE"
       }
     ]
   },
@@ -317,30 +439,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 1,
       "name": "App bar",
       "classification": "REUSE",
-      "component": "nimbus/app-bar",
-      "change": "Governed role (components/nimbus.css .nb-app-bar).",
+      "component": "nb-app-bar",
+      "change": "Unchanged governed role — carried from seed verbatim.",
       "spec": [
         {
           "prop": "background",
           "value": "#5f0087",
-          "token": "--color-brand-secondary"
+          "token": "color-brand-secondary"
         },
         {
           "prop": "height",
           "value": "56px",
-          "token": "--element-nav-height"
-        },
-        {
-          "prop": "brand text",
-          "value": "16px / 500 / #ffffff",
-          "token": null,
-          "note": "16px off the rem scale — toolbar literal"
-        },
-        {
-          "prop": "avatar",
-          "value": "#34495e circle, 12.5px white initials",
-          "token": null,
-          "note": "nbs-avatar literal"
+          "token": "element-nav-height"
         }
       ],
       "states": {
@@ -365,23 +475,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 2,
       "name": "Org-level tab navigation",
       "classification": "REUSE",
-      "component": "nimbus/tab-nav",
-      "change": "Governed role (.nb-tab-nav); org-level active tab carries the inset indicator.",
+      "component": "nb-tab-nav",
+      "change": "Unchanged governed role — carried from seed verbatim.",
       "spec": [
         {
           "prop": "font",
           "value": "14px",
-          "token": "--font-size-regular"
-        },
-        {
-          "prop": "active weight",
-          "value": "600",
-          "token": "--font-weight-bold"
+          "token": "font-size-regular"
         },
         {
           "prop": "active indicator",
           "value": "inset 0 -2px 0 0 #007d9e",
-          "token": "--color-cta-primary"
+          "token": "color-cta-primary"
         }
       ],
       "states": {
@@ -409,24 +514,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 3,
       "name": "Global search field",
       "classification": "REUSE",
-      "component": "nimbus/search-field",
-      "change": "Governed role (.nb-search-field) — 46px pill, 28px radius.",
+      "component": "nb-search-field",
+      "change": "Unchanged governed role — carried from seed verbatim.",
       "spec": [
         {
           "prop": "shape",
           "value": "378×46 pill, radius 28px",
-          "token": null,
-          "note": "component geometry"
+          "token": null
         },
         {
           "prop": "border",
           "value": "2px solid #dbe0de",
-          "token": "--color-utility-grey"
-        },
-        {
-          "prop": "input",
-          "value": "14px / #333333",
-          "token": "--font-size-regular"
+          "token": "color-utility-grey"
         }
       ],
       "states": {
@@ -446,89 +545,68 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 4,
       "name": "Spec detail header",
       "classification": "EXTENSION",
-      "component": "nimbus/page-header",
-      "change": "page-header role with a breadcrumb line above the title.",
+      "component": "nb-page-header",
+      "change": "Unchanged page-header role with breadcrumb line above title — carried from seed verbatim.",
       "spec": [
         {
           "prop": "title",
           "value": "26.5px / 600 / #333333",
-          "token": "--font-size-largest",
-          "note": "1.875rem@14px root"
+          "token": "font-size-largest"
         },
         {
           "prop": "breadcrumb",
           "value": "14px / #333333",
-          "token": "--font-size-regular"
+          "token": "font-size-regular"
         }
       ],
       "states": {
         "captured": "base"
       },
       "copy": {
-        "breadcrumb": "Australia - SpeedSpec (restored)",
+        "breadcrumb": "Australia - SpeedSpec",
         "title": "{Project code - Scratchpad) - {Project title}"
       },
       "relationships": {},
       "fe_mapping": {
         "target": "nx/apps/nimbus-app/src/app/specification/clause-list",
         "rules": "spec header"
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "base — breadcrumb + title",
-            "html": "<div style=\"font-family:Arial,sans-serif;\"><div style=\"font-size:14px;color:#333\">Australia - SpeedSpec (restored)</div><div style=\"font-size:26.5px;font-weight:600;color:#333;margin-top:4px\">{Project code} - {Project title}</div></div>"
-          }
-        ]
       }
     },
     {
       "id": "part-5",
       "callout": 5,
-      "name": "Clause tab strip (counted)",
+      "name": "Clause tab strip (Deleted active)",
       "classification": "EXTENSION",
-      "component": "nimbus/tab-nav",
-      "change": "List-level tab bar with per-tab counts; active = Contents.",
+      "component": "nb-tab-nav",
+      "change": "Active tab is Deleted for this page; other tabs unchanged.",
       "spec": [
         {
           "prop": "tab",
           "value": "14px / 600 (active) / 400 (rest) / #333333",
-          "token": "--font-size-regular"
+          "token": "font-size-regular"
         },
         {
           "prop": "active indicator",
           "value": "inset 0 -2px 0 0 #007d9e",
-          "token": "--color-cta-primary"
+          "token": "color-cta-primary"
         }
       ],
       "states": {
-        "active": "Contents (0)",
-        "tabs": "Contents/Schedules/Updates/Spec notes/Publish history/Deleted"
+        "active": "Deleted tab carries the inset indicator + weight 600.",
+        "inactive": "Other tabs weight 400, no indicator."
       },
       "copy": {
-        "tabs": "Contents (0) · Schedules (0) · Updates (0) · Spec notes (0) · Publish history (0) · Deleted"
+        "tabs": "Contents · Schedules · Updates · Spec notes · Publish history · Deleted"
       },
       "relationships": {
         "routes": [
-          "/org/:id/project/:id/spec/:id/clauses/content",
-          "…/schedules",
-          "…/updates",
-          "…/spec-notes",
-          "…/publish-history",
-          "…/deleted-content"
+          "…/clauses/content",
+          "…/clauses/deleted-content"
         ]
       },
       "fe_mapping": {
         "target": "nx/apps/nimbus-app/src/app/specification/clause-list",
         "rules": "clause tab strip"
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "base — counted tabs, Contents active",
-            "html": "<div style=\"font-family:Arial,sans-serif;display:flex;gap:16px;font-size:14px;color:#333;border-bottom:1px solid #dbe0de;padding-bottom:6px\"><span style=\"font-weight:600;box-shadow:inset 0 -2px 0 0 #007d9e;padding-bottom:6px\">Contents (0)</span><span style=\"font-weight:400\">Schedules (0)</span><span style=\"font-weight:400\">Updates (0)</span><span style=\"font-weight:400\">Spec notes (0)</span><span style=\"font-weight:400\">Publish history (0)</span><span style=\"font-weight:400\">Deleted</span></div>"
-          }
-        ]
       }
     },
     {
@@ -536,19 +614,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 6,
       "name": "Spec notes panel",
       "classification": "EXTENSION",
-      "component": "nimbus/empty-state",
-      "change": "Side panel: 16px heading + empty-state body copy.",
+      "component": "nb-empty-state-body",
+      "change": "Unchanged side panel with heading + empty-state body — carried from seed verbatim.",
       "spec": [
         {
           "prop": "heading",
           "value": "16px / 600 / #333333",
-          "token": null,
-          "note": "16px off the rem scale"
+          "token": null
         },
         {
           "prop": "body",
           "value": "14px / 400 / rgba(51,51,51,.7)",
-          "token": "--font-size-regular"
+          "token": "font-size-regular"
         }
       ],
       "states": {
@@ -562,64 +639,503 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "nx/apps/nimbus-app/src/app/specification/clause-list",
         "rules": "spec-notes side panel"
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "empty — spec notes",
-            "html": "<div style=\"font-family:Arial,sans-serif;width:280px;border:1px solid #dbe0de;border-radius:4px;padding:14px\"><div style=\"font-size:16px;font-weight:600;color:#333\">Spec notes</div><div style=\"font-size:14px;color:rgba(51,51,51,.7);margin-top:8px\">You haven't added any spec notes to this specification</div></div>"
-          }
-        ]
       }
     },
     {
-      "id": "part-7",
-      "callout": 7,
-      "name": "Contents table + controls",
-      "classification": "REUSE",
-      "component": "nimbus/data-grid",
-      "change": "data-grid (Title / Actions header) with Add content + Complete controls; empty in this capture.",
+      "id": "part-9",
+      "callout": 9,
+      "name": "Deleted content table header",
+      "classification": "EXTENSION",
+      "component": "nb-grid-header",
+      "change": "Five-column trash header following the existing Lattira Spec deleted-content pattern: Title, Type, Prior Location, Deleted, Deleted by (sentence case), plus a far-right Actions column anchoring the per-row 3-dots Restore control, mirroring the deleted project list (VIS-01, VIS-02). Header text black.",
       "spec": [
         {
-          "prop": "header",
-          "value": "14px / 600 / #333333, padding 0 14px",
-          "token": "--font-weight-bold"
+          "prop": "header text",
+          "value": "14px / 600 / #333333 black",
+          "token": "font-weight-bold"
         },
         {
-          "prop": "Add content",
-          "value": "text action 14px",
-          "token": "--color-cta-primary"
+          "prop": "row height",
+          "value": "42px",
+          "token": null
         },
         {
-          "prop": "Complete",
-          "value": "14px 600",
-          "token": "--font-weight-bold"
+          "prop": "cell padding",
+          "value": "0 14px",
+          "token": "spacing-single"
+        },
+        {
+          "prop": "border-bottom",
+          "value": "1px solid #dbe0de",
+          "token": "color-utility-grey"
+        },
+        {
+          "prop": "actions column",
+          "value": "far-right, mirrors deleted project list",
+          "token": null
         }
       ],
       "states": {
-        "empty": "Contents (0) — no rows",
-        "populated": "not captured"
+        "shown": "Rendered only when at least one deletion exists.",
+        "hidden": "Absent in the empty state — the empty state replaces the table."
       },
       "copy": {
-        "headers": "Title · Actions",
-        "controls": "Add content · Complete"
+        "headers": "Title · Type · Prior Location · Deleted · Deleted by · Actions"
       },
       "relationships": {
-        "opens": [
-          "/org/:id/project/:id/spec/:id/viewer/add-content"
+        "parent_of": [
+          "part-11"
         ]
       },
       "fe_mapping": {
-        "target": "nx/apps/nimbus-app/src/app/specification/clause-list-contents",
-        "rules": "existing ag-grid contents list"
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list",
+        "rules": "grid header following existing deleted-content pattern; far-right actions column mirroring deleted project list"
+      }
+    },
+    {
+      "id": "part-11",
+      "callout": 11,
+      "name": "Deleted content row",
+      "classification": "EXTENSION",
+      "component": "nb-grid-row",
+      "change": "One row per deletion at the acted-on level following the existing deleted-content pattern; sections appear at deletion level and descendants are not separate rows (VIS-01, VIS-09). Row hosts the per-row 3-dots Restore action (part 12) in the far-right actions column, matching the deleted project list. Cell text black.",
+      "spec": [
+        {
+          "prop": "Title",
+          "value": "14px / 500 / #333333 black",
+          "token": "font-weight-medium"
+        },
+        {
+          "prop": "Type badge",
+          "value": "nb-badge chip, section/system/clause label",
+          "token": "element-badge-size"
+        },
+        {
+          "prop": "Prior Location / Deleted",
+          "value": "14px / 400 / #333333 black, timestamp per Lattira",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "Deleted by",
+          "value": "first + last name in black; optional circular avatar",
+          "token": "element-badge-size"
+        },
+        {
+          "prop": "order",
+          "value": "most-recently-deleted first",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "All cells populated; 3-dots Restore control anchored right (Contributor+).",
+        "restore-hidden": "Below Contributor: actions column empty, no disabled control (VIS-08).",
+        "child-of-deleted-parent": "Not rendered as a separate row; travels with its section (VIS-09).",
+        "long-text": "Long titles wrap/truncate within the Title cell without breaking alignment.",
+        "zero-data": "When list length is 0 the row set is absent; empty state (part 10) replaces the table."
       },
-      "preview": {
-        "frames": [
-          {
-            "label": "empty — contents table",
-            "html": "<div style=\"font-family:Arial,sans-serif;width:420px\"><div style=\"display:flex;justify-content:space-between;padding:0 14px;border-bottom:1px solid #dbe0de;height:42px;align-items:center;font-size:14px;font-weight:600;color:#333\"><span>Title</span><span>Actions</span></div><div style=\"text-align:center;color:rgba(51,51,51,.7);font-size:14px;padding:32px\">Contents (0)</div></div>"
-          }
+      "copy": {
+        "type_labels": "Section · System · Clause"
+      },
+      "relationships": {
+        "child_of": [
+          "part-9"
+        ],
+        "contains": [
+          "part-12"
         ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list",
+        "rules": "grid row mirroring deleted project list; one row per acted-on deletion, sorted deletedAt desc"
+      }
+    },
+    {
+      "id": "part-10",
+      "callout": 10,
+      "name": "Deleted content empty state",
+      "classification": "REUSE",
+      "component": "nb-empty-state-heading",
+      "change": "Centred empty state that fully replaces the table when there are no deletions: trash icon, heading, description, no action buttons (VIS-01).",
+      "spec": [
+        {
+          "prop": "icon",
+          "value": "trash/empty-box, 48–64px square",
+          "token": "element-icon-size"
+        },
+        {
+          "prop": "heading",
+          "value": "18px / 600 / #333333 black",
+          "token": "font-size-medium"
+        },
+        {
+          "prop": "description",
+          "value": "14px / 400 / rgba(51,51,51,.7) secondary grey",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "layout",
+          "value": "centred in content area",
+          "token": null
+        }
+      ],
+      "states": {
+        "empty": "Shown when zero deletions; no header, no rows, no buttons."
+      },
+      "copy": {
+        "heading": "No deleted content",
+        "body": "Sections, systems and clauses you delete will appear here."
+      },
+      "relationships": {
+        "replaces": [
+          "part-9",
+          "part-11"
+        ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list",
+        "rules": "empty-state pattern; render when list length is 0"
+      }
+    },
+    {
+      "id": "part-12",
+      "callout": 12,
+      "name": "Section restore action (per-row kebab)",
+      "classification": "NET-NEW",
+      "component": "_proposed/section-restore-action-menu",
+      "change": "New per-row Restore control in the far-right actions column: a 3-dots kebab button that reveals the Restore action, mirroring the existing deleted project list UI (VIS-02). No confirmation step. Mounted only for Contributor+ (VIS-08, FUNC-09). Invoking Restore disables the control and opens the blocking progress modal (part 13).",
+      "spec": [
+        {
+          "prop": "control",
+          "value": "3-dots kebab icon-button; opens a small menu with a Restore item + restore icon",
+          "token": "color-cta-primary"
+        },
+        {
+          "prop": "label size",
+          "value": "14px / 500",
+          "token": "font-weight-medium"
+        },
+        {
+          "prop": "padding",
+          "value": "element-button-padding",
+          "token": "element-button-padding"
+        },
+        {
+          "prop": "icon size",
+          "value": "16px",
+          "token": "element-icon-size"
+        },
+        {
+          "prop": "alignment",
+          "value": "right-aligned in actions column, vertically centred",
+          "token": null
+        }
+      ],
+      "states": {
+        "enabled": "Default; kebab clickable, reveals Restore menu item.",
+        "open": "Menu open showing the Restore action.",
+        "disabled": "On invoking Restore, control disables (color-cta-disabled) until outcome resolves or a modal is dismissed.",
+        "keyboard-focus": "Visible focus ring (color-cta-primary outline) on kebab and menu item.",
+        "absent": "Not mounted below Contributor — actions column empty (VIS-08)."
+      },
+      "copy": {
+        "label": "Restore",
+        "menu_trigger": "More actions"
+      },
+      "relationships": {
+        "child_of": [
+          "part-11"
+        ],
+        "opens": [
+          "part-13"
+        ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list/section-restore-action-menu",
+        "rules": "SectionRestoreActionMenuComponent mirroring deleted project list 3-dots restore menu; mount gated on Contributor+"
+      }
+    },
+    {
+      "id": "part-13",
+      "callout": 13,
+      "name": "Section restore progress modal",
+      "classification": "NET-NEW",
+      "component": "_proposed/section-restore-progress",
+      "change": "Blocking, non-dismissible ~300x200px centred modal on the nb-modal shell with semi-transparent scrim, spinner/progress bar, 'Restoring section' heading and brief text; no close button (VIS-03). Shown immediately on invoking Restore, held for the full duration at any size, then replaced by the outcome notice (parts 14/15/16) (FUNC-04).",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "~300×200px centred",
+          "token": "border-radius-modal"
+        },
+        {
+          "prop": "scrim",
+          "value": "semi-transparent backdrop blocking interaction beneath",
+          "token": "color-overlay-scrim"
+        },
+        {
+          "prop": "heading",
+          "value": "18px / 600 / #333333",
+          "token": "font-size-medium"
+        },
+        {
+          "prop": "body",
+          "value": "14px / 400 / secondary",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "indicator",
+          "value": "indeterminate spinner / progress bar, brand accent",
+          "token": "color-cta-primary"
+        },
+        {
+          "prop": "close control",
+          "value": "none — cannot be dismissed manually",
+          "token": null
+        }
+      ],
+      "states": {
+        "visible": "Shown on restore start; blocks the page for the full synchronous duration.",
+        "large-section": "No size ceiling — indicator remains for the entire duration at the top of the range (FUNC-04).",
+        "replaced": "On completion, replaced by success (14), failure (15) or no-valid-parent (16)."
+      },
+      "copy": {
+        "heading": "Restoring section",
+        "body": "Restoring the section and everything beneath it. Please wait — this may take a moment for large sections."
+      },
+      "relationships": {
+        "opened_by": [
+          "part-12"
+        ],
+        "opens": [
+          "part-14",
+          "part-15",
+          "part-16"
+        ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list/section-restore-progress",
+        "rules": "SectionRestoreProgressComponent; blocking overlay, no dismiss"
+      }
+    },
+    {
+      "id": "part-14",
+      "callout": 14,
+      "name": "Section restore success notice",
+      "classification": "NET-NEW",
+      "component": "_proposed/section-restore-outcome",
+      "change": "Success notice shown after the progress modal closes, following the existing platform toast pattern: checkmark icon, 'Section restored' heading, one-unit summary text, green cue; user-dismissible or auto-dismiss after a few seconds (VIS-05).",
+      "spec": [
+        {
+          "prop": "pattern",
+          "value": "existing platform toast (not the small-modal geometry)",
+          "token": null
+        },
+        {
+          "prop": "icon",
+          "value": "checkmark, success accent",
+          "token": "color-add-success"
+        },
+        {
+          "prop": "accent",
+          "value": "green success cue / border",
+          "token": "color-overlay-border-success"
+        },
+        {
+          "prop": "background",
+          "value": "success overlay background",
+          "token": "color-overlay-background-success"
+        },
+        {
+          "prop": "heading",
+          "value": "16px / 600",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "body",
+          "value": "14px / 400",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "auto-dismiss",
+          "value": "few seconds, or user dismiss",
+          "token": null
+        }
+      ],
+      "states": {
+        "visible": "Appears as a toast once the progress modal closes on success.",
+        "auto-dismiss": "Fades after a few seconds if not dismissed.",
+        "keyboard-focus": "Dismiss control focusable with visible ring."
+      },
+      "copy": {
+        "heading": "Section restored",
+        "body": "The section and everything beneath it at deletion were restored as one unit. Parked clauses stayed parked and separately deleted children were not brought back."
+      },
+      "relationships": {
+        "opened_by": [
+          "part-13"
+        ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list/section-restore-outcome",
+        "rules": "SectionRestoreOutcomeComponent; success variant rendered via existing platform toast pattern"
+      }
+    },
+    {
+      "id": "part-15",
+      "callout": 15,
+      "name": "Restore failed notice",
+      "classification": "NET-NEW",
+      "component": "_proposed/restore-failed-notice",
+      "change": "Error notice shown after the progress modal on failure, on the same nb-modal geometry: error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, single dismiss button (VIS-07, FUNC-08).",
+      "spec": [
+        {
+          "prop": "icon",
+          "value": "error icon, failure accent",
+          "token": "color-add-failure"
+        },
+        {
+          "prop": "size",
+          "value": "~300×200px centred, matches progress modal",
+          "token": "border-radius-modal"
+        },
+        {
+          "prop": "scrim",
+          "value": "semi-transparent backdrop",
+          "token": "color-overlay-scrim"
+        },
+        {
+          "prop": "heading",
+          "value": "16px / 600",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "body",
+          "value": "14px / 400",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "action",
+          "value": "single dismiss button ('Close')",
+          "token": "color-cta-primary"
+        }
+      ],
+      "states": {
+        "visible": "Shown when the restore transaction fails and rolls back.",
+        "keyboard-focus": "Close button focusable; dismiss returns to Trash with entry intact."
+      },
+      "copy": {
+        "heading": "Restore failed",
+        "body": "The restore did not complete and nothing was restored. The section is still in Trash so you can try again.",
+        "action": "Close"
+      },
+      "relationships": {
+        "opened_by": [
+          "part-13"
+        ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list/restore-failed-notice",
+        "rules": "RestoreFailedNoticeComponent"
+      }
+    },
+    {
+      "id": "part-16",
+      "callout": 16,
+      "name": "No valid clause parent notice",
+      "classification": "NET-NEW",
+      "component": "_proposed/no-valid-clause-parent-notice",
+      "change": "Warning notice shown after restore initiation when validation finds no valid parent, on the same nb-modal geometry: warning icon, 'No valid clause parent available' heading, text that the original location no longer exists and restore cannot proceed, single dismiss button, no destination picker (VIS-06, FUNC-05).",
+      "spec": [
+        {
+          "prop": "icon",
+          "value": "warning icon, warning accent",
+          "token": "color-add-warning"
+        },
+        {
+          "prop": "size",
+          "value": "~300×200px centred, matches other modals",
+          "token": "border-radius-modal"
+        },
+        {
+          "prop": "scrim",
+          "value": "semi-transparent backdrop",
+          "token": "color-overlay-scrim"
+        },
+        {
+          "prop": "heading",
+          "value": "16px / 600",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "body",
+          "value": "14px / 400",
+          "token": "font-size-regular"
+        },
+        {
+          "prop": "action",
+          "value": "single dismiss button ('Close'); no destination picker",
+          "token": "color-cta-primary"
+        }
+      ],
+      "states": {
+        "visible": "Shown when pre-restore validation finds no valid parent; entry remains in Trash on dismiss.",
+        "keyboard-focus": "Close button focusable with visible ring."
+      },
+      "copy": {
+        "heading": "No valid clause parent available",
+        "body": "The section's original location no longer exists, so the restore cannot proceed. The section remains in Trash — you can try again if the specification is restructured.",
+        "action": "Close"
+      },
+      "relationships": {
+        "opened_by": [
+          "part-13"
+        ]
+      },
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/deleted-content-list/no-valid-clause-parent-notice",
+        "rules": "NoValidClauseParentNoticeComponent; no destination picker"
+      }
+    },
+    {
+      "id": "part-17",
+      "callout": 17,
+      "name": "Specification Contents restored view",
+      "classification": "EXTENSION",
+      "component": "nb-table",
+      "change": "Existing Contents hierarchical outline (reused) into which the restored section is written back in its original position; parked child clauses visually distinguished from live ones (muted styling + parked marker) and no 'newly restored' badge (VIS-04, FUNC-01, FUNC-02, FUNC-03).",
+      "spec": [
+        {
+          "prop": "layout",
+          "value": "hierarchical tree/outline of sections and clauses (existing)",
+          "token": null
+        },
+        {
+          "prop": "restored position",
+          "value": "restored section rendered in its original place, no highlight",
+          "token": null
+        },
+        {
+          "prop": "parked clause",
+          "value": "muted text + warning-style parked marker distinguishing from live",
+          "token": "color-add-warning"
+        },
+        {
+          "prop": "live clause",
+          "value": "normal text colour",
+          "token": "color-text-primary"
+        }
+      ],
+      "states": {
+        "restored": "Section and descendants appear in original position after success; no restored badge.",
+        "parked-preserved": "Parked children render parked; live children render live (VIS-04, FUNC-02)."
+      },
+      "copy": {
+        "parked_label": "Parked"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "nx/apps/nimbus-app/src/app/specification/clause-list",
+        "rules": "existing Contents panel; render restored section in-place with parked distinction"
       }
     },
     {
@@ -627,25 +1143,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "callout": 8,
       "name": "Cookie consent banner",
       "classification": "REUSE",
-      "component": "nimbus/cookie-banner",
-      "change": "Governed role (.nb-cookie-banner). Allow = nb-btn-primary, Reject = nb-btn-outlined.",
+      "component": "nb-cookie-banner",
+      "change": "Unchanged governed role — carried from seed verbatim.",
       "spec": [
         {
-          "prop": "policy link",
-          "value": "14px / #226d7c",
-          "token": "--color-text-secondary"
-        },
-        {
           "prop": "Allow",
-          "value": "bg #007d9e / #fff / radius 4px / 39px",
-          "token": "--color-cta-primary",
-          "note": "nb-btn-primary role"
+          "value": "bg #007d9e / #fff / radius 4px",
+          "token": "color-cta-primary"
         },
         {
           "prop": "Reject",
           "value": "outlined 2px #007d9e",
-          "token": "--color-cta-primary",
-          "note": "nb-btn-outlined role"
+          "token": "color-cta-primary"
         }
       ],
       "states": {
@@ -670,29 +1179,48 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "token_delta": [
     {
-      "value": "26.5px",
-      "used_by": "page title",
-      "status": "= --font-size-largest (1.875rem@14px root); .5 is device-px rounding"
-    },
-    {
-      "value": "16px",
-      "used_by": "app-bar brand / spec-notes heading",
-      "status": "ungoverned — off the rem scale"
+      "value": "42px",
+      "used_by": "deleted-content table row/header height",
+      "status": "proposed — ungoverned grid geometry carried from contents table"
     },
     {
       "value": "28px",
-      "used_by": "search pill radius",
+      "used_by": "search pill radius (inherited)",
       "status": "ungoverned — component geometry"
     },
     {
-      "value": "rgba(0,0,0,.87)",
-      "used_by": "Material inputs",
-      "status": "third-party Material default"
+      "value": "16px",
+      "used_by": "spec-notes heading (inherited)",
+      "status": "ungoverned — off the rem scale"
+    },
+    {
+      "value": "~300×200px",
+      "used_by": "restore progress / failure / no-valid-parent modal footprint",
+      "status": "proposed — small-modal geometry has no governed size token; ticket specifies the dimension"
     }
   ],
-  "token_note": "Mapped against design-system/nimbus/build/tokens.flat.json. Measurements from measure-page.mjs on the verified baseline.",
   "tier_locks": [],
   "changelog": [
+    {
+      "version": "1.3.5",
+      "ticket": "NIM-96598",
+      "date": "2026-09-10",
+      "changes": [
+        "Rework applied — 'consider existing lattira spec design system, the deleted content page UI should follow the pattern we have implemented earlier (deleted tab: .../clauses/deleted-content) then for the restore action should follow existing component we have to 'restore project' in deleter project page ... its a 3 dots button placed on the right side of the column, clickable to then show restore action': confirmed the deleted-content table (parts 9, 11) follows the existing Lattira Spec deleted-content pattern and the per-row Restore control (part 12) mirrors the deleted project list — a far-right 3-dots kebab button that reveals the Restore action on click, no confirmation, Contributor-gated (VIS-01, VIS-02, VIS-08).",
+        "Aligned contract_split, translation_rules and requirement statements to name the existing clauses/deleted-content pattern explicitly and to describe the restore trigger as a right-aligned 3-dots kebab mirroring the deleted project page.",
+        "No parts added, removed or re-classified — the restore-flow parts (12–17) already on this island fully cover the reworked pattern."
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "ticket": "NIM-96312",
+      "date": "2026-09-03",
+      "changes": [
+        "Rework applied — 'General styling: Blue text = secondary text colour. Only used for hyperlinks. Black text = any non link information. Does not include hints. Grid styling: Grid titles = sentence case. Example \"Deleted By\" should be \"Deleted by\"': corrected the grid column header from 'Deleted By' to sentence case 'Deleted by' in the header and row parts (parts 9, 11; VIS-01, VIS-02, VIS-06).",
+        "Enforced blue text for hyperlinks only — all non-link deleted-content information (titles, type labels, prior location, timestamps, deleter names) renders in black text; empty-state description stays secondary grey (parts 9, 10, 11; VIS-06).",
+        "Added a translation rule documenting the blue-for-links / black-for-info colour convention."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": null,
@@ -706,13 +1234,23 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "no raw hex — every value references a token",
-      "reason": "1:1 production seed carries production CSS; meta records tokenized:false.",
-      "follow_up": "Tokenise when the page first changes through design-creation."
+      "reason": "Untouched seed regions (app bar, tabs, search, spec header, cookie banner) preserve production CSS verbatim per the structural-fidelity requirement; their raw hex is inherited debt, not introduced here.",
+      "follow_up": "Tokenise those seed regions in a dedicated cleanup ticket; leave them verbatim until then."
     },
     {
-      "rule": "reference captures record production truth",
-      "reason": "Only a dev environment exists — app-dev accepted as source (Maureen 2026-09-01).",
-      "follow_up": "Re-capture from production when a URL exists."
+      "rule": "row/header height references a token",
+      "reason": "The 42px grid row/header height carried from the existing contents table has no governed spacing/element token that matches exactly.",
+      "follow_up": "Add a governed grid-row-height element token (or map 42px to an existing scale value) before build and reference it in place of the literal."
+    },
+    {
+      "rule": "modal footprint references a token",
+      "reason": "The ticket specifies a ~300x200px small-notice footprint for the progress/failure/no-valid-parent modals, and nimbus has no governed size token for it (only border-radius-modal).",
+      "follow_up": "Add a governed small-modal size token (or agree a fixed geometry) before build and reference it in place of the ~300x200px literal."
+    },
+    {
+      "rule": "REUSE/EXTENSION only against governed components",
+      "reason": "The restore action menu, progress modal, success outcome notice and two notice modals have no matching governed component in the nimbus pack (no spinner/toast primitive, no per-row action-menu), so they are classified NET-NEW with honest _proposed/ names while styled to match the existing design system and platform toast pattern.",
+      "follow_up": "Promote the five _proposed/ restore-flow components into the governed nimbus pack once reviewed."
     }
   ],
   "open": []

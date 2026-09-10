@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Handoff — part manifest</title>
+<style>
+  :root{
+    --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ink:#15171C; --ink-2:#2C3138; --muted:#4A5058; --faint:#7C838C;
+    --paper:#E8E6E0; --panel:#FFFFFF; --panel-2:#FBFAF7; --panel-3:#F8F7F4;
+    --line:#E2E0DA; --line-soft:#EEEDE8; --line-strong:#D9D6CE;
+    --accent:#0E6E5C; --accent-deep:#0A5546; --accent-soft:#E3F0EC;
+    --amber-bg:#FDF0DC; --amber-ink:#8A4B08;
+    --green-bg:#DCF3E4; --green-ink:#146338;
+    --blue-bg:#E3E9F5;  --blue-ink:#2B4C8C;
+    --red-bg:#F8E4DF;   --red-ink:#A3341F;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 20px 56px;background:var(--paper);font-family:var(--sans);
+    font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  code,.ref{font-family:var(--mono);font-size:12.5px;background:#F2F1ED;padding:2px 7px;border-radius:4px;color:var(--ink)}
+
+  .err-banner{max-width:1080px;margin:0 auto 14px;background:var(--red-bg);color:var(--red-ink);
+    border:1px solid #EBD5CF;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600}
+  .err-banner code{background:rgba(255,255,255,.6)}
+  .warn-banner{max-width:1080px;margin:0 auto 14px;background:var(--amber-bg);color:var(--amber-ink);
+    border:1px solid #F3DDB8;border-radius:10px;padding:12px 18px;font-size:13.5px}
+
+  .sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:14px;overflow:clip;box-shadow:0 20px 50px -30px rgba(21,23,28,.35)}
+  .hd{padding:24px 28px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  /* The left column must be allowed to shrink: without min-width:0 its min-content
+     width plus an unshrinkable right column overflows the sheet, and .sheet uses
+     overflow:clip, so the version line gets cut off rather than wrapping. */
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px;flex-wrap:wrap}
+  .hd-top>div:first-child{flex:1 1 320px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hd h1{margin:6px 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word}
+  .product{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .product code{font-size:13px}
+  .hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;min-width:0;text-align:right}
+  .version{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:999px;background:currentColor}
+  .status-ready{background:var(--green-bg);color:var(--green-ink)}
+  .status-blocked{background:var(--amber-bg);color:var(--amber-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;padding:3px 9px;max-width:100%;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel-3)}
+  .chip b{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);flex:none}
+  .chip span{font-weight:500;overflow-wrap:anywhere}
+
+  /* A zero row gap made wrapped stat rows collide. */
+  .statline{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 28px;
+    border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px}
+  .statline .s{display:inline-flex;align-items:baseline;gap:7px}
+  .statline .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .statline .v{font-weight:600}
+  .statline .s.ok .v{color:var(--accent-deep)} .statline .s.warn .v{color:var(--amber-ink)} .statline .s.bad .v{color:var(--red-ink)}
+
+  .main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:28px;min-width:0}
+  h2{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  h2 small{font-size:13px;font-weight:400;color:var(--faint)}
+  .lede{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:78ch}
+
+  .table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tscroll{overflow-x:auto}
+  .trow{display:grid;border-bottom:1px solid var(--line-soft);align-items:start}
+  .trow:last-child{border-bottom:none}
+  .thead{background:var(--panel-3);border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .trow>span{padding:8px 12px;min-width:0;word-break:break-word}
+  .trow .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .trow .body{font-size:13.5px;color:var(--ink-2)}
+  .t-map{min-width:660px}.t-map .trow{grid-template-columns:44px minmax(0,1.1fr) 110px minmax(0,1.6fr)}
+  .t-req{min-width:640px}.t-req .trow{grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.4fr)}
+  .t-tok{min-width:640px}.t-tok .trow{grid-template-columns:minmax(0,1.2fr) 170px 118px minmax(0,1.4fr)}
+  .t-tier{min-width:720px}.t-tier .trow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .t-log{min-width:600px}.t-log .trow{grid-template-columns:88px 108px 104px minmax(0,2fr)}
+  .gap{border:1px solid #F3DDB8;background:var(--amber-bg);color:var(--amber-ink);
+    border-radius:8px;padding:11px 14px;font-size:13.5px}
+  .none{border:1px dashed var(--line-strong);border-radius:8px;padding:11px 14px;
+    font-size:13px;color:var(--faint);background:var(--panel-2)}
+  .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--amber-bg);color:var(--amber-ink)}
+
+  .co{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--accent);
+    color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;line-height:18px;justify-content:center;flex:none;vertical-align:text-bottom}
+  .cls{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap;display:inline-block}
+  .cls-REUSE{background:var(--accent-soft);color:var(--accent-deep)}
+  .cls-EXTENSION{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-NET-NEW{background:var(--amber-bg);color:var(--amber-ink)}
+  .cls-MOVED{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-REMOVED{background:var(--red-bg);color:var(--red-ink)}
+
+  .comp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .comp:last-child{margin-bottom:0}
+  .comp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .comp-hd h3{font-size:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .comp-hd .ref{min-width:0;overflow-wrap:anywhere}
+  .comp-hd .where{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .comp-bd{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .comp-note{font-size:13.5px;color:var(--ink-2);max-width:88ch;margin:0}
+
+  .panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+  .blk{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;min-width:0}
+  .blk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .kv{display:grid;gap:3px 18px;font-family:var(--mono);font-size:12px}
+  .kv .sp{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px;align-items:baseline}
+  .kv b{color:var(--faint);font-weight:400}
+  .kv i{font-style:normal;color:var(--ink-2)}
+  .copykv .sp b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .copykv .sp i{font-family:var(--sans);font-size:13px;color:var(--ink)}
+
+  .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .rel .r{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel-3);padding:3px 10px}
+  .rel .r b{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--faint)}
+
+  .femap{border:1px solid #BFDCD4;border-radius:8px;background:var(--accent-soft);padding:11px 14px}
+  .femap .blk-h{color:var(--accent-deep)}
+  .femap p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+
+  .gal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;padding:0 0 8px}
+  .gallery{display:flex;flex-wrap:wrap;gap:10px}
+  .specimen{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;max-width:100%}
+  .specimen .sp-l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .gal-cap{font-size:12.5px;color:var(--faint);margin:8px 0 0;max-width:88ch}
+
+  .devs{display:flex;flex-direction:column;gap:10px}
+  .dev{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dev.blocking{border-color:#EBD5CF;background:#FDF6F4}
+  .dev .tag{flex:none;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--amber-bg);color:var(--amber-ink)}
+  .dev.blocking .tag{background:var(--red-bg);color:var(--red-ink)}
+  .dev .dbody{display:flex;flex-direction:column;gap:3px}
+  .dev .drule{font-size:14px;font-weight:600}
+  .dev .reason{font-size:13.5px;color:var(--ink-2);max-width:88ch}
+  .dev .owner{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  .foot{padding:14px 28px 20px;border-top:1px solid var(--line);background:var(--panel-3);font-size:12.5px;color:var(--faint)}
+  .foot code{font-size:11.5px}
+
+  @media (max-width:1000px){
+    body{padding:14px 10px 40px}
+    .hd{padding:18px 16px 14px}.hd h1{font-size:23px}
+    .statline{padding:10px 16px}.main{padding:16px 16px 24px;gap:22px}
+    .comp-hd .where{margin-left:0;width:100%}
+  }
+  /* Once the right column has wrapped onto its own row, right-aligning it under the
+     title reads as a mistake rather than a choice. */
+  @media (max-width:700px){
+    .hd-right{align-items:flex-start;text-align:left;width:100%}
+  }
+  @media print{body{background:var(--panel);padding:0}.sheet{border:none;box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<noscript><div class="warn-banner">This handoff needs JavaScript to render. The data is still readable:
+view source and read the <code>#design-manifest</code> JSON island.</div></noscript>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DESIGN HANDOFF FORMAT · manifest 3.1 · kind: parts
+     Authors edit ONLY the JSON island below. The renderer projects it
+     into the page. Rules & field reference: developer-handoff.md
+     The island ships with a small instructional sample (2 parts) —
+     replace its content with your ticket's data, keep the structure.
+
+     `parts[]` is deliberately NOT called blocks[]: this same document carries
+     open[].blocking and readiness.blocked_by[], and the statline renders the two
+     side by side. It is not called sections[] either — Antares ships a governed
+     `section` component (.section / .section__title) and this page's own chapters
+     are sections, so that word already carries three jobs.
+
+     Four keys exist because Model B (AGENTS.md) requires them and nothing else
+     carries them:
+       page.tiers[]   which design tiers this page serves — must match meta.json
+       tier_locks[]   what each tier WITHHOLDS. One master page serves every tier,
+                      so a difference inside a page is always a lock; a genuinely
+                      different layout would be a separate page. Rendered whenever
+                      the page serves >1 tier EVEN WHEN EMPTY, as a Gap.
+       changelog[]    Result #3 of the pipeline, one entry per ticket. git history
+                      is not a substitute: it says which ticket touched the page,
+                      not what changed in design terms.
+       deviations[]   rules knowingly broken + the way back. Rendered even when
+                      empty, because an undocumented deviation is a bug.
+
+     Naming a part: say what it IS, in the design system's own words. `dialog`, not
+     `modal` — Antares, its README and production all say dialog and none of them
+     says modal. Do not restate `component` or `classification` in the name, and put
+     the context in `change`, not in the name: `name` renders in three places and a
+     long one breaks the overview table.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="design-manifest">
+{
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "lattira-spec/design-web/no-valid-clause-parent-available-notice",
+    "design_system": "nimbus",
+    "tiers": [
+      "core"
+    ]
+  },
+  "title": "Section restore from Trash — Deleted Content grid, progress modal, and outcome notices",
+  "version": "0.1.0",
+  "status": "ready-for-build",
+  "ticket": "NIM-96598",
+  "branch": "sprint-01/NIM-96312",
+  "updated": "2026-09-10",
+  "contract_split": "This page owns the UI surfaces for the restore flow, delivered as ONE prototype (built on the spec-clauses-content base) with a single prototype URL and a single handoff URL, using an in-page state switcher rather than separate per-state prototypes: the Deleted Content trash grid with a permission-gated per-row restore action (a far-right 3-dots kebab menu mirroring the existing deleted project list 'restore project' UI), the blocking progress modal, the success outcome notice (a transient toast following the existing platform toast pattern), the no-valid-clause-parent notice, and the restore-failed notice. Backend restore transaction semantics (atomicity, deletion-time snapshot, parked-flag preservation, separately-deleted-child exclusion, parent validation, permission enforcement) are FUNC-* acceptance owned by the Jira ACs and verified server-side, not in this handoff. The Specification Contents panel is reused as-is; this page does not redefine its tree component.",
+  "resolve_from_ds": "nimbus",
+  "translation_rules": [
+    "Every new/changed visual value references a legal token via var(--token, fallback).",
+    "Ship a single prototype (one prototype URL, one handoff URL) built on the spec-clauses-content base with an in-page state switcher; do not fragment the flow across separate per-state prototypes or URLs.",
+    "The restore control is a far-right 3-dots (kebab) button that reveals a 'Restore' action, mirroring the existing deleted project list 'restore project' UI — same affordance and column placement, not a new pattern.",
+    "The success outcome notice follows the existing platform toast pattern (transient, auto-dismiss with checkmark and positive cue), not a bespoke modal.",
+    "Restore control mounts only for Contributor-or-above; below-Contributor renders the grid with no restore control and no disabled/access-denied affordance.",
+    "The progress, no-valid-parent and failed notices share the same small centred overlay sizing (~300x200px) with a semi-transparent scrim.",
+    "The progress modal has no close control and cannot be dismissed while the restore runs.",
+    "Reuse existing Lattira Spec design-system patterns: governed nb-* components and Nimbus tokens; do not introduce new visual primitives where a governed one exists."
+  ],
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
+  "requirements": [
+    {
+      "id": "VIS-01",
+      "statement": "Deleted Content grid lists one row per deleted SECTION with name, deletion date, and actions columns following the existing Lattira Spec deleted-content pattern; descendants not shown as separate rows; header row + scrollable body; read-only until a row action.",
+      "acceptance": "Grid renders one row per deleted section with name/date/actions columns following the existing deleted-content pattern; no descendant rows; header row and scrollable body; read-only until action."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Per-row restore action mirroring the existing deleted-project-list 'restore project' UI: a far-right 3-dots kebab button that reveals a 'Restore' action. Invoking Restore disables the control and immediately opens the blocking progress modal; no confirmation step.",
+      "acceptance": "Each row shows a right-aligned 3-dots kebab button that reveals a Restore action; invoking it disables the control and opens the blocking progress modal with no confirmation prompt."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Section Restore Progress modal is a ~300x200px centred overlay with semi-transparent backdrop, spinner/progress bar, 'Restoring section' heading and brief text, no close button, non-dismissible while running; rendered via SectionRestoreProgressComponent.",
+      "acceptance": "Centred blocking modal (~300x200px) with backdrop, spinner/progress, 'Restoring section' heading and text, no close control."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Specification Contents panel shows a hierarchical tree with the restored section in its original position using existing components; parked child clauses visually distinguished (muted styling/label) from live clauses; no 'newly restored' badge/highlight.",
+      "acceptance": "Restored section in original hierarchical position using existing panel components; parked clauses distinguished; no restored badge/highlight."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "SectionRestoreOutcomeComponent success confirmation shown after the progress modal closes as a transient toast following the existing platform toast pattern: success checkmark, 'Section restored' heading, one-unit summary text, green positive cues, user- or auto-dismissible after a few seconds.",
+      "acceptance": "Success notice appears after the progress modal closes as a platform-pattern toast with checkmark, 'Section restored' heading, one-unit summary, positive cues, and manual or auto dismiss."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "No Valid Clause Parent Available Notice is a small centred modal with scrim, warning icon, 'No valid clause parent available' heading, explanatory text (original location no longer exists, restore cannot proceed), and a single dismiss button; no destination picker; sized like the other modals; rendered via NoValidClauseParentNoticeComponent.",
+      "acceptance": "Centred modal with scrim, warning icon, heading, explanatory text, single dismiss button; no destination picker; sizing matches other modals."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Restore Failed Notice is a small centred modal with scrim, error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, and a single dismiss button; sized like the other modals; rendered via RestoreFailedNoticeComponent.",
+      "acceptance": "Centred modal with scrim, error icon, 'Restore failed' heading, retry text, single dismiss button; sizing matches other modals."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "The restore action control is conditionally rendered by permission: below Contributor the restore control is absent on every row while the grid and rows stay visible with a consistent layout; no disabled button or access-denied message.",
+      "acceptance": "For below-Contributor users the restore control is absent on all rows; grid and entries visible; consistent layout; no disabled control or access-denied message."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "For a deleted child clause whose parent is still deleted, no restorable row or restore action is shown in the Trash grid; only restorable section-level entries are listed and descendants travel with the section rather than appearing as separate rows.",
+      "acceptance": "A deleted child under a still-deleted parent does not appear as a restorable row and no restore action is offered; the grid lists only restorable entries."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Restored content is reconstructed from stored deletion metadata: the section hierarchy and each child clause's parked state are read from the clause instance state flag; separately deleted children are excluded, and the returned content matches the state at the moment the section was deleted, not the current specification.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "The parked state of each child clause is stored in the clause instance state flag and read at restore time: a child parked before deletion is restored parked, a child not parked is restored live, and the restore never unparks anything.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Deletion-time provenance is stored with the deleted section; the restore reads a deletion-time snapshot so post-deletion edits do not affect the restored content — a snapshot of what was lost, not a reconstruction from current data.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "The restore commits the entire section tree in a single atomic transaction with no artificial size ceiling; if it cannot complete, nothing is restored and the specification is untouched, with no partial restore offered.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Before restore runs the backend validates that a valid clause parent exists (original container or suitable replacement); a still-deleted parent is not this case; if none is found validation fails, the restore does not proceed and the no-valid-parent notice is shown.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "Each deletion event is tracked separately; a child clause with its own deletion event is excluded from the section's restore and remains marked deleted in Trash; the restore returns only the content beneath the section at that moment.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "The backend checks whether the parent of a deleted child is also deleted; if so the child restore is withheld and no action is shown. Descendants of a deleted section are not listed separately and travel with the section. Distinct from the no-valid-clause-parent case.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "The restore runs as a single atomic transaction; on any failure the whole transaction rolls back, no content is written, no Trash entry is consumed, and the failure signals the UI to show the restore-failed notice.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    },
+    {
+      "id": "FUNC-09",
+      "statement": "The frontend checks the user's permission level on page load or row render and does not mount the restore action component for users below Contributor, applying the externally-owned restore-time permission rule to UI visibility.",
+      "acceptance": "Listed for Jira acceptance criteria — verified by engineering, not in this visual handoff."
+    }
+  ],
+  "overview": {
+    "map": [
+      {
+        "screen": "Deleted Content (Trash) grid",
+        "parts": [
+          "p1",
+          "p2"
+        ],
+        "requirements": [
+          "VIS-01",
+          "VIS-02",
+          "VIS-08",
+          "VIS-09",
+          "FUNC-01",
+          "FUNC-02",
+          "FUNC-06",
+          "FUNC-07",
+          "FUNC-09"
+        ]
+      },
+      {
+        "screen": "Section Restore Progress modal",
+        "parts": [
+          "p3"
+        ],
+        "requirements": [
+          "VIS-03",
+          "FUNC-03",
+          "FUNC-04"
+        ]
+      },
+      {
+        "screen": "Success notice (toast)",
+        "parts": [
+          "p4"
+        ],
+        "requirements": [
+          "VIS-05"
+        ]
+      },
+      {
+        "screen": "No valid clause parent notice",
+        "parts": [
+          "p5"
+        ],
+        "requirements": [
+          "VIS-06",
+          "FUNC-05"
+        ]
+      },
+      {
+        "screen": "Restore failed notice",
+        "parts": [
+          "p6"
+        ],
+        "requirements": [
+          "VIS-07",
+          "FUNC-08"
+        ]
+      },
+      {
+        "screen": "Specification Contents panel (restored)",
+        "parts": [
+          "p7"
+        ],
+        "requirements": [
+          "VIS-04",
+          "FUNC-04"
+        ]
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "callout": 1,
+      "name": "Deleted Content trash grid",
+      "classification": "EXTENSION",
+      "component": "nb-table",
+      "change": "Reuse the existing deleted-content trash grid — header row + scrollable body — and add a far-right actions column to host the per-row restore control. One row per deleted section; descendants and children of still-deleted parents are not listed. Read-only until a row action.",
+      "spec": [
+        {
+          "prop": "columns",
+          "value": "Section name, Deleted timestamp, Actions (far-right, 3-dots)",
+          "token": null
+        },
+        {
+          "prop": "header",
+          "value": "sticky header row over scrollable body per existing trash pattern",
+          "token": null
+        },
+        {
+          "prop": "row-padding",
+          "value": "follows existing trash rows",
+          "token": "spacing-single"
+        },
+        {
+          "prop": "row-listing",
+          "value": "one row per deleted section; no descendant / still-deleted-parent-child rows",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Rows show section name, deletion timestamp and actions column.",
+        "empty": "No deleted content — empty-state heading and body, no rows.",
+        "long-text": "Long section names truncate with ellipsis; timestamp column keeps fixed width.",
+        "zero-data": "Header visible with zero rows and the empty-state message."
+      },
+      "copy": {
+        "col-name": "Section",
+        "col-date": "Deleted",
+        "col-actions": "Actions",
+        "empty-heading": "No deleted content",
+        "empty-body": "Deleted sections will appear here and can be restored."
+      },
+      "relationships": {
+        "contains": [
+          "p2"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SpecOverviewDeletedContentComponent",
+        "rules": "VIS-01, VIS-09, FUNC-01, FUNC-06, FUNC-07 — list only restorable section-level entries; descendants and still-deleted-parent children travel with the section, not as separate rows."
+      }
+    },
+    {
+      "id": "p2",
+      "callout": 2,
+      "name": "Section restore action (kebab menu)",
+      "classification": "NET-NEW",
+      "component": "_proposed/section-restore-action-menu",
+      "change": "Far-right 3-dots kebab button per trash row that reveals a 'Restore' action, mirroring the existing deleted-project-list 'restore project' UI. No confirmation step; invoking Restore disables the control and opens the blocking progress modal immediately. Conditionally mounted — absent for below-Contributor users.",
+      "spec": [
+        {
+          "prop": "placement",
+          "value": "far-right actions column, right-aligned 3-dots button mirroring deleted project list",
+          "token": null
+        },
+        {
+          "prop": "trigger",
+          "value": "3-dots kebab icon button revealing a menu with the Restore action",
+          "token": null
+        },
+        {
+          "prop": "icon-size",
+          "value": "kebab/icon size",
+          "token": "element-icon-size"
+        },
+        {
+          "prop": "permission-gate",
+          "value": "mounted only for Contributor-or-above",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Enabled 3-dots kebab button on the row.",
+        "mid-action": "Menu open; choosing Restore disables the control while the progress modal opens.",
+        "keyboard-focus": "Visible focus ring on the kebab button and menu item.",
+        "hidden-no-permission": "Control not mounted; actions column empty, row layout unchanged."
+      },
+      "copy": {
+        "menu-item": "Restore",
+        "trigger-aria": "Row actions"
+      },
+      "relationships": {
+        "opens": [
+          "p3"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SectionRestoreActionMenuComponent",
+        "rules": "VIS-02, VIS-08, FUNC-02, FUNC-09 — mount gated by Contributor permission; kebab affordance and column placement mirror the deleted project list; no disabled/access-denied affordance when withheld."
+      }
+    },
+    {
+      "id": "p3",
+      "callout": 3,
+      "name": "Section restore progress modal",
+      "classification": "EXTENSION",
+      "component": "nb-modal",
+      "change": "Small (~300x200px) centred blocking modal with semi-transparent scrim, spinner/progress indicator, 'Restoring section' heading and brief text. No close control; non-dismissible while running; replaced by the success or failure notice on completion regardless of section size.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "~300x200px small footprint",
+          "token": null
+        },
+        {
+          "prop": "scrim",
+          "value": "semi-transparent backdrop blocks interaction beneath",
+          "token": "color-overlay-scrim"
+        },
+        {
+          "prop": "radius",
+          "value": "modal corner radius",
+          "token": "border-radius-modal"
+        },
+        {
+          "prop": "close-control",
+          "value": "none — cannot be dismissed manually",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Spinner/progress bar animating with heading and text (blocking).",
+        "loading": "Same blocking state held for the full restore duration at any section size — no size-ceiling messaging."
+      },
+      "copy": {
+        "heading": "Restoring section",
+        "body": "Restoring the section and everything beneath it. Please wait — this can’t be cancelled."
+      },
+      "relationships": {
+        "opened_by": [
+          "p2"
+        ],
+        "opens": [
+          "p4",
+          "p5",
+          "p6"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SectionRestoreProgressComponent",
+        "rules": "VIS-03, FUNC-03, FUNC-04 — blocking spinner uses proposed spinner tokens (see token_delta/deviations)."
+      }
+    },
+    {
+      "id": "p4",
+      "callout": 4,
+      "name": "Section restored success toast",
+      "classification": "EXTENSION",
+      "component": "nb-badge-success",
+      "change": "Success confirmation shown after the progress modal closes as a transient toast following the existing platform toast pattern: success checkmark, 'Section restored' heading, one-unit summary text, green positive cues, user- or auto-dismissible after a few seconds.",
+      "spec": [
+        {
+          "prop": "pattern",
+          "value": "transient toast per existing platform toast pattern (not a modal)",
+          "token": null
+        },
+        {
+          "prop": "accent",
+          "value": "positive green success cue",
+          "token": "color-add-success"
+        },
+        {
+          "prop": "surface",
+          "value": "success overlay background",
+          "token": "color-overlay-background-success"
+        },
+        {
+          "prop": "dismiss",
+          "value": "single dismiss action; auto-dismiss after a few seconds",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Checkmark, heading and summary text with dismiss action.",
+        "keyboard-focus": "Focus ring on the dismiss control."
+      },
+      "copy": {
+        "heading": "Section restored",
+        "body": "The section and everything beneath it at deletion were restored as one unit, with parked content still parked.",
+        "dismiss": "Dismiss"
+      },
+      "relationships": {
+        "opened_by": [
+          "p3"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SectionRestoreOutcomeComponent",
+        "rules": "VIS-05 — follow existing platform toast pattern; success cue and auto-dismiss."
+      }
+    },
+    {
+      "id": "p5",
+      "callout": 5,
+      "name": "No valid clause parent notice",
+      "classification": "EXTENSION",
+      "component": "nb-modal",
+      "change": "Small centred notice modal sized like the other modals: warning icon, 'No valid clause parent available' heading, explanatory text, single dismiss button, no destination picker.",
+      "spec": [
+        {
+          "prop": "accent",
+          "value": "warning cue",
+          "token": "color-add-warning"
+        },
+        {
+          "prop": "scrim",
+          "value": "semi-transparent backdrop",
+          "token": "color-overlay-scrim"
+        },
+        {
+          "prop": "action",
+          "value": "single dismiss button; no destination picker",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Warning icon, heading, text and single dismiss button.",
+        "keyboard-focus": "Focus ring on the dismiss button."
+      },
+      "copy": {
+        "heading": "No valid clause parent available",
+        "body": "The section’s original location no longer exists, so the restore can’t proceed. The entry stays in Trash so you can try again later.",
+        "dismiss": "Close"
+      },
+      "relationships": {
+        "opened_by": [
+          "p3"
+        ]
+      },
+      "fe_mapping": {
+        "target": "NoValidClauseParentNoticeComponent",
+        "rules": "VIS-06, FUNC-05 — shown when pre-restore parent validation fails; no destination picker."
+      }
+    },
+    {
+      "id": "p6",
+      "callout": 6,
+      "name": "Restore failed notice",
+      "classification": "EXTENSION",
+      "component": "nb-modal",
+      "change": "Small centred notice modal sized like the other modals: error icon, 'Restore failed' heading, text that nothing was restored and the Trash entry remains for retry, single dismiss button.",
+      "spec": [
+        {
+          "prop": "accent",
+          "value": "failure cue",
+          "token": "color-add-failure"
+        },
+        {
+          "prop": "surface",
+          "value": "failure overlay background",
+          "token": "color-overlay-background-failure"
+        },
+        {
+          "prop": "action",
+          "value": "single dismiss button",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Error icon, heading, text and single dismiss button.",
+        "keyboard-focus": "Focus ring on the dismiss button."
+      },
+      "copy": {
+        "heading": "Restore failed",
+        "body": "The restore didn’t complete and nothing was restored. The Trash entry is still here — you can try again.",
+        "dismiss": "Close"
+      },
+      "relationships": {
+        "opened_by": [
+          "p3"
+        ]
+      },
+      "fe_mapping": {
+        "target": "RestoreFailedNoticeComponent",
+        "rules": "VIS-07, FUNC-08 — shown after the transaction rolls back; spec left untouched, entry retained."
+      }
+    },
+    {
+      "id": "p7",
+      "callout": 7,
+      "name": "Specification Contents panel (restored view)",
+      "classification": "REUSE",
+      "component": "nb-prose",
+      "change": "Reuse the existing Contents tree/outline as-is; the restored section renders in its original position. Parked child clauses visually distinguished (muted styling/label) from live clauses; no 'newly restored' badge or highlight.",
+      "spec": [
+        {
+          "prop": "layout",
+          "value": "existing hierarchical tree/outline, unchanged",
+          "token": null
+        },
+        {
+          "prop": "parked-cue",
+          "value": "muted text/label distinguishing parked clauses",
+          "token": "color-text-hint"
+        },
+        {
+          "prop": "restored-badge",
+          "value": "none — content appears as it did before deletion",
+          "token": null
+        }
+      ],
+      "states": {
+        "normal": "Restored section in original position; live clauses normal, parked clauses muted.",
+        "long-text": "Long clause titles wrap/truncate per existing tree behaviour."
+      },
+      "copy": {
+        "parked-label": "Parked"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Specification Contents panel",
+        "rules": "VIS-04, FUNC-04 — reuse existing components; parked stays parked; no restored badge."
+      }
+    }
+  ],
+  "token_delta": [
+    {
+      "token": "spinner-track",
+      "status": "proposed",
+      "reason": "Blocking progress indicator has no governed component or token; VIS-03 requires an in-progress visual inside nb-modal.",
+      "fallback": "color-utility-grey-20"
+    },
+    {
+      "token": "spinner-indicator",
+      "status": "proposed",
+      "reason": "Active arc/fill colour for the restore progress spinner.",
+      "fallback": "color-brand-primary"
+    }
+  ],
+  "tier_locks": [
+    {
+      "note": "No subscription tiers observed in the Nimbus app; the page ships identically for the single observed 'core' runtime tier — no per-tier differences in this flow."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "ticket": "NIM-96598",
+      "date": "2026-09-10",
+      "changes": [
+        "Applied Rework (TOP PRIORITY): 'consider existing lattira spec design system, the deleted content page UI should follow the pattern we have implemented earlier (…/clauses/deleted-content) then for the restore action should follow existing component we have to 'restore project' in deleter project page (…/dashboard/deleted) its a 3 dots button placed on the right side of the column, clickable to then show restore action.'",
+        "Deleted Content grid (p1) follows the existing Lattira Spec deleted-content pattern (header row + scrollable body, name/date/actions columns); the restore action (p2) is a far-right 3-dots kebab button mirroring the deleted project list 'restore project' affordance, clickable to reveal the Restore action.",
+        "Single prototype on the spec-clauses-content base with an in-page state switcher covers the blocking progress modal (p3), success toast (p4), no-valid-parent notice (p5) and restore-failed notice (p6) over the reused Specification Contents panel (p7).",
+        "Added VIS-09 coverage: children of a still-deleted parent are not listed as restorable rows; descendants travel with the section. No parts added or removed — patch-level rework."
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "Every visual value references a token.",
+      "reason": "The blocking progress spinner/progress bar (VIS-03) has no governed component or token for its track/indicator colours.",
+      "follow_up": "Adopt spinner-track and spinner-indicator tokens (or a governed nb-spinner/nb-progress component) before build so the progress indicator resolves to real tokens."
+    },
+    {
+      "rule": "Map every element to a governed component (REUSE/EXTENSION only).",
+      "reason": "The success toast (VIS-05) follows the existing platform toast pattern, but no governed transient toast primitive exists in the pack; it is mapped to nb-badge-success as the closest governed positive-cue surface pending a governed toast primitive.",
+      "follow_up": "Propose and govern a toast/banner primitive matching the existing platform toast pattern before build, then remap p4 to it."
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Confirm the exact deleted-project-list 3-dots kebab restore affordance (icon, menu contents) being mirrored, and whether other row actions coexist in the same menu/column.",
+      "owner": "design-system",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Confirm the exact existing platform toast component/pattern to reuse for the success outcome notice, and whether a governed toast primitive will be adopted.",
+      "owner": "design-system",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Confirm whether a governed spinner/progress component will be adopted for the blocking progress modal or the proposed spinner tokens are used.",
+      "owner": "design-system",
+      "blocking": false
+    }
+  ]
+}
+</script>
+
+<div id="root"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("root");
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fail(msg) {
+    root.innerHTML = '<div class="err-banner">Handoff format error: ' + esc(msg) +
+      ' — fix the <code>#design-manifest</code> island. See developer-handoff.md.</div>';
+  }
+
+  try {
+    var el = document.getElementById("design-manifest");
+    if (!el) { fail("the #design-manifest island is missing"); return; }
+    var M;
+    try { M = JSON.parse(el.textContent); }
+    catch (e) { fail("the island is not valid JSON (" + e.message + ")"); return; }
+
+    var TOP = ["manifest_version","kind","page","version","status","ticket","contract_split",
+               "resolve_from_ds","translation_rules","readiness","requirements","overview",
+               "parts","token_delta","tier_locks","changelog","deviations","open"];
+    for (var i = 0; i < TOP.length; i++) {
+      if (!(TOP[i] in M)) { fail("required field missing: " + TOP[i]); return; }
+    }
+    if (!M.page || !M.page.id || !M.page.design_system) { fail("page.id and page.design_system are required"); return; }
+    if (!(M.page.tiers instanceof Array) || !M.page.tiers.length) {
+      fail("page.tiers[] is required and must be a non-empty array of lite | core — it must match meta.json"); return;
+    }
+    var LEGAL_TIERS = ["lite","core"];
+    for (var t = 0; t < M.page.tiers.length; t++) {
+      if (LEGAL_TIERS.indexOf(M.page.tiers[t]) === -1) {
+        fail("page.tiers[" + t + "] is \"" + M.page.tiers[t] + "\" — legal design tiers are lite | core (runtime names resolve via product.json -> tierMap)"); return;
+      }
+    }
+
+    if (!M.readiness || typeof M.readiness !== "object" || M.readiness instanceof Array) { fail("readiness must be an object"); return; }
+    if (!(M.requirements instanceof Array)) { fail("requirements must be an array"); return; }
+    if (!M.overview || typeof M.overview !== "object" || M.overview instanceof Array || !(M.overview.map instanceof Array)) {
+      fail("overview.map must be an array"); return;
+    }
+    if ("frames" in M.overview && !(M.overview.frames instanceof Array)) { fail("overview.frames must be an array"); return; }
+
+    if (!(M.parts instanceof Array) || M.parts.length === 0) { fail("parts[] must be a non-empty array"); return; }
+    if (!(M.token_delta instanceof Array)) { fail("token_delta must be an array"); return; }
+    if (!(M.open instanceof Array)) { fail("open must be an array"); return; }
+    if (!(M.tier_locks instanceof Array)) { fail("tier_locks must be an array (empty is fine on a single-tier page)"); return; }
+    if (!(M.deviations instanceof Array)) { fail("deviations must be an array (empty is fine — and is rendered, because an undocumented deviation is a bug)"); return; }
+    if (!(M.changelog instanceof Array) || !M.changelog.length) {
+      fail("changelog[] must be a non-empty array — one entry per ticket. This is Result #3 of the pipeline; git history is not a substitute"); return;
+    }
+    for (var c = 0; c < M.changelog.length; c++) {
+      var CL = ["version","ticket","date","changes"];
+      for (var q = 0; q < CL.length; q++) {
+        if (!(CL[q] in M.changelog[c])) { fail("required field missing: changelog[" + c + "]." + CL[q]); return; }
+      }
+      if (!(M.changelog[c].changes instanceof Array)) { fail("changelog[" + c + "].changes must be an array of strings"); return; }
+    }
+    if (M.changelog[0].version !== M.version) {
+      fail("changelog[0].version is " + M.changelog[0].version + " but the manifest says " + M.version +
+           " — the newest entry must be this version, and both must match meta.json and registry.json"); return;
+    }
+    if (M.changelog[0].ticket !== M.ticket) {
+      fail("changelog[0].ticket is " + M.changelog[0].ticket + " but the manifest says " + M.ticket +
+           " — one changelog entry per ticket"); return;
+    }
+    for (var d = 0; d < M.deviations.length; d++) {
+      var DV = ["rule","reason","follow_up"];
+      for (var e2 = 0; e2 < DV.length; e2++) {
+        if (!(DV[e2] in M.deviations[d])) { fail("required field missing: deviations[" + d + "]." + DV[e2]); return; }
+      }
+    }
+
+    var PART = ["id","callout","name","classification","component","change","spec","states","copy","relationships","fe_mapping"];
+    var CLASSES = ["REUSE","EXTENSION","NET-NEW","MOVED","REMOVED"];
+    for (var b = 0; b < M.parts.length; b++) {
+      var blk = M.parts[b], where = "parts[" + b + "]";
+      for (var f = 0; f < PART.length; f++) {
+        if (!(PART[f] in blk)) { fail("required field missing: " + where + "." + PART[f]); return; }
+      }
+      if (CLASSES.indexOf(blk.classification) === -1) {
+        fail(where + ".classification must be one of " + CLASSES.join(" | ")); return;
+      }
+      if (!(blk.spec instanceof Array)) { fail(where + ".spec must be an array of {prop, value} entries"); return; }
+      if (!blk.states || typeof blk.states !== "object" || blk.states instanceof Array) { fail(where + ".states must be an object"); return; }
+      if (!blk.copy || typeof blk.copy !== "object" || blk.copy instanceof Array) { fail(where + ".copy must be an object"); return; }
+      if (!blk.relationships || typeof blk.relationships !== "object" || blk.relationships instanceof Array) { fail(where + ".relationships must be an object"); return; }
+      if (!blk.fe_mapping || typeof blk.fe_mapping !== "object" || blk.fe_mapping instanceof Array) { fail(where + ".fe_mapping must be an object"); return; }
+      if (typeof blk.callout !== "number") { fail(where + ".callout must be a number"); return; }
+    }
+
+    var r = M.readiness;
+    if (r.agent_ready) {
+      var unfilled = M.parts.filter(function (x) { return !x.fe_mapping || !x.fe_mapping.target; });
+      var blocking = (M.open || []).filter(function (o) { return o.blocking; });
+      if (unfilled.length) { fail("readiness.agent_ready is true but " + unfilled[0].id + ".fe_mapping.target is empty"); return; }
+      if (blocking.length) { fail("readiness.agent_ready is true but " + blocking[0].id + " is a blocking open item"); return; }
+    }
+
+    var warnings = [];
+    if (M.manifest_version !== "3.1") {
+      warnings.push("This shell renders manifest 3.1 · kind: parts; the island declares " +
+        esc(M.manifest_version) + ". Rendering anyway — sections it does not know are ignored.");
+    }
+
+    function kvRows(entries) {
+      return entries.map(function (s) {
+        var v = esc(s.value) + (s.token ? " — <span style=\"color:var(--amber-ink)\">" + esc(s.token) + "</span>" : "") +
+                (s.note ? " · " + esc(s.note) : "");
+        return '<div class="sp"><b>' + esc(s.prop) + '</b><i>' + v + '</i></div>';
+      }).join("");
+    }
+    function mapRows(obj) {
+      return Object.keys(obj).map(function (k) {
+        return '<div class="sp"><b>' + esc(k) + '</b><i>' + esc(obj[k]) + '</i></div>';
+      }).join("");
+    }
+    function relStrip(rel) {
+      var out = [];
+      (rel.opened_by || []).forEach(function (x) { out.push('<span class="r"><b>opened by</b> ' + esc(x) + '</span>'); });
+      (rel.opens || []).forEach(function (x) { out.push('<span class="r"><b>opens</b> ' + esc(x) + '</span>'); });
+      if (rel.closes_to) out.push('<span class="r"><b>closes to</b> ' + esc(rel.closes_to) + '</span>');
+      return out.join("");
+    }
+    function frames(list, caption) {
+      if (!list || !list.length) return "";
+      return '<div class="gal"><span class="lbl">Preview — rendered frames (illustration, never implementation)</span>' +
+        '<div class="gallery">' + list.map(function (fr) {
+          return '<div class="specimen"><span class="sp-l">' + esc(fr.label) + '</span>' + fr.html + '</div>';
+        }).join("") + '</div>' + (caption ? '<p class="gal-cap">' + esc(caption) + '</p>' : "") + '</div>';
+    }
+
+    function render() {
+      var counts = {};
+      M.parts.forEach(function (b) { counts[b.classification] = (counts[b.classification] || 0) + 1; });
+      var countStr = M.parts.length + " — " + Object.keys(counts).map(function (k) {
+        return counts[k] + " " + k.toLowerCase(); }).join(" · ");
+
+      var ready = M.readiness.agent_ready;
+
+      var h = warnings.map(function (w) { return '<div class="warn-banner">' + w + '</div>'; }).join("");
+
+      h += '<div class="sheet"><header class="hd"><div class="hd-top"><div>' +
+        '<div class="eyebrow">Design handoff · part manifest</div>' +
+        '<h1>' + esc(M.title || M.ticket) + '</h1>' +
+        '<div class="product"><code>' + esc(M.page.id) + '</code> · design system <code>' +
+        esc(M.page.design_system) + '</code> · ' + M.parts.length + ' parts</div></div>' +
+        '<div class="hd-right"><span class="status ' + (ready ? "status-ready" : "status-blocked") + '">' +
+        '<span class="dot"></span>' + esc(M.status) + '</span>' +
+        '<span class="version">v' + esc(M.version) + ' · manifest ' + esc(M.manifest_version) + '</span></div></div>' +
+        '<div class="chips">' +
+        (M.jira ? '<a class="chip" href="' + esc(M.jira) + '"><b>ticket</b><span>' + esc(M.ticket) + '</span></a>'
+                : '<span class="chip"><b>ticket</b><span>' + esc(M.ticket) + '</span></span>') +
+        '<span class="chip"><b>functional acs</b><span>Jira ' + esc(M.ticket) + ' — not in this file</span></span>' +
+        (M.branch ? '<span class="chip"><b>branch</b><span>' + esc(M.branch) + '</span></span>' : "") +
+        (M.updated ? '<span class="chip"><b>updated</b><span>' + esc(M.updated) + '</span></span>' : "") +
+        '</div></header>';
+
+      h += '<div class="statline">' +
+        '<span class="s"><span class="k">parts</span><span class="v">' + esc(countStr) + '</span></span>' +
+        '<span class="s ' + (M.token_delta.length ? "warn" : "ok") + '"><span class="k">new tokens</span><span class="v">' +
+        M.token_delta.length + '</span></span>' +
+        '<span class="s ' + (M.page.tiers.length > 1 && !M.tier_locks.length ? "bad" : "ok") + '"><span class="k">tiers</span><span class="v">' +
+        esc(M.page.tiers.join(" + ")) + (M.page.tiers.length > 1
+          ? " · " + (M.tier_locks.length ? M.tier_locks.length + " locked" : "no locks documented")
+          : " · single tier") + '</span></span>' +
+        '<span class="s ' + (ready ? "ok" : "bad") + '"><span class="k">readiness</span><span class="v">' +
+        (ready ? "agent-ready ✓" : "blocked") + '</span></span></div>';
+
+      h += '<div class="main"><section><h2>What this is</h2><p class="lede">' +
+        esc(M.contract_split) + '</p><p class="lede">' + esc(M.resolve_from_ds) + '</p></section>';
+
+      h += '<section><h2>Overview <small>— the full picture, then the parts</small></h2>' +
+        frames(M.overview.frames) +
+        '<div style="height:14px"></div><div class="tscroll"><div class="table t-map">' +
+        '<div class="trow thead"><span>#</span><span>Part</span><span>Class</span><span>Trigger graph</span></div>' +
+        M.overview.map.map(function (m) {
+          return '<div class="trow"><span><span class="co">' + m.callout + '</span></span>' +
+            '<span class="body"><b>' + esc(m.name) + '</b></span>' +
+            '<span><span class="cls cls-' + esc(m.classification) + '">' + esc(m.classification) + '</span></span>' +
+            '<span class="body">' + esc(m.trigger) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Requirements <small>— visual acceptance; functional ACs live in the ticket</small></h2>' +
+        '<div class="tscroll"><div class="table t-req">' +
+        '<div class="trow thead"><span>ID</span><span>Statement</span><span>Acceptance</span></div>' +
+        M.requirements.map(function (q) {
+          return '<div class="trow"><span class="mono">' + esc(q.id) + '</span>' +
+            '<span class="body">' + esc(q.statement) + '</span><span class="body">' + esc(q.acceptance) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Parts</h2>' + M.parts.map(function (b) {
+        return '<div class="comp"><div class="comp-hd"><span class="co">' + b.callout + '</span>' +
+          '<span class="cls cls-' + esc(b.classification) + '">' + esc(b.classification) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3><span class="ref">' +
+          esc(b.component || "no governed component") +
+          (b.variant ? " · " + esc(b.variant) : "") + '</span></div>' +
+          '<div class="comp-bd"><p class="comp-note">' + esc(b.change) + '</p>' +
+          '<div class="panes"><div class="blk"><div class="blk-h">Spec</div><div class="kv">' + kvRows(b.spec) + '</div></div>' +
+          '<div class="blk"><div class="blk-h">States &amp; copy</div><div class="kv copykv">' +
+          mapRows(b.copy) + mapRows(b.states) + '</div></div></div>' +
+          '<div class="rel">' + relStrip(b.relationships) + '</div>' +
+          '<div class="femap"><div class="blk-h">FE mapping</div><p><strong>' +
+          esc(b.fe_mapping.target || "— unfilled: FE lead names the target at handoff review") +
+          '</strong>' + (b.fe_mapping.rules ? " — " + esc(b.fe_mapping.rules) : "") + '</p></div>' +
+          frames(b.preview && b.preview.frames) + '</div></div>';
+      }).join("") + '</section>';
+
+      h += '<section><h2>Token delta <small>— what the DS build cannot resolve today</small></h2>';
+      if (M.token_delta.length) {
+        h += '<div class="tscroll"><div class="table t-tok">' +
+          '<div class="trow thead"><span>Token</span><span>Value</span><span>Status</span><span>Used for</span></div>' +
+          M.token_delta.map(function (t) {
+            return '<div class="trow"><span class="mono">' + esc(t.name) + '</span><span class="mono">' + esc(t.value) +
+              '</span><span class="mono">' + esc(t.status) + '</span><span class="body">' + esc(t.used_for) + '</span></div>';
+          }).join("") + '</div></div>';
+      } else {
+        h += '<p class="lede">' + esc(M.token_note || "None — every value resolves from governed tokens.") + '</p>';
+      }
+      h += '</section>';
+
+      /* Tier locks — one master page serves every tier, so a difference INSIDE a page is always a
+         lock; a genuinely different layout would be a separate page. Shown whenever the page serves
+         more than one tier EVEN WITH NO ROWS: there, an empty table is a missing spec, not a clean
+         bill of health. */
+      var TL = M.tier_locks, tiers = M.page.tiers;
+      if (TL.length || tiers.length > 1) {
+        h += '<section><h2>Tier locks <small>— what each design tier withholds</small></h2>';
+        if (TL.length) {
+          h += '<div class="tscroll"><div class="table t-tier">' +
+            '<div class="trow thead"><span>Surface</span><span>Part</span><span>core</span><span>lite</span><span>Note</span></div>' +
+            TL.map(function (t) {
+              var cell = function (v) {
+                var s = esc(v == null ? '—' : v);
+                return /^LOCKED/.test(String(v)) ? '<span class="lock">LOCKED</span> ' + s.replace(/^LOCKED\s*—?\s*/, '') : s;
+              };
+              return '<div class="trow"><span class="body"><b>' + esc(t.surface) + '</b></span>' +
+                '<span class="mono">' + esc(t.part || '—') + '</span>' +
+                '<span class="body">' + cell(t.core) + '</span><span class="body">' + cell(t.lite) + '</span>' +
+                '<span class="body">' + esc(t.note || '') + '</span></div>';
+            }).join('') + '</div></div>';
+        } else {
+          h += '<div class="gap"><strong>Gap.</strong> This page serves ' + esc(tiers.join(' + ')) +
+            ' but documents no tier locks. Either every surface is identical across tiers — then say so in a row — ' +
+            'or the per-tier differences are missing and a developer will have to guess them.</div>';
+        }
+        h += '</section>';
+      }
+
+      /* deviations[], changelog[] and open[] are NOT rendered here.
+         They stay REQUIRED in the island — the validator still enforces every rule on them,
+         including changelog[0] matching this manifest's version and ticket — because the island
+         remains their single source of truth. What changed is where a human reads them: the
+         design-creation agent posts them as a comment on the ticket when it finishes.
+         Do not re-render them here and do not delete them from the island: the first would
+         duplicate the ticket comment, the second would leave the comment with nothing to say. */
+
+      h += '</div>';
+
+      h += '<div class="foot">Source of truth: the <code>#design-manifest</code> JSON island — this page is a projection of it. ' +
+        'Design-only contract: this file owns placement, appearance, visual states, copy, and the trigger graph; ' +
+        'business logic lives in the Jira ticket. Deviations, change log and open items are posted as a ticket comment ' +
+        'by the design-creation agent, not rendered here. Readiness: <code>agent_ready: ' + ready + '</code>.</div></div>';
+
+      root.innerHTML = h;
+    }
+    render();
+  } catch (e) {
+    fail("unexpected error while rendering — " + e.message);
+  }
+})();
+</script>
+</body>
+</html>
