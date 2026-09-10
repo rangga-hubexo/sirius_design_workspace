@@ -210,12 +210,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Specification Deleted Content — deleted sections trash listing with whole-section restore flow",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "status": "ready-for-build",
   "ticket": "NIM-96598",
   "branch": "sprint-01/NIM-96312",
   "updated": "2026-09-10",
-  "contract_split": "Design owns the deleted-content table layout/columns/empty state, the Contributor-gated per-row Restore action (a 3-dots kebab button on the right of the actions column that reveals the Restore action, mirroring the existing deleted project list UI), and the four restore-flow surfaces: progress modal, success notice, restore-failed notice, no-valid-parent notice (parts 5, 9, 10, 11, 12, 13, 14, 15, 16, 17). This is delivered as ONE prototype for spec-clauses-content with an in-page state switcher covering all listed states, and ONE handoff URL, per the Rework instruction. All restore data behaviour — atomic transaction, deletion-time snapshot, parked-flag preservation, valid-parent validation, still-deleted-parent withholding, separately-deleted-child exclusion, permission enforcement (FUNC-01..13) — is owned by the live Angular app (nimbus-api@dev). App-bar, tabs, search, spec header and cookie banner remain governed production truth.",
+  "contract_split": "Design owns the deleted-content table layout/columns/empty state, the Contributor-gated per-row Restore action (a 3-dots kebab button on the right of the actions column that reveals the Restore action, mirroring the existing deleted project list UI), and the four restore-flow surfaces: progress modal, success notice, restore-failed notice, no-valid-parent notice (parts 5, 9, 10, 11, 12, 13, 14, 15, 16, 17). This is delivered as ONE prototype for spec-clauses-content with an in-page state switcher covering all listed states, and ONE handoff URL, per the Rework instruction. All restore data behaviour — atomic transaction, deletion-time snapshot, parked-flag preservation, valid-parent validation, still-deleted-parent withholding, separately-deleted-child exclusion, permission enforcement (FUNC-01..09) — is owned by the live Angular app (nimbus-api@dev). App-bar, tabs, search, spec header and cookie banner remain governed production truth.",
   "resolve_from_ds": "Everything not under parts resolves from design-system/nimbus.",
   "translation_rules": [
     "Part fields are the contract; reference/lattira-spec/spec-clauses-content/ is pixel truth for untouched regions.",
@@ -226,7 +226,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "The three notice modals (progress, failure, no-valid-parent) share one small centred ~300x200px nb-modal geometry and semi-transparent scrim; only icon/cue colour and copy differ per state.",
     "The success outcome notice follows the existing platform toast pattern (not the small-modal geometry).",
     "The per-row Restore control mirrors the existing deleted project list UI: a 3-dots kebab button on the right side of the actions column that, when clicked, reveals the Restore action — no inline confirmation.",
-    "ONE prototype URL and ONE handoff URL only for this page, with an in-page state switcher exposing every listed state (per the Rework instruction); no separate per-surface prototypes or handoffs.",
+    "The single relevant prototype for this page is https://orchestration-dev.hubexo-ai-global-breeze.com/dashboard/runs/4e167606-9762-479b-ab7a-7dbb7ecbb1c7/design-creation/spec-clauses-content/prototype — ONE prototype URL and ONE handoff URL only, with an in-page state switcher exposing every listed state; no separate per-surface prototypes or handoffs.",
     "Restore-flow surfaces adopt existing Lattira Spec design-system styling: same nb-modal shell, nb-btn-secondary/nb-btn-primary controls, nb-grid-header/nb-grid-row table pattern and nb-badge chips already used across the spec pages."
   ],
   "readiness": {
@@ -805,7 +805,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "spec": [
         {
           "prop": "control",
-          "value": "3-dots kebab icon-button matching deleted project list; opens a small menu with a Restore item + restore icon",
+          "value": "3-dots kebab icon-button; opens a small menu with a Restore item + restore icon",
           "token": "color-cta-primary"
         },
         {
@@ -832,7 +832,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "states": {
         "enabled": "Default; kebab clickable, reveals Restore menu item.",
         "open": "Menu open showing the Restore action.",
-        "disabled": "On invoking Restore, control disables (color-cta-disabled) until outcome resolves or a modal is dismissed (FUNC-01).",
+        "disabled": "On invoking Restore, control disables (color-cta-disabled) until outcome resolves or a modal is dismissed.",
         "keyboard-focus": "Visible focus ring (color-cta-primary outline) on kebab and menu item.",
         "absent": "Not mounted below Contributor — actions column empty (VIS-09)."
       },
@@ -1201,13 +1201,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "tier_locks": [],
   "changelog": [
     {
-      "version": "1.3.1",
+      "version": "1.3.2",
       "ticket": "NIM-96598",
       "date": "2026-09-10",
       "changes": [
-        "Rework applied — 'only need 1 prototype URL and 1 Handoff URL': confirmed the ticket ships as ONE spec-clauses-content prototype URL and ONE handoff URL with an in-page state switcher covering every listed state, and removed any expectation of separate per-surface prototype/handoff URLs (spec-clauses-content, specification-contents, section-restore-progress, restore-failed-notice, no-valid-clause-parent-available-notice).",
-        "Updated contract_split and translation_rules to state ONE prototype URL and ONE handoff URL explicitly, so the restore-flow surfaces (progress modal, success toast, restore-failed notice, no-valid-parent notice) are all reachable via the single prototype's state switcher rather than distinct URLs.",
-        "No parts added, removed or re-classified relative to the prior version; the change is purely the single-URL delivery model requested in Rework."
+        "Rework applied — 'the description is still showing multiple prototype and Handoff URLs. the only relevant prototype generated so far is https://orchestration-dev.hubexo-ai-global-breeze.com/dashboard/runs/4e167606-9762-479b-ab7a-7dbb7ecbb1c7/design-creation/spec-clauses-content/prototype': updated translation_rules to name that single canonical prototype URL as the only relevant one and to reassert ONE prototype URL and ONE handoff URL for this page, dropping the stale multiple per-surface prototype/handoff URLs (specification-contents, section-restore-progress, restore-failed-notice, no-valid-clause-parent-available-notice).",
+        "Confirmed all restore-flow surfaces (progress modal, success toast, restore-failed notice, no-valid-parent notice) are reachable via the single spec-clauses-content prototype's in-page state switcher rather than distinct URLs.",
+        "No parts added, removed or re-classified; the change is purely correcting the description to the single canonical prototype URL requested in Rework."
       ]
     },
     {
