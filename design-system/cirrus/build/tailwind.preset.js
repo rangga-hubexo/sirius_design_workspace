@@ -3,49 +3,50 @@ export default {
   "theme": {
     "extend": {
       "colors": {
-        "brand": {
-          "teal": "#007D9E",
-          "teal-dark": "#226D7C",
-          "purple": "#5F0087",
-          "plum-deep": "#321432",
-          "plum-surface": "#2A1B34"
-        },
-        "text": {
-          "black": "#000000",
-          "high": "rgba(0, 0, 0, 0.87)",
-          "grey-33": "#333333",
-          "medium": "rgba(0, 0, 0, 0.54)",
-          "grey-73": "#737373",
-          "grey-75": "#757575",
-          "grey-80": "#808080",
-          "green": "#347D3F",
-          "white": "#ffffff"
-        },
-        "surface": {
-          "white": "#ffffff",
-          "near-white": "#FAFAFA",
-          "teal-tint-soft": "#ECF5F7",
-          "teal-tint": "#CCE5EC",
-          "scrim-white": "rgba(255, 255, 255, 0.8)",
-          "scrim-grey": "rgba(245, 245, 245, 0.8)",
-          "scrim-dark": "rgba(0, 0, 0, 0.5)"
-        },
-        "accent": {
-          "orange": "#FB8B02",
-          "red": "#AF130E"
-        },
-        "grey": {
-          "g10": "#101010",
-          "g5e": "#5E5E5E",
-          "d9": "#D9D9D9",
-          "dbe0de": "#DBE0DE",
-          "eff0ef": "#EFF0EF",
-          "f5": "#F5F5F5"
-        }
+        "white": "#fff",
+        "black": "#000",
+        "checked-bg": "#007d9e",
+        "checkbox-border-colour": "#c9c9c9",
+        "brand-primary": "#fff",
+        "brand-secondary": "#5f0087",
+        "brand-secondary-selected": "#2a1b34",
+        "brand-secondary-hover": "#3a0b51",
+        "cta-primary": "#007d9e",
+        "cta-secondary": "#cce5ec",
+        "cta-disabled": "#f5f5f5",
+        "int-primary": "#005166",
+        "int-secondary": "#a9cdd8",
+        "int-warn": "#960500",
+        "int-tertiary": "#ecf5f7",
+        "add-highlight": "#fdcc0b",
+        "add-success": "#347d3f",
+        "add-warning": "#fb8b02",
+        "add-failure": "#af130e",
+        "utility-blue": "#226d7c",
+        "light-blue": "#ecf5f7",
+        "text-primary": "#333",
+        "text-secondary": "#226d7c",
+        "text-disabled": "#757575",
+        "text-disabled-button": "#5e5e5e",
+        "text-pre-background": "#23241f",
+        "text-pre": "#f8f8f2",
+        "utility-grey": "#dbe0de",
+        "utility-grey-80": "#e2e5e4",
+        "utility-grey-60": "#e9eae9",
+        "utility-grey-40": "#eff0ef",
+        "utility-grey-20": "#f6f6f5",
+        "utility-grey-dark": "#737373",
+        "grey-background": "#fafafa",
+        "icon-grey": "#d9d9d9",
+        "grey-element-effector": "#f5f5f5",
+        "product-selector": "#4c9013",
+        "material-grey": "#0000001f",
+        "hubexo-plum": "#321432"
       },
       "spacing": {
         "4": "4px",
         "8": "8px",
+        "10": "10px",
         "12": "12px",
         "16": "16px",
         "20": "20px",
@@ -53,53 +54,42 @@ export default {
         "30": "30px",
         "32": "32px",
         "48": "48px",
-        "52": "52px",
         "64": "64px",
-        "96": "96px"
+        "80": "80px",
+        "96": "96px",
+        "128": "128px"
       },
       "borderRadius": {
-        "base": "4px",
-        "soft": "5px",
-        "pill": "30px",
-        "circle": "50%",
-        "r2": "2px",
-        "r3": "3px",
-        "r7": "7px",
-        "r8": "8px",
-        "r10": "10px",
-        "pill-max": "9999px",
-        "circle-full": "100%"
+        "base": "4px"
       },
       "boxShadow": {
-        "overlay": "rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px",
-        "card": "rgba(219, 224, 222, 0.35) 0px 3px 6px 0px",
-        "card-raised": "rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
-        "halo": "rgba(0, 0, 0, 0.15) 0px 0px 10px 2px",
-        "halo-soft": "rgba(0, 0, 0, 0.075) 0px 1px 20px 1px",
-        "outline-grey": "rgb(128, 128, 128) 0px 0px 5px 0px"
+        "box": "0 0 10px 2px rgba(0, 0, 0, 0.15)",
+        "tile": "0 1px 20px 1px rgba(0, 0, 0, 0.075)",
+        "header": "0 3px 6px rgba(219, 224, 222, 0.35)"
       },
       "fontFamily": {
-        "product": "\"Hubexo Product Font\", system-ui, ui-sans-serif, sans-serif",
-        "logo": "\"Hubexo logo font\", sans-serif",
-        "legacy": "Arial"
+        "product": "Hubexo Product Font, system-ui, ui-sans-serif, sans-serif",
+        "logo": "Hubexo logo font, sans-serif"
       },
       "fontSize": {
-        "10": "10px",
-        "12": "12px",
-        "14": "14px",
-        "16": "16px",
-        "18": "18px",
-        "20": "20px",
-        "24": "24px",
-        "28": "28px",
-        "44": "44px",
-        "13-333": "13.3333px",
-        "22-4": "22.4px",
-        "10-4": "10.4px",
-        "12-8": "12.8px"
+        "smallest": "10px",
+        "smaller": "12px",
+        "small": "14px",
+        "regular": "16px",
+        "medium": "18px",
+        "large": "20px",
+        "larger": "24px",
+        "largest": "30px"
       },
-      "fontWeight": {},
-      "lineHeight": {}
+      "fontWeight": {
+        "regular": "400",
+        "medium": "500",
+        "bold": "600"
+      },
+      "lineHeight": {
+        "base": "1.5em",
+        "heading": "1.2em"
+      }
     }
   }
 };
