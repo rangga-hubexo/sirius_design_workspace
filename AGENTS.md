@@ -59,7 +59,8 @@ Two 1.2 rules that were never about the manifest version and still hold: **read 
    - A capture that arrives *after* a master already exists **never overwrites it**. It lands in `reference/` only; the difference becomes a reconciliation ticket, and the page records `reconciled_with_capture`.
 4. **Branch** — `sprint-<n>/<TICKET>` from the latest `main`. If it already exists (re-run), reuse it.
 5. **Do the work — three writes that must agree, one pass, then regenerate the index:**
-   - `index.html` — token references only.
+   - `index.html` — token references only. **One exception:** the prototype state bar, the block between `<!-- state-bar:start -->` and `<!-- state-bar:end -->`, marked `[data-review-ui]`. It is review UI, never product UI: raw hex is allowed inside it and nowhere else, it is written only by `inject-state-bar.mjs` (agents workspace) from the page's state worksheet, and it is never edited by hand.
+   - **States** — which states a prototype has, which of them are chips in the bar and which are reached by clicking, and where each one comes from, follow the rulebook in the **agents workspace**, `sirius_spec_sprint_agent/template/design-creation/prototype-templates.md`, beside the scripts that apply it (the same split design-capture uses: tooling and its templates there, output here). A required state with no capture and no ticket copy is shown as a `missing` chip and filed in `open[]`; it is never drawn.
    - The JSON island in `handoff.html` — **manifest 3.1, `kind: "parts"`**. 18 required top-level keys: `manifest_version` `kind` `page` `version` `status` `ticket` `contract_split` `resolve_from_ds` `translation_rules` `readiness` `requirements` `overview` `parts` `token_delta` `tier_locks` `changelog` `deviations` `open`. Every part needs `id` `callout` `name` `classification` `component` `change` `spec[]` `states{}` `copy{}` `relationships{}` `fe_mapping{}`. `classification` ∈ `REUSE | EXTENSION | NET-NEW | MOVED | REMOVED`. `changelog[0]` must repeat the manifest's own `version` and `ticket`. `page.tiers[]` must match `meta.json`. Requirement ids: `VIS-*` are design-owned and verifiable here, `FUNC-*` belong to the Jira acceptance criteria and are only listed. Never touch the handoff's rendered markup or its render script.
    - `meta.json` — status · version · ticket · tiers · source · reference · debt[] · route · access.
    - Then `npm run build:registry` — the page's registry entry is generated, never typed.
@@ -120,7 +121,9 @@ Promotion out of `_proposed/` is never part of the ticket PR — it is a separat
 - `npm run check` passes: the handoff island satisfies the shipped manifest 3.1 validator, and `registry.json` is in sync with every `meta.json`.
 - New `changelog[0]` entry for this ticket; its `version` and `ticket` repeat the manifest's own.
 - `meta.json`, the island `page` block, and the generated registry entry agree on version / status / ticket / tiers / design system.
-- No raw hex; every value references a token in the DS `tokens.json`; every icon is adopted (or properly proposed).
+- No raw hex outside `[data-review-ui]`; every value references a token in the DS `tokens.json`; every icon is adopted (or properly proposed).
+- The state bar is present and generated from the worksheet, and `verify-state-bar.mjs` exits 0 on the page.
+- Every `missing` chip, `not-wired` interaction and unknown state requirement has an `open[]` item.
 - One design system on the page (or `meta.json` sets `"migration": true`).
 - `status` ∈ {draft, in-review, approved, archived}; `tiers[]` set; app runtime tiers resolvable via `product.json` → `tierMap`.
 - NET-NEW items sit in the right `_proposed/` and appear in the manifest.
