@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>leadmanager Capture Inspector – All Captures</title>
+<script>/* apply the saved theme before first paint — no flash */
+(function () { var t = localStorage.getItem('dc-theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+<style>
+  /* Design Capture Console design system — white surface, 1px borders,
+     shadow only on hover/overlays, blue primary, dark mode via dc-theme. */
+  :root{
+    color-scheme: light;
+    --ink:#1c2025; --ink2:#495567; --ink3:#6b7280; --ink4:#9aa6b2;
+    --bg:#fff; --surface:#fff; --panel:#f9fafb; --hair:#e5eaf2; --hair2:#f0f3f8;
+    --bar:rgba(255,255,255,.9);
+    --acc:#0072e5; --acc-d:#0059b2; --acc-s:#ebf5ff;
+    --ok:#1aa251; --ok-s:#eaf6ec; --warn:#ab6800; --warn-s:#fff9eb;
+    --bad:#d32f2f; --bad-s:#fdecea;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --r:8px; --r2:12px;
+    --sh:0 0 0 rgba(0,0,0,0);
+    --sh2:0 2px 8px rgba(61,71,82,.10);
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+    --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+    --bar:rgba(10,25,41,.88);
+    --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+    --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+    --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+    --sh2:0 2px 8px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+      --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+      --bar:rgba(10,25,41,.88);
+      --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+      --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+      --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+      --sh2:0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-size:12px;background:var(--hair2);padding:2px 4px;border-radius:3px}
+
+  .bar{position:sticky;top:0;z-index:40;background:var(--bar);
+    backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--hair)}
+  .barin{max-width:1340px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+  .glyph{width:28px;height:28px;border-radius:var(--r);background:var(--acc);
+    display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+  .bar a.back{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;
+    padding:8px 12px;border-radius:var(--r)}
+  .bar a.back:hover{color:var(--ink);background:var(--hair2)}
+  .tbtn{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--hair);
+    border-radius:var(--r);background:var(--surface);color:var(--ink2);cursor:pointer;padding:0}
+  .tbtn:hover{border-color:var(--acc);color:var(--acc)}
+  .tbtn svg{width:18px;height:18px}
+  .tbtn .sun{display:none}
+  :root[data-theme="dark"] .tbtn .sun{display:block}
+  :root[data-theme="dark"] .tbtn .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tbtn .sun{display:block}
+    :root:not([data-theme="light"]) .tbtn .moon{display:none}
+  }
+
+  .wrap{max-width:1340px;margin:0 auto;padding:0 24px 96px}
+  .hero{padding:48px 0 8px}
+  .eyebrow{display:inline-flex;font:700 12px var(--sans);letter-spacing:.02em;color:var(--acc);
+    background:var(--acc-s);padding:6px 12px;border-radius:999px;margin:0 0 16px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{margin:0;color:var(--ink2);font-size:16px;max-width:70ch}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stat{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px 18px;box-shadow:var(--sh);min-width:0}
+  .stat b{display:block;font-size:clamp(20px,2.2vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;
+    overflow-wrap:break-word;word-break:break-word}
+  .stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)}
+  .stat span{font:600 12px var(--sans);color:var(--ink3)}
+
+  section.blk{margin-top:64px;scroll-margin-top:72px}
+  .shead{display:flex;align-items:flex-start;gap:16px;margin:0 0 20px}
+  .snum{flex:none;width:32px;height:32px;border-radius:var(--r);background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font:700 12px var(--sans)}
+  .shead h2{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+  .shead p{margin:0;color:var(--ink3);font-size:14px;max-width:82ch;line-height:1.6}
+
+  .panel{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:20px 24px;box-shadow:var(--sh)}
+  .panel h3{margin:0 0 16px;font-size:16px;font-weight:700}
+  .psub{margin:0 0 16px;font-size:14px;color:var(--ink3)}
+
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .swatch{display:flex;align-items:center;gap:10px;border:1px solid var(--hair);border-radius:var(--r);
+    padding:8px 10px;background:var(--surface);cursor:pointer;transition:all .16s}
+  .swatch:hover{box-shadow:var(--sh2);border-color:var(--acc)}
+  .swatch i{flex:none;width:28px;height:28px;border-radius:var(--r);border:1px solid rgba(0,0,0,.08)}
+  .swatch b{display:block;font:600 10px var(--mono);color:var(--ink);word-break:break-all;max-width:80px}
+  .swatch span{display:block;font-size:11px;color:var(--ink4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .swatch.gov{border-color:#c7e8d5;background:var(--ok-s)}
+  .swatch.gov span{color:var(--ok);font-weight:600}
+
+  .radrow{display:flex;flex-wrap:wrap;gap:12px}
+  .rad{text-align:center;flex:1 1 80px}
+  .rad i{display:block;width:48px;height:48px;background:var(--acc-s);border:2px solid var(--acc);margin:0 auto 6px;opacity:.4}
+  .rad.active i{opacity:1}
+  .rad b{display:block;font:600 10px var(--mono);color:var(--ink2);margin:4px 0 2px;word-break:break-word}
+  .rad span{font-size:11px;color:var(--ink4)}
+
+  .shrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:8px 4px}
+  .shx{background:var(--surface);border-radius:var(--r2);padding:16px;border:1px solid var(--hair2);transition:all .16s}
+  .shx:hover{box-shadow:var(--sh2)}
+  .shx i{display:block;height:56px;border-radius:var(--r);background:var(--surface);margin-bottom:12px}
+  .shx b{display:block;font:400 12px var(--mono);color:var(--ink3);line-height:1.5;word-break:break-word}
+  .shx span{font-size:12px;color:var(--ink4)}
+
+  .sizegrid{display:flex;flex-wrap:wrap;gap:6px}
+  .sz{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--hair);border-radius:999px;
+    padding:4px 12px;background:var(--surface);font:600 12px var(--sans);transition:all .16s}
+  .sz:hover{background:var(--panel);border-color:var(--acc)}
+  .sz em{font-style:normal;font-weight:400;font-size:12px;color:var(--ink4)}
+  .sz.frac{background:var(--warn-s);border-color:#f2e0c2;color:var(--warn)}
+  .sz.frac em{color:var(--warn)}
+
+  .vargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+  .var{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--ink2);
+    border-bottom:1px solid var(--hair2);padding:6px 4px;transition:background .16s}
+  .var:hover{background:var(--panel)}
+  .var i{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+  .var b{font-weight:600;color:var(--ink)}
+  .var .tk{margin-left:auto;font:600 10px var(--sans);color:var(--ok);background:var(--ok-s);
+    border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+  .pggroup{margin-top:32px}
+  .pgname{font-size:20px;margin:0 0 12px;letter-spacing:-.02em}
+  .pgname span{font:600 12px var(--sans);color:var(--ink4);margin-left:8px}
+  .capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .cap{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px;
+    box-shadow:var(--sh);border-top:3px solid var(--hair);transition:box-shadow .16s;overflow:hidden}
+  .cap:hover{box-shadow:var(--sh2)}
+  .cap.v-ok{border-top-color:var(--ok)}
+  .cap.v-bad{border-top-color:var(--bad)}
+  .cap header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .cap h3{margin:0;font-size:16px;word-break:break-word;line-height:1.3}
+  .capmeta{margin:2px 0 0;font-size:12px;color:var(--ink3);word-break:break-word}
+  .vbadge{flex:none;font:700 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;background:var(--hair2);color:var(--ink3);white-space:nowrap}
+  .cap.v-ok .vbadge{background:var(--ok-s);color:var(--ok)}
+  .cap.v-bad .vbadge{background:var(--bad-s);color:var(--bad)}
+  .prov{margin:0 0 10px;font-size:12px;color:var(--ink3);line-height:1.4;word-break:break-word}
+  .cks{display:flex;flex-wrap:wrap;gap:4px}
+  .ck{font:600 12px var(--sans);padding:3px 10px;border-radius:999px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ck.ok{background:var(--ok-s);color:var(--ok)}
+  .ck.bad{background:var(--bad-s);color:var(--bad)}
+  .deltarow{display:flex;align-items:center;gap:10px;margin-top:12px;font:600 12px var(--sans);color:var(--ink3)}
+  .deltabar{position:relative;flex:1;height:6px;border-radius:999px;background:var(--hair2);overflow:hidden;min-width:60px}
+  .deltabar i{display:block;height:100%;border-radius:999px}
+  .deltarow b{font-size:12px;flex:none;min-width:50px}
+  .deltarow .lim{font-weight:400;color:var(--ink4)}
+
+  footer.foot{margin-top:64px;padding:24px;background:var(--surface);border:1px solid var(--hair);
+    border-radius:var(--r2);font-size:12px;color:var(--ink3);line-height:1.7;box-shadow:var(--sh)}
+  footer.foot b{color:var(--ink2)}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+</style></head><body><div class="bar">
+  <div class="barin">
+    <span class="brand"><span class="glyph">🔍</span> Capture Inspector</span>
+    <a class="back" href="leadmanager-console.html">← Back To Console</a>
+    <button class="tbtn" id="theme" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+      <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7 7 0 0 1 8.5 3 7 7 0 1 0 17 11.5z"/></svg>
+      <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Design Capture · Production Analysis</p>
+    <h1>49 Captures. <em>Raw Production Data.</em></h1>
+    <p class="lede">Everything on this page is read straight from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> in <code>reference/leadmanager/</code> — the files design-capture generates on every run. Nothing is typed in.</p>
+    <div class="stats">
+      <div class="stat"><b>49</b><span>Captures On Disk</span></div>
+      <div class="stat ok"><b>48</b><span>Passed All 7 Checks</span></div>
+      <div class="stat bad"><b>1</b><span>Failing Verification</span></div>
+      <div class="stat"><b>21/72</b><span>Colours With Tokens</span></div>
+    </div>
+  </div>
+
+  <section class="blk" id="palette">
+    <header class="shead"><span class="snum">01</span>
+      <div><h2>Observed Palette</h2>
+      <p>All text and background colours from production captures, most-used first. <b>Green cards</b> already exist as tokens — the swatch names it. The rest is either third-party UI or a literal that needs a governance decision.</p></div></header>
+    <div class="panel">
+      <h3>Colours — 72 Total</h3>
+      <div class="palette">
+                <div class="swatch gov"><i style="background:rgb(255, 255, 255);"></i><div><b>#ffffff</b><span>--color-grey-white · 49 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(69, 69, 80);"></i><div><b>#454550</b><span>--color-grey-black · 49 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(128, 128, 128);"></i><div><b>#808080</b><span>--color-grey-cool-bci · 48 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 0, 0);"></i><div><b>#ff0000</b><span>--color-red-bci · 48 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(33, 93, 149);"></i><div><b>#215d95</b><span>--color-semantic-blue · 47 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.09);"></i><div><b>#000000 @ 0.09</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(106, 106, 115);"></i><div><b>#6a6a73</b><span>--color-grey-text · 45 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(13, 167, 56);"></i><div><b>#0da738</b><span>--color-semantic-green · 45 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(20, 184, 94);"></i><div><b>#14b85e</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.54);"></i><div><b>#000000 @ 0.54</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(12, 210, 210);"></i><div><b>#0cd2d2</b><span>background · text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 232, 232);"></i><div><b>#ffe8e8</b><span>--color-red-light · 45 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.5);"></i><div><b>#000000 @ 0.5</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(0, 0, 0);"></i><div><b>#000000</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(202, 200, 200);"></i><div><b>#cac8c8</b><span>--color-grey-new-gray · 26 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(251, 251, 251);"></i><div><b>#fbfbfb</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.26);"></i><div><b>#000000 @ 0.26</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.08);"></i><div><b>#000000 @ 0.08</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(176, 176, 176);"></i><div><b>#b0b0b0</b><span>--color-grey-main · 11 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 159, 67);"></i><div><b>#ff9f43</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.12);"></i><div><b>#000000 @ 0.12</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(0, 57, 255);"></i><div><b>#0039ff</b><span>--color-semantic-bci-blue · 10 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.05);"></i><div><b>#000000 @ 0.05</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(5, 66, 22);"></i><div><b>#054216</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 241, 230);"></i><div><b>#fff1e6</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(224, 224, 224);"></i><div><b>#e0e0e0</b><span>--color-grey-regular · 8 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(200, 200, 200);"></i><div><b>#c8c8c8</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(252, 253, 253);"></i><div><b>#fcfdfd</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 57, 255, 0.05);"></i><div><b>#0039ff @ 0.05</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 113, 113);"></i><div><b>#ff7171</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(247, 248, 250);"></i><div><b>#f7f8fa</b><span>--color-grey-table-stripped · 6 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(42, 42, 46);"></i><div><b>#2a2a2e</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(245, 247, 250);"></i><div><b>#f5f7fa</b><span>--color-grey-background-blue · 5 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(228, 248, 249);"></i><div><b>#e4f8f9</b><span>--color-semantic-bci-aqua-10 · 5 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(21, 57, 204);"></i><div><b>#1539cc</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(245, 245, 245);"></i><div><b>#f5f5f5</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(249, 250, 252);"></i><div><b>#f9fafc</b><span>--color-grey-lighter · 4 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(255, 159, 159, 0.1);"></i><div><b>#ff9f9f @ 0.1</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(229, 236, 255);"></i><div><b>#e5ecff</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(231, 233, 235);"></i><div><b>#e7e9eb</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(242, 248, 248);"></i><div><b>#f2f8f8</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(253, 165, 26);"></i><div><b>#fda51a</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(224, 88, 255);"></i><div><b>#e058ff</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(139, 0, 193);"></i><div><b>#8b00c1</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(96, 130, 255);"></i><div><b>#6082ff</b><span>background · text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(84, 84, 84);"></i><div><b>#545454</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.38);"></i><div><b>#000000 @ 0.38</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 246, 237);"></i><div><b>#fff6ed</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(244, 244, 244);"></i><div><b>#f4f4f4</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(232, 232, 232);"></i><div><b>#e8e8e8</b><span>--color-grey-light-gray · 2 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(120, 149, 255);"></i><div><b>#7895ff</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(252, 252, 252);"></i><div><b>#fcfcfc</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 240, 241);"></i><div><b>#fff0f1</b><span>--color-red-light-soft · 2 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(239, 239, 239, 0.3);"></i><div><b>#efefef @ 0.3</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(227, 242, 253);"></i><div><b>#e3f2fd</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(232, 245, 233);"></i><div><b>#e8f5e9</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(243, 229, 245);"></i><div><b>#f3e5f5</b><span>--color-semantic-light-purple · 2 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 235, 237);"></i><div><b>#ffebed</b><span>--color-red-light-magenta · 2 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(128, 128, 128, 0.5);"></i><div><b>#808080 @ 0.5</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(139, 52, 175);"></i><div><b>#8b34af</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(128, 128, 128, 0.4);"></i><div><b>#808080 @ 0.4</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(123, 31, 162);"></i><div><b>#7b1fa2</b><span>--color-semantic-dark-purple · 1 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(13, 71, 161);"></i><div><b>#0d47a1</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(27, 94, 32);"></i><div><b>#1b5e20</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(236, 237, 239);"></i><div><b>#ecedef</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(242, 245, 255);"></i><div><b>#f2f5ff</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(191, 205, 255);"></i><div><b>#bfcdff</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(236, 41, 52);"></i><div><b>#ec2934</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(253, 127, 44);"></i><div><b>#fd7f2c</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 196, 44);"></i><div><b>#ffc42c</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(96, 130, 255, 0.1);"></i><div><b>#6082ff @ 0.1</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(69, 69, 80, 0.11);"></i><div><b>#454550 @ 0.11</b><span>background · ungoverned</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="type">
+    <header class="shead"><span class="snum">02</span>
+      <div><h2>Type Scale As Captured</h2>
+      <p><b>Amber pills are fractional sizes</b> — 11.375px, 19.6px — which no designer chose: they are browser em-scaling artifacts, the clearest sign a page was styled without tokens. The count is how many captures each size appears in.</p></div></header>
+    <div class="panel">
+      <h3>Font Sizes — 57 Distinct, 57 Fractional</h3>
+      <p class="psub">A tokenised page would show five or six whole numbers here.</p>
+      <div class="sizegrid">
+                <span class="sz frac">9.8px<em>no token · 2 captures</em></span>
+        <span class="sz frac">10px<em>no token · 3 captures</em></span>
+        <span class="sz frac">10.5px<em>no token · 4 captures</em></span>
+        <span class="sz frac">10.8px<em>no token · 1 captures</em></span>
+        <span class="sz frac">11px<em>no token · 3 captures</em></span>
+        <span class="sz frac">11.375px<em>no token · 2 captures</em></span>
+        <span class="sz frac">11.998px<em>no token · 32 captures</em></span>
+        <span class="sz frac">12px<em>no token · 45 captures</em></span>
+        <span class="sz frac">12.25px<em>no token · 45 captures</em></span>
+        <span class="sz frac">12.6px<em>no token · 8 captures</em></span>
+        <span class="sz frac">13px<em>no token · 3 captures</em></span>
+        <span class="sz frac">13.006px<em>no token · 47 captures</em></span>
+        <span class="sz frac">13.3333px<em>no token · 32 captures</em></span>
+        <span class="sz frac">14px<em>no token · 49 captures</em></span>
+        <span class="sz frac">14.175px<em>no token · 45 captures</em></span>
+        <span class="sz frac">15.4px<em>no token · 4 captures</em></span>
+        <span class="sz frac">15.75px<em>no token · 45 captures</em></span>
+        <span class="sz frac">15.925px<em>no token · 15 captures</em></span>
+        <span class="sz frac">16px<em>no token · 45 captures</em></span>
+        <span class="sz frac">16.002px<em>no token · 45 captures</em></span>
+        <span class="sz frac">16.2px<em>no token · 1 captures</em></span>
+        <span class="sz frac">16.8px<em>no token · 20 captures</em></span>
+        <span class="sz frac">16.9078px<em>no token · 4 captures</em></span>
+        <span class="sz frac">17.5px<em>no token · 45 captures</em></span>
+        <span class="sz frac">17.5053px<em>no token · 9 captures</em></span>
+        <span class="sz frac">17.7188px<em>no token · 2 captures</em></span>
+        <span class="sz frac">17.99px<em>no token · 15 captures</em></span>
+        <span class="sz frac">17.997px<em>no token · 25 captures</em></span>
+        <span class="sz frac">18px<em>no token · 6 captures</em></span>
+        <span class="sz frac">18.2px<em>no token · 45 captures</em></span>
+        <span class="sz frac">18.9px<em>no token · 45 captures</em></span>
+        <span class="sz frac">19.1968px<em>no token · 2 captures</em></span>
+        <span class="sz frac">19.25px<em>no token · 2 captures</em></span>
+        <span class="sz frac">19.509px<em>no token · 3 captures</em></span>
+        <span class="sz frac">19.6px<em>no token · 45 captures</em></span>
+        <span class="sz frac">19.8px<em>no token · 9 captures</em></span>
+        <span class="sz frac">19.95px<em>no token · 45 captures</em></span>
+        <span class="sz frac">20px<em>no token · 45 captures</em></span>
+        <span class="sz frac">20.02px<em>no token · 3 captures</em></span>
+        <span class="sz frac">20.475px<em>no token · 11 captures</em></span>
+        <span class="sz frac">20.8px<em>no token · 4 captures</em></span>
+        <span class="sz frac">21px<em>no token · 45 captures</em></span>
+        <span class="sz frac">21.5964px<em>no token · 1 captures</em></span>
+        <span class="sz frac">21.7px<em>no token · 14 captures</em></span>
+        <span class="sz frac">21.994px<em>no token · 1 captures</em></span>
+        <span class="sz frac">22px<em>no token · 16 captures</em></span>
+        <span class="sz frac">22.05px<em>no token · 4 captures</em></span>
+        <span class="sz frac">22.4px<em>no token · 2 captures</em></span>
+        <span class="sz frac">22.75px<em>no token · 2 captures</em></span>
+        <span class="sz frac">23.8px<em>no token · 4 captures</em></span>
+        <span class="sz frac">24px<em>no token · 47 captures</em></span>
+        <span class="sz frac">24.5px<em>no token · 5 captures</em></span>
+        <span class="sz frac">25.2px<em>no token · 45 captures</em></span>
+        <span class="sz frac">28px<em>no token · 2 captures</em></span>
+        <span class="sz frac">40px<em>no token · 2 captures</em></span>
+        <span class="sz frac">128px<em>no token · 45 captures</em></span>
+        <span class="sz frac">140px<em>no token · 2 captures</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="shape">
+    <header class="shead"><span class="snum">03</span>
+      <div><h2>Radii & Shadows, Rendered</h2>
+      <p>Not names — the actual captured values, applied to real boxes. What production ships is what you see.</p></div></header>
+    <div class="panel">
+      <h3>Border Radii — 27 Distinct</h3>
+      <p class="psub">Each square wears its captured value.</p>
+      <div class="radrow">
+                <div class="rad active"><i style="border-radius:4px"></i><b>4px</b><span>component geometry · 48 captures</span></div>
+        <div class="rad active"><i style="border-radius:8px"></i><b>8px</b><span>component geometry · 48 captures</span></div>
+        <div class="rad active"><i style="border-radius:10px"></i><b>10px</b><span>component geometry · 45 captures</span></div>
+        <div class="rad active"><i style="border-radius:2.8px"></i><b>2.8px</b><span>component geometry · 45 captures</span></div>
+        <div class="rad active"><i style="border-radius:50%"></i><b>50%</b><span>component geometry · 45 captures</span></div>
+        <div class="rad active"><i style="border-radius:2px"></i><b>2px</b><span>component geometry · 12 captures</span></div>
+        <div class="rad active"><i style="border-radius:12px"></i><b>12px</b><span>component geometry · 9 captures</span></div>
+        <div class="rad active"><i style="border-radius:0px 4px 4px 0px"></i><b>0px 4px 4px 0px</b><span>component geometry · 9 captures</span></div>
+        <div class="rad active"><i style="border-radius:8px 8px 0px 0px"></i><b>8px 8px 0px 0px</b><span>component geometry · 8 captures</span></div>
+        <div class="rad active"><i style="border-radius:4px 0px 0px 4px"></i><b>4px 0px 0px 4px</b><span>component geometry · 7 captures</span></div>
+        <div class="rad active"><i style="border-radius:22px"></i><b>22px</b><span>component geometry · 4 captures</span></div>
+        <div class="rad active"><i style="border-radius:120px"></i><b>120px</b><span>component geometry · 4 captures</span></div>
+        <div class="rad active"><i style="border-radius:3px"></i><b>3px</b><span>component geometry · 4 captures</span></div>
+        <div class="rad active"><i style="border-radius:100px"></i><b>100px</b><span>component geometry · 3 captures</span></div>
+        <div class="rad active"><i style="border-radius:0px 0px 8px 8px"></i><b>0px 0px 8px 8px</b><span>component geometry · 3 captures</span></div>
+        <div class="rad active"><i style="border-radius:100%"></i><b>100%</b><span>component geometry · 3 captures</span></div>
+        <div class="rad active"><i style="border-radius:0px 16px 16px"></i><b>0px 16px 16px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:10px 10px 0px 0px"></i><b>10px 10px 0px 0px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:16px"></i><b>16px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:28px"></i><b>28px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:6px"></i><b>6px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:9px"></i><b>9px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:8px 0px 0px 8px"></i><b>8px 0px 0px 8px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:20px"></i><b>20px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:16px 0px 0px 16px"></i><b>16px 0px 0px 16px</b><span>component geometry · 1 captures</span></div>
+        <div class="rad active"><i style="border-radius:80px"></i><b>80px</b><span>component geometry · 1 captures</span></div>
+        <div class="rad active"><i style="border-radius:4px / 6.7px"></i><b>4px / 6.7px</b><span>component geometry · 1 captures</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3>Box Shadows — 14 Distinct</h3>
+      <p class="psub">Each tile carries its captured shadow.</p>
+      <div class="shrow">
+                <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.2) 0px 8px 10px -5px, rgba(0, 0, 0, 0.14) 0px 16px 24px 2px, rgba(0, 0, 0, 0.12) 0px 6px 30px 5px"></i><b>rgba(0, 0, 0, 0.2) 0px 8px 10px -5px, rgba(0, 0, 0, 0.14) 0px 16px 24px 2px, rgba(0, 0, 0, 0.12) 0px 6px 30px 5px</b><br><span>unmatched · 45 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgb(224, 224, 224) 0px 2px 4px 0px"></i><b>rgb(224, 224, 224) 0px 2px 4px 0px</b><br><span>unmatched · 39 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 1px 0px"></i><b>rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 1px 0px</b><br><span>unmatched · 30 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px 0px"></i><b>rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px 0px</b><br><span>unmatched · 19 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.08) 0px 2px 4px 0px"></i><b>rgba(0, 0, 0, 0.08) 0px 2px 4px 0px</b><br><span>unmatched · 12 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px"></i><b>rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px</b><br><span>unmatched · 11 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgb(220, 213, 255) 0px -3px 12.6px 0px, rgba(77, 105, 189, 0.58) 0px 1px 4px 0px"></i><b>rgb(220, 213, 255) 0px -3px 12.6px 0px, rgba(77, 105, 189, 0.58) 0px 1px 4px 0px</b><br><span>unmatched · 3 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.11) 0px 15px 30px 0px, rgba(0, 0, 0, 0.08) 0px 5px 15px 0px"></i><b>rgba(0, 0, 0, 0.11) 0px 15px 30px 0px, rgba(0, 0, 0, 0.08) 0px 5px 15px 0px</b><br><span>unmatched · 3 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.05) 2px 2px 4px 0px, rgba(0, 0, 0, 0.05) 4px 4px 20px 0px"></i><b>rgba(0, 0, 0, 0.05) 2px 2px 4px 0px, rgba(0, 0, 0, 0.05) 4px 4px 20px 0px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.08) 0px 0px 2px 1px"></i><b>rgba(0, 0, 0, 0.08) 0px 0px 2px 1px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(212, 82, 224, 0.5) 0px 1px 4px 0px"></i><b>rgba(212, 82, 224, 0.5) 0px 1px 4px 0px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.11) 0px 1px 6px 0px"></i><b>rgba(0, 0, 0, 0.11) 0px 1px 6px 0px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.05) 2px 2px 10px 0px"></i><b>rgba(0, 0, 0, 0.05) 2px 2px 10px 0px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.08) 0px 2px 5px 0px"></i><b>rgba(0, 0, 0, 0.08) 0px 2px 5px 0px</b><br><span>unmatched · 1 captures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="vars">
+    <header class="shead"><span class="snum">04</span>
+      <div><h2>CSS Variables In Production</h2>
+      <p>The <code>:root</code> variables the live app actually runs on — 34 distinct across all captures. A green tag means the value already exists in the design system under that token name.</p></div></header>
+    <div class="panel">
+      <div class="vargrid">
+                <div class="var"><i style="background:#007aff"></i><b>--swiper-theme-color</b> #007aff</div>
+        <div class="var"><i style="background:#000"></i><b>--swiper-preloader-color</b> #000</div>
+        <div class="var"><b>--swiper-navigation-size</b> 44px</div>
+        <div class="var"><b>--swiper-pagination-bullet-inactive-opacity</b> 1</div>
+        <div class="var"><i style="background:#d9d9d9"></i><b>--swiper-pagination-bullet-inactive-color</b> #d9d9d9</div>
+        <div class="var"><b>--swiper-pagination-color</b> var(--greyCoolBci)</div>
+        <div class="var"><b>--swiper-pagination-bottom</b> 0</div>
+        <div class="var"><b>--redBci</b> red</div>
+        <div class="var"><i style="background:#ffe8e8"></i><b>--redLight</b> #ffe8e8</div>
+        <div class="var"><i style="background:#fff0f1"></i><b>--redLightSoft</b> #fff0f1</div>
+        <div class="var"><i style="background:#f3f3f3"></i><b>--greyDefault</b> #f3f3f3</div>
+        <div class="var"><i style="background:#b0b0b0"></i><b>--greyMain</b> #b0b0b0</div>
+        <div class="var"><i style="background:#f9fafc"></i><b>--greyLighter</b> #f9fafc</div>
+        <div class="var"><i style="background:#f7f7f7"></i><b>--greyLight</b> #f7f7f7</div>
+        <div class="var"><i style="background:#e0e0e0"></i><b>--greyRegular</b> #e0e0e0</div>
+        <div class="var"><b>--greyCoolBci</b> gray</div>
+        <div class="var"><i style="background:#6a6a73"></i><b>--greyText</b> #6a6a73</div>
+        <div class="var"><i style="background:#f7f8fa"></i><b>--greyTableStripped</b> #f7f8fa</div>
+        <div class="var"><i style="background:#ced3d8"></i><b>--greyTableBorder</b> #ced3d8</div>
+        <div class="var"><i style="background:#0da738"></i><b>--green</b> #0da738</div>
+        <div class="var"><i style="background:#454550"></i><b>--black</b> #454550</div>
+        <div class="var"><i style="background:#215d95"></i><b>--blue</b> #215d95</div>
+        <div class="var"><i style="background:#ecf7ff"></i><b>--blueLight</b> #ecf7ff</div>
+        <div class="var"><i style="background:#03989e"></i><b>--tortoise</b> #03989e</div>
+        <div class="var"><i style="background:#d8f4f5"></i><b>--tortoiseLight</b> #d8f4f5</div>
+        <div class="var"><i style="background:#fff"></i><b>--white</b> #fff</div>
+        <div class="var"><i style="background:#f0f0f0"></i><b>--gray94</b> #f0f0f0</div>
+        <div class="var"><i style="background:#cac8c8"></i><b>--newGray</b> #cac8c8</div>
+        <div class="var"><i style="background:#ff7676"></i><b>--magenta</b> #ff7676</div>
+        <div class="var"><i style="background:#0039ff"></i><b>--bciBlue</b> #0039ff</div>
+        <div class="var"><i style="background:#7b1fa2"></i><b>--darkPurple</b> #7b1fa2</div>
+        <div class="var"><i style="background:#f3e5f5"></i><b>--lightPurple</b> #f3e5f5</div>
+        <div class="var"><i style="background:#e4f8f9"></i><b>--bciAqua10</b> #e4f8f9</div>
+        <div class="var"><b>--breakpoint-mobile</b> 900</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="captures">
+    <header class="shead"><span class="snum">05</span>
+      <div><h2>Every Capture, Verified</h2>
+      <p>One card per capture folder: provenance from <code>capture-meta.json</code>, the seven checks from <code>verify-report.json</code> (hover a pill for the exact detail), and the pixel delta against its 3% budget.</p></div></header>
+    
+    <div class="pggroup">
+      <h3 class="pgname">archive <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>archive-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:16:11.185Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/archive</code> · 1180 elements · 740 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1180 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/archive  (requested https://app-leadmanager.bcicentral.com/main/archive)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;archive-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="905 elements, 2501 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.76 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>archive-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:00:37.626Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/archive</code> · 1267 elements · 1116 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1267 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/archive  (requested https://app-leadmanager.bcicentral.com/main/archive)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;archive-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="397 elements, 346 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.14 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">change-password <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>change-password-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:20:13.642Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/change-password</code> · 737 elements · 774 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="737 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/change-password  (requested https://app-leadmanager.bcicentral.com/main/change-password)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;change-password-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="364 elements, 191 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.79 MB">font-compressed</span>
+            <span class="ck ok" title="0.061% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.061%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">company <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>company-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T03:33:57.235Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/company/3632871</code> · 2335 elements · 851 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="2335 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/company/3632871  (requested https://app-leadmanager.bcicentral.com/main/company/3632871)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;company-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="2083 elements, 3488 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.87 MB">font-compressed</span>
+            <span class="ck ok" title="0.21% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:7%;background:var(--ok)"></i></span>
+            <b>0.21%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>company-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:09:45.650Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/company/2677852</code> · 2402 elements · 1199 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="2402 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/company/2677852  (requested https://app-leadmanager.bcicentral.com/main/company/2677852)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;company-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="1621 elements, 3146 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.23 MB">font-compressed</span>
+            <span class="ck ok" title="0.002% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.002%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">custom-field-settings <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>custom-field-settings-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:22:15.205Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/custom-field-settings?tab=project</code> · 1138 elements · 942 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1138 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/custom-field-settings?tab=project  (requested https://app-leadmanager.bcicentral.com/main/custom-field-settings)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;custom-field-settings-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="568 elements, 582 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.96 MB">font-compressed</span>
+            <span class="ck ok" title="0.06% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.06%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">dashboard <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T09:49:35.069Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/dashboard</code> · 1289 elements · 931 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1289 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/dashboard  (requested https://app-leadmanager.bcicentral.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;dashboard-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="749 elements, 1409 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.95 MB">font-compressed</span>
+            <span class="ck ok" title="0.082% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:3%;background:var(--ok)"></i></span>
+            <b>0.082%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:47:28.371Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/dashboard</code> · 1407 elements · 1102 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1407 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/dashboard  (requested https://app-leadmanager.bcicentral.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;dashboard-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="608 elements, 603 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.13 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">download-file <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>download-file-all · base</h3>
+            <p class="capmeta">2026-09-27T03:43:16.875Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/download-file</code> · 47 elements · 360 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="47 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/download-file  (requested https://app-leadmanager.bcicentral.com/download-file)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;download-file-all&quot;, capture all (tier core, region all)">variant-label</span>
+            <span class="ck ok" title="&quot;all&quot; on a declared public route">region-neutral-public</span>
+            <span class="ck ok" title="none needed: public route captured logged out (no account, so no region)">region-proof</span>
+            <span class="ck ok" title="24 elements, 54 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.37 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">excel-template <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>excel-template-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:24:16.753Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/excel-template</code> · 2101 elements · 1289 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="2101 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/excel-template  (requested https://app-leadmanager.bcicentral.com/main/excel-template)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;excel-template-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="1513 elements, 2977 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="17 @font-face, one source each, all resolved · baseline 1.32 MB">font-compressed</span>
+            <span class="ck ok" title="0.067% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.067%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">fair-usage-policy <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>fair-usage-policy-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:46:00.150Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/fair-usage-policy</code> · 1010 elements · 924 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1010 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/fair-usage-policy  (requested https://app-leadmanager.bcicentral.com/main/fair-usage-policy)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;fair-usage-policy-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="445 elements, 5112 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.95 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">forgot-password <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>forgot-password-all · base</h3>
+            <p class="capmeta">2026-09-27T03:39:02.401Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/account/forgot-password</code> · 74 elements · 386 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="74 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/account/forgot-password  (requested https://app-leadmanager.bcicentral.com/account/forgot-password)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;forgot-password-all&quot;, capture all (tier core, region all)">variant-label</span>
+            <span class="ck ok" title="&quot;all&quot; on a declared public route">region-neutral-public</span>
+            <span class="ck ok" title="none needed: public route captured logged out (no account, so no region)">region-proof</span>
+            <span class="ck ok" title="38 elements, 117 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.40 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>forgot-password-expired-all · state expired</h3>
+            <p class="capmeta">2026-09-27T03:40:27.167Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/account/forgot-password?expired=1</code> · 74 elements · 386 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="74 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/account/forgot-password?expired=1  (requested https://app-leadmanager.bcicentral.com/account/forgot-password?expired=1)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;forgot-password-expired-all&quot;, capture all (tier core, region all)">variant-label</span>
+            <span class="ck ok" title="&quot;all&quot; on a declared public route">region-neutral-public</span>
+            <span class="ck ok" title="none needed: public route captured logged out (no account, so no region)">region-proof</span>
+            <span class="ck ok" title="38 elements, 156 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.40 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">insight <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>insight-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:00:45.686Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/insight</code> · 799 elements · 842 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="799 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/insight  (requested https://app-leadmanager.bcicentral.com/main/insight)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;insight-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="342 elements, 339 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.86 MB">font-compressed</span>
+            <span class="ck ok" title="0.333% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:11%;background:var(--ok)"></i></span>
+            <b>0.333%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>insight-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:06:24.839Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/insight</code> · 1520 elements · 1366 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1520 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/insight  (requested https://app-leadmanager.bcicentral.com/main/insight)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;insight-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="345 elements, 338 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.40 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">key-account <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>key-account-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:02:46.981Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/key-account</code> · 2386 elements · 1289 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="2386 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/key-account  (requested https://app-leadmanager.bcicentral.com/main/key-account)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;key-account-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="1408 elements, 2176 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.32 MB">font-compressed</span>
+            <span class="ck ok" title="0.29% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:10%;background:var(--ok)"></i></span>
+            <b>0.29%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>key-account-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:59:11.540Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/key-account</code> · 1622 elements · 1078 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1622 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/key-account  (requested https://app-leadmanager.bcicentral.com/main/key-account)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;key-account-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="868 elements, 1350 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.10 MB">font-compressed</span>
+            <span class="ck ok" title="0.002% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.002%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">market-insight <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>market-insight-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:34:27.817Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/market-insight</code> · 1005 elements · 913 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1005 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/market-insight  (requested https://app-leadmanager.bcicentral.com/main/market-insight)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;market-insight-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="502 elements, 851 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.94 MB">font-compressed</span>
+            <span class="ck ok" title="0.062% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.062%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">notes-and-tasks <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>notes-and-tasks-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:04:48.426Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/notes-and-tasks</code> · 1755 elements · 1066 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1755 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/notes-and-tasks  (requested https://app-leadmanager.bcicentral.com/main/notes-and-tasks)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;notes-and-tasks-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="1041 elements, 2289 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.09 MB">font-compressed</span>
+            <span class="ck ok" title="0.186% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:6%;background:var(--ok)"></i></span>
+            <b>0.186%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>notes-and-tasks-tasks-core-anz · state tasks</h3>
+            <p class="capmeta">2026-09-27T16:03:41.692Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/notes-and-tasks</code> · 1153 elements · 1014 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1153 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/notes-and-tasks  (requested https://app-leadmanager.bcicentral.com/main/notes-and-tasks?tab=tasks)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;notes-and-tasks-tasks-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="444 elements, 193 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.04 MB">font-compressed</span>
+            <span class="ck ok" title="0.112% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:4%;background:var(--ok)"></i></span>
+            <b>0.112%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">notification <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>notification-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:06:58.042Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/notification?tab=all</code> · 1348 elements · 1099 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1348 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/notification?tab=all  (requested https://app-leadmanager.bcicentral.com/main/notification?tab=all)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;notification-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="561 elements, 1382 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.13 MB">font-compressed</span>
+            <span class="ck ok" title="0.125% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:4%;background:var(--ok)"></i></span>
+            <b>0.125%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>notification-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:56:07.465Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/notification?tab=all</code> · 1125 elements · 1039 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1125 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/notification?tab=all  (requested https://app-leadmanager.bcicentral.com/main/notification?tab=all)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;notification-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="399 elements, 267 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.06 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">preference <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>preference-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:26:18.524Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/preference</code> · 1221 elements · 1019 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1221 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/preference  (requested https://app-leadmanager.bcicentral.com/main/preference)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;preference-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="550 elements, 1004 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.04 MB">font-compressed</span>
+            <span class="ck ok" title="0.113% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:4%;background:var(--ok)"></i></span>
+            <b>0.113%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">preset-alert <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>preset-alert-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:28:19.905Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/preset-alert</code> · 962 elements · 925 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="962 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/preset-alert  (requested https://app-leadmanager.bcicentral.com/main/preset-alert)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;preset-alert-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="368 elements, 196 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.95 MB">font-compressed</span>
+            <span class="ck ok" title="0.205% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:7%;background:var(--ok)"></i></span>
+            <b>0.205%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>preset-alert-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:53:15.743Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/preset-alert</code> · 1160 elements · 1069 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1160 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/preset-alert  (requested https://app-leadmanager.bcicentral.com/main/preset-alert)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;preset-alert-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="371 elements, 195 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.09 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">project <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T03:35:46.282Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/project/444146017</code> · 1915 elements · 854 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1915 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/project/444146017  (requested https://app-leadmanager.bcicentral.com/main/project/444146017)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;project-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="1634 elements, 3116 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.87 MB">font-compressed</span>
+            <span class="ck ok" title="0.367% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:12%;background:var(--ok)"></i></span>
+            <b>0.367%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:08:14.483Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/project/131145003</code> · 2977 elements · 1765 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="2977 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/project/131145003  (requested https://app-leadmanager.bcicentral.com/main/project/131145003)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;project-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="1441 elements, 3363 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.81 MB">font-compressed</span>
+            <span class="ck ok" title="0.015% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.015%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">project-pipeline <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-pipeline-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:08:41.288Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/project-pipeline</code> · 1116 elements · 750 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1116 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/project-pipeline  (requested https://app-leadmanager.bcicentral.com/main/project-pipeline)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;project-pipeline-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="855 elements, 1439 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 0.77 MB">font-compressed</span>
+            <span class="ck ok" title="0.063% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.063%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-pipeline-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:50:23.506Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/project-pipeline</code> · 1805 elements · 1025 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1805 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/project-pipeline  (requested https://app-leadmanager.bcicentral.com/main/project-pipeline)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;project-pipeline-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="1182 elements, 2036 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.05 MB">font-compressed</span>
+            <span class="ck ok" title="0.002% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.002%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">research-enquiry <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>research-enquiry-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:10:24.743Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/research-enquiry</code> · 1189 elements · 994 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1189 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/research-enquiry  (requested https://app-leadmanager.bcicentral.com/main/research-enquiry)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;research-enquiry-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="532 elements, 143 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.02 MB">font-compressed</span>
+            <span class="ck ok" title="0.112% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:4%;background:var(--ok)"></i></span>
+            <b>0.112%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>research-enquiry-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:03:32.755Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/research-enquiry</code> · 1427 elements · 1168 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1427 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/research-enquiry  (requested https://app-leadmanager.bcicentral.com/main/research-enquiry)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;research-enquiry-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="535 elements, 142 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.20 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">sales-insight <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>sales-insight-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T02:52:15.899Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/sales-insight</code> · 1002 elements · 1123 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1002 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/sales-insight  (requested https://app-leadmanager.bcicentral.com/main/sales-insight)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;sales-insight-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="581 elements, 913 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.15 MB">font-compressed</span>
+            <span class="ck ok" title="0.095% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:3%;background:var(--ok)"></i></span>
+            <b>0.095%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>sales-insight-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:02:05.891Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/sales-insight</code> · 1420 elements · 1428 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1420 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/sales-insight  (requested https://app-leadmanager.bcicentral.com/main/sales-insight)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;sales-insight-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="584 elements, 912 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.46 MB">font-compressed</span>
+            <span class="ck ok" title="0.011% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0.011%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">saved-search <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>saved-search-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T03:22:05.557Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/saved-search</code> · 2088 elements · 870 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="2088 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/saved-search  (requested https://app-leadmanager.bcicentral.com/main/saved-search)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;saved-search-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="1756 elements, 23557 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.89 MB">font-compressed</span>
+            <span class="ck ok" title="0.101% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:3%;background:var(--ok)"></i></span>
+            <b>0.101%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>saved-search-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:54:41.702Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/saved-search</code> · 1354 elements · 1146 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1354 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/saved-search  (requested https://app-leadmanager.bcicentral.com/main/saved-search)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;saved-search-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="483 elements, 4983 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.17 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">savesearch-alert-notification <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>savesearch-alert-notification-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:30:20.963Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/savesearch-alert-notification</code> · 1116 elements · 983 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1116 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/savesearch-alert-notification  (requested https://app-leadmanager.bcicentral.com/main/savesearch-alert-notification)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;savesearch-alert-notification-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="467 elements, 1130 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.01 MB">font-compressed</span>
+            <span class="ck ok" title="0.061% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.061%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">search <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>search-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T03:20:04.413Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/search</code> · 755 elements · 670 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="755 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/search  (requested https://app-leadmanager.bcicentral.com/main/search)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;search-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="492 elements, 444 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.69 MB">font-compressed</span>
+            <span class="ck ok" title="0.333% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:11%;background:var(--ok)"></i></span>
+            <b>0.333%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>search-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:48:54.489Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/search</code> · 1061 elements · 889 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1061 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/search  (requested https://app-leadmanager.bcicentral.com/main/search)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;search-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="495 elements, 443 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.91 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">set-password <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>set-password-all · base</h3>
+            <p class="capmeta">2026-09-27T03:41:51.945Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/account/set-password</code> · 71 elements · 383 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="71 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/account/set-password  (requested https://app-leadmanager.bcicentral.com/account/set-password)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;set-password-all&quot;, capture all (tier core, region all)">variant-label</span>
+            <span class="ck ok" title="&quot;all&quot; on a declared public route">region-neutral-public</span>
+            <span class="ck ok" title="none needed: public route captured logged out (no account, so no region)">region-proof</span>
+            <span class="ck ok" title="29 elements, 100 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.39 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">setting <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>setting-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:12:26.346Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/setting</code> · 930 elements · 852 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="930 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/setting  (requested https://app-leadmanager.bcicentral.com/main/setting)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;setting-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="441 elements, 402 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.87 MB">font-compressed</span>
+            <span class="ck ok" title="0.115% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:4%;background:var(--ok)"></i></span>
+            <b>0.115%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>setting-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T18:04:58.815Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/setting</code> · 1260 elements · 1090 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1260 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/setting  (requested https://app-leadmanager.bcicentral.com/main/setting)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;setting-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="444 elements, 400 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.12 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">subscription-insight <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>subscription-insight-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T02:54:17.119Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/subscription-insight</code> · 899 elements · 671 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="899 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/subscription-insight  (requested https://app-leadmanager.bcicentral.com/main/subscription-insight)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;subscription-insight-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="695 elements, 1239 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.69 MB">font-compressed</span>
+            <span class="ck ok" title="0.077% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:3%;background:var(--ok)"></i></span>
+            <b>0.077%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">watchlist <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>watchlist-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T03:24:06.679Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist</code> · 969 elements · 909 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="969 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist  (requested https://app-leadmanager.bcicentral.com/main/watchlist)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="326 elements, 137 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.93 MB">font-compressed</span>
+            <span class="ck ok" title="0.06% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.06%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>watchlist-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:51:49.474Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist</code> · 1375 elements · 1204 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1375 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist  (requested https://app-leadmanager.bcicentral.com/main/watchlist)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="329 elements, 136 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.23 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">watchlist-alert-notification <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>watchlist-alert-notification-core-anz · base</h3>
+            <p class="capmeta">2026-09-26T10:32:26.395Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist-alert-notification?tab=projectpipeline</code> · 753 elements · 780 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="753 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist-alert-notification?tab=projectpipeline  (requested https://app-leadmanager.bcicentral.com/main/watchlist-alert-notification?tab=projectpipeline)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-alert-notification-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="375 elements, 193 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.80 MB">font-compressed</span>
+            <span class="ck ok" title="0.061% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.061%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">watchlist-notif <span>4 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>watchlist-notif-core-anz · base</h3>
+            <p class="capmeta">2026-09-27T03:26:07.761Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist-notif</code> · 927 elements · 901 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="927 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist-notif  (requested https://app-leadmanager.bcicentral.com/main/watchlist-notif)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-notif-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="331 elements, 131 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.92 MB">font-compressed</span>
+            <span class="ck ok" title="0.061% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.061%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>watchlist-notif-core-asia · base</h3>
+            <p class="capmeta">2026-09-27T17:57:33.530Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist-notif</code> · 1073 elements · 1007 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1073 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist-notif  (requested https://app-leadmanager.bcicentral.com/main/watchlist-notif)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-notif-core-asia&quot;, capture core-asia (tier core, region asia)">variant-label</span>
+            <span class="ck ok" title="proved: localStorage[&quot;auth-storage&quot;].state.userData.source = ASIASVC">region-proof</span>
+            <span class="ck ok" title="334 elements, 130 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.03 MB">font-compressed</span>
+            <span class="ck ok" title="0% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:0%;background:var(--ok)"></i></span>
+            <b>0%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>watchlist-notif-keyaccount-core-anz · state keyaccount</h3>
+            <p class="capmeta">2026-09-27T16:01:40.427Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist-notif?tab=keyaccount</code> · 1143 elements · 1069 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1143 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist-notif?tab=keyaccount  (requested https://app-leadmanager.bcicentral.com/main/watchlist-notif?tab=keyaccount)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-notif-keyaccount-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="331 elements, 131 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="none">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.09 MB">font-compressed</span>
+            <span class="ck ok" title="0.061% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--ok)"></i></span>
+            <b>0.061%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-bad">
+          <header>
+            <div><h3>watchlist-notif-projectpipeline-core-anz · state projectpipeline</h3>
+            <p class="capmeta">2026-09-27T15:59:39.270Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Unverified</span>
+          </header>
+          <p class="prov">captured_from <code>https://app-leadmanager.bcicentral.com/main/watchlist-notif?tab=projectpipeline</code> · 1183 elements · 1073 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1183 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://app-leadmanager.bcicentral.com/main/watchlist-notif?tab=projectpipeline  (requested https://app-leadmanager.bcicentral.com/main/watchlist-notif?tab=projectpipeline)">captured-from-target</span>
+            <span class="ck ok" title="folder &quot;watchlist-notif-projectpipeline-core-anz&quot;, capture core-anz (tier core, region anz)">variant-label</span>
+            <span class="ck ok" title="derived from account &quot;paidanz_wesly&quot; (captured before regions were recorded)">region-proof</span>
+            <span class="ck ok" title="400 elements, 135 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck bad" title="16 visible MuiSkeleton element(s) — a loading state, not the page">no-visible-skeleton</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 1.10 MB">font-compressed</span>
+            <span class="ck ok" title="0.061% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:2%;background:var(--bad)"></i></span>
+            <b>0.061%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>How This Page Is Built.</b> Generated by capture production pipeline from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> files. Colour matching uses design system token definitions. Re-generate after any production capture to get latest data.
+  </footer>
+</div>
+<script>
+(function () {
+  var tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = document.documentElement.dataset.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('dc-theme', next);
+  });
+})();
+</script>
+</body></html>
