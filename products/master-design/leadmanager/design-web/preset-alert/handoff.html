@@ -214,7 +214,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "version": "1.0.0",
   "status": "in-review",
   "ticket": null,
-  "branch": "seed/leadmanager",
+  "branch": "seed/leadmanager-tokenise",
   "updated": "2026-09-28",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
@@ -237,7 +237,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "VIS-02",
       "statement": "Every governed colour resolves to a atlas token rather than a literal.",
-      "acceptance": "NOT MET: the master is the capture as-is and still carries production's own literals throughout. Closes by running tokenise-master.mjs, which proves 0% pixel change."
+      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 3273 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
     },
     {
       "id": "FUNC-01",
@@ -786,8 +786,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "No raw hex / every governed colour resolves to a atlas token",
-      "reason": "meta.json -> tokenized is false: the master is the capture as-is, so it still carries production's literals.",
-      "follow_up": "Run tokenise-master.mjs --product leadmanager --page preset-alert --verify."
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 3273 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     }
   ],
   "open": [
@@ -800,8 +800,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "_generated": {
     "by": "gen_island.py",
-    "at": "2026-09-27T18:26:47Z",
-    "content_sha256": "e209886f1e0611a97a3d7e29fb01e70a538af3341a8a2755dac37c399d508f45",
+    "at": "2026-09-27T18:46:10Z",
+    "content_sha256": "fdfed64e170ff0671e446c121c3ec57330aecaa6e98188cfae5feb2ad8cb7ad3",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
   }
 }
