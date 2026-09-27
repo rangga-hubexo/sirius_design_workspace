@@ -202,83 +202,578 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 {
   "manifest_version": "3.1",
   "kind": "parts",
-  "page": { "id": "product/platform/page-name", "design_system": "antares", "tiers": ["lite", "core"] },
-  "title": "Sample — export button and confirm dialog",
-  "version": "0.1.0",
-  "status": "ready-for-build",
-  "ticket": "NLM-000",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-000",
-  "branch": "sprint-00/NLM-000",
-  "updated": "2026-08-03",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
+  "page": {
+    "id": "leadmanager/design-web/savesearch-alert-notification",
+    "design_system": "atlas",
+    "tiers": [
+      "core"
+    ],
+    "title": "LeadManager | A Hubexo Product"
+  },
+  "title": "LeadManager | A Hubexo Product",
+  "version": "1.0.0",
+  "status": "in-review",
+  "ticket": null,
+  "branch": "seed/leadmanager",
+  "updated": "2026-09-28",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
-    "The part spec/states/copy/relationships fields are the contract. Preview frames are the visual acceptance reference — screenshot and compare; their DOM is illustration, never implementation.",
-    "Build with the FE platform's component library; each part's fe_mapping.target names the component. If a library default conflicts with a spec value, the spec value wins.",
-    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer is out of scope here."
+    "Every spec row is a MEASUREMENT of reference/leadmanager/savesearch-alert-notification-core-anz/baseline.html — the computed styles of the first visible instance of each data-slot family, via measure-slots.mjs. No value was typed by hand.",
+    "token: null means the DS build holds no token with that value. The measurement is then the contract — never substitute a near neighbour.",
+    "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
-  "readiness": { "agent_ready": true, "blocked_by": [], "unfilled_slots": [] },
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
   "requirements": [
-    { "id": "VIS-01", "statement": "Data can be exported from the list header.", "acceptance": "Export button sits in the header actions area (callout 1) and opens the confirm dialog." },
-    { "id": "FUNC-*", "statement": "What export actually does, limits, errors.", "acceptance": "see Jira NLM-000 ACs — out of scope for this handoff" }
+    {
+      "id": "VIS-01",
+      "statement": "The master renders 1:1 with the verified production capture.",
+      "acceptance": "Offline render of index.html matches reference/leadmanager/savesearch-alert-notification-core-anz/ — measured 0.061% pixel delta at seed time (verify-report.json, passed)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
+      "acceptance": "NOT MET: the master is the capture as-is and still carries production's own literals throughout. Closes by running tokenise-master.mjs, which proves 0% pixel change."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "The page behaves as production does.",
+      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+    }
   ],
   "overview": {
-    "frames": [
-      { "label": "page header — new button at ①", "html": "<div style=\"width:420px;max-width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 18px\"><p style=\"margin:0 0 10px;font-size:16px;font-weight:700;color:#15171c\">Saved searches</p><span style=\"display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export <span style=\"display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></span></div>" }
-    ],
+    "frames": [],
     "map": [
-      { "part": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED", "trigger": "click opens part-2" },
-      { "part": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE", "trigger": "opened by part-1 · Confirm closes with success toast · Cancel closes" }
+      {
+        "part": "part-1",
+        "callout": 1,
+        "name": "Muibox root",
+        "classification": "REUSE",
+        "trigger": "77 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-2",
+        "callout": 2,
+        "name": "Muistack root",
+        "classification": "REUSE",
+        "trigger": "44 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-3",
+        "callout": 3,
+        "name": "Muitypography root",
+        "classification": "REUSE",
+        "trigger": "38 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-4",
+        "callout": 4,
+        "name": "Muigrid root",
+        "classification": "REUSE",
+        "trigger": "27 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-5",
+        "callout": 5,
+        "name": "Muigrid item",
+        "classification": "REUSE",
+        "trigger": "26 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-6",
+        "callout": 6,
+        "name": "Muigrid grid xs 6",
+        "classification": "REUSE",
+        "trigger": "26 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-7",
+        "callout": 7,
+        "name": "Muigrid grid sm 3",
+        "classification": "REUSE",
+        "trigger": "26 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-8",
+        "callout": 8,
+        "name": "Muitypography subtitle2",
+        "classification": "REUSE",
+        "trigger": "18 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-9",
+        "callout": 9,
+        "name": "Muitypography caption",
+        "classification": "REUSE",
+        "trigger": "11 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-10",
+        "callout": 10,
+        "name": "Muitypography nowrap",
+        "classification": "REUSE",
+        "trigger": "11 instance(s) on the page; interaction not captured"
+      }
     ]
   },
   "parts": [
     {
-      "id": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED",
-      "component": "antares/button", "variant": "secondary",
-      "change": "Existing button, new placement — moves from the toolbar overflow into the list header actions area.",
+      "id": "part-1",
+      "callout": 1,
+      "name": "Muibox root",
+      "classification": "REUSE",
+      "component": "atlas/MuiBox-root",
+      "change": "None — seeded from production. 77 instance(s) of data-slot=\"MuiBox-root\" on this page; the governed role is in components/atlas.css.",
       "spec": [
-        { "prop": "placement", "value": "list header actions area, right-aligned" },
-        { "prop": "size", "value": "32px height", "token": "governed button md" },
-        { "prop": "icon", "value": "icon.download 14px leading" }
+        {
+          "prop": "size",
+          "value": "42 × 40px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(33, 93, 149)",
+          "token": "--color-semantic-blue"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
       ],
-      "states": { "hover": "governed secondary hover", "focus": "governed focus ring", "disabled": "when the list is empty" },
-      "copy": { "label": "Export", "aria": "Export saved searches" },
-      "relationships": { "opens": ["part-2"] },
-      "fe_mapping": { "target": "existing Button component, secondary variant", "rules": "placement change only — no new component" },
-      "preview": { "frames": [
-        { "label": "default", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export</span>" },
-        { "label": "disabled — empty list", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138;opacity:.45\">Export</span>" }
-      ] }
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiBox-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
     },
     {
-      "id": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE",
-      "component": "antares/dialog", "variant": "confirm (360px)",
-      "change": "Governed confirm dialog; only copy and actions are specified here.",
+      "id": "part-2",
+      "callout": 2,
+      "name": "Muistack root",
+      "classification": "REUSE",
+      "component": "atlas/MuiStack-root",
+      "change": "None — seeded from production. 44 instance(s) of data-slot=\"MuiStack-root\" on this page; the governed role is in components/atlas.css.",
       "spec": [
-        { "prop": "width", "value": "360px", "token": "governed dialog confirm" },
-        { "prop": "actions", "value": "Cancel secondary · Export primary" }
+        {
+          "prop": "size",
+          "value": "60 × 900px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border",
+          "value": "1px solid rgb(240, 240, 240)",
+          "token": "--color-grey-gray94",
+          "note": "colour token shown; the 1px width has no token"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "8px 8px 8px 8px",
+          "token": null,
+          "note": "measured"
+        }
       ],
-      "states": { "default": "Cancel initially focused", "confirm": "closes; success toast (governed)", "cancel": "closes, nothing changes" },
-      "copy": { "title": "Export saved searches?", "body": "All <count> saved searches will be exported as CSV.", "cancel": "Cancel", "confirm": "Export" },
-      "relationships": { "opened_by": ["part-1"], "closes_to": "page" },
-      "fe_mapping": { "target": "existing ConfirmDialog pattern", "rules": "nothing new to build; toast via the standard snackbar path" },
-      "preview": { "frames": [
-        { "label": "confirm", "html": "<div style=\"width:360px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px;color:#454550\"><div style=\"padding:15px 20px 12px;font-weight:700;font-size:15.5px;color:#15171c\">Export saved searches?</div><div style=\"padding:0 20px 6px\"><p style=\"margin:0 0 8px\">All 12 saved searches will be exported as CSV.</p></div><div style=\"display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #eef0f3\"><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Cancel</span><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#215d95;border:1px solid #215d95;color:#fff\">Export</span></div></div>" }
-      ] }
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiStack-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Muitypography root",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-root",
+      "change": "None — seeded from production. 38 instance(s) of data-slot=\"MuiTypography-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "245 × 23px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 700",
+          "token": "--font-size-subtitle2",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "Saved Project Search Email Alerts"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Muigrid root",
+      "classification": "REUSE",
+      "component": "atlas/MuiGrid-root",
+      "change": "None — seeded from production. 27 instance(s) of data-slot=\"MuiGrid-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "1298 × 610px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "DAILY PRODWEEKLY PRODMONTHLY PRODBUAT 1 bijii123213QA_AUTOMATIONQA_AUTOMATION(2)"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiGrid-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-5",
+      "callout": 5,
+      "name": "Muigrid item",
+      "classification": "REUSE",
+      "component": "atlas/MuiGrid-item",
+      "change": "None — seeded from production. 26 instance(s) of data-slot=\"MuiGrid-item\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "325 × 70px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "16px 0px 0px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "DAILY PROD"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiGrid-item\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-6",
+      "callout": 6,
+      "name": "Muigrid grid xs 6",
+      "classification": "REUSE",
+      "component": "atlas/MuiGrid-grid-xs-6",
+      "change": "None — seeded from production. 26 instance(s) of data-slot=\"MuiGrid-grid-xs-6\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "325 × 70px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "16px 0px 0px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "DAILY PROD"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiGrid-grid-xs-6\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Muigrid grid sm 3",
+      "classification": "REUSE",
+      "component": "atlas/MuiGrid-grid-sm-3",
+      "change": "None — seeded from production. 26 instance(s) of data-slot=\"MuiGrid-grid-sm-3\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "325 × 70px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "16px 0px 0px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "DAILY PROD"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiGrid-grid-sm-3\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Muitypography subtitle2",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-subtitle2",
+      "change": "None — seeded from production. 18 instance(s) of data-slot=\"MuiTypography-subtitle2\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "245 × 23px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 700",
+          "token": "--font-size-subtitle2",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "Saved Project Search Email Alerts"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Muitypography caption",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-caption",
+      "change": "None — seeded from production. 11 instance(s) of data-slot=\"MuiTypography-caption\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "75 × 20px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 700",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "New Search"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-10",
+      "callout": 10,
+      "name": "Muitypography nowrap",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-noWrap",
+      "change": "None — seeded from production. 11 instance(s) of data-slot=\"MuiTypography-noWrap\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "75 × 20px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 700",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "New Search"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
     }
   ],
-  "token_delta": [],
-  "token_note": "None — every value resolves from governed tokens or component metrics.",
+  "token_delta": 0,
+  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/atlas build.",
   "tier_locks": [
-    { "surface": "Export button", "part": "part-1", "core": "Visible in the header actions area.", "lite": "LOCKED — button hidden; no export entry point.", "note": "product.json tierMap: core<->grande, lite<->tall" }
+    {
+      "tier": "core",
+      "note": "Captured tier. Tier mapping is data: products/master-design/leadmanager/product.json -> tierMap."
+    }
   ],
   "changelog": [
-    { "version": "0.1.0", "ticket": "NLM-000", "date": "2026-08-03", "changes": ["First handoff for this page."] }
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-09-28",
+      "changes": [
+        "Seeded the master from the verified production capture reference/leadmanager/savesearch-alert-notification-core-anz (0.061% pixel delta).",
+        "Bound the page to design-system/atlas.",
+        "Wrote a manifest-3.1 island: 10 parts, every spec row measured from the page's own baseline."
+      ]
+    }
   ],
-  "deviations": [],
+  "deviations": [
+    {
+      "rule": "No raw hex / every governed colour resolves to a atlas token",
+      "reason": "meta.json -> tokenized is false: the master is the capture as-is, so it still carries production's literals.",
+      "follow_up": "Run tokenise-master.mjs --product leadmanager --page savesearch-alert-notification --verify."
+    }
+  ],
   "open": [
-    { "id": "OPEN-1", "label": "CSV filename pattern is designer preference — FE may pick a sensible default.", "owner": "design", "blocking": false }
-  ]
+    {
+      "id": "OPEN-1",
+      "label": "No interactive state captured for this page (menus, dialogs, hover). states.json is absent.",
+      "owner": "design",
+      "blocking": false
+    }
+  ],
+  "_generated": {
+    "by": "gen_island.py",
+    "at": "2026-09-27T18:26:53Z",
+    "content_sha256": "1ade63ff5dd17057d27351e5a17197162394713b5d6dc1c818517ae74ccb5171",
+    "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
+  }
 }
 </script>
 
