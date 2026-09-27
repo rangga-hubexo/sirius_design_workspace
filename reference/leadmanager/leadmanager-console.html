@@ -1321,19 +1321,21 @@
     </div>
   </section>
 
-  <section class="blk" id="designmd">
+    <section class="blk" id="designmd">
     <div class="shead">
       <span class="over">Design System</span>
       <h2>DESIGN.md</h2>
-      <p>No DESIGN.md yet for this product's design system.</p>
+      <p>What an agent reads before it builds: the token values together with the rules for using them, in the
+         <code>google-labs-code/design.md</code> format. Front matter is generated from the files that govern
+         <code>atlas</code>, so it is never a second source; the prose carries the intent.</p>
     </div>
     <div class="tokrow">
-      <div class="tokbig"><b>21/72</b><span>Colours Already Governed</span></div>
+      <div class="tokbig"><b>250</b><span>Governed Components Described</span></div>
       <div class="tokdet">
-        <p>Palette aggregated across all 49 captures, matched against
-           <code>design-system/atlas/build/tokens.flat.json</code> (97 tokens).
-           Ungoverned values are third-party defaults or component literals awaiting a governance decision.</p>
-        <span class="swx"><i style="background:rgb(255, 255, 255)"></i>--color-grey-white</span><span class="swx"><i style="background:rgb(69, 69, 80)"></i>--color-grey-black</span><span class="swx"><i style="background:rgb(128, 128, 128)"></i>--color-grey-cool-bci</span><span class="swx"><i style="background:rgb(255, 0, 0)"></i>--color-red-bci</span><span class="swx"><i style="background:rgb(33, 93, 149)"></i>--color-semantic-blue</span><span class="swx"><i style="background:rgba(0, 0, 0, 0.09)"></i>#000000 @ 0.09</span><span class="swx"><i style="background:rgb(106, 106, 115)"></i>--color-grey-text</span><span class="swx"><i style="background:rgb(13, 167, 56)"></i>--color-semantic-green</span><span class="swx"><i style="background:rgb(20, 184, 94)"></i>#14b85e</span><span class="swx"><i style="background:rgba(0, 0, 0, 0.54)"></i>#000000 @ 0.54</span><span class="swx"><i style="background:rgb(12, 210, 210)"></i>#0cd2d2</span><span class="swx"><i style="background:rgb(255, 232, 232)"></i>--color-red-light</span><span class="swx"><i style="background:rgba(0, 0, 0, 0.5)"></i>#000000 @ 0.5</span><span class="swx"><i style="background:rgb(0, 0, 0)"></i>#000000</span><span class="swx"><i style="background:rgb(202, 200, 200)"></i>--color-grey-new-gray</span><span class="swx"><i style="background:rgb(251, 251, 251)"></i>#fbfbfb</span><span class="swx"><i style="background:rgba(0, 0, 0, 0.26)"></i>#000000 @ 0.26</span><span class="swx"><i style="background:rgba(0, 0, 0, 0.08)"></i>#000000 @ 0.08</span>
+        <p><span class="kchip warn"><i class="dt warn"></i>Verified · build only</span> Every value agrees with <code>build/tokens.flat.json</code>, so nothing is invented and nothing the build ships is missing. But the run did <b>not</b> compare against the value <b>authored</b> in the front end, so a transcription error in <code>tokens.json</code> would survive it. Re-run with <code>--globals</code> to close that gap.</p>
+        <p><code>design-system/atlas/DESIGN.md</code> &middot; 42 colours &middot; 13 typography &middot; 5 radii &middot; 6 spacing &middot; 7 elevation &middot; 11 sections</p>
+        <p>Icons: <b>102</b> font-class names indexed in <code>design-system/atlas/icons.json</code>, files in <code>design-system/atlas/assets/icons/</code>. </p>
+        <p><code class="wd">python3 scripts/capture-production/verify_design_md.py --product leadmanager --globals &lt;globals.css&gt;</code></p>
       </div>
     </div>
   </section>
@@ -1457,9 +1459,50 @@
  "product": "leadmanager",
  "manifest": "3.1",
  "design_system": "atlas",
- "design_system_context": null,
+ "design_system_context": {
+  "design_md": "design-system/atlas/DESIGN.md",
+  "format": "google-labs-code/design.md",
+  "sections": [
+   "Overview",
+   "Colors",
+   "Typography",
+   "Layout & Spacing",
+   "Elevation & Depth",
+   "Shapes",
+   "Components",
+   "Do's and Don'ts",
+   "Iconography",
+   "Assets",
+   "Sources and authority"
+  ],
+  "colors": 42,
+  "typography": 13,
+  "rounded": 5,
+  "spacing": 6,
+  "components": 250,
+  "elevation": 7,
+  "icons": {
+   "library": "font-class",
+   "count": 102,
+   "index": "design-system/atlas/icons.json",
+   "files": "design-system/atlas/assets/icons/"
+  },
+  "assets": null,
+  "verification": {
+   "state": "verified-build-only",
+   "level": "build-only",
+   "verified_at": "2026-09-27",
+   "stamp": "design-system/atlas/design-md-verified.json",
+   "source_check": {
+    "state": "not-run",
+    "why": "--globals was not passed",
+    "values_compared": 0
+   },
+   "command": "python3 scripts/capture-production/verify_design_md.py --product leadmanager --globals \u003cglobals.css>"
+  }
+ },
  "origin": "https://app-leadmanager.bcicentral.com",
- "timestamp": "2026-09-27T18:46:20.705622+00:00",
+ "timestamp": "2026-09-27T18:53:56.237329+00:00",
  "updated_at": "2026-09-27T18:37:22.484Z",
  "tiers": [
   "core"
