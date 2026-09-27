@@ -202,83 +202,609 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 {
   "manifest_version": "3.1",
   "kind": "parts",
-  "page": { "id": "product/platform/page-name", "design_system": "antares", "tiers": ["lite", "core"] },
-  "title": "Sample — export button and confirm dialog",
-  "version": "0.1.0",
-  "status": "ready-for-build",
-  "ticket": "NLM-000",
-  "jira": "https://bcisuite.atlassian.net/browse/NLM-000",
-  "branch": "sprint-00/NLM-000",
-  "updated": "2026-08-03",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
-  "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
+  "page": {
+    "id": "lattira-source/design-web/inspiration",
+    "design_system": "cirrus",
+    "tiers": [
+      "core"
+    ],
+    "title": "Lattira Source Inspiration - helping you find the next big thing"
+  },
+  "title": "Lattira Source Inspiration - helping you find the next big thing",
+  "version": "1.0.0",
+  "status": "approved",
+  "ticket": null,
+  "branch": "chore/route-tables",
+  "updated": "2026-09-25",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/cirrus. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
-    "The part spec/states/copy/relationships fields are the contract. Preview frames are the visual acceptance reference — screenshot and compare; their DOM is illustration, never implementation.",
-    "Build with the FE platform's component library; each part's fe_mapping.target names the component. If a library default conflicts with a spec value, the spec value wins.",
-    "The relationships graph is interaction design, not business logic. Anything requiring a server or business rule to answer is out of scope here."
+    "Every spec row is a MEASUREMENT of reference/lattira-source/inspiration/baseline.html — the computed styles of the first visible instance of each data-slot family, via measure-slots.mjs. No value was typed by hand.",
+    "token: null means the DS build holds no token with that value. The measurement is then the contract — never substitute a near neighbour.",
+    "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
-  "readiness": { "agent_ready": true, "blocked_by": [], "unfilled_slots": [] },
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
   "requirements": [
-    { "id": "VIS-01", "statement": "Data can be exported from the list header.", "acceptance": "Export button sits in the header actions area (callout 1) and opens the confirm dialog." },
-    { "id": "FUNC-*", "statement": "What export actually does, limits, errors.", "acceptance": "see Jira NLM-000 ACs — out of scope for this handoff" }
+    {
+      "id": "VIS-01",
+      "statement": "The master renders 1:1 with the verified production capture.",
+      "acceptance": "Offline render of index.html matches reference/lattira-source/inspiration/ — measured 0.592% pixel delta at seed time (verify-report.json, passed)."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Every governed colour resolves to a cirrus token rather than a literal.",
+      "acceptance": "NOT MET: the master is the capture as-is and still carries production's own literals throughout. Closes by running tokenise-master.mjs, which proves 0% pixel change."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "The page behaves as production does.",
+      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+    }
   ],
   "overview": {
-    "frames": [
-      { "label": "page header — new button at ①", "html": "<div style=\"width:420px;max-width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 18px\"><p style=\"margin:0 0 10px;font-size:16px;font-weight:700;color:#15171c\">Saved searches</p><span style=\"display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export <span style=\"display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></span></div>" }
-    ],
+    "frames": [],
     "map": [
-      { "part": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED", "trigger": "click opens part-2" },
-      { "part": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE", "trigger": "opened by part-1 · Confirm closes with success toast · Cancel closes" }
+      {
+        "part": "part-1",
+        "callout": 1,
+        "name": "Mat icon",
+        "classification": "REUSE",
+        "trigger": "119 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-2",
+        "callout": 2,
+        "name": "Mat checkbox",
+        "classification": "REUSE",
+        "trigger": "56 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-3",
+        "callout": 3,
+        "name": "Cirrus search result tile container",
+        "classification": "REUSE",
+        "trigger": "12 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-4",
+        "callout": 4,
+        "name": "Cirrus content tile",
+        "classification": "REUSE",
+        "trigger": "12 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-5",
+        "callout": 5,
+        "name": "Cirrus image container",
+        "classification": "REUSE",
+        "trigger": "12 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-6",
+        "callout": 6,
+        "name": "Mat form field",
+        "classification": "REUSE",
+        "trigger": "6 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-7",
+        "callout": 7,
+        "name": "Mat chip option",
+        "classification": "REUSE",
+        "trigger": "5 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-8",
+        "callout": 8,
+        "name": "Mat select",
+        "classification": "REUSE",
+        "trigger": "4 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-9",
+        "callout": 9,
+        "name": "Cirrus header wrapper static",
+        "classification": "REUSE",
+        "trigger": "1 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-10",
+        "callout": 10,
+        "name": "Cirrus header wrapper sliding",
+        "classification": "REUSE",
+        "trigger": "1 instance(s) on the page; interaction not captured"
+      }
     ]
   },
   "parts": [
     {
-      "id": "part-1", "callout": 1, "name": "Export button", "classification": "MOVED",
-      "component": "antares/button", "variant": "secondary",
-      "change": "Existing button, new placement — moves from the toolbar overflow into the list header actions area.",
+      "id": "part-1",
+      "callout": 1,
+      "name": "Mat icon",
+      "classification": "REUSE",
+      "component": "cirrus/mat-icon",
+      "change": "None — seeded from production. 119 instance(s) of data-slot=\"mat-icon\" on this page; the governed role is in components/cirrus.css.",
       "spec": [
-        { "prop": "placement", "value": "list header actions area, right-aligned" },
-        { "prop": "size", "value": "32px height", "token": "governed button md" },
-        { "prop": "icon", "value": "icon.download 14px leading" }
+        {
+          "prop": "size",
+          "value": "36 × 36px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(255, 255, 255)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
       ],
-      "states": { "hover": "governed secondary hover", "focus": "governed focus ring", "disabled": "when the list is empty" },
-      "copy": { "label": "Export", "aria": "Export saved searches" },
-      "relationships": { "opens": ["part-2"] },
-      "fe_mapping": { "target": "existing Button component, secondary variant", "rules": "placement change only — no new component" },
-      "preview": { "frames": [
-        { "label": "default", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Export</span>" },
-        { "label": "disabled — empty list", "html": "<span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138;opacity:.45\">Export</span>" }
-      ] }
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "nbs-symbol"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "@angular/material@22.1.2",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via third-party package declared in package.json; variants in mat-icon-variants.ts"
+      }
     },
     {
-      "id": "part-2", "callout": 2, "name": "Export confirm dialog", "classification": "REUSE",
-      "component": "antares/dialog", "variant": "confirm (360px)",
-      "change": "Governed confirm dialog; only copy and actions are specified here.",
+      "id": "part-2",
+      "callout": 2,
+      "name": "Mat checkbox",
+      "classification": "REUSE",
+      "component": "cirrus/mat-checkbox",
+      "change": "None — seeded from production. 56 instance(s) of data-slot=\"mat-checkbox\" on this page; the governed role is in components/cirrus.css.",
       "spec": [
-        { "prop": "width", "value": "360px", "token": "governed dialog confirm" },
-        { "prop": "actions", "value": "Cancel secondary · Export primary" }
+        {
+          "prop": "size",
+          "value": "30 × 30px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "border",
+          "value": "1px solid rgb(201, 201, 201)",
+          "token": "--color-checkbox-border-colour",
+          "note": "colour token shown; the 1px width has no token"
+        },
+        {
+          "prop": "border-radius",
+          "value": "50%",
+          "token": null,
+          "note": "no radius token holds this value"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-small",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "4.8px 4.8px 4.8px 4.8px",
+          "token": null,
+          "note": "measured"
+        }
       ],
-      "states": { "default": "Cancel initially focused", "confirm": "closes; success toast (governed)", "cancel": "closes, nothing changes" },
-      "copy": { "title": "Export saved searches?", "body": "All <count> saved searches will be exported as CSV.", "cancel": "Cancel", "confirm": "Export" },
-      "relationships": { "opened_by": ["part-1"], "closes_to": "page" },
-      "fe_mapping": { "target": "existing ConfirmDialog pattern", "rules": "nothing new to build; toast via the standard snackbar path" },
-      "preview": { "frames": [
-        { "label": "confirm", "html": "<div style=\"width:360px;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px;color:#454550\"><div style=\"padding:15px 20px 12px;font-weight:700;font-size:15.5px;color:#15171c\">Export saved searches?</div><div style=\"padding:0 20px 6px\"><p style=\"margin:0 0 8px\">All 12 saved searches will be exported as CSV.</p></div><div style=\"display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #eef0f3\"><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid #c7ccd2;color:#2c3138\">Cancel</span><span style=\"display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;background:#215d95;border:1px solid #215d95;color:#fff\">Export</span></div></div>" }
-      ] }
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "@angular/material@22.1.2",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via third-party package declared in package.json; variants in mat-checkbox-variants.ts"
+      }
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Cirrus search result tile container",
+      "classification": "REUSE",
+      "component": "cirrus/cirrus-search-result-tile-container",
+      "change": "None — seeded from production. 12 instance(s) of data-slot=\"cirrus-search-result-tile-container\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "302 × 417px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "border",
+          "value": "1px solid rgb(219, 224, 222)",
+          "token": "--color-utility-grey",
+          "note": "colour token shown; the 1px width has no token"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "Sponsored Roxtec RS UG™ Seal - Sleeve-Seal System Roxtec The Roxtec RS UG™ is a "
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "libs/ngx-source-components/src/lib/search-result-tile-container/search-result-tile-container.component.ts",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via declared selector; variants in cirrus-search-result-tile-container-variants.ts"
+      }
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Cirrus content tile",
+      "classification": "REUSE",
+      "component": "cirrus/cirrus-content-tile",
+      "change": "None — seeded from production. 12 instance(s) of data-slot=\"cirrus-content-tile\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "300 × 365px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "48px 32px 32px 32px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "Sponsored Roxtec RS UG™ Seal - Sleeve-Seal System Roxtec The Roxtec RS UG™ is a "
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "libs/ngx-source-components/src/lib/content-search-result-tile/content-search-tile.component.ts",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via declared selector; variants in cirrus-content-tile-variants.ts"
+      }
+    },
+    {
+      "id": "part-5",
+      "callout": 5,
+      "name": "Cirrus image container",
+      "classification": "REUSE",
+      "component": "cirrus/cirrus-image-container",
+      "change": "None — seeded from production. 12 instance(s) of data-slot=\"cirrus-image-container\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "236 × 95px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "libs/ngx-source-components/src/lib/images/image-container/image-container.component.ts",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via declared selector; variants in cirrus-image-container-variants.ts"
+      }
+    },
+    {
+      "id": "part-6",
+      "callout": 6,
+      "name": "Mat form field",
+      "classification": "REUSE",
+      "component": "cirrus/mat-form-field",
+      "change": "None — seeded from production. 6 instance(s) of data-slot=\"mat-form-field\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "204 × 56px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "@angular/material@22.1.2",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via third-party package declared in package.json; variants in mat-form-field-variants.ts"
+      }
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Mat chip option",
+      "classification": "REUSE",
+      "component": "cirrus/mat-chip-option",
+      "change": "None — seeded from production. 5 instance(s) of data-slot=\"mat-chip-option\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "56 × 28px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(95, 0, 135)",
+          "token": "--color-brand-secondary"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(255, 255, 255)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "border-radius",
+          "value": "16px",
+          "token": null,
+          "note": "no radius token holds this value"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "Bars"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "@angular/material@22.1.2",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via third-party package declared in package.json; variants in mat-chip-option-variants.ts"
+      }
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Mat select",
+      "classification": "REUSE",
+      "component": "cirrus/mat-select",
+      "change": "None — seeded from production. 4 instance(s) of data-slot=\"mat-select\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "172 × 48px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgba(0, 0, 0, 0.87)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "Inspiration"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "@angular/material@22.1.2",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via third-party package declared in package.json; variants in mat-select-variants.ts"
+      }
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Cirrus header wrapper static",
+      "classification": "REUSE",
+      "component": "cirrus/cirrus-header-wrapper-static",
+      "change": "None — seeded from production. 1 instance(s) of data-slot=\"cirrus-header-wrapper-static\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "1440 × 84px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "nbs-symbolLattira Source US InspirationSign in"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "libs/ngx-components/src/lib/header/header-wrapper-static/header-wrapper-static.component.ts",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via declared selector; variants in cirrus-header-wrapper-static-variants.ts"
+      }
+    },
+    {
+      "id": "part-10",
+      "callout": 10,
+      "name": "Cirrus header wrapper sliding",
+      "classification": "REUSE",
+      "component": "cirrus/cirrus-header-wrapper-sliding",
+      "change": "None — seeded from production. 1 instance(s) of data-slot=\"cirrus-header-wrapper-sliding\" on this page; the governed role is in components/cirrus.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "1440 × 84px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(51, 51, 51)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 400",
+          "token": "--font-size-regular",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base only — no interactive state has been captured for this page (states.json absent)"
+      },
+      "copy": {
+        "sample": "HomeWhat's newBrowse Categories Communications, security and safety Coverings, c"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "libs/ngx-components/src/lib/header/header-wrapper-sliding/header-wrapper-sliding.component.ts",
+        "note": "resolved from the repo git tree (https://thenbs.visualstudio.com/Cirrus/_git/source-web @ develop 7f1df50bf) via declared selector; variants in cirrus-header-wrapper-sliding-variants.ts"
+      }
     }
   ],
-  "token_delta": [],
-  "token_note": "None — every value resolves from governed tokens or component metrics.",
+  "token_delta": 0,
+  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/cirrus build.",
   "tier_locks": [
-    { "surface": "Export button", "part": "part-1", "core": "Visible in the header actions area.", "lite": "LOCKED — button hidden; no export entry point.", "note": "product.json tierMap: core<->grande, lite<->tall" }
+    {
+      "tier": "core",
+      "note": "Captured tier. Tier mapping is data: products/master-design/lattira-source/product.json -> tierMap."
+    }
   ],
   "changelog": [
-    { "version": "0.1.0", "ticket": "NLM-000", "date": "2026-08-03", "changes": ["First handoff for this page."] }
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-09-25",
+      "changes": [
+        "Seeded the master from the verified production capture reference/lattira-source/inspiration (0.592% pixel delta).",
+        "Bound the page to design-system/cirrus.",
+        "Wrote a manifest-3.1 island: 10 parts, every spec row measured from the page's own baseline."
+      ]
+    }
   ],
-  "deviations": [],
+  "deviations": [
+    {
+      "rule": "No raw hex / every governed colour resolves to a cirrus token",
+      "reason": "meta.json -> tokenized is false: the master is the capture as-is, so it still carries production's literals.",
+      "follow_up": "Run tokenise-master.mjs --product lattira-source --page inspiration --verify."
+    }
+  ],
   "open": [
-    { "id": "OPEN-1", "label": "CSV filename pattern is designer preference — FE may pick a sensible default.", "owner": "design", "blocking": false }
-  ]
+    {
+      "id": "OPEN-1",
+      "label": "No interactive state captured for this page (menus, dialogs, hover). states.json is absent.",
+      "owner": "design",
+      "blocking": false
+    }
+  ],
+  "_generated": {
+    "by": "gen_island.py",
+    "at": "2026-09-25T05:29:09Z",
+    "content_sha256": "dd6b60e3b6d66d6c04ef86fe132e37542a853d89a330ac78da5dd7bca3cb0cea",
+    "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
+  }
 }
 </script>
 

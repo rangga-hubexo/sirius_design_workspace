@@ -947,7 +947,7 @@ is offered. Nothing here was drawn or approximated.
 
 > tokens.json says: Three passes in one day, and the third is the one to trust. (1) Founded from measurement across 18 verified captures as 'vega' — right values, invented names. (2) Re-based on a hand-over document and renamed to 'nextgen' — right names for radius, wrong values for colour, and inventions for spacing/typography/breakpoints that the document had described as DS tokens when they are Tailwind defaults or component props. (3) Transcribed from globals.css itself. Pass 2 cost 120 of 120 island colour rows their token; pass 3 restores them. The lesson is recorded because it will recur: a second-hand extraction is not the source, and a converted hex is not an authored value.
 
-Generated 2026-09-10 by `scripts/capture-production/gen_design_md.py`.
+Generated 2026-09-24 by `scripts/capture-production/gen_design_md.py`.
 <!-- gen:sources:end -->
 
 **What was verified against the repo on 2026-09-09, and what it changed.** Four claims in this file came from the
