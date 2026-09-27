@@ -101,8 +101,13 @@ for (const product of Object.keys(products)) {
       if (!m.route || !m.route.startsWith('/')) err(id, `route "${m.route}" must start with /`);
       else {
         const norm = m.route.replace(/:[A-Za-z0-9_]+/g, ':*');
-        if (routesSeen.has(norm)) err(id, `route collides with ${routesSeen.get(norm)} (normalised "${norm}")`);
-        else routesSeen.set(norm, id);
+        // A route is unique WITHIN a product: design-creation resolves the product first, then matches
+        // the ticket's route to a master. Two products are two apps and legitimately share route shapes
+        // (bidocean and leadmanager both serve /main/setting, /main/dashboard, …), so the key is
+        // product + route, not route alone.
+        const key = `${product} ${norm}`;
+        if (routesSeen.has(key)) err(id, `route collides with ${routesSeen.get(key)} (normalised "${norm}")`);
+        else routesSeen.set(key, id);
       }
 
       // access — the capture agent uses this to decide how to reach the page
