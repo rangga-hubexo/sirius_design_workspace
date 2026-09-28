@@ -34,6 +34,7 @@ const warn = (where, msg) => warns.push(`${where}: ${msg}`);
 /* ------------------------------------------------------------------ products */
 const productsDir = path.join(ROOT, 'products', 'master-design');
 const products = {};
+const productRegions = {};   // kept OUT of `products`, which is written to registry.json verbatim
 for (const product of fs.readdirSync(productsDir).sort()) {
   const pj = path.join(productsDir, product, 'product.json');
   if (!fs.existsSync(pj)) { err(product, 'product.json missing'); continue; }
@@ -45,6 +46,22 @@ for (const product of fs.readdirSync(productsDir).sort()) {
     displayName: p.displayName,
     aliases: p.aliases ?? [],
   };
+  // Region axis (region-split products): the design regions come from regionMap, like tiers from tierMap.
+  // Locks live here too (region_locks / tier_locks: shell + pages.<page>), and every row names the capture
+  // that proves each side — a lock whose evidence folder does not exist is a claim nobody can check.
+  productRegions[product] = Object.keys(p.regionMap || {}).filter((k) => !k.startsWith('_'));
+  for (const axis of ['region_locks', 'tier_locks']) {
+    const block = p[axis];
+    if (!block || typeof block !== 'object') continue;
+    const rows = [...(block.shell || []), ...Object.values(block.pages || {}).flat()];
+    for (const r of rows) {
+      for (const [side, ref] of Object.entries(r.evidence || {})) {
+        if (!ref || !fs.existsSync(path.join(ROOT, ref, 'baseline.html'))) {
+          err(product, `${axis} ${r.id || r.surface}: evidence for ${side} "${ref}" has no baseline.html`);
+        }
+      }
+    }
+  }
 }
 
 /* --------------------------------------------------------------------- pages */
@@ -81,6 +98,11 @@ for (const product of Object.keys(products)) {
       if (!SEMVER.test(m.version ?? '')) err(id, `version "${m.version}" is not semver`);
       if (!Array.isArray(m.tiers) || !m.tiers.length) err(id, 'tiers[] must be a non-empty array');
       else for (const t of m.tiers) if (!TIERS.includes(t)) err(id, `tier "${t}" is not one of ${TIERS.join(' | ')}`);
+      if (m.regions !== undefined) {
+        const legal = productRegions[product] || [];
+        if (!Array.isArray(m.regions) || !m.regions.length) err(id, 'regions[], when present, must be a non-empty array');
+        else for (const g of m.regions) if (!legal.includes(g)) err(id, `region "${g}" is not in product.json regionMap (${legal.join(' | ') || 'none declared'})`);
+      }
 
       // provenance
       if (!SOURCES.includes(m.source)) err(id, `source "${m.source}" is not one of ${SOURCES.join(' | ')}`);
@@ -155,6 +177,7 @@ for (const product of Object.keys(products)) {
         reference: m.reference ?? null,
         route: m.route ?? null,
         tiers: m.tiers ?? [],
+        ...(m.regions ? { regions: m.regions } : {}),   // region-split products only; others unchanged
         version: m.version,
         status: m.status,
         ticket: m.ticket ?? null,
