@@ -2,14 +2,621 @@
   "_note": "Product pointer. Binds a product to its design system as DATA (switching DS later = one field change). Agents resolve context via registry.json -> product.json -> ds.json.",
   "id": "leadmanager",
   "displayName": "LeadManager",
-  "aliases": ["LeadManager", "lead-manager", "LM"],
+  "aliases": [
+    "LeadManager",
+    "lead-manager",
+    "LM"
+  ],
   "productionDomain": "",
   "design_system": "atlas",
-  "platforms": ["design-web", "design-mobile"],
+  "platforms": [
+    "design-web",
+    "design-mobile"
+  ],
   "tierMap": {
-    "_note": "design tier -> app runtime tier. Design always uses lite/core/pro. LeadManager uses the same names at runtime — confirm against the LeadManager app code when the product is seeded, especially for pro.",
-    "core": "core",
-    "lite": "lite",
-    "pro": "pro"
+    "_note": "design tier -> app runtime tier, MEASURED 2026-09-28: the app picks its route table from userData.subscriptionTiers (layout/helper.ts at v1.8.1); __TIER_CORE__ = \"LM_STANDARD\", __TIER_LITE__ = \"LM_LITE\" (vite.config.ts). capture-live proves it at capture time (capture.config.json -> products.leadmanager.tierProbe). pro has no production evidence and is not mapped.",
+    "core": "LM_STANDARD",
+    "lite": "LM_LITE"
+  },
+  "regionMap": {
+    "_note": "design region -> app runtime value of userData.source (decided 2026-09-27). ANZ and Asia are ONE build; the account's source switches labels, fields and icons inside the same screens. Proved at capture time (capture.config.json -> products.leadmanager.regionProbe).",
+    "anz": "ANZSVC",
+    "asia": "ASIASVC"
+  },
+  "region_locks": {
+    "_note": "Region locks, the single source: gen_island copies `shell` into every multi-region page's island and `pages.<page>` into that page. Every row is PROVED: `quotes.<region>` must appear in that region's evidence capture and `absent.<region>` must not (scripts/capture-production/verify_locks.py, run by audit_readiness). Written from the branches in the front end at v1.8.1 and kept only where both captures show it — a difference the code has but no capture shows (a popup, a data-dependent field) is NOT a row until a state capture proves it.",
+    "shell": [
+      {
+        "id": "RL-SHELL-1",
+        "surface": "Topbar profile menu — Fair Usage Policy item",
+        "part": null,
+        "anz": "LOCKED — no Fair Usage Policy item",
+        "asia": "Item \"Fair Usage Policy\" (links to /main/fair-usage-policy)",
+        "evidence": {
+          "anz": "reference/leadmanager/dashboard-core-anz",
+          "asia": "reference/leadmanager/dashboard-core-asia"
+        },
+        "quotes": {
+          "anz": [],
+          "asia": [
+            "Fair Usage Policy"
+          ]
+        },
+        "absent": {
+          "anz": [
+            "Fair Usage Policy"
+          ],
+          "asia": []
+        },
+        "fe_condition": "userData.source === 'ASIASVC' (layout/main-apac/components/topbar-profile.tsx)",
+        "note": "",
+        "shell": true
+      }
+    ],
+    "pages": {
+      "project": [
+        {
+          "id": "RL-PROJECT-1",
+          "surface": "Project overview — location row 1 label",
+          "part": null,
+          "anz": "\"Suburb\"",
+          "asia": "\"Town\"",
+          "evidence": {
+            "anz": "reference/leadmanager/project-core-anz",
+            "asia": "reference/leadmanager/project-core-asia"
+          },
+          "quotes": {
+            "anz": [
+              "Suburb"
+            ],
+            "asia": [
+              "Town"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Town"
+            ],
+            "asia": [
+              "Suburb"
+            ]
+          },
+          "fe_condition": "userData.source === 'ASIASVC' (features/project-details/widgets/project-overview.tsx, pages/Project/Information.jsx)",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECT-2",
+          "surface": "Project overview — location row 2 label",
+          "part": null,
+          "anz": "\"Council\"",
+          "asia": "\"Province\"",
+          "evidence": {
+            "anz": "reference/leadmanager/project-core-anz",
+            "asia": "reference/leadmanager/project-core-asia"
+          },
+          "quotes": {
+            "anz": [
+              "Council"
+            ],
+            "asia": [
+              "Province"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Province"
+            ],
+            "asia": [
+              "Council"
+            ]
+          },
+          "fe_condition": "userData.source === 'ASIASVC'",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECT-3",
+          "surface": "Project overview — location row 3 label",
+          "part": null,
+          "anz": "\"State\"",
+          "asia": "\"Region\"",
+          "evidence": {
+            "anz": "reference/leadmanager/project-core-anz",
+            "asia": "reference/leadmanager/project-core-asia"
+          },
+          "quotes": {
+            "anz": [
+              "State"
+            ],
+            "asia": [
+              "Region"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Region"
+            ],
+            "asia": [
+              "State"
+            ]
+          },
+          "fe_condition": "userData.source === 'ANZSVC'",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECT-4",
+          "surface": "Project overview — DA Number row",
+          "part": null,
+          "anz": "Row \"DA Number\"",
+          "asia": "LOCKED — row not shown",
+          "evidence": {
+            "anz": "reference/leadmanager/project-core-anz",
+            "asia": "reference/leadmanager/project-core-asia"
+          },
+          "quotes": {
+            "anz": [
+              "DA Number"
+            ],
+            "asia": []
+          },
+          "absent": {
+            "anz": [],
+            "asia": [
+              "DA Number"
+            ]
+          },
+          "fe_condition": "isShow: userData.source === 'ANZSVC' (label is \"Resource Consent Number\" for NZ projects, countryId 23)",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECT-5",
+          "surface": "Project overview — Master Plan row",
+          "part": null,
+          "anz": "Row \"Master Plan\"",
+          "asia": "LOCKED — row not shown",
+          "evidence": {
+            "anz": "reference/leadmanager/project-core-anz",
+            "asia": "reference/leadmanager/project-core-asia"
+          },
+          "quotes": {
+            "anz": [
+              "Master Plan"
+            ],
+            "asia": []
+          },
+          "absent": {
+            "anz": [],
+            "asia": [
+              "Master Plan"
+            ]
+          },
+          "fe_condition": "isShow: userData.source === 'ANZSVC'",
+          "note": ""
+        }
+      ],
+      "project-lite": [
+        {
+          "id": "RL-PROJECTLITE-1",
+          "surface": "Project overview — location row 1 label",
+          "part": null,
+          "anz": "\"Suburb\"",
+          "asia": "\"Town\"",
+          "evidence": {
+            "anz": "reference/leadmanager/project-lite-anz",
+            "asia": "reference/leadmanager/project-lite-asia"
+          },
+          "quotes": {
+            "anz": [
+              "Suburb"
+            ],
+            "asia": [
+              "Town"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Town"
+            ],
+            "asia": [
+              "Suburb"
+            ]
+          },
+          "fe_condition": "userData.source === 'ASIASVC'",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECTLITE-2",
+          "surface": "Project overview — location row 2 label",
+          "part": null,
+          "anz": "\"Council\"",
+          "asia": "\"Province\"",
+          "evidence": {
+            "anz": "reference/leadmanager/project-lite-anz",
+            "asia": "reference/leadmanager/project-lite-asia"
+          },
+          "quotes": {
+            "anz": [
+              "Council"
+            ],
+            "asia": [
+              "Province"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Province"
+            ],
+            "asia": [
+              "Council"
+            ]
+          },
+          "fe_condition": "userData.source === 'ASIASVC'",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECTLITE-3",
+          "surface": "Project overview — location row 3 label",
+          "part": null,
+          "anz": "\"State\"",
+          "asia": "\"Region\"",
+          "evidence": {
+            "anz": "reference/leadmanager/project-lite-anz",
+            "asia": "reference/leadmanager/project-lite-asia"
+          },
+          "quotes": {
+            "anz": [
+              "State"
+            ],
+            "asia": [
+              "Region"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Region"
+            ],
+            "asia": [
+              "State"
+            ]
+          },
+          "fe_condition": "userData.source === 'ANZSVC'",
+          "note": ""
+        },
+        {
+          "id": "RL-PROJECTLITE-4",
+          "surface": "Project overview — DA Number row",
+          "part": null,
+          "anz": "Row \"DA Number\"",
+          "asia": "LOCKED — row not shown",
+          "evidence": {
+            "anz": "reference/leadmanager/project-lite-anz",
+            "asia": "reference/leadmanager/project-lite-asia"
+          },
+          "quotes": {
+            "anz": [
+              "DA Number"
+            ],
+            "asia": []
+          },
+          "absent": {
+            "anz": [],
+            "asia": [
+              "DA Number"
+            ]
+          },
+          "fe_condition": "isShow: userData.source === 'ANZSVC'",
+          "note": ""
+        }
+      ],
+      "company": [
+        {
+          "id": "RL-COMPANY-1",
+          "surface": "Project card status icons — Abandoned",
+          "part": null,
+          "anz": "LOCKED — no abandoned icon",
+          "asia": "Icon \"This project is abandoned\" on abandoned projects",
+          "evidence": {
+            "anz": "reference/leadmanager/company-core-anz",
+            "asia": "reference/leadmanager/company-core-asia"
+          },
+          "quotes": {
+            "anz": [],
+            "asia": [
+              "Abandoned"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "Abandoned"
+            ],
+            "asia": []
+          },
+          "fe_condition": "iconAbandonedStatus && userData.source === 'ASIASVC' (pages/Company/ProjectContact/ProjectTab/card.jsx)",
+          "note": "Asia also shows Deferred / Foreign Participation icons and ANZ a BCI Subcontractor icon under the same kind of branch; those are data-dependent and not in these captures, so they are not rows."
+        }
+      ],
+      "project-pipeline": [
+        {
+          "id": "RL-PIPELINE-1",
+          "surface": "Pipeline table status icons — Deferred",
+          "part": null,
+          "anz": "LOCKED — no deferred icon",
+          "asia": "Icon \"This project is deferred\" on deferred projects",
+          "evidence": {
+            "anz": "reference/leadmanager/project-pipeline-core-anz",
+            "asia": "reference/leadmanager/project-pipeline-core-asia"
+          },
+          "quotes": {
+            "anz": [],
+            "asia": [
+              "deferred"
+            ]
+          },
+          "absent": {
+            "anz": [
+              "deferred"
+            ],
+            "asia": []
+          },
+          "fe_condition": "iconDeferredStatus && userData.source === 'ASIASVC' (pages/ProjectPipeline/components/table/TableView.jsx)",
+          "note": ""
+        }
+      ]
+    }
+  },
+  "tier_locks": {
+    "_note": "Tier locks, same contract as region_locks: `shell` goes into every page serving more than one tier, `pages.<page>` into that page; every row is proved by quotes/absent against its evidence captures (verify_locks.py). Only UI structure is a row: a list that is empty on one account (an archive with no projects) is data, not a tier difference.",
+    "shell": [
+      {
+        "id": "TL-SHELL-1",
+        "surface": "Main navigation",
+        "part": null,
+        "core": "Items \"New Search\", \"Project Pipeline\", \"Key Account\", \"Insights\", \"Notes & Tasks\", \"Research Enquiry\"",
+        "lite": "Items \"Home\", \"Project Search\", \"Project Tracker\", \"Firm Directory\"",
+        "evidence": {
+          "core": "reference/leadmanager/change-password-core-anz",
+          "lite": "reference/leadmanager/change-password-lite-anz"
+        },
+        "quotes": {
+          "core": [
+            "New Search",
+            "Project Pipeline",
+            "Key Account",
+            "Insights",
+            "Notes & Tasks",
+            "Research Enquiry"
+          ],
+          "lite": [
+            "Home",
+            "Project Search",
+            "Project Tracker",
+            "Firm Directory"
+          ]
+        },
+        "absent": {
+          "core": [
+            "Project Tracker",
+            "Firm Directory"
+          ],
+          "lite": [
+            "New Search",
+            "Key Account",
+            "Notes & Tasks",
+            "Research Enquiry"
+          ]
+        },
+        "note": "The route tables differ (coreRoutes vs liteRoutes, routes.apac.tsx v1.8.1).",
+        "shell": true
+      },
+      {
+        "id": "TL-SHELL-2",
+        "surface": "Help / support menu",
+        "part": null,
+        "core": "Items \"More Services\", \"Live Tutorial\", \"LeadManager Support\", \"Your Account Manager\"",
+        "lite": "Item \"Support Contact\"",
+        "evidence": {
+          "core": "reference/leadmanager/change-password-core-anz",
+          "lite": "reference/leadmanager/change-password-lite-anz"
+        },
+        "quotes": {
+          "core": [
+            "More Services",
+            "Live Tutorial",
+            "LeadManager Support",
+            "Your Account Manager"
+          ],
+          "lite": [
+            "Support Contact"
+          ]
+        },
+        "absent": {
+          "core": [
+            "Support Contact"
+          ],
+          "lite": [
+            "Live Tutorial",
+            "LeadManager Support",
+            "Your Account Manager"
+          ]
+        },
+        "note": "",
+        "shell": true
+      }
+    ],
+    "pages": {
+      "setting": [
+        {
+          "id": "TL-SETTING-1",
+          "surface": "Settings menu — admin, alert and export items",
+          "part": null,
+          "core": "Items \"Admin\", \"Configure Preset Alerts\", \"Export Settings\", \"My Custom Fields\", \"Saved Project Search Email Alerts\", \"Project Pipeline & Key Accounts Email Alerts\"",
+          "lite": "LOCKED — not shown",
+          "evidence": {
+            "core": "reference/leadmanager/setting-core-anz",
+            "lite": "reference/leadmanager/setting-lite-anz"
+          },
+          "quotes": {
+            "core": [
+              "Admin",
+              "Configure Preset Alerts",
+              "Export Settings",
+              "My Custom Fields",
+              "Saved Project Search Email Alerts",
+              "Project Pipeline & Key Accounts Email Alerts"
+            ],
+            "lite": []
+          },
+          "absent": {
+            "core": [],
+            "lite": [
+              "Configure Preset Alerts",
+              "Export Settings",
+              "My Custom Fields"
+            ]
+          },
+          "note": ""
+        },
+        {
+          "id": "TL-SETTING-2",
+          "surface": "Upgrade banner",
+          "part": null,
+          "core": "LOCKED — not shown",
+          "lite": "Banner \"Unlock More Opportunities with Full Access!\" with \"Upgrade Today\" and \"See Feature Comparison\"",
+          "evidence": {
+            "core": "reference/leadmanager/setting-core-anz",
+            "lite": "reference/leadmanager/setting-lite-anz"
+          },
+          "quotes": {
+            "core": [],
+            "lite": [
+              "Unlock More Opportunities with Full Access!",
+              "Upgrade Today",
+              "See Feature Comparison"
+            ]
+          },
+          "absent": {
+            "core": [
+              "Upgrade Today",
+              "See Feature Comparison"
+            ],
+            "lite": []
+          },
+          "note": ""
+        },
+        {
+          "id": "TL-SETTING-3",
+          "surface": "Archive link label",
+          "part": null,
+          "core": "\"Archived Projects & Companies\"",
+          "lite": "\"Archived Projects\"",
+          "evidence": {
+            "core": "reference/leadmanager/setting-core-anz",
+            "lite": "reference/leadmanager/setting-lite-anz"
+          },
+          "quotes": {
+            "core": [
+              "Archived Projects & Companies"
+            ],
+            "lite": [
+              "Archived Projects"
+            ]
+          },
+          "absent": {
+            "core": [],
+            "lite": [
+              "Archived Projects & Companies"
+            ]
+          },
+          "note": ""
+        }
+      ],
+      "preference": [
+        {
+          "id": "TL-PREFERENCE-1",
+          "surface": "Preference fields",
+          "part": null,
+          "core": "Fields \"Default LeadManager Dashboard\", \"Default Search Result View\", \"Default Results per Page\", \"Default Date Range\", \"Default Visibility\", \"Grant Access to Hubexo Account Manager\", \"Auto-Export Task to Calendar\", \"Paper Saving Mode\"",
+          "lite": "LOCKED — not shown",
+          "evidence": {
+            "core": "reference/leadmanager/preference-core-anz",
+            "lite": "reference/leadmanager/preference-lite-anz"
+          },
+          "quotes": {
+            "core": [
+              "Default LeadManager Dashboard",
+              "Default Search Result View",
+              "Default Results per Page",
+              "Default Date Range",
+              "Default Visibility",
+              "Grant Access to Hubexo Account Manager",
+              "Auto-Export Task to Calendar",
+              "Paper Saving Mode"
+            ],
+            "lite": []
+          },
+          "absent": {
+            "core": [],
+            "lite": [
+              "Default LeadManager Dashboard",
+              "Default Search Result View",
+              "Auto-Export Task to Calendar",
+              "Paper Saving Mode"
+            ]
+          },
+          "note": ""
+        }
+      ],
+      "archive": [
+        {
+          "id": "TL-ARCHIVE-1",
+          "surface": "Page title",
+          "part": null,
+          "core": "\"Archived Projects & Companies\"",
+          "lite": "\"Archived Projects\"",
+          "evidence": {
+            "core": "reference/leadmanager/archive-core-anz",
+            "lite": "reference/leadmanager/archive-lite-anz"
+          },
+          "quotes": {
+            "core": [
+              "Archived Projects & Companies"
+            ],
+            "lite": [
+              "Archived Projects"
+            ]
+          },
+          "absent": {
+            "core": [],
+            "lite": [
+              "Archived Projects & Companies"
+            ]
+          },
+          "note": "Route titles differ (coreRoutes 'Archived Projects & Companies', liteRoutes 'Archived Projects'). The lite archive capture is empty — that is the account's data, not a lock."
+        },
+        {
+          "id": "TL-ARCHIVE-2",
+          "surface": "Companies tab",
+          "part": null,
+          "core": "Tab \"Companies\"",
+          "lite": "LOCKED — no Companies tab",
+          "evidence": {
+            "core": "reference/leadmanager/archive-core-anz",
+            "lite": "reference/leadmanager/archive-lite-anz"
+          },
+          "quotes": {
+            "core": [
+              "Companies"
+            ],
+            "lite": []
+          },
+          "absent": {
+            "core": [],
+            "lite": [
+              "Companies"
+            ]
+          },
+          "note": ""
+        }
+      ]
+    }
   }
 }

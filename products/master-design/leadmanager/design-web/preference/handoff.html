@@ -209,11 +209,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "core",
       "lite"
     ],
+    "regions": [
+      "anz",
+      "asia"
+    ],
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
   "version": "1.0.0",
-  "status": "approved",
+  "status": "in-review",
   "ticket": null,
   "branch": "feat/region-locks",
   "updated": "2026-09-28",
@@ -732,12 +736,51 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/atlas build.",
   "tier_locks": [
     {
-      "tier": "core",
-      "note": "Captured tier. Tier mapping is data: products/master-design/leadmanager/product.json -> tierMap."
+      "id": "TL-SHELL-1",
+      "surface": "Main navigation",
+      "core": "Items \"New Search\", \"Project Pipeline\", \"Key Account\", \"Insights\", \"Notes & Tasks\", \"Research Enquiry\"",
+      "lite": "Items \"Home\", \"Project Search\", \"Project Tracker\", \"Firm Directory\"",
+      "evidence": {
+        "core": "reference/leadmanager/change-password-core-anz",
+        "lite": "reference/leadmanager/change-password-lite-anz"
+      },
+      "note": "The route tables differ (coreRoutes vs liteRoutes, routes.apac.tsx v1.8.1).",
+      "shell": true
     },
     {
-      "tier": "lite",
-      "note": "Captured tier. Tier mapping is data: products/master-design/leadmanager/product.json -> tierMap."
+      "id": "TL-SHELL-2",
+      "surface": "Help / support menu",
+      "core": "Items \"More Services\", \"Live Tutorial\", \"LeadManager Support\", \"Your Account Manager\"",
+      "lite": "Item \"Support Contact\"",
+      "evidence": {
+        "core": "reference/leadmanager/change-password-core-anz",
+        "lite": "reference/leadmanager/change-password-lite-anz"
+      },
+      "shell": true
+    },
+    {
+      "id": "TL-PREFERENCE-1",
+      "surface": "Preference fields",
+      "core": "Fields \"Default LeadManager Dashboard\", \"Default Search Result View\", \"Default Results per Page\", \"Default Date Range\", \"Default Visibility\", \"Grant Access to Hubexo Account Manager\", \"Auto-Export Task to Calendar\", \"Paper Saving Mode\"",
+      "lite": "LOCKED — not shown",
+      "evidence": {
+        "core": "reference/leadmanager/preference-core-anz",
+        "lite": "reference/leadmanager/preference-lite-anz"
+      }
+    }
+  ],
+  "region_locks": [
+    {
+      "id": "RL-SHELL-1",
+      "surface": "Topbar profile menu — Fair Usage Policy item",
+      "anz": "LOCKED — no Fair Usage Policy item",
+      "asia": "Item \"Fair Usage Policy\" (links to /main/fair-usage-policy)",
+      "evidence": {
+        "anz": "reference/leadmanager/dashboard-core-anz",
+        "asia": "reference/leadmanager/dashboard-core-asia"
+      },
+      "fe_condition": "userData.source === 'ASIASVC' (layout/main-apac/components/topbar-profile.tsx)",
+      "shell": true
     }
   ],
   "changelog": [
@@ -769,8 +812,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "_generated": {
     "by": "gen_island.py",
-    "at": "2026-09-28T03:04:59Z",
-    "content_sha256": "5864cf853dd4ace87fb95b2e654c08285dfb620f4d158941681e26812589e2d7",
+    "at": "2026-09-28T04:35:28Z",
+    "content_sha256": "0365230218d125b53145a89e0b9122b3db4561dcca3114ec7653be90f1f2097f",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
   }
 }

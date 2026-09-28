@@ -209,11 +209,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "core",
       "lite"
     ],
+    "regions": [
+      "anz",
+      "asia"
+    ],
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
   "version": "1.0.0",
-  "status": "approved",
+  "status": "in-review",
   "ticket": null,
   "branch": "feat/region-locks",
   "updated": "2026-09-28",
@@ -752,12 +756,71 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/atlas build.",
   "tier_locks": [
     {
-      "tier": "core",
-      "note": "Captured tier. Tier mapping is data: products/master-design/leadmanager/product.json -> tierMap."
+      "id": "TL-SHELL-1",
+      "surface": "Main navigation",
+      "core": "Items \"New Search\", \"Project Pipeline\", \"Key Account\", \"Insights\", \"Notes & Tasks\", \"Research Enquiry\"",
+      "lite": "Items \"Home\", \"Project Search\", \"Project Tracker\", \"Firm Directory\"",
+      "evidence": {
+        "core": "reference/leadmanager/change-password-core-anz",
+        "lite": "reference/leadmanager/change-password-lite-anz"
+      },
+      "note": "The route tables differ (coreRoutes vs liteRoutes, routes.apac.tsx v1.8.1).",
+      "shell": true
     },
     {
-      "tier": "lite",
-      "note": "Captured tier. Tier mapping is data: products/master-design/leadmanager/product.json -> tierMap."
+      "id": "TL-SHELL-2",
+      "surface": "Help / support menu",
+      "core": "Items \"More Services\", \"Live Tutorial\", \"LeadManager Support\", \"Your Account Manager\"",
+      "lite": "Item \"Support Contact\"",
+      "evidence": {
+        "core": "reference/leadmanager/change-password-core-anz",
+        "lite": "reference/leadmanager/change-password-lite-anz"
+      },
+      "shell": true
+    },
+    {
+      "id": "TL-SETTING-1",
+      "surface": "Settings menu — admin, alert and export items",
+      "core": "Items \"Admin\", \"Configure Preset Alerts\", \"Export Settings\", \"My Custom Fields\", \"Saved Project Search Email Alerts\", \"Project Pipeline & Key Accounts Email Alerts\"",
+      "lite": "LOCKED — not shown",
+      "evidence": {
+        "core": "reference/leadmanager/setting-core-anz",
+        "lite": "reference/leadmanager/setting-lite-anz"
+      }
+    },
+    {
+      "id": "TL-SETTING-2",
+      "surface": "Upgrade banner",
+      "core": "LOCKED — not shown",
+      "lite": "Banner \"Unlock More Opportunities with Full Access!\" with \"Upgrade Today\" and \"See Feature Comparison\"",
+      "evidence": {
+        "core": "reference/leadmanager/setting-core-anz",
+        "lite": "reference/leadmanager/setting-lite-anz"
+      }
+    },
+    {
+      "id": "TL-SETTING-3",
+      "surface": "Archive link label",
+      "core": "\"Archived Projects & Companies\"",
+      "lite": "\"Archived Projects\"",
+      "evidence": {
+        "core": "reference/leadmanager/setting-core-anz",
+        "lite": "reference/leadmanager/setting-lite-anz"
+      }
+    }
+  ],
+  "region_locks": [
+    {
+      "id": "RL-SHELL-1",
+      "surface": "Topbar profile menu — Fair Usage Policy item",
+      "anz": "LOCKED — no Fair Usage Policy item",
+      "asia": "Item \"Fair Usage Policy\" (links to /main/fair-usage-policy)",
+      "evidence": {
+        "anz": "reference/leadmanager/dashboard-core-anz",
+        "asia": "reference/leadmanager/dashboard-core-asia"
+      },
+      "fe_condition": "userData.source === 'ASIASVC' (layout/main-apac/components/topbar-profile.tsx)",
+      "shell": true
     }
   ],
   "changelog": [
@@ -789,8 +852,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "_generated": {
     "by": "gen_island.py",
-    "at": "2026-09-28T03:05:12Z",
-    "content_sha256": "80913eeb2b2a490bcc831f514c22adf7a9f2ad47c41547f918bf9e467d3440c5",
+    "at": "2026-09-28T04:35:42Z",
+    "content_sha256": "ee71f411c9bc5dd72566693c683b833e32d69679449042fae0b94175c158d70b",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
   }
 }
