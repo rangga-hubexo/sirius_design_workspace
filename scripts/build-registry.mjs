@@ -105,9 +105,16 @@ for (const product of Object.keys(products)) {
         // the ticket's route to a master. Two products are two apps and legitimately share route shapes
         // (bidocean and leadmanager both serve /main/setting, /main/dashboard, …), so the key is
         // product + route, not route alone.
+        //
+        // …and within a product, per TIER: a tier whose layout is genuinely different is its own master at
+        // the same route (leadmanager /main/dashboard is Dashboard in core, ProjectDashboardLite in lite).
+        // design-creation's ticket names the tier, so product + route + tier resolves to one master. Two
+        // masters collide only when their tiers overlap.
         const key = `${product} ${norm}`;
-        if (routesSeen.has(key)) err(id, `route collides with ${routesSeen.get(key)} (normalised "${norm}")`);
-        else routesSeen.set(key, id);
+        const mine = Array.isArray(m.tiers) ? m.tiers : [];
+        const clash = (routesSeen.get(key) || []).find((o) => o.tiers.some((t) => mine.includes(t)));
+        if (clash) err(id, `route collides with ${clash.id} (normalised "${norm}", shared tier ${clash.tiers.filter((t) => mine.includes(t)).join(', ')})`);
+        routesSeen.set(key, [...(routesSeen.get(key) || []), { id, tiers: mine }]);
       }
 
       // access — the capture agent uses this to decide how to reach the page
