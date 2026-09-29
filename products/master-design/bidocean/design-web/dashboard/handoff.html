@@ -202,1229 +202,638 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
 {
   "manifest_version": "3.1",
   "kind": "parts",
-  "title": "OneBid dashboard — core tier",
   "page": {
     "id": "bidocean/design-web/dashboard",
     "design_system": "antares",
     "tiers": [
       "core"
-    ]
+    ],
+    "title": "Bid Ocean | A Hubexo Product"
   },
+  "title": "Bid Ocean | A Hubexo Product",
   "version": "1.1.0",
-  "status": "in-review",
-  "ticket": "",
-  "jira": null,
-  "branch": "sprint-08/NLM-637",
-  "updated": "2026-08-20",
-  "contract_split": "This handoff owns placement, appearance, visual states, copy and the trigger graph between parts. Search semantics, saved-search persistence, tracker-folder mutations and alert delivery live in the Jira ticket's acceptance criteria, not here.",
-  "resolve_from_ds": "design-system/antares — components in components/antares.css, token names and values in build/tokens.flat.json (107 entries). Never derive a CSS variable name by hand: css_var = \"--\" + key.",
+  "status": "approved",
+  "ticket": null,
+  "branch": "feat/antares-design-md",
+  "updated": "2026-09-29",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/antares. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
-    "Build with the FE component library; fe_mapping.target names the component. Where a library default conflicts with a spec value, the spec value wins.",
-    "Preview frames are visual acceptance reference only. Their DOM is illustration — never port it or its class names.",
-    "The prototype index.html is capture-derived: it carries emotion hashes (MuiBox-root css-1kb26de) and baked computed styles. Do not read structure from it.",
-    "Every panel in this page is anchored to its trigger by a measured offset, not absolute coordinates. Reproduce the offset, not the pixel position."
+    "Every spec row is a MEASUREMENT of reference/bidocean/dashboard/baseline.html — the computed styles of the first visible instance of each data-slot family, via measure-slots.mjs. No value was typed by hand.",
+    "token: null means the DS build holds no token with that value. The measurement is then the contract — never substitute a near neighbour.",
+    "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
   "readiness": {
-    "agent_ready": false,
+    "agent_ready": true,
     "blocked_by": [],
-    "unfilled_slots": [
-      "Every fe_mapping.target is null — FE fills these at handoff review.",
-      "No Jira ticket: this page was seeded from a production capture and carries an empty ticket until the first design ticket touches it.",
-      "token_delta[] rows are recorded but no decision has been taken on them yet — see open[] OPEN-1."
-    ]
+    "unfilled_slots": []
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The dashboard reproduces production 1:1 at 1440x900, including the hero banner, search bar, saved-search row, Suggested Bids carousel and Stay Informed tracker.",
-      "acceptance": "Each part's preview frame matches reference/bidocean/dashboard/screenshot.png. verify-capture.mjs reports pixel-delta 2.19% against a 3% threshold."
+      "statement": "The master renders 1:1 with the verified production capture.",
+      "acceptance": "Offline render of index.html matches reference/bidocean/dashboard/ — measured 0.73% pixel delta at seed time (verify-report.json, passed)."
     },
     {
       "id": "VIS-02",
-      "statement": "Every filter trigger opens its own panel, anchored to the trigger, and closes on backdrop click.",
-      "acceptance": "Four filter panels captured as their own states: reference/bidocean/dashboard-filter-location, -filter-posting-type, -filter-value, -bid-close-date. Location additionally has -active, -expanded and -collapsed-selected."
-    },
-    {
-      "id": "VIS-03",
-      "statement": "The header collapses on scroll; the Suggested Bids carousel advances; tracker cards reflect Quoted / Won / Lost.",
-      "acceptance": "Captured as reference/bidocean/dashboard-scrolled, -slider-next, -tracker-quoted, -tracker-won, -tracker-lost."
-    },
-    {
-      "id": "VIS-04",
-      "statement": "Pseudo states (hover, active, focus, disabled) behave as production does.",
-      "acceptance": "The full CSSOM is inlined, so pseudo-class rules survive into the baseline. Measured on this capture: 86 :hover rules, 13 :active, 47 Mui-disabled. The Search button goes rgb(255,0,0) to rgb(178,0,0) on hover in the offline prototype."
+      "statement": "Every governed colour resolves to a antares token rather than a literal.",
+      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/antares/build/tokens.css, verified at 0% pixel change. 2818 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
     },
     {
       "id": "FUNC-01",
-      "statement": "Search, saved searches, suggested-bid ranking, tracker-folder moves and alert counts are functional behaviour.",
-      "acceptance": "Out of scope for this handoff. See the originating Jira ticket's acceptance criteria once a design ticket touches this page — this seed has none."
+      "statement": "The page behaves as production does.",
+      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
     }
   ],
   "overview": {
-    "frames": [
-      {
-        "label": "Dashboard at rest — 1440x900, core tier",
-        "html": "<div style=\"position:relative;width:100%;max-width:720px;border:1px solid #E5E5E5;border-radius:8px;overflow:hidden;font-family:Roboto,Arial,sans-serif\"><div style=\"display:flex\"><div style=\"width:30px;background:#ffffff;border-right:1px solid #E8E8E8;min-height:300px\"></div><div style=\"flex:1\"><div style=\"height:96px;background:linear-gradient(180deg,#03989e,#0CD2D2);position:relative;padding:12px\"><span style=\"position:absolute;top:6px;right:8px;font-size:9px;background:#ffe8e8;padding:2px 5px;border-radius:4px\">AR</span><div style=\"color:#fff;font-size:11px;font-weight:700\">Good Evening, Anggi!</div><div style=\"color:#fff;font-size:9px\">Let&rsquo;s find that next opportunity.</div><div style=\"margin-top:10px;display:flex;gap:4px;background:rgba(255,255,255,.4);padding:4px;border-radius:8px\"><div style=\"flex:2;background:#fff;border-radius:4px;height:16px\"></div><div style=\"flex:1;background:#fff;border-radius:4px;height:16px\"></div><div style=\"flex:1;background:#fff;border-radius:4px;height:16px\"></div><div style=\"width:40px;background:#ff0000;border-radius:4px;height:16px\"></div></div></div><div style=\"padding:8px;background:#F5F7FA\"><div style=\"display:flex;gap:4px;justify-content:center;margin-bottom:8px\"><div style=\"font-size:8px;background:#fff;border:1px solid #E5E5E5;border-radius:4px;padding:4px 8px\">Default Search</div><div style=\"font-size:8px;border:1px dashed #D0D0D0;border-radius:4px;padding:4px 8px;color:#6a6a73\">+ Add New</div></div><div style=\"background:#d8f4f5;border-radius:8px;padding:6px;margin-bottom:6px\"><div style=\"font-size:8px;font-weight:700;margin-bottom:4px\">Suggested Bids</div><div style=\"display:flex;gap:4px\"><div style=\"flex:1;background:#fff;border-radius:4px;height:44px\"></div><div style=\"flex:1;background:#fff;border-radius:4px;height:44px\"></div></div></div><div style=\"background:#fff;border-radius:8px;padding:6px\"><div style=\"font-size:8px;font-weight:700\">Stay Informed</div></div></div></div></div></div>"
-      }
-    ],
+    "frames": [],
     "map": [
       {
-        "part": "sidebar",
+        "part": "part-1",
         "callout": 1,
-        "name": "sidebar",
+        "name": "Muistack root",
         "classification": "REUSE",
-        "trigger": "always visible"
+        "trigger": "282 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "topbar-overlay",
+        "part": "part-2",
         "callout": 2,
-        "name": "topbar overlay",
-        "classification": "EXTENSION",
-        "trigger": "always visible"
-      },
-      {
-        "part": "account-menu",
-        "callout": 3,
-        "name": "account menu",
-        "classification": "NET-NEW",
-        "trigger": "click the avatar in part 2"
-      },
-      {
-        "part": "hero-greeting",
-        "callout": 4,
-        "name": "hero greeting",
-        "classification": "NET-NEW",
-        "trigger": "always visible"
-      },
-      {
-        "part": "search-bar",
-        "callout": 5,
-        "name": "search bar",
-        "classification": "EXTENSION",
-        "trigger": "always visible"
-      },
-      {
-        "part": "filter-panel",
-        "callout": 6,
-        "name": "filter panel",
-        "classification": "NET-NEW",
-        "trigger": "click any filter trigger in part 5"
-      },
-      {
-        "part": "keyword-info-tooltip",
-        "callout": 7,
-        "name": "keyword info tooltip",
+        "name": "Muitypography root",
         "classification": "REUSE",
-        "trigger": "hover the info affordance on the keyword field"
+        "trigger": "209 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "saved-search-row",
+        "part": "part-3",
+        "callout": 3,
+        "name": "Muitypography body1",
+        "classification": "REUSE",
+        "trigger": "163 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-4",
+        "callout": 4,
+        "name": "Muibox root",
+        "classification": "REUSE",
+        "trigger": "86 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-5",
+        "callout": 5,
+        "name": "Muibuttonbase root",
+        "classification": "REUSE",
+        "trigger": "80 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-6",
+        "callout": 6,
+        "name": "Muitouchripple root",
+        "classification": "REUSE",
+        "trigger": "80 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-7",
+        "callout": 7,
+        "name": "Muichip root",
+        "classification": "REUSE",
+        "trigger": "62 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-8",
         "callout": 8,
-        "name": "saved search row",
-        "classification": "EXTENSION",
-        "trigger": "always visible"
+        "name": "Muichip filled",
+        "classification": "REUSE",
+        "trigger": "62 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "suggested-bids-carousel",
+        "part": "part-9",
         "callout": 9,
-        "name": "suggested bids carousel",
-        "classification": "NET-NEW",
-        "trigger": "always visible"
+        "name": "Muichip sizesmall",
+        "classification": "REUSE",
+        "trigger": "62 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "bid-card",
+        "part": "part-10",
         "callout": 10,
-        "name": "bid card",
-        "classification": "EXTENSION",
-        "trigger": "rendered inside part 9"
-      },
-      {
-        "part": "stay-informed-tracker",
-        "callout": 11,
-        "name": "stay informed tracker",
-        "classification": "EXTENSION",
-        "trigger": "always visible"
+        "name": "Muichip colorinfo",
+        "classification": "REUSE",
+        "trigger": "62 instance(s) on the page; interaction not captured"
       }
     ]
   },
   "parts": [
     {
-      "id": "sidebar",
+      "id": "part-1",
       "callout": 1,
-      "name": "sidebar",
+      "name": "Muistack root",
       "classification": "REUSE",
-      "component": "antares/sidebar",
-      "change": "No change — governed rail used as-is, three icon slots for tracker, search and home.",
+      "component": "antares/MuiStack-root",
+      "change": "None — seeded from production. 282 instance(s) of data-slot=\"MuiStack-root\" on this page; the governed role is in components/antares.css.",
       "spec": [
         {
-          "prop": "width",
-          "value": "60px",
-          "token": "layout.sidebar-w"
+          "prop": "size",
+          "value": "60 × 900px",
+          "token": null,
+          "note": "measured on the first visible instance"
         },
         {
           "prop": "background",
-          "value": "#ffffff",
-          "token": "color.grey.white"
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
         },
         {
-          "prop": "border-right",
-          "value": "#E8E8E8",
-          "token": "color.grey.light-gray"
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
         },
         {
-          "prop": "icon colour",
-          "value": "#6a6a73",
-          "token": "color.grey.text"
+          "prop": "border",
+          "value": "1px solid rgb(240, 240, 240)",
+          "token": "--color-grey-gray94",
+          "note": "colour token shown; the 1px width has no token"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "8px 8px 8px 8px",
+          "token": null,
+          "note": "measured"
         }
       ],
       "states": {
-        "normal": "Three icons stacked at the bottom. The active route's icon sits on a tinted square.",
-        "loading": "Rail renders immediately; it depends on no request.",
-        "empty": "n/a — the rail always has its three items on core.",
-        "error": "n/a.",
-        "mid_action": "Icon pressed shows the governed :active treatment.",
-        "focus": "2px ring, 2px offset, inside the rail bounds."
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
       },
-      "copy": {
-        "tracker_aria": "Opportunity tracker",
-        "search_aria": "Project search",
-        "home_aria": "Dashboard"
-      },
-      "relationships": {
-        "closes_to": "sidebar"
-      },
+      "copy": {},
+      "relationships": {},
       "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "rail — dashboard active",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:60px;background:#ffffff;border-right:1px solid #E8E8E8;border-radius:4px;padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:8px\"><span style=\"display:grid;place-items:center;width:36px;height:36px;border-radius:4px;\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5.78 12.06A1 1 0 0 0 4.78 13.06L4.78 19.7A1 1 0 0 0 6.78 19.7L6.78 13.06A1 1 0 0 0 5.78 12.06Z\" fill=\"currentColor\"/><path d=\"M12 3.2A1 1 0 0 0 11 4.2L11 19.7A1 1 0 0 0 13 19.7L13 4.2A1 1 0 0 0 12 3.2Z\" fill=\"currentColor\"/><path d=\"M18.22 8.76A1 1 0 0 0 17.22 9.76L17.22 19.7A1 1 0 1 0 19.22 19.7L19.22 9.76A1 1 0 0 0 18.22 8.76Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:grid;place-items:center;width:36px;height:36px;border-radius:4px;\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:grid;place-items:center;width:36px;height:36px;border-radius:4px;background:#ffe8e8;\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g ><path d=\"M6 19L9 19L9 14C9 13.717 9.096 13.479 9.288 13.288C9.479 13.096 9.717 13 10 13L14 13C14.283 13 14.521 13.096 14.713 13.288C14.904 13.479 15 13.717 15 14L15 19L18 19L18 10L12 5.5L6 10L6 19ZM4 19L4 10C4 9.683 4.071 9.383 4.213 9.1C4.354 8.817 4.55 8.583 4.8 8.4L10.8 3.9C11.15 3.633 11.55 3.5 12 3.5C12.45 3.5 12.85 3.633 13.2 3.9L19.2 8.4C19.45 8.583 19.646 8.817 19.788 9.1C19.929 9.383 20 9.683 20 10L20 19C20 19.55 19.804 20.021 19.413 20.413C19.021 20.804 18.55 21 18 21L14 21C13.717 21 13.479 20.904 13.288 20.713C13.096 20.521 13 20.283 13 20L13 15L11 15L11 20C11 20.283 10.904 20.521 10.713 20.713C10.521 20.904 10.283 21 10 21L6 21C5.45 21 4.979 20.804 4.588 20.413C4.196 20.021 4 19.55 4 19Z\" fill=\"currentColor\"/></g></svg></span></span></div>"
-          }
-        ]
+        "target": "apps/onebid — the component behind data-slot=\"MuiStack-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
       }
     },
     {
-      "id": "topbar-overlay",
+      "id": "part-2",
       "callout": 2,
-      "name": "topbar overlay",
-      "classification": "EXTENSION",
-      "component": "antares/topbar",
-      "variant": "overlay-on-hero",
-      "change": "New variant: the topbar floats over the hero image instead of sitting on a white bar, so the bell and avatar need their own chips to stay legible against the photo.",
-      "spec": [
-        {
-          "prop": "height",
-          "value": "60px",
-          "token": "layout.topbar-h"
-        },
-        {
-          "prop": "background",
-          "value": "transparent",
-          "token": null,
-          "note": "Variant deviates from the governed white topbar — the hero image shows through."
-        },
-        {
-          "prop": "bell chip bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "bell chip radius",
-          "value": "4px",
-          "token": "radius.control"
-        },
-        {
-          "prop": "avatar bg",
-          "value": "#ffe8e8",
-          "token": "color.red.light"
-        },
-        {
-          "prop": "avatar radius",
-          "value": "4px",
-          "token": "radius.control"
-        },
-        {
-          "prop": "avatar label size",
-          "value": "16px",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "avatar label wt",
-          "value": "500",
-          "token": "font.weight.medium"
-        }
-      ],
-      "states": {
-        "normal": "Bell and avatar chips at top right. Avatar shows the user's two-letter initials.",
-        "loading": "Chips render at once; the unread count arrives later and is absent until it does.",
-        "empty": "No unread notifications — bell renders with no count.",
-        "error": "Unread count fails to resolve — bell renders with no count, unchanged otherwise.",
-        "mid_action": "Avatar pressed — chip darkens, menu opens below it.",
-        "focus": "2px ring, 2px offset, on bell and avatar independently."
-      },
-      "copy": {
-        "bell_aria": "Notifications",
-        "avatar_aria": "Account menu",
-        "avatar_label": "AR"
-      },
-      "relationships": {
-        "opens": [
-          "account-menu"
-        ],
-        "closes_to": "topbar-overlay"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. The bell navigates to /main/notification — it is a route, not a panel."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "over the hero — no unread",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px;background:linear-gradient(135deg,#03989e,#0CD2D2);border-radius:8px\"><span style=\"position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffffff\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21.57 16.68L21.57 16.68L21.57 16.68A2.37 2.37 0 0 1 21.32 16.44A5.92 5.92 0 0 1 20.44 15.2A13.81 13.81 0 0 1 19 8.5A7 7 0 1 0 5 8.5A13.81 13.81 0 0 1 3.62 15.15A5.92 5.92 0 0 1 2.74 16.39A2.37 2.37 0 0 1 2.49 16.63L2.44 16.63L2.44 16.63A1 1 0 0 0 3 18.5L21 18.5A1 1 0 0 0 21.57 16.68ZM5.15 16.5C5.23 16.38 5.3 16.24 5.38 16.1A15.65 15.65 0 0 0 7 8.5A5 5 0 1 1 17 8.5A15.65 15.65 0 0 0 18.62 16.1C18.7 16.24 18.77 16.38 18.85 16.5L5.15 16.5Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path d=\"M14.23 19.51A1 1 0 0 0 12.86 19.87A1 1 0 0 1 12.5 20.24A1.09 1.09 0 0 1 12 20.37A1.06 1.06 0 0 1 11.5 20.24A1.09 1.09 0 0 1 11.13 19.87A1 1 0 0 0 9.77 19.51A1 1 0 0 0 9.4 20.88A3.1 3.1 0 0 0 10.5 22A3 3 0 0 0 13.5 22A3 3 0 0 0 14.59 20.91A1 1 0 0 0 14.23 19.51Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></svg></span></span><span style=\"display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffe8e8;font-size:16px;font-weight:500;color:#454550\">AR</span></div>"
-          },
-          {
-            "label": "unread count",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px;background:linear-gradient(135deg,#03989e,#0CD2D2);border-radius:8px\"><span style=\"position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffffff\"><span style=\"display:inline-flex;flex:none;width:18px;height:18px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21.57 16.68L21.57 16.68L21.57 16.68A2.37 2.37 0 0 1 21.32 16.44A5.92 5.92 0 0 1 20.44 15.2A13.81 13.81 0 0 1 19 8.5A7 7 0 1 0 5 8.5A13.81 13.81 0 0 1 3.62 15.15A5.92 5.92 0 0 1 2.74 16.39A2.37 2.37 0 0 1 2.49 16.63L2.44 16.63L2.44 16.63A1 1 0 0 0 3 18.5L21 18.5A1 1 0 0 0 21.57 16.68ZM5.15 16.5C5.23 16.38 5.3 16.24 5.38 16.1A15.65 15.65 0 0 0 7 8.5A5 5 0 1 1 17 8.5A15.65 15.65 0 0 0 18.62 16.1C18.7 16.24 18.77 16.38 18.85 16.5L5.15 16.5Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path d=\"M14.23 19.51A1 1 0 0 0 12.86 19.87A1 1 0 0 1 12.5 20.24A1.09 1.09 0 0 1 12 20.37A1.06 1.06 0 0 1 11.5 20.24A1.09 1.09 0 0 1 11.13 19.87A1 1 0 0 0 9.77 19.51A1 1 0 0 0 9.4 20.88A3.1 3.1 0 0 0 10.5 22A3 3 0 0 0 13.5 22A3 3 0 0 0 14.59 20.91A1 1 0 0 0 14.23 19.51Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></svg></span><span style=\"position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ff0000;color:#ffffff;font-size:10px;font-weight:700;display:grid;place-items:center\">3</span></span><span style=\"display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffe8e8;font-size:16px;font-weight:500;color:#454550\">AR</span></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "account-menu",
-      "callout": 3,
-      "name": "account menu",
-      "classification": "NET-NEW",
-      "component": null,
-      "change": "New. Antares has no menu or popover component — antares.css has .dialog and .scrim but nothing anchored to a trigger. Spec goes to design-system/antares/_proposed/menu/.",
-      "spec": [
-        {
-          "prop": "background",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "box-shadow",
-          "value": "2px 2px 50px rgba(0,0,0,.1)",
-          "token": "shadow.popover"
-        },
-        {
-          "prop": "item size",
-          "value": "14px",
-          "token": "font.size.caption"
-        },
-        {
-          "prop": "item colour",
-          "value": "#454550",
-          "token": "color.grey.black"
-        },
-        {
-          "prop": "item padding",
-          "value": "8px 16px",
-          "token": "spacing.1 spacing.2"
-        },
-        {
-          "prop": "anchor",
-          "value": "top-right of the avatar, offset measured in the capture",
-          "token": null,
-          "note": "Reproduce the offset, never the absolute coordinate — the captured value is only correct at 1440."
-        }
-      ],
-      "states": {
-        "normal": "Open below the avatar, right-aligned to it.",
-        "loading": "n/a — items are static.",
-        "empty": "n/a — the menu always has its items.",
-        "error": "n/a.",
-        "mid_action": "Item hovered takes the governed hover fill; pressing it navigates and closes the menu.",
-        "focus": "Roving focus through the items; Escape closes and returns focus to the avatar."
-      },
-      "copy": {
-        "settings": "Settings",
-        "logout": "Log out",
-        "menu_aria": "Account menu"
-      },
-      "relationships": {
-        "opened_by": [
-          "topbar-overlay"
-        ],
-        "closes_to": "topbar-overlay"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. Use the library's own menu primitive — never hand-roll focus management or keyboard traversal."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "open below the avatar",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;flex-direction:column;align-items:flex-end;gap:6px\"><span style=\"display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#ffe8e8;font-size:16px;font-weight:500\">AR</span><div style=\"min-width:150px;background:#ffffff;border-radius:8px;box-shadow:2px 2px 50px rgba(0,0,0,.1);padding:6px 0\"><div style=\"padding:8px 16px;font-size:14px;color:#454550\">Settings</div><div style=\"padding:8px 16px;font-size:14px;color:#454550\">Log out</div></div></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "hero-greeting",
-      "callout": 4,
-      "name": "hero greeting",
-      "classification": "NET-NEW",
-      "component": null,
-      "change": "New. A full-bleed photographic banner carrying a time-of-day greeting, the search bar AND (since the 2026-08 production update) the saved-search row, which now sits inside the hero's lower band. Antares has no banner or hero component.",
-      "spec": [
-        {
-          "prop": "height",
-          "value": "340px",
-          "token": null,
-          "note": "Re-measured 2026-08-20 — the hero grew from 196px in the August production update. PROPOSED layout.hero-h — see token_delta."
-        },
-        {
-          "prop": "greeting size",
-          "value": "18px",
-          "token": "font.size.subtitle1",
-          "note": "MuiTypography-subtitle1; was 22px before the August update."
-        },
-        {
-          "prop": "greeting weight",
-          "value": "700",
-          "token": "font.weight.bold"
-        },
-        {
-          "prop": "greeting colour",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "subline size",
-          "value": "16px",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "subline weight",
-          "value": "700",
-          "token": "font.weight.bold",
-          "note": "Was 500/medium before the August update."
-        },
-        {
-          "prop": "image treatment",
-          "value": "cover, anchored centre",
-          "token": null,
-          "note": "The photograph is content, supplied per deployment — not an asset this page owns."
-        }
-      ],
-      "states": {
-        "normal": "Greeting reflects time of day: Good Morning / Good Afternoon / Good Evening.",
-        "loading": "Banner and image render first; the name is absent until the profile resolves, and the greeting reads without it.",
-        "empty": "No display name — greeting renders without the name and without the comma.",
-        "error": "Image fails to load — the teal gradient beneath it is the fallback, text stays legible.",
-        "mid_action": "n/a — the banner has no interactive affordance of its own.",
-        "focus": "n/a."
-      },
-      "copy": {
-        "greeting_morning": "Good Morning, {name}!",
-        "greeting_afternoon": "Good Afternoon, {name}!",
-        "greeting_evening": "Good Evening, {name}!",
-        "subline": "Let's find that next opportunity."
-      },
-      "relationships": {
-        "closes_to": "hero-greeting"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "evening — name resolved",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:150px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:18px;font-weight:700;color:#ffffff\">Good Evening, Anggi!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
-          },
-          {
-            "label": "empty — no display name",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:420px;max-width:100%;height:150px;border-radius:8px;background:linear-gradient(135deg,#03989e,#0CD2D2);padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px\"><div style=\"font-size:18px;font-weight:700;color:#ffffff\">Good Evening!</div><div style=\"font-size:16px;font-weight:500;color:#ffffff\">Let&rsquo;s find that next opportunity.</div></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "search-bar",
-      "callout": 5,
-      "name": "search bar",
-      "classification": "EXTENSION",
-      "component": "antares/search-bar",
-      "variant": "hero-inset-four-filters",
-      "change": "New variant: the governed search bar gains four filter triggers inline and sits inset on the hero with a translucent trough.",
-      "spec": [
-        {
-          "prop": "trough bg",
-          "value": "rgba(255,255,255,.4)",
-          "token": null,
-          "note": "Measured from the capture. PROPOSED color.overlay.trough — see token_delta."
-        },
-        {
-          "prop": "trough radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "field bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "field radius",
-          "value": "4px",
-          "token": "radius.control"
-        },
-        {
-          "prop": "field text size",
-          "value": "16px",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "placeholder col",
-          "value": "#6a6a73",
-          "token": "color.grey.text"
-        },
-        {
-          "prop": "gap",
-          "value": "8px",
-          "token": "spacing.1"
-        },
-        {
-          "prop": "submit bg",
-          "value": "#ff0000",
-          "token": "color.red.bci"
-        },
-        {
-          "prop": "submit bg hover",
-          "value": "#B20000",
-          "token": "color.red.bci-hover"
-        },
-        {
-          "prop": "submit label",
-          "value": "16px / 500",
-          "token": "font.size.subtitle2, font.weight.medium"
-        },
-        {
-          "prop": "dirty dot",
-          "value": "#ff0000",
-          "token": "color.red.bci",
-          "note": "A filter with a selection shows a dot on its trigger — see the Posting Type trigger in the overview frame."
-        }
-      ],
-      "states": {
-        "normal": "Keyword field plus four filter triggers plus Search. Triggers show their label until a value is chosen.",
-        "loading": "Search pressed — the button shows the governed busy treatment; fields stay readable and disabled.",
-        "empty": "No keyword and no filters — Search is still enabled; an unfiltered search is legal.",
-        "error": "Search fails — the bar is unchanged; the error surfaces in the results region, not here.",
-        "mid_action": "A trigger pressed opens its panel and keeps the pressed treatment while the panel is open.",
-        "focus": "2px ring, 2px offset, per field and per trigger. Tab order runs left to right, Search last."
-      },
-      "copy": {
-        "keyword_placeholder": "Enter keywords here",
-        "location_label": "Location",
-        "posting_type_label": "Posting Type",
-        "value_label": "Value",
-        "bid_close_label": "Bid Close Date",
-        "submit": "Search",
-        "submit_aria": "Search projects"
-      },
-      "relationships": {
-        "opens": [
-          "filter-panel",
-          "keyword-info-tooltip"
-        ],
-        "closes_to": "search-bar"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. Truncation on the triggers is by available width, not a character count — Posting Type renders as 'Posting T…' at 1440."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "at rest",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:8px;padding:6px;border-radius:8px;background:rgba(255,255,255,.4);align-items:center;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;min-width:150px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span><span style=\"font-size:16px;color:#6a6a73\">Enter keywords here</span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Location<span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Posting T&hellip;<span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:4px;background:#ff0000;color:#ffffff;font-size:16px;font-weight:500\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#ffffff\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span>Search</span></div>"
-          },
-          {
-            "label": "posting type has a selection — dirty dot",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:8px;padding:6px;border-radius:8px;background:rgba(255,255,255,.4);align-items:center;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;min-width:150px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span><span style=\"font-size:16px;color:#6a6a73\">Enter keywords here</span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Location<span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:4px;background:#ffffff;font-size:13px;color:#6a6a73;white-space:nowrap\">Posting T&hellip;<span style=\"width:6px;height:6px;border-radius:999px;background:#ff0000;margin-left:2px\"></span><span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 15.32A1 1 0 0 1 11.3 15.04L6.55 10.39A1 1 0 1 1 8 9L12.07 13L16.07 9A1 1 0 0 1 17.47 10.43L12.73 15A1 1 0 0 1 12 15.32Z\" fill=\"currentColor\"/></svg></span></span><span style=\"display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:4px;background:#ff0000;color:#ffffff;font-size:16px;font-weight:500\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#ffffff\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.42 8.81A5.89 5.89 0 0 0 11.81 5.19A1 1 0 1 0 11.52 7.19A3.93 3.93 0 0 1 14.57 9.59A1 1 0 0 0 15.5 10.21A1 1 0 0 0 15.87 10.14A1 1 0 0 0 16.42 8.81Z\" fill=\"currentColor\"/><path d=\"M21.34 19.86L17.7 16.36A8.69 8.69 0 1 0 16.28 17.77L20 21.3A1 1 0 0 0 20.69 21.58A1 1 0 0 0 21.41 21.27A1 1 0 0 0 21.34 19.86ZM4.35 11A6.61 6.61 0 1 1 10.95 17.6A6.61 6.61 0 0 1 4.35 11Z\" fill=\"currentColor\"/></svg></span>Search</span></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "filter-panel",
-      "callout": 6,
-      "name": "filter panel",
-      "classification": "NET-NEW",
-      "component": null,
-      "variant": "location | posting-type | value | bid-close-date",
-      "change": "New. One panel design, four instances, anchored to their own trigger. Antares has no popover primitive; spec goes to design-system/antares/_proposed/popover/.",
-      "spec": [
-        {
-          "prop": "background",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "box-shadow",
-          "value": "2px 2px 50px rgba(0,0,0,.1)",
-          "token": "shadow.popover"
-        },
-        {
-          "prop": "padding",
-          "value": "16px",
-          "token": "spacing.2"
-        },
-        {
-          "prop": "row size",
-          "value": "14px",
-          "token": "font.size.caption"
-        },
-        {
-          "prop": "row colour",
-          "value": "#454550",
-          "token": "color.grey.black"
-        },
-        {
-          "prop": "checkbox",
-          "value": "antares/checkbox as-is",
-          "token": null
-        },
-        {
-          "prop": "scrim",
-          "value": "transparent, click-through to close",
-          "token": null,
-          "note": "antares/.scrim exists; this variant is invisible but still captures the click."
-        },
-        {
-          "prop": "anchor",
-          "value": "below its trigger, left edges aligned, offset measured in the capture",
-          "token": null,
-          "note": "Anchor to the nearer edge. The captured absolute position is 36px off at 1512 and 240px off at 1920."
-        }
-      ],
-      "states": {
-        "normal": "Open, options unselected. Location shows a collapsible region tree; Value shows a min/max pair; Bid Close Date shows a preset list.",
-        "loading": "Option list absent until it resolves; the panel keeps its width so it does not jump.",
-        "empty": "No options match the typed filter — the panel shows the empty message at row size.",
-        "error": "Option list fails — panel shows the error message; the trigger stays open so it can be retried.",
-        "mid_action": "An option selected shows Clear, the trigger gains its dirty dot, and the region row shows a partial-selection treatment.",
-        "focus": "Focus moves into the panel on open; Escape closes and returns focus to the trigger."
-      },
-      "copy": {
-        "clear": "Clear",
-        "apply": "Apply",
-        "empty_message": "No options match",
-        "panel_aria": "{filter} filter options"
-      },
-      "relationships": {
-        "opened_by": [
-          "search-bar"
-        ],
-        "closes_to": "search-bar"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. Location's three captured sub-states (-active, -expanded, -collapsed-selected) are one panel, not three components."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "location — nothing selected",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:230px;max-width:100%;background:#ffffff;border-radius:8px;box-shadow:2px 2px 50px rgba(0,0,0,.1);padding:16px\"><div style=\"display:flex;align-items:center;gap:6px;font-size:12px;color:#6a6a73;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px\"><span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g ><path d=\"M3.01 4.13C3.01 3.73 3.17 3.34 3.45 3.06C3.73 2.78 4.12 2.62 4.52 2.62L19.66 2.62C20.06 2.62 20.45 2.78 20.73 3.06C21.01 3.34 21.17 3.73 21.17 4.13L21.17 6.24C21.17 6.78 20.96 7.29 20.58 7.67L15.12 13.13L15.12 20.62C15.12 20.81 15.07 21 14.98 21.16C14.89 21.33 14.76 21.46 14.59 21.56C14.43 21.66 14.25 21.72 14.06 21.72C13.87 21.72 13.68 21.69 13.51 21.6L9.76 19.72C9.55 19.62 9.37 19.45 9.25 19.25C9.13 19.05 9.06 18.82 9.06 18.59L9.06 13.11L3.61 7.66C3.23 7.28 3.02 6.77 3.02 6.23L3.01 4.13ZM5.03 4.63L5.03 6.23L10.64 11.84C10.78 11.98 10.89 12.15 10.97 12.33C11.05 12.51 11.09 12.71 11.09 12.91L11.09 18.13L13.11 19.14L13.11 12.91C13.11 12.51 13.27 12.12 13.55 11.84L19.16 6.23L19.16 4.63L5.03 4.63Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></g></svg></span>Location</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>Mississippi</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>California</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>Georgia</div></div>"
-          },
-          {
-            "label": "location — one selected, Clear appears",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:230px;max-width:100%;background:#ffffff;border-radius:8px;box-shadow:2px 2px 50px rgba(0,0,0,.1);padding:16px\"><div style=\"display:flex;align-items:center;gap:6px;font-size:12px;color:#6a6a73;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px\"><span style=\"display:inline-flex;flex:none;width:12px;height:12px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g ><path d=\"M3.01 4.13C3.01 3.73 3.17 3.34 3.45 3.06C3.73 2.78 4.12 2.62 4.52 2.62L19.66 2.62C20.06 2.62 20.45 2.78 20.73 3.06C21.01 3.34 21.17 3.73 21.17 4.13L21.17 6.24C21.17 6.78 20.96 7.29 20.58 7.67L15.12 13.13L15.12 20.62C15.12 20.81 15.07 21 14.98 21.16C14.89 21.33 14.76 21.46 14.59 21.56C14.43 21.66 14.25 21.72 14.06 21.72C13.87 21.72 13.68 21.69 13.51 21.6L9.76 19.72C9.55 19.62 9.37 19.45 9.25 19.25C9.13 19.05 9.06 18.82 9.06 18.59L9.06 13.11L3.61 7.66C3.23 7.28 3.02 6.77 3.02 6.23L3.01 4.13ZM5.03 4.63L5.03 6.23L10.64 11.84C10.78 11.98 10.89 12.15 10.97 12.33C11.05 12.51 11.09 12.71 11.09 12.91L11.09 18.13L13.11 19.14L13.11 12.91C13.11 12.51 13.27 12.12 13.55 11.84L19.16 6.23L19.16 4.63L5.03 4.63Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/></g></svg></span>Location</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid transparent;background:#ff0000;color:#ffffff;font-size:11px;font-weight:700\">&#10003;</span>Mississippi</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>California</div><div style=\"display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:#454550\"><span style=\"display:grid;place-items:center;width:16px;height:16px;border-radius:3px;border:1px solid #D0D0D0;background:#ffffff;color:#ffffff;font-size:11px;font-weight:700\"></span>Georgia</div><div style=\"display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid #E5E5E5;margin-top:6px\"><span style=\"font-size:13px;font-weight:500;color:#ff0000\">Clear</span></div></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "keyword-info-tooltip",
-      "callout": 7,
-      "name": "keyword info tooltip",
+      "name": "Muitypography root",
       "classification": "REUSE",
-      "component": "antares/tooltip",
-      "change": "No change — governed tooltip used as-is on the keyword field's info affordance.",
+      "component": "antares/MuiTypography-root",
+      "change": "None — seeded from production. 209 instance(s) of data-slot=\"MuiTypography-root\" on this page; the governed role is in components/antares.css.",
       "spec": [
         {
+          "prop": "size",
+          "value": "1024 × 21px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
+        },
+        {
+          "prop": "type",
+          "value": "17.99px / 700",
+          "token": null,
+          "note": "no token holds this size"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
+      },
+      "copy": {
+        "sample": "Good Afternoon, Anggi!"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiTypography-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Muitypography body1",
+      "classification": "REUSE",
+      "component": "antares/MuiTypography-body1",
+      "change": "None — seeded from production. 163 instance(s) of data-slot=\"MuiTypography-body1\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "120 × 16px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "12px / 400",
+          "token": "--font-size-body1",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
+      },
+      "copy": {
+        "sample": "$141.20m - $172.58m"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiTypography-body1\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Muibox root",
+      "classification": "REUSE",
+      "component": "antares/MuiBox-root",
+      "change": "None — seeded from production. 86 instance(s) of data-slot=\"MuiBox-root\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "42 × 40px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(33, 93, 149)",
+          "token": "--color-semantic-blue"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiBox-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-5",
+      "callout": 5,
+      "name": "Muibuttonbase root",
+      "classification": "REUSE",
+      "component": "antares/MuiButtonBase-root",
+      "change": "None — seeded from production. 80 instance(s) of data-slot=\"MuiButtonBase-root\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "40 × 40px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
           "prop": "background",
-          "value": "#454550",
-          "token": "color.grey.black"
+          "value": "rgba(255, 255, 255, 0.8)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
-          "prop": "text size",
-          "value": "12px",
-          "token": "font.size.body1"
+          "prop": "color",
+          "value": "rgba(0, 0, 0, 0.54)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
-          "prop": "radius",
+          "prop": "border-radius",
           "value": "4px",
-          "token": "radius.control"
-        },
-        {
-          "prop": "padding",
-          "value": "8px",
-          "token": "spacing.1"
-        }
-      ],
-      "states": {
-        "normal": "Shown on hover and on focus of the info affordance.",
-        "loading": "n/a — copy is static.",
-        "empty": "n/a.",
-        "error": "n/a.",
-        "mid_action": "n/a.",
-        "focus": "Appears on keyboard focus, not hover only — it is the only place the syntax rules are stated."
-      },
-      "copy": {
-        "body": "Use quotes for an exact phrase. Separate terms with commas to match any of them.",
-        "trigger_aria": "About keyword search"
-      },
-      "relationships": {
-        "opened_by": [
-          "search-bar"
-        ],
-        "closes_to": "search-bar"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "on hover and on focus",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;align-items:flex-start;gap:6px\"><span style=\"display:inline-flex;flex:none;width:16px;height:16px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1.53A10.47 10.47 0 1 0 22.47 12A10.47 10.47 0 0 0 12 1.53ZM12 20.47A8.47 8.47 0 1 1 20.47 12A8.48 8.48 0 0 1 12 20.47Z\" fill=\"currentColor\"/><path d=\"M12 10.8A1 1 0 0 0 11 11.8L11 16.5A1 1 0 0 0 13 16.5L13 11.8A1 1 0 0 0 12 10.8Z\" fill=\"currentColor\"/><path d=\"M12 9A1 1 0 0 0 12.93 7.62A1.21 1.21 0 0 0 12.71 7.3A1 1 0 0 0 11.81 7.02A1.06 1.06 0 0 0 11.62 7.08A0.91 0.91 0 0 0 11.45 7.17A0.64 0.64 0 0 0 11.3 7.3A0.87 0.87 0 0 0 11.08 7.62A1 1 0 0 0 11.3 8.71A1 1 0 0 0 12 9Z\" fill=\"currentColor\"/></svg></span><div style=\"max-width:260px;background:#454550;color:#ffffff;border-radius:4px;padding:8px;font-size:12px;line-height:1.45\">Use quotes for an exact phrase. Separate terms with commas to match any of them.</div></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "saved-search-row",
-      "callout": 8,
-      "name": "saved search row",
-      "classification": "EXTENSION",
-      "component": "antares/chip",
-      "variant": "saved-search + add-placeholder",
-      "change": "New variant: a saved search renders as a solid chip with a bookmark icon; unused slots render as dashed add-placeholders of the same size. Since the 2026-08 production update the row sits INSIDE the hero banner (overlapping its lower band), no longer below it.",
-      "spec": [
-        {
-          "prop": "chip bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "chip border",
-          "value": "#E8E8E8",
-          "token": "color.grey.light-gray",
-          "note": "Was #E5E5E5 color.grey.border before the August update."
-        },
-        {
-          "prop": "chip radius",
-          "value": "8px",
-          "token": "radius.base",
-          "note": "Was 4px radius.control before the August update."
-        },
-        {
-          "prop": "chip label",
-          "value": "14px",
-          "token": "font.size.caption",
-          "note": "Was 16px subtitle2 before the August update."
-        },
-        {
-          "prop": "chip height",
-          "value": "48px",
-          "token": null,
-          "note": "Measured 2026-08-20."
-        },
-        {
-          "prop": "placeholder bg",
-          "value": "rgba(255,255,255,.6)",
-          "token": null,
-          "note": "Translucent white over the hero photo — same family as the proposed color.overlay.trough."
-        },
-        {
-          "prop": "placeholder brdr",
-          "value": "dashed #C4C4C4",
-          "token": null,
-          "note": "Not in the antares build (was #D0D0D0, also unexported). Candidate for token_delta if the DS adopts it."
-        },
-        {
-          "prop": "gap",
-          "value": "16px",
-          "token": "spacing.2",
-          "note": "Was 24px spacing.3 before the August update."
-        }
-      ],
-      "states": {
-        "normal": "One saved search plus two add-placeholders — three slots on core.",
-        "loading": "Three placeholder-shaped skeletons; the row height never changes.",
-        "empty": "No saved searches — all three slots render as add-placeholders.",
-        "error": "Saved searches fail to load — all three render as placeholders and the row is still usable to create one.",
-        "mid_action": "A chip pressed applies that search and repopulates the search bar above.",
-        "focus": "2px ring, 2px offset, per slot."
-      },
-      "copy": {
-        "add": "Add New Saved Search",
-        "chip_aria": "Apply saved search {name}",
-        "add_aria": "Create a saved search"
-      },
-      "relationships": {
-        "closes_to": "saved-search-row"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. Slot count is a tier concern — core shows three."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "one saved search, two open slots",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:16px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid #E8E8E8;border-radius:8px;background:#ffffff;font-size:14px\"><span style=\"display:inline-flex;flex:none;width:16px;height:16px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 25\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.6 3.5C17.4 3.3 17.1 3.1 16.7 3.1L7.2 3.1C6.9 3.1 6.6 3.3 6.3 3.5C6 3.7 6 4.1 6 4.4L6 20.9L6 21L6.1 21.1C6.1 21.1 6.2 21.1 6.2 21.2L6.3 21.2L11.3 18.1C11.6 18 11.8 18 12 18C12.2 18 12.4 18.1 12.6 18.2L17.6 21.3C17.6 21.3 17.7 21.3 17.8 21.3C17.9 21.3 17.9 21.3 18 21.3L18.1 21.2C18.1 21.2 18.1 21.1 18.1 21L18.1 4.4C18 4.1 17.9 3.8 17.6 3.5Z\" fill=\"currentColor\"/></svg></span>Default Search - anggi</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
-          },
-          {
-            "label": "empty — every slot a placeholder",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;display:flex;gap:16px;flex-wrap:wrap;align-items:center\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px dashed #C4C4C4;border-radius:8px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ff0000\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.67 11.25L13.31 11.25L13.31 5.89A1 1 0 1 0 11.31 5.89L11.31 11.25L6 11.25A1 1 0 1 0 6 13.25L11.36 13.25L11.36 18.61A1 1 0 0 0 13.36 18.61L13.36 13.25L18.72 13.25A1 1 0 0 0 18.72 11.25L18.67 11.25Z\" fill=\"currentColor\"/></svg></span>Add New Saved Search</span></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "suggested-bids-carousel",
-      "callout": 9,
-      "name": "suggested bids carousel",
-      "classification": "NET-NEW",
-      "component": null,
-      "change": "New. A tinted section holding a horizontally paged card track with a single forward affordance. Antares has no carousel or slider.",
-      "spec": [
-        {
-          "prop": "section bg",
-          "value": "#d8f4f5",
-          "token": "color.semantic.tortoise-light",
-          "note": "Renders as a gradient toward color.semantic.teal-new at the right edge."
-        },
-        {
-          "prop": "section radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "heading size",
-          "value": "18px",
-          "token": "font.size.subtitle1"
-        },
-        {
-          "prop": "heading weight",
-          "value": "700",
-          "token": "font.weight.bold"
-        },
-        {
-          "prop": "subheading wt",
-          "value": "400",
-          "token": "font.weight.regular"
-        },
-        {
-          "prop": "padding",
-          "value": "24px",
-          "token": "spacing.3"
-        },
-        {
-          "prop": "card gap",
-          "value": "16px",
-          "token": "spacing.2"
-        },
-        {
-          "prop": "next affordance",
-          "value": "32px circle, #454550 on white",
-          "token": "color.grey.black",
-          "note": "Overlaps the third card's right edge by design."
-        }
-      ],
-      "states": {
-        "normal": "Three cards visible, forward affordance shown when more exist.",
-        "loading": "Three card skeletons at the real card height; the section does not collapse.",
-        "empty": "No suggestions — the section renders the empty message and no track. It is not hidden: its absence would read as a failure.",
-        "error": "Suggestions fail — the section shows the error message and a retry.",
-        "mid_action": "Forward pressed — the track pages by one full card set. Captured as dashboard-slider-next.",
-        "focus": "The track is focusable and arrow-key navigable; the forward affordance is in tab order."
-      },
-      "copy": {
-        "heading": "Suggested Bids",
-        "subheading": "Based on your Opportunity Tracker & Saved Searches",
-        "empty_message": "No suggestions yet — save a search or track a project to get them.",
-        "next_aria": "Next suggestions"
-      },
-      "relationships": {
-        "closes_to": "suggested-bids-carousel"
-      },
-      "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. Production uses Swiper; three of its default CSS variables leak into the capture — see token_delta and deviations. Do not adopt Swiper's defaults as design values."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "section with the forward affordance",
-            "html": "<div style=\"font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;width:440px;max-width:100%;border-radius:8px;padding:24px;background:linear-gradient(90deg,#d8f4f5,#0CD2D2)\"><div style=\"font-size:18px;margin-bottom:16px\"><b style=\"font-weight:700\">Suggested Bids</b> <span style=\"font-weight:400\">Based on your Opportunity Tracker &amp; Saved Searches</span></div><div style=\"position:relative;display:flex;gap:16px\"><div style=\"flex:1;min-width:120px;background:#ffffff;border-radius:4px;height:70px\"></div><div style=\"flex:1;min-width:120px;background:#ffffff;border-radius:4px;height:70px\"></div><span style=\"position:absolute;right:-10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:#454550\"><span style=\"display:inline-flex;flex:none;width:14px;height:14px;color:#ffffff\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.68 17.75A1 1 0 0 1 8.98 17.47A1 1 0 0 1 8.98 16.05L12.98 11.98L9 8A1 1 0 0 1 10.43 6.6L15 11.27A1 1 0 0 1 15 12.67L10.35 17.45A1 1 0 0 1 9.68 17.75Z\" fill=\"currentColor\"/></svg></span></span></div></div>"
-          }
-        ]
-      }
-    },
-    {
-      "id": "bid-card",
-      "callout": 10,
-      "name": "bid card",
-      "classification": "EXTENSION",
-      "component": "antares/card",
-      "variant": "suggested-bid",
-      "change": "New variant: value-range and close-date badges on the top row, a divider above a two-action footer.",
-      "spec": [
-        {
-          "prop": "background",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "radius",
-          "value": "8px",
-          "token": "radius.base"
+          "token": "--radius-control"
         },
         {
           "prop": "box-shadow",
-          "value": "2px 2px 10px rgba(0,0,0,.05)",
-          "token": "shadow.card"
+          "value": "rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+          "token": null,
+          "note": "not among the DS's governed elevations"
+        },
+        {
+          "prop": "type",
+          "value": "15.75px / 400",
+          "token": null,
+          "note": "no token holds this size"
         },
         {
           "prop": "padding",
-          "value": "16px",
-          "token": "spacing.2"
-        },
-        {
-          "prop": "badge bg",
-          "value": "#f0f0f0",
-          "token": "color.grey.gray94"
-        },
-        {
-          "prop": "badge radius",
-          "value": "4px",
-          "token": "radius.control"
-        },
-        {
-          "prop": "badge size",
-          "value": "13px",
-          "token": "font.size.body2"
-        },
-        {
-          "prop": "title size",
-          "value": "16px",
-          "token": "font.size.subtitle2"
-        },
-        {
-          "prop": "title weight",
-          "value": "700",
-          "token": "font.weight.bold"
-        },
-        {
-          "prop": "title clamp",
-          "value": "2 lines, then ellipsis",
-          "token": null
-        },
-        {
-          "prop": "meta size",
-          "value": "14px",
-          "token": "font.size.caption"
-        },
-        {
-          "prop": "meta colour",
-          "value": "#6a6a73",
-          "token": "color.grey.text"
-        },
-        {
-          "prop": "divider",
-          "value": "#E5E5E5",
-          "token": "color.grey.border"
-        },
-        {
-          "prop": "action size",
-          "value": "14px",
-          "token": "font.size.caption"
+          "value": "3px 3px 3px 3px",
+          "token": null,
+          "note": "measured"
         }
       ],
       "states": {
-        "normal": "Badges, two-line title, category, location, divider, two actions.",
-        "loading": "Skeleton at the same height so the track does not reflow.",
-        "empty": "No value range — the badge renders a single dash rather than being removed, so the row keeps its shape. Visible in the Stay Informed card in the screenshot.",
-        "error": "n/a — a card either renders or is absent from the track.",
-        "mid_action": "Interested pressed — the star fills and the action reads as chosen. Hide pressed — the card leaves the track.",
-        "focus": "The card is one focus stop; the two actions are their own stops after it."
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
       },
       "copy": {
-        "interested": "Interested",
-        "hide": "Hide",
-        "interested_aria": "Mark {title} as interested",
-        "hide_aria": "Hide {title} from suggestions",
-        "no_value": "-"
+        "sample": "0"
       },
-      "relationships": {
-        "opened_by": [
-          "suggested-bids-carousel"
-        ],
-        "closes_to": "suggested-bids-carousel"
-      },
+      "relationships": {},
       "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. Hide and Interested mutate server state — the semantics are in the Jira ACs, not here."
-      },
-      "preview": {
-        "frames": [
-          {
-            "label": "default",
-            "html": "<div style=\"width:300px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px\"><span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">$1.75m - $2.00m</span> <span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">August 18, 2026</span></div><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">West Small Craft Harbor - West Bulkhead Wall Repairs - Phase III</div><div style=\"font-size:14px;color:#6a6a73\">Goods &amp; Services</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Pass Christian, Harrison, Mississippi</div><div style=\"display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E5E5E5;padding-top:8px\"><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20605)\"><path d=\"M11.996 4.888C12.178 4.888 12.36 4.982 12.451 5.18L14.279 9.022C14.352 9.173 14.497 9.286 14.661 9.315L18.745 9.928C19.163 9.994 19.327 10.523 19.027 10.825L16.071 13.817C15.953 13.94 15.898 14.11 15.925 14.28L16.626 18.499C16.68 18.839 16.425 19.112 16.125 19.112C16.043 19.112 15.971 19.093 15.889 19.046L12.242 17.055C12.169 17.017 12.087 16.998 12.005 16.998C11.923 16.998 11.841 17.017 11.769 17.055L8.121 19.046C8.039 19.084 7.967 19.112 7.885 19.112C7.585 19.112 7.33 18.839 7.384 18.499L8.085 14.28C8.112 14.11 8.058 13.93 7.939 13.817L4.983 10.825C4.683 10.523 4.847 9.985 5.265 9.928L9.349 9.315C9.513 9.286 9.658 9.182 9.731 9.022L11.559 5.18C11.65 4.982 11.832 4.888 12.014 4.888M12.014 3C11.123 3 10.322 3.519 9.931 4.35L8.412 7.55L5.011 8.059C4.128 8.191 3.41 8.824 3.128 9.702C2.855 10.579 3.073 11.533 3.719 12.175L6.175 14.667L5.593 18.178C5.474 18.886 5.665 19.594 6.102 20.141C6.548 20.689 7.193 21 7.885 21C8.258 21 8.631 20.906 8.967 20.717L12.005 19.056L15.043 20.717C15.379 20.896 15.752 21 16.125 21C16.817 21 17.462 20.689 17.908 20.141C18.354 19.594 18.536 18.886 18.417 18.178L17.835 14.667L20.291 12.175C20.928 11.533 21.155 10.579 20.882 9.702C20.609 8.824 19.891 8.191 18.999 8.059L15.598 7.55L14.079 4.35C13.688 3.519 12.887 3 11.996 3L12.014 3Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20605\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Interested</span><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div>"
-          },
-          {
-            "label": "empty — no value range, badge keeps its shape",
-            "html": "<div style=\"width:300px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:8px;box-shadow:2px 2px 10px rgba(0,0,0,.05);\"><div style=\"padding:16px\"><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px\"><span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">-</span> <span style=\"display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#f0f0f0;font-size:13px;color:#454550\">August 18, 2026</span></div><div style=\"font-size:16px;font-weight:700;margin-bottom:6px\">West Small Craft Harbor - West Bulkhead Wall Repairs - Phase III</div><div style=\"font-size:14px;color:#6a6a73\">Goods &amp; Services</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Pass Christian, Harrison, Mississippi</div><div style=\"display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E5E5E5;padding-top:8px\"><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#454550\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20605)\"><path d=\"M11.996 4.888C12.178 4.888 12.36 4.982 12.451 5.18L14.279 9.022C14.352 9.173 14.497 9.286 14.661 9.315L18.745 9.928C19.163 9.994 19.327 10.523 19.027 10.825L16.071 13.817C15.953 13.94 15.898 14.11 15.925 14.28L16.626 18.499C16.68 18.839 16.425 19.112 16.125 19.112C16.043 19.112 15.971 19.093 15.889 19.046L12.242 17.055C12.169 17.017 12.087 16.998 12.005 16.998C11.923 16.998 11.841 17.017 11.769 17.055L8.121 19.046C8.039 19.084 7.967 19.112 7.885 19.112C7.585 19.112 7.33 18.839 7.384 18.499L8.085 14.28C8.112 14.11 8.058 13.93 7.939 13.817L4.983 10.825C4.683 10.523 4.847 9.985 5.265 9.928L9.349 9.315C9.513 9.286 9.658 9.182 9.731 9.022L11.559 5.18C11.65 4.982 11.832 4.888 12.014 4.888M12.014 3C11.123 3 10.322 3.519 9.931 4.35L8.412 7.55L5.011 8.059C4.128 8.191 3.41 8.824 3.128 9.702C2.855 10.579 3.073 11.533 3.719 12.175L6.175 14.667L5.593 18.178C5.474 18.886 5.665 19.594 6.102 20.141C6.548 20.689 7.193 21 7.885 21C8.258 21 8.631 20.906 8.967 20.717L12.005 19.056L15.043 20.717C15.379 20.896 15.752 21 16.125 21C16.817 21 17.462 20.689 17.908 20.141C18.354 19.594 18.536 18.886 18.417 18.178L17.835 14.667L20.291 12.175C20.928 11.533 21.155 10.579 20.882 9.702C20.609 8.824 19.891 8.191 18.999 8.059L15.598 7.55L14.079 4.35C13.688 3.519 12.887 3 11.996 3L12.014 3Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20605\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Interested</span><span style=\"display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6a6a73\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div>"
-          }
-        ]
+        "target": "apps/onebid — the component behind data-slot=\"MuiButtonBase-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
       }
     },
     {
-      "id": "time-to-follow-up",
-      "callout": 11,
-      "name": "time to follow up",
-      "classification": "EXTENSION",
-      "component": "antares/card",
-      "variant": "tracker-update",
-      "change": "Renamed by production in the 2026-08 update: 'Stay Informed' became 'Time to Follow Up?'. Still the card variant with the four-action footer that moves a project into a tracker folder; the cards now ride a swiper carousel inside a white rounded section.",
+      "id": "part-6",
+      "callout": 6,
+      "name": "Muitouchripple root",
+      "classification": "REUSE",
+      "component": "antares/MuiTouchRipple-root",
+      "change": "None — seeded from production. 80 instance(s) of data-slot=\"MuiTouchRipple-root\" on this page; the governed role is in components/antares.css.",
       "spec": [
         {
-          "prop": "section bg",
-          "value": "#ffffff",
-          "token": "color.grey.white"
-        },
-        {
-          "prop": "section radius",
-          "value": "16px",
+          "prop": "size",
+          "value": "40 × 40px",
           "token": null,
-          "note": "No token at 16px — the proposed radius.lg (see token_delta) covers it."
+          "note": "measured on the first visible instance"
         },
         {
-          "prop": "section shadow",
-          "value": "0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1)",
-          "token": "shadow.1"
+          "prop": "color",
+          "value": "rgba(0, 0, 0, 0.54)",
+          "token": null,
+          "note": "no token in the build holds this value — the measurement is the contract"
         },
         {
-          "prop": "section padding",
-          "value": "16px",
-          "token": "spacing.2"
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
         },
         {
-          "prop": "heading size",
-          "value": "16px",
-          "token": "font.size.subtitle2",
-          "note": "One subtitle2 line: bold lead + regular subtext. Was an 18px subtitle1 heading before the August update."
-        },
-        {
-          "prop": "heading wt",
-          "value": "700 lead, 400 subtext",
-          "token": "font.weight.bold"
-        },
-        {
-          "prop": "heading colour",
-          "value": "#454550",
-          "token": "color.grey.black"
-        },
-        {
-          "prop": "card border",
-          "value": "#E5E5E5",
-          "token": "color.grey.border"
-        },
-        {
-          "prop": "card radius",
-          "value": "8px",
-          "token": "radius.base"
-        },
-        {
-          "prop": "card title",
-          "value": "14px / 700",
-          "token": "font.size.caption"
-        },
-        {
-          "prop": "chosen fill",
-          "value": "#0da738",
-          "token": "color.semantic.green",
-          "note": "From the 2026-07 tracker-won capture. The four actions WRITE, so those states were not re-captured in the 2026-08-20 sweep — see reference/bidocean/dashboard/states.json."
+          "prop": "type",
+          "value": "15.75px / 400",
+          "token": null,
+          "note": "no token holds this size"
         }
       ],
       "states": {
-        "normal": "One card per tracked bid older than two weeks, four actions in the footer; the cards ride a swiper carousel (322.667px slides, 16px gap).",
-        "loading": "Not re-verified against the new section.",
-        "empty": "Not captured against the new section — needs an account with no follow-ups or an API stub.",
-        "error": "Not re-verified against the new section.",
-        "mid_action": "An action pressed moves the card to that folder and removes it from this list.",
-        "focus": "Card first, then each of the four actions in order."
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiTouchRipple-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Muichip root",
+      "classification": "REUSE",
+      "component": "antares/MuiChip-root",
+      "change": "None — seeded from production. 62 instance(s) of data-slot=\"MuiChip-root\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "136 × 24px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(245, 247, 250)",
+          "token": "--color-grey-background-blue"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "8px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "type",
+          "value": "11.38px / 400",
+          "token": null,
+          "note": "no token holds this size"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
       },
       "copy": {
-        "heading": "Time to Follow Up?",
-        "subheading": "You started tracking these bids over 2 weeks ago.",
-        "quoted": "Quoted",
-        "won": "Won",
-        "lost": "Lost",
-        "hide": "Hide",
-        "action_aria": "Move {title} to {folder}"
+        "sample": "$141.20m - $172.58m"
       },
-      "relationships": {
-        "closes_to": "time-to-follow-up"
-      },
+      "relationships": {},
       "fe_mapping": {
-        "target": null,
-        "rules": "FE fills at handoff review. These four actions WRITE — they move a project between tracker folders. Never fire them to produce a screenshot; the capture agent did once and moved live production data."
+        "target": "apps/onebid — the component behind data-slot=\"MuiChip-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Muichip filled",
+      "classification": "REUSE",
+      "component": "antares/MuiChip-filled",
+      "change": "None — seeded from production. 62 instance(s) of data-slot=\"MuiChip-filled\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "136 × 24px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(245, 247, 250)",
+          "token": "--color-grey-background-blue"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "8px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "type",
+          "value": "11.38px / 400",
+          "token": null,
+          "note": "no token holds this size"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
       },
-      "preview": {
-        "frames": [
-          {
-            "label": "default — four actions",
-            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:16px;box-shadow:0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1);\"><div style=\"padding:16px\"><div style=\"font-size:16px;margin-bottom:16px\"><b style=\"font-weight:700\">Time to Follow Up?</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">You started tracking these bids over 2 weeks ago.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:14px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
-          },
-          {
-            "label": "mid action — Won chosen",
-            "html": "<div style=\"width:380px;max-width:100%;font-family:Roboto,system-ui,Helvetica,Arial,sans-serif;font-size:14px;color:#454550;line-height:1.5;background:#ffffff;border-radius:16px;box-shadow:0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.1);\"><div style=\"padding:16px\"><div style=\"font-size:16px;margin-bottom:16px\"><b style=\"font-weight:700\">Time to Follow Up?</b> <span style=\"font-weight:400;font-size:14px;color:#6a6a73\">You started tracking these bids over 2 weeks ago.</span></div><div style=\"border:1px solid #E5E5E5;border-radius:4px;padding:16px\"><div style=\"font-size:14px;font-weight:700;margin-bottom:6px\">0.128 Miles of Box Bridge and Approaches</div><div style=\"font-size:14px;color:#6a6a73;margin-bottom:16px\">Starkville, Oktibbeha, Mississippi</div><div style=\"display:flex;gap:6px;flex-wrap:wrap\"><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20606)\"><path d=\"M12.509 19L4.955 19C3.873 19 3 18.153 3 17.102L3 6.898C3 5.847 3.873 5 4.955 5L19.046 5C20.127 5 21 5.847 21 6.898L21 12.335C21 12.821 20.591 13.218 20.091 13.218C19.591 13.218 19.182 12.821 19.182 12.335L19.182 6.898C19.182 6.827 19.118 6.765 19.046 6.765L4.955 6.765C4.882 6.765 4.818 6.827 4.818 6.898L4.818 17.102C4.818 17.173 4.882 17.235 4.955 17.235L12.509 17.235C13.009 17.235 13.418 17.632 13.418 18.117C13.418 18.603 13.009 19 12.509 19Z\" fill=\"currentColor\"/><path d=\"M18.791 15.981C18.554 15.981 18.318 15.893 18.145 15.716L16.963 14.551L15.818 15.672C15.463 16.016 14.891 16.025 14.536 15.672C14.181 15.328 14.172 14.771 14.536 14.427L16.181 12.812C16.6 12.397 17.336 12.406 17.754 12.812L19.445 14.471C19.8 14.816 19.791 15.381 19.445 15.716C19.272 15.884 19.036 15.972 18.809 15.972L18.791 15.981Z\" fill=\"currentColor\"/><path d=\"M16.964 18.921C16.464 18.921 16.055 18.523 16.055 18.038L16.055 13.324C16.055 12.839 16.464 12.441 16.964 12.441C17.464 12.441 17.873 12.839 17.873 13.324L17.873 18.038C17.873 18.523 17.464 18.921 16.964 18.921Z\" fill=\"currentColor\"/><path d=\"M12.173 12.177C11.827 12.177 11.491 12.08 11.191 11.894L3.663 7.119C3.245 6.854 3.127 6.307 3.4 5.901C3.672 5.494 4.236 5.38 4.654 5.645L12.182 10.42L19.509 5.724C19.927 5.459 20.491 5.574 20.773 5.98C21.045 6.386 20.927 6.933 20.509 7.207L13.154 11.894C12.854 12.08 12.509 12.177 12.173 12.177Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20606\"><rect fill=\"currentColor\" height=\"14\" transform=\"matrix(1 0 0 1 3 5)\" width=\"18\"/></clipPath></defs></svg></span>Quoted</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#f9fafc;border:1px solid #0da738;color:#0da738\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#0da738\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 5L17 5L17 3L7 3L7 5L5 5A2 2 0 0 0 3 7L3 8A5 5 0 0 0 7.39 12.94A5 5 0 0 0 11 15.94L11 19L7 19L7 21L17 21L17 19L13 19L13 15.9A5 5 0 0 0 16.61 12.9A5 5 0 0 0 21 8L21 7A2 2 0 0 0 19 5ZM7 10.82A3 3 0 0 1 5 8L5 7L7 7L7 10.82ZM15 11A3 3 0 0 1 9 11L9 5L15 5L15 11ZM19 8A3 3 0 0 1 17 10.82L17 7L19 7L19 8Z\" fill=\"currentColor\"/></svg></span>Won</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" fill=\"none\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_1863_20612)\"><path d=\"M12 21C7.038 21 3 16.963 3 12C3 7.038 7.038 3 12 3C16.963 3 21 7.038 21 12C21 16.963 16.963 21 12 21ZM12 4.601C7.927 4.601 4.601 7.927 4.601 12C4.601 16.073 7.918 19.399 12 19.399C16.082 19.399 19.399 16.082 19.399 12C19.399 7.918 16.082 4.601 12 4.601Z\" fill=\"currentColor\"/><path d=\"M15.282 10.346C14.837 10.346 14.481 10.026 14.481 9.582L14.481 9.502C14.481 9.057 14.837 8.701 15.282 8.701C15.726 8.701 16.082 9.057 16.082 9.502C16.082 9.946 15.726 10.346 15.282 10.346ZM8.718 10.346C8.274 10.346 7.918 10.026 7.918 9.582L7.918 9.502C7.918 9.057 8.274 8.701 8.718 8.701C9.163 8.701 9.519 9.057 9.519 9.502C9.519 9.946 9.163 10.346 8.718 10.346Z\" fill=\"currentColor\"/><path d=\"M12.125 11.83C14.366 11.83 15.682 13.386 16.162 14.836C16.304 15.254 16.073 15.708 15.655 15.85C15.237 15.983 14.784 15.761 14.641 15.343C14.455 14.765 13.823 13.431 12.125 13.431C10.426 13.431 9.794 14.765 9.608 15.343C9.465 15.761 9.012 15.992 8.594 15.85C8.176 15.708 7.945 15.254 8.087 14.836C8.576 13.378 9.883 11.83 12.125 11.83Z\" fill=\"currentColor\"/></g><defs ><clipPath id=\"clip0_1863_20612\"><rect fill=\"currentColor\" height=\"18\" transform=\"matrix(1 0 0 1 3 3)\" width=\"18\"/></clipPath></defs></svg></span>Lost</span><span style=\"display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;background:#ffffff;border:1px solid #E5E5E5;color:#454550\"><span style=\"display:inline-flex;flex:none;width:15px;height:15px;color:#6a6a73\"><svg style=\"width:100%;height:100%;display:block\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.94 6.08A7.56 7.56 0 0 1 12 6C15.18 6 18.17 8.29 19.91 12A17.41 17.41 0 0 1 19.01 13.64A1 1 0 0 0 18.85 14.19A1 1 0 0 0 19.06 14.79A1 1 0 0 0 19.59 15.15A1.08 1.08 0 0 0 20.23 15.15A1 1 0 0 0 20.71 14.73A15.28 15.28 0 0 0 21.92 12.43A1.06 1.06 0 0 0 22 12A1 1 0 0 0 21.92 11.61C19.9 6.91 16.1 4 12 4A8.18 8.18 0 0 0 10.6 4.12A1 1 0 0 0 10.23 4.26A1.06 1.06 0 0 0 9.94 4.53A1.17 1.17 0 0 0 9.78 4.89A1.08 1.08 0 0 0 9.78 5.29A1 1 0 0 0 9.92 5.66A1.06 1.06 0 0 0 10.19 5.95A1.17 1.17 0 0 0 10.55 6.11A1.08 1.08 0 0 0 10.95 6.11L10.94 6.08ZM3.71 2.29A1 1 0 0 0 3.38 2.07A1.07 1.07 0 0 0 2.62 2.07A1 1 0 0 0 2.29 2.29A1 1 0 0 0 2.29 3.71L5.39 6.8A14.63 14.63 0 0 0 2.08 11.6A1 1 0 0 0 2.08 12.4C4.1 17.09 7.9 20 12 20A9.26 9.26 0 0 0 17.05 18.46L20.29 21.71A1 1 0 0 0 20.62 21.93A0.94 0.94 0 0 0 21.38 21.93A1 1 0 0 0 21.93 21.38A0.94 0.94 0 0 0 21.93 20.62A1 1 0 0 0 21.71 20.29L3.71 2.29ZM10.07 11.48L12.52 13.93A1.81 1.81 0 0 1 12 14A2 2 0 0 1 10 12A1.81 1.81 0 0 1 10.07 11.48ZM12 18C8.82 18 5.83 15.71 4.1 12A12.1 12.1 0 0 1 6.8 8.21L8.57 10A4 4 0 0 0 14 15.43L15.59 17A7.22 7.22 0 0 1 12 18Z\" fill=\"currentColor\"/></svg></span>Hide</span></div></div></div></div>"
-          }
-        ]
+      "copy": {
+        "sample": "$141.20m - $172.58m"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiChip-filled\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Muichip sizesmall",
+      "classification": "REUSE",
+      "component": "antares/MuiChip-sizeSmall",
+      "change": "None — seeded from production. 62 instance(s) of data-slot=\"MuiChip-sizeSmall\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "136 × 24px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(245, 247, 250)",
+          "token": "--color-grey-background-blue"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "8px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "type",
+          "value": "11.38px / 400",
+          "token": null,
+          "note": "no token holds this size"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
+      },
+      "copy": {
+        "sample": "$141.20m - $172.58m"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiChip-sizeSmall\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
+    },
+    {
+      "id": "part-10",
+      "callout": 10,
+      "name": "Muichip colorinfo",
+      "classification": "REUSE",
+      "component": "antares/MuiChip-colorInfo",
+      "change": "None — seeded from production. 62 instance(s) of data-slot=\"MuiChip-colorInfo\" on this page; the governed role is in components/antares.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "136 × 24px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(245, 247, 250)",
+          "token": "--color-grey-background-blue"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "8px",
+          "token": "--radius-base"
+        },
+        {
+          "prop": "type",
+          "value": "11.38px / 400",
+          "token": null,
+          "note": "no token holds this size"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/bidocean/dashboard/states.json"
+      },
+      "copy": {
+        "sample": "$141.20m - $172.58m"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/onebid — the component behind data-slot=\"MuiChip-colorInfo\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
       }
     }
   ],
-  "token_delta": [
+  "token_delta": [],
+  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/antares build.",
+  "tier_locks": [
     {
-      "name": "color.overlay.trough",
-      "value": "rgba(255,255,255,.4)",
-      "status": "proposed",
-      "used_for": "The translucent trough the search bar sits in on the hero. No token exists for a white overlay at partial alpha."
-    },
-    {
-      "name": "layout.hero-h",
-      "value": "340px",
-      "status": "proposed",
-      "used_for": "Hero banner height. Re-measured 2026-08-20 (the hero grew in the August production update); layout.* has only sidebar-w and topbar-h."
-    },
-    {
-      "name": "radius.pill",
-      "value": "120px",
-      "status": "proposed",
-      "used_for": "The fully-rounded pill on the floating assistant affordance. radius.full is 50%, which is not the same shape on a non-square box."
-    },
-    {
-      "name": "radius.lg",
-      "value": "16px",
-      "status": "proposed",
-      "used_for": "Measured on the hero inset. The radius scale stops at radius.badge (10px)."
-    },
-    {
-      "name": "swiper.theme-color",
-      "value": "#007aff",
-      "status": "not-exported",
-      "used_for": "Swiper's own --swiper-theme-color, inherited by the carousel. NOT a design value — see deviations DEV-2."
-    },
-    {
-      "name": "swiper.bullet-inactive",
-      "value": "#d9d9d9",
-      "status": "not-exported",
-      "used_for": "Swiper's --swiper-pagination-bullet-inactive-color. NOT a design value — see deviations DEV-2."
-    },
-    {
-      "name": "swiper.preloader",
-      "value": "#000",
-      "status": "not-exported",
-      "used_for": "Swiper's --swiper-preloader-color. The Antares palette has no true black; its darkest is color.grey.black #454550. NOT a design value — see deviations DEV-2."
+      "tier": "core",
+      "note": "Captured tier. Tier mapping is data: products/master-design/bidocean/product.json -> tierMap."
     }
   ],
-  "tier_locks": [],
   "changelog": [
     {
       "version": "1.1.0",
-      "ticket": "",
-      "date": "2026-08-20",
+      "ticket": null,
+      "date": "2026-09-29",
       "changes": [
-        "Re-seeded from the fresh production capture at reference/bidocean/dashboard (captured 2026-08-20, pixel-delta 0.73%): production had shipped a UI change and the 2026-07-29 reference had drifted 57.1% from live.",
-        "What changed in production: a taller hero with a new background photo and the saved-search chips moved inside it; the 'Stay Informed' section (Quoted/Won/Lost card actions) was replaced by 'Time to Follow Up?'.",
-        "All 11 popover/filter states re-captured headless and re-verified (0.73-0.76% delta); the scrolled state's pixel check fails by construction (inner-container scroll cannot be serialized into a static baseline) and is recorded in reference/bidocean/dashboard/states.json.",
-        "meta.tiers corrected to [core] only - the route table renders NotificationsUS for lite, so the previous [lite, core] claim was never evidenced.",
-        "Re-authored hero-greeting, saved-search-row and time-to-follow-up (renamed from stay-informed-tracker — production renamed the section) from the 2026-08-20 capture; every token re-verified against design-system/antares/build/tokens.flat.json. OPEN-RESEED-1 closed."
-      ]
-    },
-    {
-      "version": "1.0.0",
-      "ticket": "",
-      "date": "2026-08-05",
-      "changes": [
-        "Seeded the dashboard master from the verified production capture at reference/bidocean/dashboard (captured 2026-07-29, pixel-delta 2.19%).",
-        "Authored this handoff against manifest 3.1 — eleven parts, from the sidebar through the Stay Informed tracker.",
-        "Scoped to the core tier. The lite variant of /main/dashboard renders NotificationsUS, a different component, and is not covered by this master.",
-        "Recorded three Swiper library defaults and four unresolvable measurements in token_delta rather than inventing token names for them."
+        "Seeded the master from the verified production capture reference/bidocean/dashboard (0.73% pixel delta).",
+        "Bound the page to design-system/antares.",
+        "Wrote a manifest-3.1 island: 10 parts, every spec row measured from the page's own baseline."
       ]
     }
   ],
   "deviations": [
     {
-      "rule": "No raw hex — every value references a token in the DS tokens.json",
-      "reason": "A 1:1 production capture carries production CSS by construction. The prototype holds 29 unique hex values; 24 map to governed Antares tokens and 5 do not. meta.json records tokenized: false and the two unmet gate rules rather than hiding them.",
-      "follow_up": "A tokenisation ticket substitutes the 24 governed values and decides the 5 remaining. This handoff already names all of them, so that ticket has no discovery work.",
-      "part": null
+      "rule": "No raw hex / every governed colour resolves to a antares token",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/antares by tokenise-master.mjs at 0% pixel change, but 2818 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     },
     {
-      "rule": "No raw hex — every value references a token in the DS tokens.json",
-      "reason": "Three of the five unresolvable values are Swiper's own CSS variables (--swiper-theme-color #007aff, --swiper-pagination-bullet-inactive-color #d9d9d9, --swiper-preloader-color #000) leaking through the capture. They are third-party library defaults the design never chose, so tokenising them would enshrine an accident.",
-      "follow_up": "Override them with governed tokens when the carousel is built, or state in the DS that they are out of scope. Do not add them to tokens.json.",
-      "part": "suggested-bids-carousel"
+      "rule": "components/antares.css gives antares/MuiButtonBase-root a border-radius of --radius-full",
+      "reason": "Measured --radius-control on this page — the DS component layer and the rendered page disagree.",
+      "follow_up": "Re-run gen_ds_components.py if the DS is stale, or add the variant on the next ticket that touches this component. Never edit the capture."
     },
     {
-      "rule": "One page, one design system",
-      "reason": "The prototype links no Antares stylesheet — it carries the captured production CSS inline instead, including 186 emotion hashes. Formally the page uses no design system rather than two.",
-      "follow_up": "Linking components/antares.css is part of the tokenisation ticket, not of seeding.",
-      "part": null
+      "rule": "components/antares.css gives antares/MuiTouchRipple-root a border-radius of --radius-full",
+      "reason": "Measured --radius-control on this page — the DS component layer and the rendered page disagree.",
+      "follow_up": "Re-run gen_ds_components.py if the DS is stale, or add the variant on the next ticket that touches this component. Never edit the capture."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Decide the four proposed tokens (color.overlay.trough, layout.hero-h, radius.pill, radius.lg) — promote to tokens.json or replace with existing values.",
-      "owner": "design owner",
+      "label": "None open at seed time.",
+      "owner": "design",
       "blocking": false
-    },
-    {
-      "id": "OPEN-2",
-      "label": "Antares has no menu, popover, avatar or carousel component. Four specs are headed for _proposed/ — confirm the split before they are written.",
-      "owner": "design owner",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-3",
-      "label": "Two earlier decisions about the lite tier disagree and this handoff inherits the conflict. The 1.2 scaffold declared tiers [lite, core] and documented the difference as a tier variant on purpose — its words: 'the SAME route renders My Alerts instead of the bid feed, and the sidebar collapses to one item. This is the one real content difference between the tiers, so it is documented here rather than split into the legacy tall/dashboard-my-alerts folder.' Seeding then narrowed meta.json to [core] because the route table renders a different component per tier (DashboardUS for grande, NotificationsUS for tall). Decide which holds: page.tiers ['core'] with lite living at my-alerts as it does now, or ['lite','core'] with a filled tier_locks[]. Standard §8 says a separate page only when the tier is a genuinely different layout — a different component arguably is.",
-      "owner": "design owner",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-4",
-      "label": "Every fe_mapping.target is null. FE fills them at handoff review; readiness.agent_ready cannot be true until then.",
-      "owner": "front-end",
-      "blocking": true
     }
-  ]
+  ],
+  "_generated": {
+    "by": "gen_island.py",
+    "at": "2026-09-29T07:50:51Z",
+    "content_sha256": "305ff0839733d36c7e1958e14055045f94fff31b29115bfc4b8b6be2384ac950",
+    "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
+  }
 }
 </script>
 

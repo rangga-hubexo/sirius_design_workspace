@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bidocean Capture Inspector – All Captures</title>
+<script>/* apply the saved theme before first paint — no flash */
+(function () { var t = localStorage.getItem('dc-theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+<style>
+  /* Design Capture Console design system — white surface, 1px borders,
+     shadow only on hover/overlays, blue primary, dark mode via dc-theme. */
+  :root{
+    color-scheme: light;
+    --ink:#1c2025; --ink2:#495567; --ink3:#6b7280; --ink4:#9aa6b2;
+    --bg:#fff; --surface:#fff; --panel:#f9fafb; --hair:#e5eaf2; --hair2:#f0f3f8;
+    --bar:rgba(255,255,255,.9);
+    --acc:#0072e5; --acc-d:#0059b2; --acc-s:#ebf5ff;
+    --ok:#1aa251; --ok-s:#eaf6ec; --warn:#ab6800; --warn-s:#fff9eb;
+    --bad:#d32f2f; --bad-s:#fdecea;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --r:8px; --r2:12px;
+    --sh:0 0 0 rgba(0,0,0,0);
+    --sh2:0 2px 8px rgba(61,71,82,.10);
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+    --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+    --bar:rgba(10,25,41,.88);
+    --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+    --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+    --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+    --sh2:0 2px 8px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --ink:#f3f6f9; --ink2:#c9d2dc; --ink3:#94a3b3; --ink4:#5f6f81;
+      --bg:#0a1929; --surface:#102a43; --panel:#0e2236; --hair:#1c2f45; --hair2:#132840;
+      --bar:rgba(10,25,41,.88);
+      --acc:#3399ff; --acc-d:#66b2ff; --acc-s:rgba(51,153,255,.14);
+      --ok:#66bb6a; --ok-s:rgba(102,187,106,.14); --warn:#ffb74d; --warn-s:rgba(255,183,77,.14);
+      --bad:#ef5350; --bad-s:rgba(239,83,80,.16);
+      --sh2:0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-size:12px;background:var(--hair2);padding:2px 4px;border-radius:3px}
+
+  .bar{position:sticky;top:0;z-index:40;background:var(--bar);
+    backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--hair)}
+  .barin{max-width:1340px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+  .glyph{width:28px;height:28px;border-radius:var(--r);background:var(--acc);
+    display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+  .bar a.back{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;
+    padding:8px 12px;border-radius:var(--r)}
+  .bar a.back:hover{color:var(--ink);background:var(--hair2)}
+  .tbtn{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--hair);
+    border-radius:var(--r);background:var(--surface);color:var(--ink2);cursor:pointer;padding:0}
+  .tbtn:hover{border-color:var(--acc);color:var(--acc)}
+  .tbtn svg{width:18px;height:18px}
+  .tbtn .sun{display:none}
+  :root[data-theme="dark"] .tbtn .sun{display:block}
+  :root[data-theme="dark"] .tbtn .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tbtn .sun{display:block}
+    :root:not([data-theme="light"]) .tbtn .moon{display:none}
+  }
+
+  .wrap{max-width:1340px;margin:0 auto;padding:0 24px 96px}
+  .hero{padding:48px 0 8px}
+  .eyebrow{display:inline-flex;font:700 12px var(--sans);letter-spacing:.02em;color:var(--acc);
+    background:var(--acc-s);padding:6px 12px;border-radius:999px;margin:0 0 16px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{margin:0;color:var(--ink2);font-size:16px;max-width:70ch}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stat{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px 18px;box-shadow:var(--sh);min-width:0}
+  .stat b{display:block;font-size:clamp(20px,2.2vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;
+    overflow-wrap:break-word;word-break:break-word}
+  .stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)}
+  .stat span{font:600 12px var(--sans);color:var(--ink3)}
+
+  section.blk{margin-top:64px;scroll-margin-top:72px}
+  .shead{display:flex;align-items:flex-start;gap:16px;margin:0 0 20px}
+  .snum{flex:none;width:32px;height:32px;border-radius:var(--r);background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font:700 12px var(--sans)}
+  .shead h2{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+  .shead p{margin:0;color:var(--ink3);font-size:14px;max-width:82ch;line-height:1.6}
+
+  .panel{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:20px 24px;box-shadow:var(--sh)}
+  .panel h3{margin:0 0 16px;font-size:16px;font-weight:700}
+  .psub{margin:0 0 16px;font-size:14px;color:var(--ink3)}
+
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .swatch{display:flex;align-items:center;gap:10px;border:1px solid var(--hair);border-radius:var(--r);
+    padding:8px 10px;background:var(--surface);cursor:pointer;transition:all .16s}
+  .swatch:hover{box-shadow:var(--sh2);border-color:var(--acc)}
+  .swatch i{flex:none;width:28px;height:28px;border-radius:var(--r);border:1px solid rgba(0,0,0,.08)}
+  .swatch b{display:block;font:600 10px var(--mono);color:var(--ink);word-break:break-all;max-width:80px}
+  .swatch span{display:block;font-size:11px;color:var(--ink4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .swatch.gov{border-color:#c7e8d5;background:var(--ok-s)}
+  .swatch.gov span{color:var(--ok);font-weight:600}
+
+  .radrow{display:flex;flex-wrap:wrap;gap:12px}
+  .rad{text-align:center;flex:1 1 80px}
+  .rad i{display:block;width:48px;height:48px;background:var(--acc-s);border:2px solid var(--acc);margin:0 auto 6px;opacity:.4}
+  .rad.active i{opacity:1}
+  .rad b{display:block;font:600 10px var(--mono);color:var(--ink2);margin:4px 0 2px;word-break:break-word}
+  .rad span{font-size:11px;color:var(--ink4)}
+
+  .shrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:8px 4px}
+  .shx{background:var(--surface);border-radius:var(--r2);padding:16px;border:1px solid var(--hair2);transition:all .16s}
+  .shx:hover{box-shadow:var(--sh2)}
+  .shx i{display:block;height:56px;border-radius:var(--r);background:var(--surface);margin-bottom:12px}
+  .shx b{display:block;font:400 12px var(--mono);color:var(--ink3);line-height:1.5;word-break:break-word}
+  .shx span{font-size:12px;color:var(--ink4)}
+
+  .sizegrid{display:flex;flex-wrap:wrap;gap:6px}
+  .sz{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--hair);border-radius:999px;
+    padding:4px 12px;background:var(--surface);font:600 12px var(--sans);transition:all .16s}
+  .sz:hover{background:var(--panel);border-color:var(--acc)}
+  .sz em{font-style:normal;font-weight:400;font-size:12px;color:var(--ink4)}
+  .sz.frac{background:var(--warn-s);border-color:#f2e0c2;color:var(--warn)}
+  .sz.frac em{color:var(--warn)}
+
+  .vargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+  .var{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--ink2);
+    border-bottom:1px solid var(--hair2);padding:6px 4px;transition:background .16s}
+  .var:hover{background:var(--panel)}
+  .var i{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+  .var b{font-weight:600;color:var(--ink)}
+  .var .tk{margin-left:auto;font:600 10px var(--sans);color:var(--ok);background:var(--ok-s);
+    border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+  .pggroup{margin-top:32px}
+  .pgname{font-size:20px;margin:0 0 12px;letter-spacing:-.02em}
+  .pgname span{font:600 12px var(--sans);color:var(--ink4);margin-left:8px}
+  .capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .cap{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r2);padding:16px;
+    box-shadow:var(--sh);border-top:3px solid var(--hair);transition:box-shadow .16s;overflow:hidden}
+  .cap:hover{box-shadow:var(--sh2)}
+  .cap.v-ok{border-top-color:var(--ok)}
+  .cap.v-bad{border-top-color:var(--bad)}
+  .cap header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .cap h3{margin:0;font-size:16px;word-break:break-word;line-height:1.3}
+  .capmeta{margin:2px 0 0;font-size:12px;color:var(--ink3);word-break:break-word}
+  .vbadge{flex:none;font:700 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;background:var(--hair2);color:var(--ink3);white-space:nowrap}
+  .cap.v-ok .vbadge{background:var(--ok-s);color:var(--ok)}
+  .cap.v-bad .vbadge{background:var(--bad-s);color:var(--bad)}
+  .prov{margin:0 0 10px;font-size:12px;color:var(--ink3);line-height:1.4;word-break:break-word}
+  .cks{display:flex;flex-wrap:wrap;gap:4px}
+  .ck{font:600 12px var(--sans);padding:3px 10px;border-radius:999px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ck.ok{background:var(--ok-s);color:var(--ok)}
+  .ck.bad{background:var(--bad-s);color:var(--bad)}
+  .deltarow{display:flex;align-items:center;gap:10px;margin-top:12px;font:600 12px var(--sans);color:var(--ink3)}
+  .deltabar{position:relative;flex:1;height:6px;border-radius:999px;background:var(--hair2);overflow:hidden;min-width:60px}
+  .deltabar i{display:block;height:100%;border-radius:999px}
+  .deltarow b{font-size:12px;flex:none;min-width:50px}
+  .deltarow .lim{font-weight:400;color:var(--ink4)}
+
+  footer.foot{margin-top:64px;padding:24px;background:var(--surface);border:1px solid var(--hair);
+    border-radius:var(--r2);font-size:12px;color:var(--ink3);line-height:1.7;box-shadow:var(--sh)}
+  footer.foot b{color:var(--ink2)}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+</style></head><body><div class="bar">
+  <div class="barin">
+    <span class="brand"><span class="glyph">🔍</span> Capture Inspector</span>
+    <a class="back" href="bidocean-console.html">← Back To Console</a>
+    <button class="tbtn" id="theme" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+      <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7 7 0 0 1 8.5 3 7 7 0 1 0 17 11.5z"/></svg>
+      <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Design Capture · Production Analysis</p>
+    <h1>45 Captures. <em>Raw Production Data.</em></h1>
+    <p class="lede">Everything on this page is read straight from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> in <code>reference/bidocean/</code> — the files design-capture generates on every run. Nothing is typed in.</p>
+    <div class="stats">
+      <div class="stat"><b>45</b><span>Captures On Disk</span></div>
+      <div class="stat ok"><b>44</b><span>Passed All 7 Checks</span></div>
+      <div class="stat bad"><b>1</b><span>Failing Verification</span></div>
+      <div class="stat"><b>24/52</b><span>Colours With Tokens</span></div>
+    </div>
+  </div>
+
+  <section class="blk" id="palette">
+    <header class="shead"><span class="snum">01</span>
+      <div><h2>Observed Palette</h2>
+      <p>All text and background colours from production captures, most-used first. <b>Green cards</b> already exist as tokens — the swatch names it. The rest is either third-party UI or a literal that needs a governance decision.</p></div></header>
+    <div class="panel">
+      <h3>Colours — 52 Total</h3>
+      <div class="palette">
+                <div class="swatch gov"><i style="background:rgb(255, 255, 255);"></i><div><b>#ffffff</b><span>--color-grey-white · 45 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(69, 69, 80);"></i><div><b>#454550</b><span>--color-grey-black · 45 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.7);"></i><div><b>#000000 @ 0.7</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 0, 0);"></i><div><b>#ff0000</b><span>--color-red-bci · 42 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(33, 93, 149);"></i><div><b>#215d95</b><span>--color-semantic-blue · 42 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.54);"></i><div><b>#000000 @ 0.54</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(128, 128, 128);"></i><div><b>#808080</b><span>--color-grey-cool-bci · 37 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.09);"></i><div><b>#000000 @ 0.09</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(106, 106, 115);"></i><div><b>#6a6a73</b><span>--color-grey-text · 36 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 232, 232);"></i><div><b>#ffe8e8</b><span>--color-red-light · 34 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.5);"></i><div><b>#000000 @ 0.5</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(106, 106, 115, 0.5);"></i><div><b>#6a6a73 @ 0.5</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(245, 247, 250);"></i><div><b>#f5f7fa</b><span>--color-grey-background-blue · 24 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.05);"></i><div><b>#000000 @ 0.05</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(12, 210, 210);"></i><div><b>#0cd2d2</b><span>--color-semantic-teal-new · 19 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(206, 211, 216);"></i><div><b>#ced3d8</b><span>--color-grey-table-border · 15 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(128, 128, 128, 0.4);"></i><div><b>#808080 @ 0.4</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(255, 255, 255, 0.4);"></i><div><b>#ffffff @ 0.4</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(255, 255, 255, 0.8);"></i><div><b>#ffffff @ 0.8</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(0, 0, 0);"></i><div><b>#000000</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(255, 255, 255, 0.6);"></i><div><b>#ffffff @ 0.6</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(202, 200, 200);"></i><div><b>#cac8c8</b><span>--color-grey-new-gray · 9 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(0, 57, 255);"></i><div><b>#0039ff</b><span>--color-semantic-bci-blue · 6 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(127, 127, 134);"></i><div><b>#7f7f86</b><span>--color-grey-shape-secondary · 6 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(51, 51, 51);"></i><div><b>#333333</b><span>--color-grey-text-primary · 6 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(57, 57, 57);"></i><div><b>#393939</b><span>--color-grey-ultra-dark-gray · 6 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(149, 147, 240);"></i><div><b>#9593f0</b><span>--color-semantic-info-main · 6 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(242, 245, 255);"></i><div><b>#f2f5ff</b><span>--color-semantic-light-blue-status · 6 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(255, 235, 237);"></i><div><b>#ffebed</b><span>--color-red-light-magenta · 6 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.08);"></i><div><b>#000000 @ 0.08</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(255, 0, 0, 0.2);"></i><div><b>#ff0000 @ 0.2</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(102, 102, 102);"></i><div><b>#666666</b><span>--color-grey-subtitle · 3 captures</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(45, 27, 61);"></i><div><b>#2d1b3d</b><span>--color-brand-plum · 3 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(63, 113, 224);"></i><div><b>#3f71e0</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(251, 145, 45);"></i><div><b>#fb912d</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(84, 110, 122);"></i><div><b>#546e7a</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(174, 60, 202);"></i><div><b>#ae3cca</b><span>--color-brand-purple-bright · 3 captures</span></div></div>
+        <div class="swatch"><i style="background:rgb(0, 200, 83);"></i><div><b>#00c853</b><span>text · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(255, 255, 255, 0.7);"></i><div><b>#ffffff @ 0.7</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(229, 57, 53);"></i><div><b>#e53935</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(50, 20, 49, 0.1);"></i><div><b>#321431 @ 0.1</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(254, 238, 211);"></i><div><b>#feeed3</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(234, 236, 239);"></i><div><b>#eaecef</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(174, 60, 202, 0.1);"></i><div><b>#ae3cca @ 0.1</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 200, 83, 0.1);"></i><div><b>#00c853 @ 0.1</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(232, 232, 232);"></i><div><b>#e8e8e8</b><span>--color-grey-light-gray · 3 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.2);"></i><div><b>#000000 @ 0.2</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(67, 160, 71);"></i><div><b>#43a047</b><span>background · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(3, 152, 158);"></i><div><b>#03989e</b><span>--color-semantic-tortoise · 2 captures</span></div></div>
+        <div class="swatch"><i style="background:rgba(0, 0, 0, 0.04);"></i><div><b>#000000 @ 0.04</b><span>background · ungoverned</span></div></div>
+        <div class="swatch"><i style="background:rgb(255, 44, 44);"></i><div><b>#ff2c2c</b><span>text · ungoverned</span></div></div>
+        <div class="swatch gov"><i style="background:rgb(250, 250, 250);"></i><div><b>#fafafa</b><span>--color-grey-badge-white · 1 captures</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="type">
+    <header class="shead"><span class="snum">02</span>
+      <div><h2>Type Scale As Captured</h2>
+      <p><b>Amber pills are fractional sizes</b> — 11.375px, 19.6px — which no designer chose: they are browser em-scaling artifacts, the clearest sign a page was styled without tokens. The count is how many captures each size appears in.</p></div></header>
+    <div class="panel">
+      <h3>Font Sizes — 44 Distinct, 44 Fractional</h3>
+      <p class="psub">A tokenised page would show five or six whole numbers here.</p>
+      <div class="sizegrid">
+                <span class="sz frac">9.996px<em>no token · 1 captures</em></span>
+        <span class="sz frac">10.5px<em>no token · 6 captures</em></span>
+        <span class="sz frac">11.004px<em>no token · 12 captures</em></span>
+        <span class="sz frac">11.375px<em>no token · 34 captures</em></span>
+        <span class="sz frac">11.9px<em>no token · 12 captures</em></span>
+        <span class="sz frac">11.998px<em>no token · 35 captures</em></span>
+        <span class="sz frac">12px<em>no token · 42 captures</em></span>
+        <span class="sz frac">12.25px<em>no token · 34 captures</em></span>
+        <span class="sz frac">13.006px<em>no token · 16 captures</em></span>
+        <span class="sz frac">13.3333px<em>no token · 30 captures</em></span>
+        <span class="sz frac">14px<em>no token · 45 captures</em></span>
+        <span class="sz frac">14.175px<em>no token · 1 captures</em></span>
+        <span class="sz frac">14.3976px<em>no token · 2 captures</em></span>
+        <span class="sz frac">15.4px<em>no token · 4 captures</em></span>
+        <span class="sz frac">15.5974px<em>no token · 1 captures</em></span>
+        <span class="sz frac">15.75px<em>no token · 34 captures</em></span>
+        <span class="sz frac">16px<em>no token · 6 captures</em></span>
+        <span class="sz frac">16.002px<em>no token · 34 captures</em></span>
+        <span class="sz frac">16.2px<em>no token · 15 captures</em></span>
+        <span class="sz frac">16.8px<em>no token · 5 captures</em></span>
+        <span class="sz frac">17.15px<em>no token · 2 captures</em></span>
+        <span class="sz frac">17.5px<em>no token · 7 captures</em></span>
+        <span class="sz frac">17.99px<em>no token · 29 captures</em></span>
+        <span class="sz frac">17.997px<em>no token · 9 captures</em></span>
+        <span class="sz frac">18px<em>no token · 18 captures</em></span>
+        <span class="sz frac">18.2px<em>no token · 34 captures</em></span>
+        <span class="sz frac">18.6667px<em>no token · 24 captures</em></span>
+        <span class="sz frac">18.9px<em>no token · 19 captures</em></span>
+        <span class="sz frac">19.1968px<em>no token · 16 captures</em></span>
+        <span class="sz frac">19.6px<em>no token · 21 captures</em></span>
+        <span class="sz frac">19.6875px<em>no token · 6 captures</em></span>
+        <span class="sz frac">19.95px<em>no token · 19 captures</em></span>
+        <span class="sz frac">20px<em>no token · 34 captures</em></span>
+        <span class="sz frac">20.02px<em>no token · 1 captures</em></span>
+        <span class="sz frac">20.475px<em>no token · 2 captures</em></span>
+        <span class="sz frac">21px<em>no token · 24 captures</em></span>
+        <span class="sz frac">21.7px<em>no token · 6 captures</em></span>
+        <span class="sz frac">21.994px<em>no token · 3 captures</em></span>
+        <span class="sz frac">22px<em>no token · 18 captures</em></span>
+        <span class="sz frac">22.75px<em>no token · 1 captures</em></span>
+        <span class="sz frac">24.5px<em>no token · 7 captures</em></span>
+        <span class="sz frac">25.2px<em>no token · 34 captures</em></span>
+        <span class="sz frac">28px<em>no token · 1 captures</em></span>
+        <span class="sz frac">40px<em>no token · 1 captures</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="shape">
+    <header class="shead"><span class="snum">03</span>
+      <div><h2>Radii & Shadows, Rendered</h2>
+      <p>Not names — the actual captured values, applied to real boxes. What production ships is what you see.</p></div></header>
+    <div class="panel">
+      <h3>Border Radii — 16 Distinct</h3>
+      <p class="psub">Each square wears its captured value.</p>
+      <div class="radrow">
+                <div class="rad active"><i style="border-radius:4px"></i><b>4px</b><span>component geometry · 45 captures</span></div>
+        <div class="rad active"><i style="border-radius:50%"></i><b>50%</b><span>component geometry · 42 captures</span></div>
+        <div class="rad active"><i style="border-radius:8px"></i><b>8px</b><span>component geometry · 42 captures</span></div>
+        <div class="rad active"><i style="border-radius:10px"></i><b>10px</b><span>component geometry · 34 captures</span></div>
+        <div class="rad active"><i style="border-radius:2.8px"></i><b>2.8px</b><span>component geometry · 34 captures</span></div>
+        <div class="rad active"><i style="border-radius:16px"></i><b>16px</b><span>component geometry · 21 captures</span></div>
+        <div class="rad active"><i style="border-radius:20px"></i><b>20px</b><span>component geometry · 19 captures</span></div>
+        <div class="rad active"><i style="border-radius:120px"></i><b>120px</b><span>component geometry · 15 captures</span></div>
+        <div class="rad active"><i style="border-radius:4.8px"></i><b>4.8px</b><span>component geometry · 15 captures</span></div>
+        <div class="rad active"><i style="border-radius:0px 0px 8px 8px"></i><b>0px 0px 8px 8px</b><span>component geometry · 6 captures</span></div>
+        <div class="rad active"><i style="border-radius:6px"></i><b>6px</b><span>component geometry · 6 captures</span></div>
+        <div class="rad active"><i style="border-radius:2px"></i><b>2px</b><span>component geometry · 4 captures</span></div>
+        <div class="rad active"><i style="border-radius:12px"></i><b>12px</b><span>component geometry · 3 captures</span></div>
+        <div class="rad active"><i style="border-radius:8px 8px 0px 0px"></i><b>8px 8px 0px 0px</b><span>component geometry · 2 captures</span></div>
+        <div class="rad active"><i style="border-radius:0px 0px 4px 4px"></i><b>0px 0px 4px 4px</b><span>component geometry · 1 captures</span></div>
+        <div class="rad active"><i style="border-radius:100%"></i><b>100%</b><span>component geometry · 1 captures</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3>Box Shadows — 13 Distinct</h3>
+      <p class="psub">Each tile carries its captured shadow.</p>
+      <div class="shrow">
+                <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px 0px"></i><b>rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px 0px</b><br><span>unmatched · 20 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgb(224, 224, 224) 0px 2px 4px 0px"></i><b>rgb(224, 224, 224) 0px 2px 4px 0px</b><br><span>unmatched · 20 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.2) 0px 8px 10px -5px, rgba(0, 0, 0, 0.14) 0px 16px 24px 2px, rgba(0, 0, 0, 0.12) 0px 6px 30px 5px"></i><b>rgba(0, 0, 0, 0.2) 0px 8px 10px -5px, rgba(0, 0, 0, 0.14) 0px 16px 24px 2px, rgba(0, 0, 0, 0.12) 0px 6px 30px 5px</b><br><span>unmatched · 19 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.11) 0px 15px 30px 0px"></i><b>rgba(0, 0, 0, 0.11) 0px 15px 30px 0px</b><br><span>unmatched · 15 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.11) 0px 15px 30px 0px, rgba(0, 0, 0, 0.08) 0px 5px 15px 0px"></i><b>rgba(0, 0, 0, 0.11) 0px 15px 30px 0px, rgba(0, 0, 0, 0.08) 0px 5px 15px 0px</b><br><span>unmatched · 15 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.11) 0px 1px 6px 0px, rgba(0, 0, 0, 0.05) 0px 9px 19px 0px"></i><b>rgba(0, 0, 0, 0.11) 0px 1px 6px 0px, rgba(0, 0, 0, 0.05) 0px 9px 19px 0px</b><br><span>unmatched · 15 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px"></i><b>rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px</b><br><span>unmatched · 15 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px"></i><b>rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px, rgba(0, 0, 0, 0.12) 0px 3px 14px 2px</b><br><span>unmatched · 14 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.08) 0px 2px 5px 0px"></i><b>rgba(0, 0, 0, 0.08) 0px 2px 5px 0px</b><br><span>unmatched · 6 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 1px 0px"></i><b>rgba(0, 0, 0, 0.25) 0px 0px 1px 0px, rgba(0, 0, 0, 0.1) 0px 1px 1px 0px</b><br><span>unmatched · 5 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.2) 0px 3px 5px -1px, rgba(0, 0, 0, 0.14) 0px 6px 10px 0px, rgba(0, 0, 0, 0.12) 0px 1px 18px 0px"></i><b>rgba(0, 0, 0, 0.2) 0px 3px 5px -1px, rgba(0, 0, 0, 0.14) 0px 6px 10px 0px, rgba(0, 0, 0, 0.12) 0px 1px 18px 0px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.05) 0px 9px 19px 0px, rgba(0, 0, 0, 0.11) 0px 1px 6px 0px"></i><b>rgba(0, 0, 0, 0.05) 0px 9px 19px 0px, rgba(0, 0, 0, 0.11) 0px 1px 6px 0px</b><br><span>unmatched · 2 captures</span></div>
+        <div class="shx"><i style="box-shadow:rgba(0, 0, 0, 0.08) 0px 2px 4px 0px"></i><b>rgba(0, 0, 0, 0.08) 0px 2px 4px 0px</b><br><span>unmatched · 1 captures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="vars">
+    <header class="shead"><span class="snum">04</span>
+      <div><h2>CSS Variables In Production</h2>
+      <p>The <code>:root</code> variables the live app actually runs on — 40 distinct across all captures. A green tag means the value already exists in the design system under that token name.</p></div></header>
+    <div class="panel">
+      <div class="vargrid">
+                <div class="var"><i style="background:#007aff"></i><b>--swiper-theme-color</b> #007aff</div>
+        <div class="var"><i style="background:#000"></i><b>--swiper-preloader-color</b> #000</div>
+        <div class="var"><b>--swiper-navigation-size</b> 44px</div>
+        <div class="var"><b>--swiper-pagination-bullet-inactive-opacity</b> 1</div>
+        <div class="var"><i style="background:#d9d9d9"></i><b>--swiper-pagination-bullet-inactive-color</b> #d9d9d9</div>
+        <div class="var"><b>--swiper-pagination-color</b> var(--greyCoolBci)</div>
+        <div class="var"><b>--swiper-pagination-bottom</b> 0</div>
+        <div class="var"><b>--redBci</b> red</div>
+        <div class="var"><i style="background:#ffe8e8"></i><b>--redLight</b> #ffe8e8</div>
+        <div class="var"><i style="background:#fff0f1"></i><b>--redLightSoft</b> #fff0f1</div>
+        <div class="var"><i style="background:#f3f3f3"></i><b>--greyDefault</b> #f3f3f3</div>
+        <div class="var"><i style="background:#b0b0b0"></i><b>--greyMain</b> #b0b0b0</div>
+        <div class="var"><i style="background:#f9fafc"></i><b>--greyLighter</b> #f9fafc</div>
+        <div class="var"><i style="background:#f7f7f7"></i><b>--greyLight</b> #f7f7f7</div>
+        <div class="var"><i style="background:#e0e0e0"></i><b>--greyRegular</b> #e0e0e0</div>
+        <div class="var"><b>--greyCoolBci</b> gray</div>
+        <div class="var"><i style="background:#6a6a73"></i><b>--greyText</b> #6a6a73</div>
+        <div class="var"><i style="background:#f7f8fa"></i><b>--greyTableStripped</b> #f7f8fa</div>
+        <div class="var"><i style="background:#ced3d8"></i><b>--greyTableBorder</b> #ced3d8</div>
+        <div class="var"><i style="background:#0da738"></i><b>--green</b> #0da738</div>
+        <div class="var"><i style="background:#454550"></i><b>--black</b> #454550</div>
+        <div class="var"><i style="background:#215d95"></i><b>--blue</b> #215d95</div>
+        <div class="var"><i style="background:#ecf7ff"></i><b>--blueLight</b> #ecf7ff</div>
+        <div class="var"><i style="background:#03989e"></i><b>--tortoise</b> #03989e</div>
+        <div class="var"><i style="background:#d8f4f5"></i><b>--tortoiseLight</b> #d8f4f5</div>
+        <div class="var"><i style="background:#fff"></i><b>--white</b> #fff</div>
+        <div class="var"><i style="background:#f0f0f0"></i><b>--gray94</b> #f0f0f0</div>
+        <div class="var"><i style="background:#cac8c8"></i><b>--newGray</b> #cac8c8</div>
+        <div class="var"><i style="background:#ff7676"></i><b>--magenta</b> #ff7676</div>
+        <div class="var"><i style="background:#0039ff"></i><b>--bciBlue</b> #0039ff</div>
+        <div class="var"><i style="background:#7b1fa2"></i><b>--darkPurple</b> #7b1fa2</div>
+        <div class="var"><i style="background:#f3e5f5"></i><b>--lightPurple</b> #f3e5f5</div>
+        <div class="var"><i style="background:#e4f8f9"></i><b>--bciAqua10</b> #e4f8f9</div>
+        <div class="var"><b>--breakpoint-mobile</b> 900</div>
+        <div class="var"><b>--Grid-columns</b> 12</div>
+        <div class="var"><b>--Grid-columnSpacing</b> 0px</div>
+        <div class="var"><b>--Grid-rowSpacing</b> 16px</div>
+        <div class="var"><b>--Grid-columnsLevel1</b> var(--Grid-columns)</div>
+        <div class="var"><b>--Grid-columnSpacingLevel1</b> var(--Grid-columnSpacing)</div>
+        <div class="var"><b>--Grid-rowSpacingLevel1</b> 16px</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="captures">
+    <header class="shead"><span class="snum">05</span>
+      <div><h2>Every Capture, Verified</h2>
+      <p>One card per capture folder: provenance from <code>capture-meta.json</code>, the seven checks from <code>verify-report.json</code> (hover a pill for the exact detail), and the pixel delta against its 3% budget.</p></div></header>
+    
+    <div class="pggroup">
+      <h3 class="pgname">dashboard <span>15 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-avatar-menu · state avatar-menu</h3>
+            <p class="capmeta">2026-08-20T07:51:33.616Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1321 elements · 1194 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1321 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1252 elements, 5654 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.743% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:25%;background:var(--ok)"></i></span>
+            <b>0.743%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-bid-close-date · state bid-close-date</h3>
+            <p class="capmeta">2026-08-20T08:06:54.239Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1305 elements · 1196 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1305 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1235 elements, 5611 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-filter-location-active · state filter-location-active</h3>
+            <p class="capmeta">2026-08-20T08:04:21.709Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1508 elements · 1217 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1508 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1440 elements, 6106 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.25 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-filter-location-collapsed-selected · state filter-location-collapsed-selected</h3>
+            <p class="capmeta">2026-08-20T08:04:50.421Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1294 elements · 1194 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1294 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1226 elements, 5606 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-filter-location-expanded · state filter-location-expanded</h3>
+            <p class="capmeta">2026-08-20T08:00:31.254Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1506 elements · 1216 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1506 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1438 elements, 6106 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.25 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-filter-location · state filter-location</h3>
+            <p class="capmeta">2026-08-20T07:54:36.133Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1292 elements · 1195 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1292 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1224 elements, 5606 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-filter-posting-type · state filter-posting-type</h3>
+            <p class="capmeta">2026-08-20T08:05:33.809Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1311 elements · 1194 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1311 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1243 elements, 5642 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-filter-value · state filter-value</h3>
+            <p class="capmeta">2026-08-20T08:05:54.167Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1298 elements · 1192 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1298 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1228 elements, 5608 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-keyword-info · state keyword-info</h3>
+            <p class="capmeta">2026-08-20T08:06:10.768Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1298 elements · 1189 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1298 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1230 elements, 6207 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.22 MB">font-compressed</span>
+            <span class="ck ok" title="0.743% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:25%;background:var(--ok)"></i></span>
+            <b>0.743%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-scrolled · state scrolled</h3>
+            <p class="capmeta">2026-08-20T08:07:27.444Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1274 elements · 1185 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1274 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1206 elements, 5592 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.21 MB">font-compressed</span>
+            <span class="ck ok" title="54.448% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:1815%;background:var(--ok)"></i></span>
+            <b>54.448%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-slider-next · state slider-next</h3>
+            <p class="capmeta">2026-08-20T08:07:14.024Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1274 elements · 1185 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1274 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1206 elements, 5592 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.21 MB">font-compressed</span>
+            <span class="ck ok" title="0.756% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:25%;background:var(--ok)"></i></span>
+            <b>0.756%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-tracker-lost · state tracker-lost</h3>
+            <p class="capmeta">2026-07-29T11:39:33.112Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1225 elements · 1002 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1225 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1128 elements, 5196 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.03 MB">font-compressed</span>
+            <span class="ck ok" title="2.702% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:90%;background:var(--ok)"></i></span>
+            <b>2.702%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-tracker-quoted · state tracker-quoted</h3>
+            <p class="capmeta">2026-07-29T11:32:21.648Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1263 elements · 1008 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1263 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1195 elements, 5435 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.03 MB">font-compressed</span>
+            <span class="ck ok" title="2.254% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:75%;background:var(--ok)"></i></span>
+            <b>2.254%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard-tracker-won · state tracker-won</h3>
+            <p class="capmeta">2026-07-29T11:32:29.979Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1225 elements · 1004 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1225 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1157 elements, 5282 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.03 MB">font-compressed</span>
+            <span class="ck ok" title="2.296% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:77%;background:var(--ok)"></i></span>
+            <b>2.296%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>dashboard · base</h3>
+            <p class="capmeta">2026-08-20T07:50:58.223Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/dashboard</code> · 1274 elements · 1185 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1274 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/dashboard  (requested https://portal.bidocean.com/main/dashboard)">captured-from-target</span>
+            <span class="ck ok" title="1206 elements, 5592 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="10 @font-face, one source each, all resolved · baseline 1.21 MB">font-compressed</span>
+            <span class="ck ok" title="0.73% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:24%;background:var(--ok)"></i></span>
+            <b>0.73%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">forgot-password <span>3 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>forgot-password-mobile · state mobile</h3>
+            <p class="capmeta">2026-08-24T16:14:58.304Z · tier core · 390×844 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/account/forgot-password</code> · 83 elements · 409 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="83 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/account/forgot-password  (requested https://portal.bidocean.com/account/forgot-password)">captured-from-target</span>
+            <span class="ck ok" title="51 elements, 117 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.42 MB">font-compressed</span>
+            <span class="ck ok" title="1.114% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 780x1688 vs offline 780x1688">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:37%;background:var(--ok)"></i></span>
+            <b>1.114%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>forgot-password-tablet · state tablet</h3>
+            <p class="capmeta">2026-08-24T16:14:48.818Z · tier core · 768×1024 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/account/forgot-password</code> · 83 elements · 409 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="83 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/account/forgot-password  (requested https://portal.bidocean.com/account/forgot-password)">captured-from-target</span>
+            <span class="ck ok" title="51 elements, 117 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.42 MB">font-compressed</span>
+            <span class="ck ok" title="0.466% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 1536x2048 vs offline 1536x2048">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:16%;background:var(--ok)"></i></span>
+            <b>0.466%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>forgot-password · base</h3>
+            <p class="capmeta">2026-08-23T17:41:28.003Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/account/forgot-password</code> · 83 elements · 409 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="83 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/account/forgot-password  (requested https://portal.bidocean.com/account/forgot-password)">captured-from-target</span>
+            <span class="ck ok" title="51 elements, 117 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.42 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">login <span>5 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>login-empty-submit · state empty-submit</h3>
+            <p class="capmeta">2026-08-23T17:53:48.771Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/login</code> · 96 elements · 513 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="96 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/login  (requested https://portal.bidocean.com/login)">captured-from-target</span>
+            <span class="ck ok" title="63 elements, 107 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.52 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>login-mobile · state mobile</h3>
+            <p class="capmeta">2026-08-24T11:35:14.273Z · tier core · 390×844 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/login</code> · 94 elements · 512 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="94 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/login  (requested https://portal.bidocean.com/login)">captured-from-target</span>
+            <span class="ck ok" title="61 elements, 64 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.52 MB">font-compressed</span>
+            <span class="ck ok" title="1.114% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 780x1688 vs offline 780x1688">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:37%;background:var(--ok)"></i></span>
+            <b>1.114%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>login-password-visible · state password-visible</h3>
+            <p class="capmeta">2026-08-23T17:53:33.059Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/login</code> · 94 elements · 512 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="94 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/login  (requested https://portal.bidocean.com/login)">captured-from-target</span>
+            <span class="ck ok" title="61 elements, 64 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.52 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>login-tablet · state tablet</h3>
+            <p class="capmeta">2026-08-24T11:35:05.404Z · tier core · 768×1024 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/login</code> · 94 elements · 512 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="94 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/login  (requested https://portal.bidocean.com/login)">captured-from-target</span>
+            <span class="ck ok" title="61 elements, 64 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.52 MB">font-compressed</span>
+            <span class="ck ok" title="0.466% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 1536x2048 vs offline 1536x2048">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:16%;background:var(--ok)"></i></span>
+            <b>0.466%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>login · base</h3>
+            <p class="capmeta">2026-08-23T17:39:08.989Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/login</code> · 94 elements · 512 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="94 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/login  (requested https://portal.bidocean.com/login)">captured-from-target</span>
+            <span class="ck ok" title="61 elements, 64 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.52 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">my-alerts <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>my-alerts · base</h3>
+            <p class="capmeta">2026-08-23T17:27:43.799Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/notification</code> · 515 elements · 550 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="515 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/notification  (requested https://portal.bidocean.com/main/notification)">captured-from-target</span>
+            <span class="ck ok" title="447 elements, 2090 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.56 MB">font-compressed</span>
+            <span class="ck ok" title="0.323% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:11%;background:var(--ok)"></i></span>
+            <b>0.323%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">new-password <span>3 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>new-password-mobile · state mobile</h3>
+            <p class="capmeta">2026-08-24T16:15:32.603Z · tier core · 390×844 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/account/new-password</code> · 76 elements · 403 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="76 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/account/new-password  (requested https://portal.bidocean.com/account/new-password)">captured-from-target</span>
+            <span class="ck ok" title="45 elements, 176 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.41 MB">font-compressed</span>
+            <span class="ck ok" title="1.114% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 780x1688 vs offline 780x1688">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:37%;background:var(--ok)"></i></span>
+            <b>1.114%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>new-password-tablet · state tablet</h3>
+            <p class="capmeta">2026-08-24T16:15:23.114Z · tier core · 768×1024 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/account/new-password</code> · 76 elements · 403 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="76 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/account/new-password  (requested https://portal.bidocean.com/account/new-password)">captured-from-target</span>
+            <span class="ck ok" title="45 elements, 176 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.41 MB">font-compressed</span>
+            <span class="ck ok" title="0.466% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 1536x2048 vs offline 1536x2048">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:16%;background:var(--ok)"></i></span>
+            <b>0.466%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>new-password · base</h3>
+            <p class="capmeta">2026-08-23T17:42:08.035Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/account/new-password</code> · 76 elements · 403 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="76 elements (floor 40, declared public route)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/account/new-password  (requested https://portal.bidocean.com/account/new-password)">captured-from-target</span>
+            <span class="ck ok" title="45 elements, 176 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="8 @font-face, one source each, all resolved · baseline 0.41 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">project-detail <span>6 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-bad">
+          <header>
+            <div><h3>project-detail-scrolled-collapsed-bar · state scrolled-collapsed-bar</h3>
+            <p class="capmeta">2026-08-20T10:44:55.019Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Unverified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project/5666415</code> · 916 elements · 604 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="916 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project/5666415  (requested https://portal.bidocean.com/main/project/5666415)">captured-from-target</span>
+            <span class="ck ok" title="848 elements, 3803 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.62 MB">font-compressed</span>
+            <span class="ck bad" title="9.942% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:331%;background:var(--bad)"></i></span>
+            <b>9.942%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-detail-tracker-interested-active · state tracker-interested-active</h3>
+            <p class="capmeta">2026-08-21T09:22:20.810Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project/5666415</code> · 891 elements · 601 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="891 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project/5666415  (requested https://portal.bidocean.com/main/project/5666415)">captured-from-target</span>
+            <span class="ck ok" title="810 elements, 3968 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.62 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-detail-tracker-lost-active · state tracker-lost-active</h3>
+            <p class="capmeta">2026-08-21T10:03:11.435Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project/5666415</code> · 891 elements · 603 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="891 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project/5666415  (requested https://portal.bidocean.com/main/project/5666415)">captured-from-target</span>
+            <span class="ck ok" title="823 elements, 3966 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.62 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-detail-tracker-quoted-active · state tracker-quoted-active</h3>
+            <p class="capmeta">2026-08-21T09:59:28.055Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project/5666415</code> · 878 elements · 601 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="878 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project/5666415  (requested https://portal.bidocean.com/main/project/5666415)">captured-from-target</span>
+            <span class="ck ok" title="810 elements, 3968 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.62 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-detail-tracker-won-active · state tracker-won-active</h3>
+            <p class="capmeta">2026-08-21T10:02:37.332Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project/5666415</code> · 878 elements · 602 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="878 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project/5666415  (requested https://portal.bidocean.com/main/project/5666415)">captured-from-target</span>
+            <span class="ck ok" title="810 elements, 3966 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.62 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-detail · base</h3>
+            <p class="capmeta">2026-08-20T10:05:37.909Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project/5666415</code> · 878 elements · 599 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="878 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project/5666415  (requested https://portal.bidocean.com/main/project/5666415)">captured-from-target</span>
+            <span class="ck ok" title="810 elements, 3968 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.61 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">project-tracker <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-tracker-sort-menu · state sort-menu</h3>
+            <p class="capmeta">2026-08-19T12:14:53.034Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project-pipeline</code> · 541 elements · 552 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="541 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project-pipeline  (requested https://portal.bidocean.com/main/project-pipeline)">captured-from-target</span>
+            <span class="ck ok" title="474 elements, 863 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.57 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>project-tracker · base</h3>
+            <p class="capmeta">2026-08-19T12:13:40.246Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/project-pipeline</code> · 515 elements · 542 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="515 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/project-pipeline  (requested https://portal.bidocean.com/main/project-pipeline)">captured-from-target</span>
+            <span class="ck ok" title="448 elements, 820 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.55 MB">font-compressed</span>
+            <span class="ck ok" title="0.778% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.778%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">search <span>3 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>search-row-hover · state row-hover</h3>
+            <p class="capmeta">2026-08-20T06:05:16.861Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/search</code> · 659 elements · 549 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="659 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/search  (requested https://portal.bidocean.com/main/search)">captured-from-target</span>
+            <span class="ck ok" title="588 elements, 1690 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.56 MB">font-compressed</span>
+            <span class="ck ok" title="1.516% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:51%;background:var(--ok)"></i></span>
+            <b>1.516%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>search-sort-menu · state sort-menu</h3>
+            <p class="capmeta">2026-08-20T06:04:51.734Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/search</code> · 693 elements · 561 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="693 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/search  (requested https://portal.bidocean.com/main/search)">captured-from-target</span>
+            <span class="ck ok" title="622 elements, 1809 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.57 MB">font-compressed</span>
+            <span class="ck ok" title="0.309% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:10%;background:var(--ok)"></i></span>
+            <b>0.309%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>search · base</h3>
+            <p class="capmeta">2026-08-20T06:04:20.564Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/search</code> · 659 elements · 549 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="659 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/search  (requested https://portal.bidocean.com/main/search)">captured-from-target</span>
+            <span class="ck ok" title="588 elements, 1690 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.56 MB">font-compressed</span>
+            <span class="ck ok" title="1.514% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:50%;background:var(--ok)"></i></span>
+            <b>1.514%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">settings <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings · base</h3>
+            <p class="capmeta">2026-08-19T11:38:59.182Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/setting</code> · 266 elements · 503 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="266 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/setting  (requested https://portal.bidocean.com/main/setting)">captured-from-target</span>
+            <span class="ck ok" title="208 elements, 161 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.51 MB">font-compressed</span>
+            <span class="ck ok" title="0.282% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.282%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">settings-change-email <span>1 capture</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings-change-email · base</h3>
+            <p class="capmeta">2026-08-23T17:12:13.801Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/change-email</code> · 259 elements · 512 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="259 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/change-email  (requested https://portal.bidocean.com/main/change-email)">captured-from-target</span>
+            <span class="ck ok" title="194 elements, 280 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.52 MB">font-compressed</span>
+            <span class="ck ok" title="0.278% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.278%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">settings-change-password <span>2 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings-change-password-password-visible · state password-visible</h3>
+            <p class="capmeta">2026-08-23T18:02:58.893Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/change-password</code> · 275 elements · 517 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="275 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/change-password  (requested https://portal.bidocean.com/main/change-password)">captured-from-target</span>
+            <span class="ck ok" title="210 elements, 189 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.53 MB">font-compressed</span>
+            <span class="ck ok" title="0.482% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:16%;background:var(--ok)"></i></span>
+            <b>0.482%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings-change-password · base</h3>
+            <p class="capmeta">2026-08-23T17:22:41.226Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/change-password</code> · 275 elements · 515 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="275 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/change-password  (requested https://portal.bidocean.com/main/change-password)">captured-from-target</span>
+            <span class="ck ok" title="210 elements, 189 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.53 MB">font-compressed</span>
+            <span class="ck ok" title="0.283% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:9%;background:var(--ok)"></i></span>
+            <b>0.283%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pggroup">
+      <h3 class="pgname">settings-preferences <span>3 captures</span></h3>
+      <div class="capgrid">
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings-preferences-languages-select-open · state languages-select-open</h3>
+            <p class="capmeta">2026-08-23T18:00:46.109Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/preference</code> · 288 elements · 524 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="288 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/preference  (requested https://portal.bidocean.com/main/preference)">captured-from-target</span>
+            <span class="ck ok" title="227 elements, 200 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.54 MB">font-compressed</span>
+            <span class="ck ok" title="0.77% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.77%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings-preferences-timezone-select-open · state timezone-select-open</h3>
+            <p class="capmeta">2026-08-23T18:01:02.700Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/preference</code> · 1204 elements · 641 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="1204 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/preference  (requested https://portal.bidocean.com/main/preference)">captured-from-target</span>
+            <span class="ck ok" title="1143 elements, 6939 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.66 MB">font-compressed</span>
+            <span class="ck ok" title="6.389% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:213%;background:var(--ok)"></i></span>
+            <b>6.389%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+        <article class="cap v-ok">
+          <header>
+            <div><h3>settings-preferences · base</h3>
+            <p class="capmeta">2026-08-23T17:10:39.191Z · tier core · 1440×900 @2x</p></div>
+            <span class="vbadge">Verified</span>
+          </header>
+          <p class="prov">captured_from <code>https://portal.bidocean.com/main/preference</code> · 250 elements · 514 KB baseline</p>
+          <div class="cks">
+            <span class="ck ok" title="250 elements (floor 150)">element-count</span>
+            <span class="ck ok" title="suspect_login_page=false">not-login-page</span>
+            <span class="ck ok" title="https://portal.bidocean.com/main/preference  (requested https://portal.bidocean.com/main/preference)">captured-from-target</span>
+            <span class="ck ok" title="189 elements, 114 chars of text">offline-render</span>
+            <span class="ck ok" title="none">no-js-errors</span>
+            <span class="ck ok" title="9 @font-face, one source each, all resolved · baseline 0.53 MB">font-compressed</span>
+            <span class="ck ok" title="0.77% changed (max 3%)">pixel-delta</span>
+            <span class="ck ok" title="live 2880x1800 vs offline 2880x1800">same-dimensions</span>
+          </div>
+          <div class="deltarow"><span>pixel delta</span>
+            <span class="deltabar"><i style="width:26%;background:var(--ok)"></i></span>
+            <b>0.77%</b><span class="lim">/ 3% budget</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>How This Page Is Built.</b> Generated by capture production pipeline from <code>capture-meta.json</code>, <code>verify-report.json</code> and <code>tokens.json</code> files. Colour matching uses design system token definitions. Re-generate after any production capture to get latest data.
+  </footer>
+</div>
+<script>
+(function () {
+  var tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = document.documentElement.dataset.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('dc-theme', next);
+  });
+})();
+</script>
+</body></html>
