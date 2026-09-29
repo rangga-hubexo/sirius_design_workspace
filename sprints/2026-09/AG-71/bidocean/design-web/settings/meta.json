@@ -1,0 +1,41 @@
+{
+  "product": "bidocean",
+  "platform": "design-web",
+  "page": "settings",
+  "status": "in-review",
+  "version": "1.1.0",
+  "ticket": "AG-71",
+  "tiers": [
+    "lite",
+    "core"
+  ],
+  "design_system": null,
+  "updated_at": "2026-09-29T09:14:33.033Z",
+  "route": "/main/setting",
+  "access": "authenticated",
+  "notes": "Settings hub: profile card + General Settings link list (My Preferences / Change Default Email / Change Password). Seeded 1:1 from the verified 2026-08-19 production capture; served to both tiers by the same SettingUS component (tallRoutes + grandeRoutes).",
+  "source": "design",
+  "reference": "reference/bidocean/settings",
+  "debt": [],
+  "tokenized": false,
+  "seeded_from_capture": {
+    "reference": "reference/bidocean/settings",
+    "source_url": "https://portal.bidocean.com/main/setting",
+    "captured_at": "2026-08-19T11:38:59.182Z",
+    "verified": true,
+    "pr_gate_rules_not_yet_met": [
+      "no raw hex — NARROWED 2026-08-24: every colour variable now resolves from the antares build. What remains is third-party Swiper CSS, one theme-color meta tag, and two color=\"#808080\" Divider attributes.",
+      "shared Tailwind utilities only — no custom CSS (a 1:1 capture is all custom CSS; wholly unmet)"
+    ],
+    "tokenisation": {
+      "date": "2026-08-24",
+      "aliased_colour_vars": 26,
+      "how": "The antares token layer (design-system/antares/build/tokens.css) is injected into index.html and the page's OWN colour variables now alias it (--redBci: var(--color-red-bci)). Production's variable names are kept so the CSS keeps the shape it was captured with; only the source of each value changed. Verified pixel-identical: 0% delta between the master before and after.",
+      "still_literal": "Third-party Swiper CSS (--swiper-theme-color #007aff, --swiper-pagination-bullet-inactive-color #d9d9d9, and its preloader/progressbar defaults) — no governed equivalent exists, which is why they are the 3 unmatched colours the console reports. Plus a <meta name=theme-color> tag and two color=\"#808080\" attributes on MUI Dividers (#808080 = color.grey.cool-bci) — HTML attributes in captured markup, not CSS."
+    }
+  },
+  "routes": [
+    "/main/setting"
+  ],
+  "page_file": "apps/onebid/src/pages/SettingUS/index.tsx"
+}

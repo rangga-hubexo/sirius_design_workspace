@@ -208,572 +208,210 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "tiers": [
       "lite",
       "core"
-    ],
-    "title": "Bid Ocean | A Hubexo Product"
+    ]
   },
-  "title": "Bid Ocean | A Hubexo Product",
-  "version": "1.0.0",
-  "status": "approved",
-  "ticket": null,
+  "title": "Bid Ocean | A Hubexo Product — Settings: labelled subscription-tier field",
+  "version": "1.1.0",
+  "status": "ready-for-build",
+  "ticket": "AG-71",
   "branch": "feat/antares-design-md",
-  "updated": "2026-09-29",
-  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
-  "resolve_from_ds": "Everything not listed under parts resolves from design-system/antares. This file specifies only what the DS and the page's own capture do not already know.",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states and copy of the labelled subscription-tier field on the Settings profile card. Tier resolution, whitelist validation and the response property name live in the ticket's acceptance criteria (FUNC-01..03); an agent must read both.",
+  "resolve_from_ds": "Everything not listed under parts, including the unchanged badge treatment and the rest of the profile card, resolves from design-system/antares and the existing production page.",
   "translation_rules": [
-    "Every spec row is a MEASUREMENT of reference/bidocean/settings/baseline.html — the computed styles of the first visible instance of each data-slot family, via measure-slots.mjs. No value was typed by hand.",
-    "token: null means the DS build holds no token with that value. The measurement is then the contract — never substitute a near neighbour.",
+    "The badge inside the field reuses the existing standalone badge styling verbatim; FE moves it, it does not restyle it.",
+    "The 'Subscription' label copies the Renewal Date label style (t-caption, color-grey-text) exactly.",
+    "Hidden states render nothing: no wrapper, no reserved space, no em dash.",
     "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
   "readiness": {
     "agent_ready": true,
     "blocked_by": [],
-    "unfilled_slots": []
+    "unfilled_slots": [
+      "profile-card-vp-md"
+    ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render of index.html matches reference/bidocean/settings/ — measured 0.282% pixel delta at seed time (verify-report.json, passed)."
+      "statement": "The profile card shows a labelled, read-only subscription-tier field: Line 1 'Subscription' in the Renewal date label style, Line 2 'CORE' in the unchanged existing badge treatment, horizontally aligned with Renewal date in the subscription details block; the standalone unlabelled badge is removed so the tier appears once, with no extra controls or icons.",
+      "acceptance": "For a Core account, the card shows 'Subscription' / 'CORE' in the existing badge style next to Renewal date, and the unlabelled badge is gone. The tier appears once, with no loading or intermediate state and no hover, focus or click styling."
     },
     {
       "id": "VIS-02",
-      "statement": "Every governed colour resolves to a antares token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/antares/build/tokens.css, verified at 0% pixel change. 187 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "statement": "The Lite tier field uses the same structure and badge treatment as Core with value 'LITE'; position, spacing and alignment match Core exactly and the unlabelled badge is not shown.",
+      "acceptance": "For a Lite account, the card shows 'Subscription' / 'LITE' with the same badge styling and layout as Core, with no layout shift compared with Core. The tier appears once and the unlabelled badge is gone."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "With no tier value the field and its label are omitted entirely — no em dash, placeholder, blank line or reserved space; Renewal date and the rest of the card keep their positions and styles.",
+      "acceptance": "With no tier value, no tier field, label, em dash or placeholder is rendered and no gap is left. Renewal date and the rest of the card are unchanged and correctly aligned."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "A tier value other than Core or Lite renders exactly as the no-value hidden state.",
+      "acceptance": "With an unrecognised tier value, the card looks identical to the no-value hidden state, with no tier field, label, em dash or placeholder, and Renewal date is unchanged."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "The tier field is static and non-interactive: no edit icon, pencil, inline edit, dropdown, select, modal trigger or link; the badge has no pointer cursor, button look, hover/focus state, tooltip or error.",
+      "acceptance": "The tier field has no controls or interactive affordances, no hover or focus states, and a presentation-only badge. There is no editable or draft state."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "The field follows the card's responsive grid; on narrower viewports the subscription details block may stack with tier field and Renewal date keeping order and spacing; the badge only scales with the card. Populated treatment follows the reference artifact; hidden handling follows the empty-state ruling.",
+      "acceptance": "At desktop, the tier field sits next to Renewal date. At tablet and narrower widths, the tier field and Renewal date stack in order with consistent spacing. The badge scales with the card only."
     },
     {
       "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+      "statement": "The card reads the tier from the subscription response it already uses; the field is not rendered when the tier is absent, null, undefined or an empty string.",
+      "acceptance": "Per Jira AC (AG-71 'Subscription tier field hidden when no tier value available'): field conditionally rendered and hidden for absent/null/undefined/empty values, no new API call."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "The tier is validated against a Core/Lite whitelist (case-insensitive or per contract); any other value is treated as absent.",
+      "acceptance": "Per Jira AC (AG-71 'Subscription tier field hidden when unrecognized tier value present'): only Core and Lite render the field; every other value hides it."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "No new API call, fetch or stored value; the tier is read as a string from an existing response property (name to be confirmed, e.g. 'tier' / 'subscriptionTier') and compared case-insensitively.",
+      "acceptance": "Per Jira AC (AG-71 Data row): tier property name and comparison rule confirmed, no new data dependency."
     }
   ],
   "overview": {
-    "frames": [],
     "map": [
       {
-        "part": "part-1",
+        "part": "profile-card",
         "callout": 1,
-        "name": "Muistack root",
-        "classification": "REUSE",
-        "trigger": "45 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-2",
-        "callout": 2,
-        "name": "Muibox root",
-        "classification": "REUSE",
-        "trigger": "23 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-3",
-        "callout": 3,
-        "name": "Muitypography root",
-        "classification": "REUSE",
-        "trigger": "19 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-4",
-        "callout": 4,
-        "name": "Muitypography caption",
-        "classification": "REUSE",
-        "trigger": "14 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-5",
-        "callout": 5,
-        "name": "Muitypography nowrap",
-        "classification": "REUSE",
-        "trigger": "6 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-6",
-        "callout": 6,
-        "name": "Muibuttonbase root",
-        "classification": "REUSE",
-        "trigger": "3 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-7",
-        "callout": 7,
-        "name": "Muiiconbutton root",
-        "classification": "REUSE",
-        "trigger": "3 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-8",
-        "callout": 8,
-        "name": "Muitouchripple root",
-        "classification": "REUSE",
-        "trigger": "3 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-9",
-        "callout": 9,
-        "name": "Muitypography subtitle2",
-        "classification": "REUSE",
-        "trigger": "3 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-10",
-        "callout": 10,
-        "name": "Muicontainer root",
-        "classification": "REUSE",
-        "trigger": "2 instance(s) on the page; interaction not captured"
+        "name": "Profile card — subscription-tier field",
+        "classification": "EXTENSION",
+        "trigger": "Visible on page load of Settings; the tier field renders only when the subscription response carries Core or Lite."
       }
     ]
   },
   "parts": [
     {
-      "id": "part-1",
+      "id": "profile-card",
       "callout": 1,
-      "name": "Muistack root",
-      "classification": "REUSE",
-      "component": "antares/MuiStack-root",
-      "change": "None — seeded from production. 45 instance(s) of data-slot=\"MuiStack-root\" on this page; the governed role is in components/antares.css.",
+      "name": "Profile card — subscription-tier field",
+      "classification": "EXTENSION",
+      "component": "card",
+      "variant": "profile card with labelled read-only subscription-tier field (existing badge reused unchanged inside it)",
+      "change": "Replaces the standalone unlabelled subscription badge with a two-line labelled field ('Subscription' / tier badge) placed beside Renewal Date in the subscription details block; hidden entirely unless the tier is Core or Lite.",
       "spec": [
         {
-          "prop": "size",
-          "value": "60 × 900px",
-          "token": null,
-          "note": "measured on the first visible instance"
+          "prop": "label type",
+          "value": "14px / 400, same as Renewal Date label",
+          "token": "font-size-caption"
         },
         {
-          "prop": "background",
-          "value": "rgb(255, 255, 255)",
-          "token": "--color-grey-white"
+          "prop": "label colour",
+          "value": "rgb(106,106,115), same as Renewal Date label",
+          "token": "color-grey-text"
         },
         {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
+          "prop": "label-to-badge gap",
+          "value": "4px vertical, card internal rhythm",
+          "token": "spacing-05"
         },
         {
-          "prop": "border",
-          "value": "1px solid rgb(240, 240, 240)",
-          "token": "--color-grey-gray94",
-          "note": "colour token shown; the 1px width has no token"
+          "prop": "badge",
+          "value": "existing badge treatment unchanged (fill, text colour, padding, weight, centred uppercase)",
+          "token": "radius-badge"
         },
         {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
+          "prop": "column placement",
+          "value": "same row and column grid as Renewal Date; gap follows card column grid",
+          "token": "spacing-3"
         },
         {
-          "prop": "padding",
-          "value": "8px 8px 8px 8px",
-          "token": null,
-          "note": "measured"
+          "prop": "cursor / interaction",
+          "value": "default cursor; no hover, focus or click styles",
+          "token": null
+        },
+        {
+          "prop": "hidden",
+          "value": "element not rendered; no reserved space",
+          "token": null
         }
       ],
       "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiStack-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-2",
-      "callout": 2,
-      "name": "Muibox root",
-      "classification": "REUSE",
-      "component": "antares/MuiBox-root",
-      "change": "None — seeded from production. 23 instance(s) of data-slot=\"MuiBox-root\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "42 × 40px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(33, 93, 149)",
-          "token": "--color-semantic-blue"
-        },
-        {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiBox-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-3",
-      "callout": 3,
-      "name": "Muitypography root",
-      "classification": "REUSE",
-      "component": "antares/MuiTypography-root",
-      "change": "None — seeded from production. 19 instance(s) of data-slot=\"MuiTypography-root\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "60 × 23px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "16px / 700",
-          "token": "--font-size-subtitle2",
-          "note": "the weight has no token"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
+        "default": "Page as it loads: profile card with the labelled field populated (Core shown) beside Renewal Date; no standalone badge.",
+        "profile-card-tier-core": "Line 1 'Subscription', Line 2 badge 'CORE'.",
+        "profile-card-tier-lite": "Identical to Core; badge reads 'LITE'. No layout shift.",
+        "profile-card-tier-hidden-empty": "Tier absent/null/undefined/empty: field and label omitted; Renewal Date and card unchanged, no gap.",
+        "profile-card-tier-hidden-unrecognized": "Tier e.g. 'Pro'/'Trial'/'Legacy': renders identically to hidden-empty.",
+        "profile-card-tier-read-only": "Populated field as static display: no controls, pointer cursor, hover/focus, tooltip or error.",
+        "profile-card-vp-md": "missing: OPEN-1",
+        "profile-card-loading": "n/a: no loading state is introduced; SettingUS renders null until userSubscriptions resolves.",
+        "profile-card-error": "n/a: the card has no error surface; an invalid or absent tier hides the field.",
+        "profile-card-long-text": "n/a: only whitelisted Core/Lite ever render, so badge text cannot be long.",
+        "tier-lite": "n/a: component is tier-agnostic; Core/Lite are data values covered by the ticket chips."
       },
       "copy": {
-        "sample": "Settings"
+        "label": "Subscription",
+        "value_core": "CORE",
+        "value_lite": "LITE"
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiTypography-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-4",
-      "callout": 4,
-      "name": "Muitypography caption",
-      "classification": "REUSE",
-      "component": "antares/MuiTypography-caption",
-      "change": "None — seeded from production. 14 instance(s) of data-slot=\"MuiTypography-caption\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "290 × 20px",
-          "token": null,
-          "note": "measured on the first visible instance"
+        "target": "SettingUS profile card component (apps/onebid, hubexo/frontendweb_react_tnlm)",
+        "rules": "Render the field only when tier (case-insensitive) is 'core' or 'lite'; display uppercase; remove the standalone badge render."
+      },
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
         },
-        {
-          "prop": "color",
-          "value": "rgb(106, 106, 115)",
-          "token": "--color-grey-text"
+        "profile-card-tier-core": {
+          "from": "designed",
+          "ref": null
         },
-        {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
+        "profile-card-tier-lite": {
+          "from": "designed",
+          "ref": null
+        },
+        "profile-card-tier-hidden-empty": {
+          "from": "designed",
+          "ref": null
+        },
+        "profile-card-tier-hidden-unrecognized": {
+          "from": "designed",
+          "ref": null
+        },
+        "profile-card-tier-read-only": {
+          "from": "designed",
+          "ref": null
+        },
+        "profile-card-vp-md": {
+          "from": "missing",
+          "ref": null
         }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {
-        "sample": "Renewal Date"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiTypography-caption\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-5",
-      "callout": 5,
-      "name": "Muitypography nowrap",
-      "classification": "REUSE",
-      "component": "antares/MuiTypography-noWrap",
-      "change": "None — seeded from production. 6 instance(s) of data-slot=\"MuiTypography-noWrap\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "68 × 20px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "14px / 700",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {
-        "sample": "Dashboard"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiTypography-noWrap\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-6",
-      "callout": 6,
-      "name": "Muibuttonbase root",
-      "classification": "REUSE",
-      "component": "antares/MuiButtonBase-root",
-      "change": "None — seeded from production. 3 instance(s) of data-slot=\"MuiButtonBase-root\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "36 × 36px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "21px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "8px 8px 8px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {
-        "sample": "0"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiButtonBase-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-7",
-      "callout": 7,
-      "name": "Muiiconbutton root",
-      "classification": "REUSE",
-      "component": "antares/MuiIconButton-root",
-      "change": "None — seeded from production. 3 instance(s) of data-slot=\"MuiIconButton-root\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "36 × 36px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "21px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "8px 8px 8px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {
-        "sample": "0"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiIconButton-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-8",
-      "callout": 8,
-      "name": "Muitouchripple root",
-      "classification": "REUSE",
-      "component": "antares/MuiTouchRipple-root",
-      "change": "None — seeded from production. 3 instance(s) of data-slot=\"MuiTouchRipple-root\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "36 × 36px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "21px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiTouchRipple-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-9",
-      "callout": 9,
-      "name": "Muitypography subtitle2",
-      "classification": "REUSE",
-      "component": "antares/MuiTypography-subtitle2",
-      "change": "None — seeded from production. 3 instance(s) of data-slot=\"MuiTypography-subtitle2\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "60 × 23px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "16px / 700",
-          "token": "--font-size-subtitle2",
-          "note": "the weight has no token"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {
-        "sample": "Settings"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiTypography-subtitle2\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-10",
-      "callout": 10,
-      "name": "Muicontainer root",
-      "classification": "REUSE",
-      "component": "antares/MuiContainer-root",
-      "change": "None — seeded from production. 2 instance(s) of data-slot=\"MuiContainer-root\" on this page; the governed role is in components/antares.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "1380 × 60px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "background",
-          "value": "rgb(255, 255, 255)",
-          "token": "--color-grey-white"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "box-shadow",
-          "value": "rgb(224, 224, 224) 0px 2px 4px 0px",
-          "token": null,
-          "note": "not among the DS's governed elevations"
-        },
-        {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
-        },
-        {
-          "prop": "padding",
-          "value": "0px 24px 0px 24px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/bidocean/settings/states.json"
-      },
-      "copy": {
-        "sample": "Settings0AR"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/onebid — the component behind data-slot=\"MuiContainer-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
       }
     }
   ],
   "token_delta": [],
-  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/antares build.",
   "tier_locks": [
     {
       "tier": "lite",
-      "note": "Captured tier. Tier mapping is data: products/master-design/bidocean/product.json -> tierMap."
+      "note": "Identical rendering to core; the field is tier-agnostic and driven by the subscription response value."
     },
     {
       "tier": "core",
-      "note": "Captured tier. Tier mapping is data: products/master-design/bidocean/product.json -> tierMap."
+      "note": "Identical rendering to lite; no per-tier layout or behaviour difference."
     }
   ],
   "changelog": [
+    {
+      "version": "1.1.0",
+      "ticket": "AG-71",
+      "date": "2026-09-29",
+      "changes": [
+        "Rework applied: \"rerun\".",
+        "Replaced the standalone unlabelled subscription badge with a labelled read-only field ('Subscription' / CORE or LITE) beside Renewal Date on the profile card.",
+        "Defined hidden behaviour for absent and unrecognised tier values: no field, label, em dash or reserved space.",
+        "Recorded the tablet stacked layout as missing (OPEN-1) and the tier property name as open (OPEN-2)."
+      ]
+    },
     {
       "version": "1.0.0",
       "ticket": null,
@@ -787,25 +425,160 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "deviations": [
     {
-      "rule": "No raw hex / every governed colour resolves to a antares token",
-      "reason": "Partially satisfied. The :root layer was aliased onto design-system/antares by tokenise-master.mjs at 0% pixel change, but 187 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
-      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+      "rule": "No raw hex / every governed colour resolves to an antares token",
+      "reason": "Inherited from the seed: 187 literals remain outside :root in Tailwind utility rules and inline SVG fills in untouched regions.",
+      "follow_up": "Decide separately on Rule B utility rewriting; this ticket only tokenises the new field markup."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/bidocean/settings/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-core (Subscription: Core Subscription Tier Displayed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-core state at reference/bidocean/settings-profile-card-tier-core/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-lite (Subscription: Lite Subscription Tier Displayed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-lite state at reference/bidocean/settings-profile-card-tier-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-hidden-empty (Subscription: Subscription Tier Field Hidden When No Tier Value Available) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-hidden-empty state at reference/bidocean/settings-profile-card-tier-hidden-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-hidden-unrecognized (Subscription: Subscription Tier Field Hidden When Unrecognized Tier Value Present) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-hidden-unrecognized state at reference/bidocean/settings-profile-card-tier-hidden-unrecognized/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-read-only (Subscription: Tier Field Is Read-Only) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-read-only state at reference/bidocean/settings-profile-card-tier-read-only/ (with a passing verify-report.json) and re-anchor it as `captured`."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "None open at seed time.",
+      "label": "No tablet capture or exact stacked layout for the subscription details block (VIS-06); request a tablet capture from design-capture.",
       "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Confirm the subscription response property name for the tier ('tier' vs 'subscriptionTier') and the comparison rule (FUNC-03).",
+      "owner": "engineering",
       "blocking": false
     }
   ],
-  "_generated": {
-    "by": "gen_island.py",
-    "at": "2026-09-29T07:51:05Z",
-    "content_sha256": "38489bd4fa3a42499cdcb64fe0fad02ee7d6f9ad18400896acc11763dd890171",
-    "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  }
+  "updated": "2026-09-29",
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-card": "default"
+      },
+      "req": [],
+      "open": null
+    },
+    {
+      "id": "profile-card-tier-core",
+      "label": "Subscription: Core Subscription Tier Displayed",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-card": "profile-card-tier-core"
+      },
+      "req": [
+        "VIS-01",
+        "VIS-06"
+      ],
+      "open": null
+    },
+    {
+      "id": "profile-card-tier-lite",
+      "label": "Subscription: Lite Subscription Tier Displayed",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-card": "profile-card-tier-lite"
+      },
+      "req": [
+        "VIS-02",
+        "VIS-06"
+      ],
+      "open": null
+    },
+    {
+      "id": "profile-card-tier-hidden-empty",
+      "label": "Subscription: Subscription Tier Field Hidden When No Tier Value Available",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-card": "profile-card-tier-hidden-empty"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-01",
+        "FUNC-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "profile-card-tier-hidden-unrecognized",
+      "label": "Subscription: Subscription Tier Field Hidden When Unrecognized Tier Value Present",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-card": "profile-card-tier-hidden-unrecognized"
+      },
+      "req": [
+        "VIS-04",
+        "FUNC-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "profile-card-tier-read-only",
+      "label": "Subscription: Tier Field Is Read-Only",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-card": "profile-card-tier-read-only"
+      },
+      "req": [
+        "VIS-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "profile-card-vp-md",
+      "label": "Subscription: Responsive",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "profile-card": "profile-card-vp-md"
+      },
+      "req": [
+        "VIS-06"
+      ],
+      "open": "OPEN-1"
+    }
+  ]
 }
 </script>
 

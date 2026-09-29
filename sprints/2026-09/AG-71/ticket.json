@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "ticket": "AG-71",
+  "sprint": "2026-09",
+  "branch": "feat/antares-design-md",
+  "jira": {
+    "url": "https://bcisuite.atlassian.net/browse/AG-71",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "bidocean/design-web/settings",
+      "path": "bidocean/design-web/settings",
+      "design_system": "antares",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "1.0.0",
+      "version_after": "1.1.0",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/bidocean/design-web/settings",
+        "ref": "products/master-design/bidocean/design-web/settings"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "VIS-06",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03"
+    ],
+    "total": 9,
+    "covered": 9,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 0,
+    "EXTENSION": 1,
+    "NET-NEW": 0,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": []
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "No tablet capture or exact stacked layout for the subscription details block (VIS-06); request a tablet capture from design-capture.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Confirm the subscription response property name for the tier ('tier' vs 'subscriptionTier') and the comparison rule (FUNC-03).",
+      "owner": "engineering",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "in-flight-pr-adopted",
+      "reason": "bidocean/design-web/settings: an open PR from feat/antares-design-md (#97, https://github.com/hubexo/sirius_design_workspace/pull/97) already touched this page — adopted its branch \"feat/antares-design-md\" and will enrich that PR with this ticket's approved design instead of opening a competing one."
+    },
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "bidocean/design-web/settings: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — Mechanically the page is clean. `npm run check` exited 0 with 0 errors, and the 8 notes are about other pages. There are no deterministic findings. The 187 inherited raw literals are recorded as a deviation.\n\nOn content, the island is mostly sound:\n- The one EXTENSION part (profile-card) covers VIS-01 to VIS-05 with real states and spec rows: the label style copied from Renewal Date, the unchanged badge reused, the hidden-empty and hidden-unrecognized states (no wrapper, no reserved space) and the read-only state with default cursor.\n- The copy is real ('Subscription' / 'CORE' / 'LITE').\n- FUNC-01 to FUNC-03 are listed and pointed at the Jira acceptance criteria.\n- The loading, error and long-text states are marked not applicable, each with a reason.\n- Both open items are non-blocking, so `agent_ready: true` does not break the readiness rule.\n\nIt fails on VIS-06, which is only half met:\n- **Desktop:** covered by 'same row and column grid as Renewal Date'.\n- **Tablet and narrower:** the acceptance requires the tier field and Renewal date to stack in order with consistent spacing. No spec row or state defines this. profile-card-vp-md is 'missing: OPEN-1'.\n- **Order:** the spec never says whether the tier field sits before or after Renewal date. The translation rules forbid copying from the prototype, so a developer cannot keep a 'relative order' that the spec rows never state.\n\nSo VIS-06 is named but not delivered. There is also a small leftover in the changelog. Accessibility was skipped by the orchestrator and has not been checked."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to an antares token",
+      "reason": "Inherited from the seed: 187 literals remain outside :root in Tailwind utility rules and inline SVG fills in untouched regions.",
+      "follow_up": "Decide separately on Rule B utility rewriting; this ticket only tokenises the new field markup."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/bidocean/settings/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-core (Subscription: Core Subscription Tier Displayed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-core state at reference/bidocean/settings-profile-card-tier-core/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-lite (Subscription: Lite Subscription Tier Displayed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-lite state at reference/bidocean/settings-profile-card-tier-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-hidden-empty (Subscription: Subscription Tier Field Hidden When No Tier Value Available) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-hidden-empty state at reference/bidocean/settings-profile-card-tier-hidden-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-hidden-unrecognized (Subscription: Subscription Tier Field Hidden When Unrecognized Tier Value Present) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-hidden-unrecognized state at reference/bidocean/settings-profile-card-tier-hidden-unrecognized/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-card-tier-read-only (Subscription: Tier Field Is Read-Only) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-card-tier-read-only state at reference/bidocean/settings-profile-card-tier-read-only/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — Mechanically the page is clean. `npm run check` exited 0 with 0 errors, and the 8 notes are about other pages. There are no deterministic findings. The 187 inherited raw literals are recorded as a deviation.\n\nOn content, the island is mostly sound:\n- The one EXTENSION part (profile-card) covers VIS-01 to VIS-05 with real states and spec rows: the label style copied from Renewal Date, the unchanged badge reused, the hidden-empty and hidden-unrecognized states (no wrapper, no reserved space) and the read-only state with default cursor.\n- The copy is real ('Subscription' / 'CORE' / 'LITE').\n- FUNC-01 to FUNC-03 are listed and pointed at the Jira acceptance criteria.\n- The loading, error and long-text states are marked not applicable, each with a reason.\n- Both open items are non-blocking, so `agent_ready: true` does not break the readiness rule.\n\nIt fails on VIS-06, which is only half met:\n- **Desktop:** covered by 'same row and column grid as Renewal Date'.\n- **Tablet and narrower:** the acceptance requires the tier field and Renewal date to stack in order with consistent spacing. No spec row or state defines this. profile-card-vp-md is 'missing: OPEN-1'.\n- **Order:** the spec never says whether the tier field sits before or after Renewal date. The translation rules forbid copying from the prototype, so a developer cannot keep a 'relative order' that the spec rows never state.\n\nSo VIS-06 is named but not delivered. There is also a small leftover in the changelog. Accessibility was skipped by the orchestrator and has not been checked.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-09-29T09:15:07.231Z"
+  }
+}
