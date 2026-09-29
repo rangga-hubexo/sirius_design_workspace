@@ -1,354 +1,903 @@
-/* ============================================================
-   Antares — component layer.
-   Antares = Design System OneBid (product slug `bidocean`). Encodes the
-   MUI theme overrides and layout primitives of
-   hubexo/frontendweb_react_tnlm · apps/onebid as plain CSS classes.
-   Provenance for every value: ../README.md.
+/* antares.css — component layer for the Antares DS (OneBid (BidOcean)).
+   GENERATED FROM MEASUREMENT by scripts/capture-production/gen_ds_components.py on 2026-09-29.
+   Do not hand-edit a value into this file — re-measure and regenerate.
 
-   TOKENS ARE NOT DEFINED IN THIS FILE. They live in ../tokens.json
-   (single source of truth) and are generated into ../build/tokens.css
-   by `npm run build:tokens`. The :root block below only ALIASES the
-   short names this stylesheet is written against onto the generated
-   token names — it declares no values, so no value is written twice.
+   THE RESOLVABLE COMPONENT LIST. A handoff part may reference `antares/<name>` only for a name that
+   appears as a selector below. There are no component folders — this file is the list.
 
-   A page links this one file (the @import pulls the tokens in):
-     <link rel="stylesheet" href="<…>/design-system/antares/components/antares.css">
-   ============================================================ */
+   PROVENANCE. Every declaration is the modal computed value of that component family across the
+   12 promoted bidocean master(s), mapped to the antares token that holds exactly that value.
+   Component identity comes from a `Mui*` class — strategy "class-prefix", recorded in
+   capture.config.json -> products.bidocean.componentMarker — because that is how this product's
+   own markup names its components, so a rule here applies to the real rendered app.
 
-@import url("../build/tokens.css");
+   MEASURED ON 12 OF 14 PROMOTED MASTERS. No baseline for: setup-password, subscription-not-ready — scaffolded, never captured, so they govern nothing here.
 
-:root {
-  /* ---- alias -> generated token · values live in ../tokens.json ---- */
-  /* brand identity (logos — auth/login & marketing) */
-  --brandPlum:var(--color-brand-plum); --brandPlumDeep:var(--color-brand-plum-deep);
-  --brandRedOrange:var(--color-brand-red-orange); --deepPlum:var(--color-brand-plum-deep);
-  --hubexoPurple:var(--color-brand-hubexo-purple); --purpleBright:var(--color-brand-purple-bright);
-  /* UI primary red (theme primary.main & error.main — controls & active states) */
-  --redBci:var(--color-red-bci); --redLight:var(--color-red-light);
-  --redLightSoft:var(--color-red-light-soft); --redBorder:var(--color-red-border);
-  --purpleBadge:var(--color-red-purple-badge);
-  /* greys */
-  --white:var(--color-grey-white); --greyLighter:var(--color-grey-lighter);
-  --greyLight:var(--color-grey-light); --backgroundBlue:var(--color-grey-background-blue);
-  --greyTableStripped:var(--color-grey-table-stripped); --gray94:var(--color-grey-gray94);
-  --greyDefault:var(--color-grey-default); --greyRegular:var(--color-grey-regular);
-  --lightGray:var(--color-grey-light-gray); --newGray:var(--color-grey-new-gray);
-  --greyTableBorder:var(--color-grey-table-border); --greyMain:var(--color-grey-main);
-  --greyCoolBci:var(--color-grey-cool-bci); --greyText:var(--color-grey-text);
-  --black:var(--color-grey-black); --textPrimary:var(--color-grey-text-primary);
-  /* semantic */
-  --green:var(--color-semantic-green); --tortoise:var(--color-semantic-tortoise);
-  --tortoiseLight:var(--color-semantic-tortoise-light); --blue:var(--color-semantic-blue);
-  --blueLight:var(--color-semantic-blue-light); --bciBlue:var(--color-semantic-bci-blue);
-  --bciAqua10:var(--color-semantic-bci-aqua-10); --magenta:var(--color-semantic-magenta);
-  --darkPurple:var(--color-semantic-dark-purple); --lightPurple:var(--color-semantic-light-purple);
-  --infoMain:var(--color-semantic-info-main);
-  /* alert fills */
-  --alertSuccessBg:var(--color-alert-success-bg); --alertInfoBg:var(--color-alert-info-bg);
-  --alertInfoBd:var(--color-alert-info-border); --alertWarnBg:var(--color-alert-warn-bg);
-  --alertWarnBd:var(--color-alert-warn-border);
+   WHAT IS DELIBERATELY ABSENT:
+   - Approximations. A measured value with no exactly-equal token is not rounded to a neighbour;
+     it is listed as an ungoverned measurement beside its selector.
+   - Interactive variants are still absent: add them from the state captures.
+      */
 
-  /* ---- type (14px root, lh 1.43) ---- */
-  /* Roboto is the ONLY family — there is deliberately no second alias here.
-     See the font.family note in tokens.json: the Proxima Nova faces are declared
-     in production but never applied, so they were removed from the palette. */
-  --font-base:var(--font-family-base); --lh:var(--font-lineHeight-base);
-  --t-xxxxxLarge:var(--font-size-xxxxx-large); --t-xxxxLarge:var(--font-size-xxxx-large);
-  --t-xxxLarge:var(--font-size-xxx-large); --t-xxLarge:var(--font-size-xx-large);
-  --t-xLarge:var(--font-size-x-large); --t-large:var(--font-size-large);
-  --t-subtitle1:var(--font-size-subtitle1); --t-subtitle2:var(--font-size-subtitle2);
-  --t-caption:var(--font-size-caption); --t-body2:var(--font-size-body2);
-  --t-body1:var(--font-size-body1); --t-body3:var(--font-size-body3);
-  --t-small:var(--font-size-small);
-
-  /* ---- spacing (MUI 8px unit) ---- */
-  --sp-05:var(--spacing-05); --sp-1:var(--spacing-1); --sp-15:var(--spacing-15);
-  --sp-2:var(--spacing-2); --sp-3:var(--spacing-3); --sp-4:var(--spacing-4);
-
-  /* ---- radius · --radius-control needs no alias (same name generated) ---- */
-  --radius:var(--radius-base);   /* cards, dialogs, chips, popovers, Section */
-
-  /* ---- layout ---- */
-  --sidebar-w:var(--layout-sidebar-w); --topbar-h:var(--layout-topbar-h);
-  --topbar-h-xs:var(--layout-topbar-h-xs);
-
-  /* --shadow-1..5, --shadow-card and --shadow-popover are generated under
-     those exact names — no alias needed. */
+.antares {
+  -webkit-font-smoothing: antialiased;
 }
 
-*{box-sizing:border-box;}
-html{font-size:14px;line-height:var(--lh);}
-body{
-  margin:0;
-  font-family:var(--font-base);
-  font-size:var(--t-caption);          /* 14px */
-  line-height:var(--lh);
-  color:var(--black);
-  background:var(--backgroundBlue);     /* #F5F7FA — styles/custom.scss:15-17 sets
-                                           body{background-color:#f5f7fa !important},
-                                           which beats the $greyLight in app/index.scss */
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
+/* ---- Actions ------------------------------------------------------- */
+.MuiButton-colorBci-black {  /* measured on 3 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128) — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-a{color:var(--blue);text-decoration:none;}
-a:hover{text-decoration:underline;}
-a.blue-linked{color:var(--bciBlue);}
-
-/* ---------- Type scale utilities ---------- */
-.t-xxxxxLarge{font-size:var(--t-xxxxxLarge);line-height:60px;}   /* source is 4.286rem
-   against the 14px root = 60px. NOT 48*1.43=68.6 — the `// 48px * 1.43` comment in
-   MainThemeMUI5.ts:381 is itself wrong. This is the one variant where lh_rem*14 != fs*1.43. */
-.t-xxxxLarge{font-size:var(--t-xxxxLarge);line-height:1.43;}
-.t-xxxLarge{font-size:var(--t-xxxLarge);line-height:1.43;}
-.t-xxLarge{font-size:var(--t-xxLarge);line-height:1.43;}
-.t-xLarge{font-size:var(--t-xLarge);line-height:1.43;}
-.t-large{font-size:var(--t-large);line-height:1.43;}
-.t-subtitle1{font-size:var(--t-subtitle1);line-height:1.43;}
-.t-subtitle2{font-size:var(--t-subtitle2);line-height:1.43;}
-.t-caption{font-size:var(--t-caption);line-height:1.43;}
-.t-body2{font-size:var(--t-body2);line-height:1.43;}
-.t-body1{font-size:var(--t-body1);line-height:1.43;}
-.t-body3{font-size:var(--t-body3);line-height:1.43;}
-.t-small{font-size:var(--t-small);line-height:1.43;}
-.fw-400{font-weight:400;} .fw-600{font-weight:600;} .fw-700{font-weight:700;}
-.c-muted{color:var(--greyCoolBci);} .c-text{color:var(--greyText);} .c-brand{color:var(--redBci);}
-
-/* ============================================================
-   APP SHELL  (layout/MainLayout.scss + layout/main-us/widgets/layout.tsx:156-180)
-
-   Production anatomy, verified line by line:
-
-     .main-layout-wrapper      height:100vh · flex column
-       #main-layout            flex row · flex:1 · height:0 · overflow:auto   <- THE SCROLL CONTAINER
-         Sidebar               60px rail · white · 1px gray94 all round · sticky · z-index 10
-         .main-layout-content  flex column · width:calc(100% - 60px)
-           Topbar              white · 52 (xs) / 60 (md) · shadow · sticky · z-index 9
-           .main-content       flex:1 · height:0 · NO background · its overflow is commented out
-             Container         maxWidth=false · px: md 24 / xs 0
-
-   Antares class -> production counterpart:
-     .app-shell-wrapper  ->  .main-layout-wrapper
-     .app-shell          ->  #main-layout           (the element that scrolls)
-     .main-col           ->  .main-layout-content
-     .content            ->  .main-content + Container
-
-   Three corrections from finding 3, where this model used to be inverted:
-   1. the scroll lives on the ROW (.app-shell), never on .content
-   2. neither the row nor .content paints a background — the body #F5F7FA shows
-      through both
-   3. there is NO white card at shell level. White starts at .section / .card /
-      .content-card; the production `MainContent` card is page-level (see below)
-   ============================================================ */
-.app-shell-wrapper{height:100vh;display:flex;flex-direction:column;position:relative;}
-.app-shell{display:flex;position:relative;width:100%;flex:1;height:0;overflow:auto;}
-.sidebar{
-  width:var(--sidebar-w);flex:none;background:var(--white);
-  border:1px solid var(--gray94);      /* all four sides — sidebar.tsx:55 */
-  display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);
-  padding:var(--sp-1);position:sticky;top:0;height:100vh;z-index:10;
+.MuiButton-colorInherit {  /* measured on 3 page(s); NO MAJORITY, nothing asserted for: background rgba(0, 0, 0, 0) vs rgb(229, 57, 53) vs rgb(255, 255, 255) — the instances disagree, so the product has no single value here */
+  color: var(--color-grey-black);
+  border: 1px solid var(--color-grey-light-gray);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.sidebar__logo{width:40px;height:40px;border-radius:6px;background:var(--greyLight);flex:none;}
-.sidebar__spacer{flex:1;}
-.sidebar__item{
-  /* sidebar.tsx:96-97 sizes the item by aspect-ratio inside the 60px rail, not by a fixed
-     px box; borderRadius:0.7 is an sx multiplier and the theme sets no `shape`, so it
-     resolves against MUI's default 4px = 2.8px. */
-  width:100%;aspect-ratio:1/1;border-radius:2.8px;
-  display:grid;place-items:center;color:var(--black);cursor:pointer;
+.MuiButton-colorPrimary {  /* measured on 6 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.sidebar__item:hover{background:rgba(0,0,0,.05);}
-.sidebar__item.is-active{color:var(--redBci);background:rgba(0,0,0,.05);}
-.sidebar__item svg{width:29px;height:29px;}   /* icon size 1.8 */
-
-/* = .main-layout-content — note the explicit width, not just flex:1 */
-.main-col{
-  display:flex;flex-direction:column;position:relative;
-  flex:1;min-width:0;width:calc(100% - var(--sidebar-w));
+.MuiButton-colorSecondary {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: background rgba(0, 0, 0, 0) vs rgb(255, 255, 255) — the instances disagree, so the product has no single value here */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.topbar{
-  background:var(--white);height:var(--topbar-h);
-  display:flex;align-items:center;gap:var(--sp-2);padding:0 var(--sp-3);
-  box-shadow:0 2px 4px var(--greyRegular);position:sticky;top:0;z-index:9;
+.MuiButton-contained {  /* measured on 7 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.topbar__title{font-size:var(--t-subtitle2);font-weight:700;color:var(--black);}
-.topbar__right{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);}
-.topbar__icon{width:22px;height:22px;border-radius:6px;background:var(--greyLight);display:grid;place-items:center;color:var(--black);cursor:pointer;}
-.topbar__avatar{width:30px;height:30px;border-radius:50%;background:var(--greyRegular);}
-/* = .main-content + its Container. No background and NO overflow of its own:
-   .main-content's overflow is commented out in MainLayout.scss and the scroll
-   belongs to .app-shell. Padding is the Container's px only — no vertical px. */
-.content{display:flex;flex:1;height:0;position:relative;padding:0 var(--sp-3);}
-@media (max-width:900px){ .topbar{height:var(--topbar-h-xs);padding:0 var(--sp-2);} .content{padding:0;} }
-
-/* ------------------------------------------------------------
-   CONTENT CARD  (layout/main-us/widgets/main-content.tsx, exported as `MainContent`)
-
-   NOT part of the app shell — that was the core of finding 3. It is a PAGE-level
-   surface, used in 9 files: DashboardUS (content-top / content-card /
-   content-bottom), ProjectTrackerUS (card / card-loader), SettingUS (profile /
-   detail) and notifications-us (template-layout / side-card).
-
-   Name trap: production has TWO different things called main-content — the shell's
-   transparent flex pane (`.main-content` in MainLayout.scss) and this white card
-   (the `MainContent` component). Antares names the card .content-card so a page
-   can never confuse them.
-
-   padding theme.spacing(3) = 24 · white · radius shape.borderRadius * 2 = 8px (the
-   theme sets no `shape`, so MUI's default 4 doubles to 8) · theme.shadows[1] ·
-   radius flattens to 0 below md.
-   ------------------------------------------------------------ */
-.content-card{
-  background:var(--white);padding:var(--sp-3);position:relative;
-  border-radius:var(--radius);box-shadow:var(--shadow-1);
-  display:flex;flex-direction:column;
+.MuiButton-containedInherit {  /* measured on 1 page(s); ungoverned: background rgb(229, 57, 53) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-@media (max-width:900px){ .content-card{border-radius:0;} }
-
-/* ============================================================
-   SECTION  (components/section)
-   ============================================================ */
-.section{background:var(--white);box-shadow:var(--shadow-5);border-radius:var(--radius);}
-.section + .section{margin-top:var(--sp-2);}
-.section__header{
-  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
-  border-bottom:1px solid var(--lightGray);
-  padding-top:var(--sp-2);padding-bottom:var(--sp-2);margin:0 var(--sp-2);
+.MuiButton-containedPrimary {  /* measured on 6 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.section__title{display:flex;align-items:center;gap:var(--sp-15);font-size:var(--t-subtitle2);font-weight:700;color:var(--black);}
-.section__body{padding:var(--sp-2);}
-
-/* ============================================================
-   CARD / PAPER
-   ============================================================ */
-.card{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-card);}
-.card__content{padding:var(--sp-15);}
-.paper{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-card);}
-
-/* ============================================================
-   BUTTONS
-   ============================================================ */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-width:32px;font-family:inherit;font-size:14px;font-weight:700;
-  padding:5px 16px;border-radius:var(--radius-control);border:1px solid transparent;
-  cursor:pointer;text-transform:none;line-height:1.43;background:transparent;color:var(--black);
+.MuiButton-containedSecondary {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: background rgba(0, 0, 0, 0) vs rgb(255, 255, 255) — the instances disagree, so the product has no single value here */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.btn--primary{background:var(--redBci);color:var(--white);}
-.btn--primary:hover{background:var(--color-red-bci-hover);}
-.btn--outlined{background:var(--white);border-color:var(--lightGray);color:var(--black);}
-.btn--outlined:hover{background:var(--white);border-color:var(--greyRegular);}
-.btn--text{background:transparent;color:var(--black);padding:5px 8px;}
-.btn--text:hover{background:rgba(0,0,0,.04);}
-.btn:disabled,.btn.is-disabled{opacity:.5;cursor:not-allowed;}
-.btn--sm{padding:3px 10px;font-size:13px;}
-
-/* ============================================================
-   INPUTS / FORM
-   ============================================================ */
-.field{display:flex;flex-direction:column;gap:5px;}
-.field__label{font-size:13px;font-weight:600;color:var(--black);}
-.field__label .req{color:var(--redBci);margin-left:2px;}
-.input{
-  width:100%;background:var(--white);color:var(--black);font:inherit;font-size:14px;
-  padding:8.145px 10px;border:1px solid var(--lightGray);border-radius:var(--radius-control);
+.MuiButton-containedSizeLarge {  /* measured on 2 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.input::placeholder{color:var(--greyCoolBci);}
-.input:focus{outline:none;border-color:var(--black);}
-.input.is-error{border-color:red;}
-.input:disabled,.input.is-disabled{background:var(--color-grey-disabled-bg);color:var(--black);}
-select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--greyCoolBci) 50%),linear-gradient(135deg,var(--greyCoolBci) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;}
-.textarea{min-height:80px;resize:vertical;}
-.checkbox,.radio{width:18px;height:18px;accent-color:var(--redBci);}
-.search-bar{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--lightGray);border-radius:var(--radius-control);padding:6px 10px;}
-.search-bar input{border:none;outline:none;font:inherit;font-size:14px;flex:1;background:transparent;color:var(--black);}
-
-/* ============================================================
-   TABS
-   ============================================================ */
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--greyRegular);}
-.tab{
-  font-size:14px;color:var(--greyCoolBci);padding:10px 14px;cursor:pointer;
-  border-bottom:2px solid transparent;text-transform:none;white-space:nowrap;
+.MuiButton-containedSizeMedium {  /* measured on 5 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
 }
-.tab:hover{color:var(--black);}
-.tab.is-active{color:var(--black);font-weight:700;border-bottom-color:var(--redBci);}
+.MuiButton-disableElevation {  /* measured on 8 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128) — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-endIcon {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-fullWidth {  /* measured on 2 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-icon {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-iconSizeMedium {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-iconSizeSmall {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiButton-outlined {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128), border-radius 8px vs 4px — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-outlinedBci-black {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128), border-radius 8px vs 4px — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-outlinedInherit {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border: 1px solid var(--color-grey-light-gray);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-outlinedSizeMedium {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128), border-radius 8px vs 4px — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-root {  /* measured on 8 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128) — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-sizeLarge {  /* measured on 2 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-sizeMedium {  /* measured on 6 page(s); NO MAJORITY, nothing asserted for: border 1px|rgb(232, 232, 232) vs 1px|rgb(128, 128, 128) — the instances disagree, so the product has no single value here */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-sizeSmall {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-body1);
+}
+.MuiButton-startIcon {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: color rgb(255, 255, 255) vs rgb(69, 69, 80) — the instances disagree, so the product has no single value here */
+  font-size: var(--font-size-caption);
+}
+.MuiButton-text {  /* measured on 3 page(s); ungoverned: border 1px rgb(196, 196, 196) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-textBci-black {  /* measured on 2 page(s); NO MAJORITY, nothing asserted for: background rgba(255, 255, 255, 0.6) vs rgba(0, 0, 0, 0), border-radius 8px vs 4px — the instances disagree, so the product has no single value here; ungoverned: border 1px rgb(196, 196, 196) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+/* .MuiButton-textInherit — nothing asserted. no majority: color rgb(69, 69, 80) vs rgb(63, 113, 224), border-radius 8px vs 4px, font-size 12px vs 14px.  */
+.MuiButton-textSizeMedium {  /* measured on 3 page(s); ungoverned: border 1px rgb(196, 196, 196) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiButton-textSizeSmall {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-body1);
+}
 
-/* ============================================================
-   CHIP / BADGE / STATUS
-   ============================================================ */
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:var(--radius);background:var(--backgroundBlue);color:var(--black);border:1px solid transparent;}
-.chip--outlined{background:var(--white);border-color:var(--greyRegular);}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:var(--radius);}
-.badge--success{background:color-mix(in srgb,var(--green) 14%,white);color:var(--green);}
-.badge--warning{background:var(--tortoiseLight);color:var(--tortoise);}
-.badge--brand{background:var(--redLight);color:var(--redBci);}
-.badge--muted{background:var(--gray94);color:var(--greyText);}
+/* ---- Form fields --------------------------------------------------- */
+.MuiSelect-nativeInput {  /* measured on 4 page(s); ungoverned: color rgb(0, 0, 0), border 2px rgb(118, 118, 118), font-size 13.33px */
+  background: var(--color-grey-white);
+}
+.MuiSelect-outlined {  /* measured on 4 page(s) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiSelect-select {  /* measured on 4 page(s) */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
 
-/* ============================================================
-   TABLE
-   ============================================================ */
-/* Faithful to TNLMTable.module.scss: header = greyText/bold, zebra on even rows,
-   NO row hover fill, active row = 3px red left indicator, greyTableBorder dividers. */
-.table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--greyTableBorder);border-radius:var(--radius);overflow:hidden;font-size:14px;}
-.table th,.table td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--greyTableBorder);}
-.table thead th{position:sticky;top:0;background:var(--white);font-weight:700;font-size:14px;line-height:16px;color:var(--greyText);}
-.table thead th.sortable{cursor:pointer;}
-.table tbody tr:nth-child(even){background:var(--greyTableStripped);}
-.table tbody tr.is-active td:first-child{box-shadow:inset 3px 0 0 var(--redBci);}
-.table tbody tr:last-child td{border-bottom:none;}
+/* ---- Navigation ---------------------------------------------------- */
+.MuiTabs-fixed {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTabs-flexContainer {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTabs-indicator {  /* measured on 1 page(s) */
+  background: var(--color-red-bci);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTabs-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTabs-scroller {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
 
-/* ============================================================
-   DIALOG
-   ============================================================ */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.2);display:grid;place-items:center;z-index:1300;}
-.dialog{background:var(--white);border-radius:var(--radius);max-width:816px;width:calc(100% - 32px);box-shadow:var(--shadow-2);overflow:hidden;}
-.dialog__title{padding:20px 22px;font-size:16px;font-weight:700;color:var(--redBci);border-bottom:1px solid var(--greyRegular);}
-.dialog__content{padding:var(--sp-3) 22px;}
-.dialog__actions{display:flex;justify-content:flex-end;gap:var(--sp-1);padding:21px 31px;border-top:1px solid var(--greyRegular);}
+/* ---- Data display -------------------------------------------------- */
+.MuiAvatar-circular {  /* measured on 1 page(s); ungoverned: font-size 17.5px */
+  background: var(--color-red-light);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-full);
+}
+.MuiAvatar-colorDefault {  /* measured on 9 page(s) */
+  background: var(--color-red-light);
+  color: var(--color-red-bci);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-large);
+}
+.MuiAvatar-root {  /* measured on 9 page(s) */
+  background: var(--color-red-light);
+  color: var(--color-red-bci);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-large);
+}
+.MuiAvatar-rounded {  /* measured on 9 page(s) */
+  background: var(--color-red-light);
+  color: var(--color-red-bci);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-large);
+}
+/* .MuiBadge-anchorOriginTopRight — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiBadge-anchorOriginTopRightRectangular — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiBadge-badge — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiBadge-colorError — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiBadge-invisible — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiBadge-overlapRectangular — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiBadge-root — nothing asserted. ungoverned: color rgba(0, 0, 0, 0.54), font-size 21px */
+/* .MuiBadge-standard — present on 9 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
 
-/* ============================================================
-   TOOLTIP / POPOVER
-   ============================================================ */
-/* Tooltip ink is the literal `color:"black"` (#000) in MainThemeMUI5.ts:297 — NOT grey.black
-   #454550. There is no true-black entry in the palette, so this stays a literal until the
-   missing-colours ticket decides whether to add one. */
-.tooltip{background:var(--white);border:1px solid var(--greyRegular);color:#000;font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:var(--shadow-1);}
-.tnlm-popover{background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius);box-shadow:var(--shadow-popover);overflow:hidden;}
-.tnlm-popover__header{color:var(--redBci);font-weight:600;padding:12px;border-bottom:1px solid var(--greyRegular);}
-.tnlm-popover__body{color:var(--black);padding:12px;}
-.tnlm-popover__footer{color:var(--black);padding:12px;border-top:1px solid var(--greyRegular);}
+/* ---- Disclosure & overlay ------------------------------------------ */
+.MuiAccordion-gutters {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordion-region {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordion-root {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordion-rounded {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiDrawer-modal {  /* measured on 8 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiDrawer-paper {  /* measured on 8 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiDrawer-paperAnchorLeft {  /* measured on 8 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiDrawer-root {  /* measured on 8 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
 
-/* ============================================================
-   ALERT
-   ============================================================ */
-.alert{display:flex;gap:10px;padding:10px 14px;border-radius:var(--radius-control);font-size:13px;color:var(--black);}
-.alert--success{background:var(--alertSuccessBg);}
-.alert--info{background:var(--alertInfoBg);border:1px solid var(--alertInfoBd);}
-.alert--warning{background:var(--alertWarnBg);border:1px solid var(--alertWarnBd);}
+/* ---- Other --------------------------------------------------------- */
+.Mui-expanded {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.Mui-readOnly {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.Mui-selected {  /* measured on 1 page(s); ungoverned: font-size 12.25px */
+  color: var(--color-grey-black);
+}
+.MuiAccordionDetails-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordionSummary-content {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordionSummary-contentGutters {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordionSummary-expandIconWrapper {  /* measured on 1 page(s); ungoverned: color rgba(0, 0, 0, 0.54) */
+  border: 1px solid var(--color-grey-light-gray);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordionSummary-gutters {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiAccordionSummary-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiBackdrop-root {  /* measured on 9 page(s); ungoverned: background rgba(0, 0, 0, 0.5) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiBox-root {  /* measured on 12 page(s) */
+  color: var(--color-semantic-blue);
+  font-size: var(--font-size-caption);
+}
+.MuiButtonBase-root {  /* measured on 12 page(s); ungoverned: color rgba(0, 0, 0, 0.54), font-size 21px */
+  border-radius: var(--radius-full);
+}
+.MuiChip-colorDefault {  /* measured on 1 page(s); ungoverned: background rgba(0, 0, 0, 0.08), font-size 10.5px */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+}
+.MuiChip-colorInfo {  /* measured on 2 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-grey-background-blue);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+}
+.MuiChip-colorPrimary {  /* measured on 8 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiChip-colorWarning {  /* measured on 1 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-semantic-tortoise);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiChip-filled {  /* measured on 9 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiChip-filledDefault {  /* measured on 1 page(s); ungoverned: background rgba(0, 0, 0, 0.08), font-size 10.5px */
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+}
+.MuiChip-filledInfo {  /* measured on 2 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-grey-background-blue);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+}
+.MuiChip-filledPrimary {  /* measured on 8 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiChip-filledWarning {  /* measured on 1 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-semantic-tortoise);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiChip-label {  /* measured on 9 page(s); ungoverned: font-size 11.38px */
+  color: var(--color-grey-white);
+}
+.MuiChip-labelSmall {  /* measured on 9 page(s); ungoverned: font-size 11.38px */
+  color: var(--color-grey-white);
+}
+.MuiChip-root {  /* measured on 9 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiChip-sizeSmall {  /* measured on 9 page(s); ungoverned: font-size 11.38px */
+  background: var(--color-red-bci);
+  color: var(--color-grey-white);
+  border-radius: var(--radius-base);
+}
+.MuiCircularProgress-circle {  /* measured on 9 page(s) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiCircularProgress-circleIndeterminate {  /* measured on 9 page(s) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiCircularProgress-colorInherit {  /* measured on 9 page(s) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiCircularProgress-indeterminate {  /* measured on 9 page(s) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiCircularProgress-root {  /* measured on 9 page(s) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiCircularProgress-svg {  /* measured on 9 page(s) */
+  color: var(--color-grey-white);
+  font-size: var(--font-size-caption);
+}
+.MuiCollapse-entered {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiCollapse-root {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiCollapse-vertical {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiCollapse-wrapper {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiCollapse-wrapperInner {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiContainer-root {  /* measured on 9 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+/* .MuiDivider-fullWidth — present on 10 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiDivider-root — present on 10 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+.MuiFormControl-fullWidth {  /* measured on 5 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiFormControl-root {  /* measured on 8 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiFormLabel-colorPrimary {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiFormLabel-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiGrid-container {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid-grid-xs-12 {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid-item {  /* measured on 2 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid-root {  /* measured on 3 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid-spacing-xs-8 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-container {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-direction-xs-row {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-grid-md-4 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-grid-md-8 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-grid-sm-6 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-grid-xs-12 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-grid-xs-6 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiGrid2-spacing-xs-2 {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiIconButton-root {  /* measured on 10 page(s); ungoverned: color rgba(0, 0, 0, 0.54), font-size 21px */
+  border-radius: var(--radius-full);
+}
+.MuiIconButton-sizeLarge {  /* measured on 2 page(s); ungoverned: color rgba(0, 0, 0, 0.54), font-size 24.5px */
+  border-radius: var(--radius-full);
+}
+.MuiIconButton-sizeMedium {  /* measured on 8 page(s); ungoverned: color rgba(0, 0, 0, 0.54), font-size 21px */
+  border-radius: var(--radius-full);
+}
+.MuiIconButton-sizeSmall {  /* measured on 9 page(s); ungoverned: color rgba(0, 0, 0, 0.54), font-size 15.75px */
+  border-radius: var(--radius-full);
+}
+/* .MuiInputAdornment-outlined — present on 3 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiInputAdornment-positionEnd — present on 3 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiInputAdornment-positionStart — present on 1 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiInputAdornment-root — present on 3 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+/* .MuiInputAdornment-sizeMedium — present on 3 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+.MuiInputBase-adornedEnd {  /* measured on 4 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiInputBase-adornedStart {  /* measured on 3 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiInputBase-colorPrimary {  /* measured on 9 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiInputBase-formControl {  /* measured on 8 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiInputBase-fullWidth {  /* measured on 2 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiInputBase-input {  /* measured on 9 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiInputBase-inputAdornedEnd {  /* measured on 4 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiInputBase-inputAdornedStart {  /* measured on 3 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiInputBase-readOnly {  /* measured on 1 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiInputBase-root {  /* measured on 9 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiLink-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiLink-underlineAlways {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiListItem-gutters {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiListItem-padding {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiListItem-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiListItemAvatar-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiListItemText-multiline {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiListItemText-primary {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiListItemText-root {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiModal-backdrop {  /* measured on 8 page(s); ungoverned: background rgba(0, 0, 0, 0.5) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiModal-hidden {  /* measured on 8 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiModal-root {  /* measured on 8 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiOutlinedInput-input {  /* measured on 9 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiOutlinedInput-notchedOutline {  /* measured on 9 page(s) */
+  color: var(--color-grey-black);
+  border: 1px solid var(--color-grey-light-gray);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiOutlinedInput-root {  /* measured on 9 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiPaper-elevation {  /* measured on 8 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiPaper-elevation1 {  /* measured on 4 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-caption);
+}
+.MuiPaper-elevation16 {  /* measured on 8 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiPaper-root {  /* measured on 8 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiPaper-rounded {  /* measured on 4 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-caption);
+}
+/* .MuiPopper-root — present on 1 page(s); no visible instance
+   in the offline render, so nothing is measured and nothing is asserted. */
+.MuiStack-root {  /* measured on 11 page(s) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border: 1px solid var(--color-grey-gray94);
+  font-size: var(--font-size-caption);
+}
+.MuiTab-root {  /* measured on 1 page(s); ungoverned: font-size 12.25px */
+  color: var(--color-grey-black);
+}
+.MuiTab-textColorPrimary {  /* measured on 1 page(s); ungoverned: font-size 12.25px */
+  color: var(--color-grey-black);
+}
+.MuiTextField-root {  /* measured on 7 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTouchRipple-root {  /* measured on 12 page(s); ungoverned: color rgba(0, 0, 0, 0.54), font-size 21px */
+  border-radius: var(--radius-full);
+}
+.MuiTypography-alignRight {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiTypography-body1 {  /* measured on 10 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiTypography-body2 {  /* measured on 4 page(s); ungoverned: font-size 13.01px */
+  color: var(--color-grey-black);
+}
+.MuiTypography-body3 {  /* measured on 1 page(s) */
+  color: var(--color-grey-text);
+  font-size: var(--font-size-body3);
+}
+.MuiTypography-caption {  /* measured on 9 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTypography-h5 {  /* measured on 1 page(s); ungoverned: font-size 21px */
+  color: var(--color-brand-plum);
+}
+.MuiTypography-inherit {  /* measured on 1 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTypography-large {  /* measured on 1 page(s); ungoverned: font-size 20.02px */
+  color: var(--color-grey-black);
+}
+.MuiTypography-noWrap {  /* measured on 9 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiTypography-root {  /* measured on 12 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-subtitle2);
+}
+.MuiTypography-small {  /* measured on 1 page(s) */
+  color: var(--color-grey-text);
+  font-size: var(--font-size-small);
+}
+.MuiTypography-subtitle1 {  /* measured on 4 page(s); ungoverned: font-size 17.99px */
+  color: var(--color-grey-black);
+}
+.MuiTypography-subtitle2 {  /* measured on 9 page(s) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-subtitle2);
+}
+.MuiTypography-xLarge {  /* measured on 1 page(s); ungoverned: font-size 21.99px */
+  color: var(--color-grey-black);
+}
 
-/* ============================================================
-   PAGINATION
-   ============================================================ */
-.pagination{display:inline-flex;align-items:center;gap:6px;}
-.pagination .pg{min-width:32px;height:32px;display:grid;place-items:center;background:var(--white);border:1px solid var(--greyRegular);border-radius:var(--radius-control);cursor:pointer;font-size:13px;color:var(--black);}
-.pagination .pg.is-selected{border-color:var(--redBci);}
-.pagination .pg--edge{background:var(--redBci);color:var(--white);border-color:var(--redBci);}
-.pagination .pg--edge.is-disabled{background:var(--white);border-color:var(--greyRegular);color:var(--greyText);}
-
-/* ============================================================
-   ICON PLACEHOLDER  (substitute for tnlm-icon font)
-   ============================================================ */
-.icon{display:inline-grid;place-items:center;color:currentColor;}
-.icon svg{width:1em;height:1em;display:block;}
-.icon--12{font-size:12px;} .icon--sec{font-size:19px;} /* size 1.2 */ .icon--nav{font-size:29px;} /* size 1.8 */
-
-/* ---------- scrollbar ---------- */
-.scrollbar-style::-webkit-scrollbar{width:8px;height:8px;}
-.scrollbar-style::-webkit-scrollbar-track{background:transparent;}
-.scrollbar-style::-webkit-scrollbar-thumb{background:var(--color-scrollbar-thumb);border-radius:15px;}
-.scrollbar-style::-webkit-scrollbar-thumb:hover{background:var(--color-scrollbar-thumb-hover);}
-
-/* ---------- helpers ---------- */
-.row{display:flex;gap:var(--sp-2);} .col{display:flex;flex-direction:column;gap:var(--sp-2);}
-.between{justify-content:space-between;} .items-center{align-items:center;} .grow{flex:1;min-width:0;}
-.gap-1{gap:var(--sp-1);} .gap-15{gap:var(--sp-15);} .wrap{flex-wrap:wrap;}
+/* ---- Only present in a captured STATE ---------------------------- */
+/* 28 family/families across 5 page(s) that the default
+   capture never shows. Measured from the state baseline itself, never inferred:
+   the comment on each names the state it was seen in. A selector here governs the
+   component wherever it appears — this file says WHAT it looks like, not WHEN the
+   product shows it, because a capture cannot prove the mechanism that reveals it. */
+.Mui-checked {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-red-bci);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+}
+.Mui-error {  /* only rendered in: empty-submit (page login) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.Mui-focusVisible {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences); ungoverned: background rgba(255, 0, 0, 0.2) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.Mui-focused {  /* only rendered in: empty-submit (page login); sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body1);
+}
+.MuiBackdrop-invisible {  /* only rendered in: avatar-menu, bid-close-date, filter-location, filter-location-active, filter-location-collapsed-selected, filter-location-expanded, filter-posting-type, filter-value, keyword-info (page dashboard); sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiFormControlLabel-label {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiFormControlLabel-labelPlacementEnd {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiFormControlLabel-root {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiFormGroup-root {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiFormHelperText-contained {  /* only rendered in: empty-submit (page login) */
+  color: var(--color-red-bci);
+  font-size: var(--font-size-caption);
+}
+.MuiFormHelperText-root {  /* only rendered in: empty-submit (page login) */
+  color: var(--color-red-bci);
+  font-size: var(--font-size-caption);
+}
+.MuiFormHelperText-sizeMedium {  /* only rendered in: empty-submit (page login) */
+  color: var(--color-red-bci);
+  font-size: var(--font-size-caption);
+}
+.MuiList-padding {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiList-root {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiMenu-list {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiMenu-paper {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-caption);
+}
+.MuiMenu-root {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiMenuItem-gutters {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences); ungoverned: background rgba(255, 0, 0, 0.2) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiMenuItem-root {  /* only rendered in: sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences); ungoverned: background rgba(255, 0, 0, 0.2) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-body1);
+}
+.MuiPaper-elevation0 {  /* only rendered in: filter-location, filter-location-active, filter-location-collapsed-selected, filter-location-expanded (page dashboard) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-caption);
+}
+.MuiPaper-elevation8 {  /* only rendered in: avatar-menu, bid-close-date, filter-location, filter-location-active, filter-location-collapsed-selected, filter-location-expanded, filter-posting-type, filter-value, keyword-info (page dashboard); sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-caption);
+}
+.MuiPopover-paper {  /* only rendered in: avatar-menu, bid-close-date, filter-location, filter-location-active, filter-location-collapsed-selected, filter-location-expanded, filter-posting-type, filter-value, keyword-info (page dashboard); sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences) */
+  background: var(--color-grey-white);
+  color: var(--color-grey-black);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-caption);
+}
+.MuiPopover-root {  /* only rendered in: avatar-menu, bid-close-date, filter-location, filter-location-active, filter-location-collapsed-selected, filter-location-expanded, filter-posting-type, filter-value, keyword-info (page dashboard); sort-menu (page project-tracker); sort-menu (page search); languages-select-open, timezone-select-open (page settings-preferences); 3 of 4 page(s) agree, differs on: dashboard */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiRadio-colorPrimary {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-red-bci);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+}
+.MuiRadio-root {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-red-bci);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+}
+.MuiRadioGroup-root {  /* only rendered in: filter-posting-type (page dashboard) */
+  color: var(--color-grey-black);
+  font-size: var(--font-size-caption);
+}
+.MuiSvgIcon-fontSizeMedium {  /* only rendered in: filter-posting-type (page dashboard); ungoverned: font-size 21px */
+  color: var(--color-red-bci);
+}
+.MuiSvgIcon-root {  /* only rendered in: filter-posting-type (page dashboard); ungoverned: font-size 21px */
+  color: var(--color-red-bci);
+}
