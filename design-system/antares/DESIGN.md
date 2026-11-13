@@ -1025,7 +1025,7 @@ The tier split lives in the pages, not here: `/main/dashboard` renders the core 
 - **Do** take `css_var` from `build/tokens.flat.json` (`"--" + key`); **don't** kebab-case a name by hand, write a raw hex where a token holds the value, or use the legacy `master-design` names (`--space-*`, `--color-brand-DEFAULT`, `--radius-md`) — they belong to a different, superseded build.
 - **Don't** round an ungoverned measurement to the nearest token — record the measured value.
 - **Do** use `color-brand-*` for BidOcean identity (logos, auth screens) and `color-red-bci` for in-app controls; **don't** swap them.
-- **Do** use icons by their shared-set name (`icons.json → name`, file in `design-system/_shared/icons/`) and render them the way production does, `<i class="tnlm-font <class>">`; **don't** use an icon `ds.json → icons[]` does not adopt.
+- **Do** use icons by their tnlm name (`icons.json → name`, file in `design-system/antares/assets/icons/`) and render them the way production does, `<i class="tnlm-font <class>">`; **don't** use an icon that is not in `ds.json → icons[]` — to add one the app does not use yet, pin it in `ds.json → iconsPinned[]` and run `npm run build:icons`.
 - **Don't** load a second font family or extra Roboto weights: production ships Roboto 300/400/700/900 only.
 
 ## Iconography

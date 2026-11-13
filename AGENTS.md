@@ -7,13 +7,14 @@ This is the executable rulebook every agent working in this repo follows, and it
 ```
 products/master-design/<product>/design-<platform>/<page>/   index.html · handoff.html · meta.json · assets/
 design-system/<ds>/                                          README.md (provenance) · ds.json · tokens.json · themes/ · components/ · assets/ · _proposed/ · build/ · DESIGN.md (generated context, google-labs-code/design.md format) · icons.json + media.json (only when the DS ships its own icon/asset set instead of _shared/)
+design-system/<ds>/assets/icons/                             the DS's OWN icon files — every DS has one. atlas · antares: GENERATED subset of _shared/icons/ (build-ds-icons.mjs); nextgen · cirrus: the product's own set (gen_assets.py)
 design-system/<ds>/components/                               <ds>.css (component layer a page links) · index.html (live gallery)
-design-system/_shared/                                       icons/ · assets.json · media/ · media.json · _proposed/   (assets used by >1 DS)
+design-system/_shared/                                       icons/ (the FULL 214-glyph tnlm set — source for build-ds-icons, not read by pages) · assets.json · media/ · media.json · _proposed/   (assets used by >1 DS)
 reference/<product>/<page>[-<state>]/                        design-capture-agent's 1:1 production snapshots (read-only)
 sprints/<sprint>/<TICKET>/                                   immutable snapshot: ticket.json + exact page copies
 templates/page/                                              blank per-page anatomy (the format spec — copy to start a page)
 templates/sprint-ticket/ticket.json                          contract for the sprint snapshot record
-scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · extract-assets · test-handoff-validator · build-pages-site)
+scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · build-ds-icons · extract-assets · test-handoff-validator · build-pages-site)
 registry.json                                                GENERATED index (build-registry.mjs) — meta.json is the source of truth
 ```
 
@@ -76,8 +77,8 @@ Two 1.2 rules that were never about the manifest version and still hold: **read 
 
 | Situation | Action |
 | --- | --- |
-| Icon already adopted by the page's DS | Use it — reference `_shared/icons/`. |
-| Icon in `_shared/` but not adopted by this DS | Add its name to the DS's `ds.json` → `icons[]` (+ note in PR). |
+| Icon already in the page's DS | Use it — reference `design-system/<ds>/assets/icons/` (the path is `icons.json` → `file`). |
+| Icon in `_shared/icons/` but not in this DS's folder (the app does not use it yet) | Add its name to the DS's `ds.json` → `iconsPinned[]`, run `npm run build:icons` (+ note in PR). Never copy the file by hand and never edit `icons[]` — both are generated. |
 | Icon does not exist anywhere | Create `_shared/_proposed/icon-<name>.svg`. Do NOT register it yet. Mark NET-NEW. |
 | Illustration / logo / mask / feature art | **Not an icon** — resolve from `_shared/media.json` (shared) or `design-system/<ds>/media.json` (product-specific), by the DS `name`, and check it is in `ds.json` → `media[]`. |
 | That asset does not exist anywhere | It is art, so it comes from the front-end or the designer, never from `_shared/icons/`. Add it upstream in `frontendweb_react_tnlm` and re-run `npm run build:assets`, or park it in `_shared/_proposed/` and mark NET-NEW. |
@@ -87,7 +88,9 @@ Two 1.2 rules that were never about the manifest version and still hold: **read 
 
 Promotion out of `_proposed/` is never part of the ticket PR — it is a separate follow-up on the design owner's explicit instruction.
 
-**`_shared/icons/` and `_shared/media/` are GENERATED — never drop a file into either by hand.** `extract-icons.mjs` opens with `fs.rmSync` on `icons/` and `extract-assets.mjs` does the same to `media/`, so a hand-added file disappears at the next refresh with no error, and both scripts overwrite their `ds.json` array wholesale (`icons[]`, `media[]`) so hand-added adoptions go too. The source of truth is upstream: the IcoMoon project for icons, `frontendweb_react_tnlm/apps/*/src/assets/` for media. Fix it there, then re-run. The two scripts are read-modify-write on `ds.json` and so compose in either order.
+**`_shared/icons/` and `_shared/media/` are GENERATED — never drop a file into either by hand.** `extract-icons.mjs` opens with `fs.rmSync` on `icons/` and `extract-assets.mjs` does the same to `media/`, so a hand-added file disappears at the next refresh with no error, and `extract-assets.mjs` overwrites `ds.json` → `media[]` wholesale so hand-added adoptions go too. The source of truth is upstream: the IcoMoon project for icons, `frontendweb_react_tnlm/apps/*/src/assets/` for media. Fix it there, then re-run.
+
+**Each tnlm-font DS carries its own icon folder** (decided 2026-11-11). `design-system/atlas/assets/icons/` and `design-system/antares/assets/icons/` hold only the glyphs their app uses — byte-identical copies of `_shared/icons/`, same `icon-<name>.svg` filenames — and `ds.json` → `icons[]` lists exactly that folder. Both are written by `scripts/build-ds-icons.mjs` (`npm run build:icons`), which takes the union of (1) what `apps/<app>/src` renders at `frontendweb_react_tnlm` `origin/master` (read with `git archive`, never the local checkout), (2) what production captures saw (`icons.json`, including its `unresolved[]`), and (3) the hand-maintained `ds.json` → `iconsPinned[]`; `ds.json` → `iconsProvenance` records the commit and counts. A glyph name that is also an English word (`bold`, `login`, `number`) counts only in an icon context, never as a bare string. `_shared/icons/` stays the full 214-glyph set because both apps ship the whole font and it is the source the folders are copied from; an icon neither app uses lives only there. Refresh order: `extract-icons.mjs` (artwork) → `npm run build:icons` (per-DS subset) → `gen_assets.py` (agents workspace, capture index). `npm run check` runs `build-ds-icons.mjs --check`, which fails on a missing, extra or hand-edited file and on `icons[]` disagreeing with the folder or with `icons.json`. The 60 glyphs both apps use exist in both folders on purpose: a DS's folder is its complete icon set, so neither DS reads the other's.
 
 **The two sets are different asset classes and the type prefix is what keeps them apart.** `icons/` is 214 monochrome 24×24 `currentColor` font glyphs; `media/` is multi-colour art with varied viewBox and no counterpart in the `tnlm-icon` font. Eleven media files kebab down to a name that already exists as a glyph (`arrow-down`, `briefcase`, `lock`, `task`, `export`, …), so `img-arrow-down` and `icon-arrow-down` are different assets. Never derive one name from the other, and read `fe_path` / `fe_class` from the index rather than inferring it from a filename.
 
