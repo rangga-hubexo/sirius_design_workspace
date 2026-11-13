@@ -14,7 +14,7 @@ reference/<product>/<page>[-<state>]/                        design-capture-agen
 sprints/<sprint>/<TICKET>/                                   immutable snapshot: ticket.json + exact page copies
 templates/page/                                              blank per-page anatomy (the format spec — copy to start a page)
 templates/sprint-ticket/ticket.json                          contract for the sprint snapshot record
-scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · build-ds-icons · extract-assets · test-handoff-validator)
+scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · build-ds-icons · extract-assets · test-handoff-validator · build-pages-site)
 registry.json                                                GENERATED index (build-registry.mjs) — meta.json is the source of truth
 ```
 
