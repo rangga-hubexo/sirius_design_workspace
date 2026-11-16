@@ -138,34 +138,13 @@ spacing:
   spacing-15: "12px"
   spacing-05: "4px"
 components:
-  MuiButton-colorBci-black:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-colorInherit:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-colorPrimary:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-colorSecondary:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-contained:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
+  MuiButton-colorBci-black: {}
+  MuiButton-colorPrimary: {}
+  MuiButton-colorSecondary: {}
   MuiButton-containedBci-black:
     backgroundColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-control}"
-  MuiButton-containedInherit:
-    rounded: "{rounded.radius-base}"
-  MuiButton-containedPrimary:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
+  MuiButton-containedPrimary: {}
   MuiButton-containedSecondary:
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
@@ -173,75 +152,28 @@ components:
     backgroundColor: "{colors.color-red-bci}"
     textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-control}"
-  MuiButton-containedSizeMedium:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
   MuiButton-containedSizeSmall:
     backgroundColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-control}"
-  MuiButton-disableElevation:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
   MuiButton-endIcon:
     textColor: "{colors.color-grey-black}"
-  MuiButton-fullWidth:
-    backgroundColor: "{colors.color-red-bci}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-icon:
-    textColor: "{colors.color-grey-black}"
-  MuiButton-iconSizeMedium:
-    textColor: "{colors.color-grey-black}"
-  MuiButton-iconSizeSmall:
-    textColor: "{colors.color-grey-black}"
-  MuiButton-outlined:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
+  MuiButton-iconSizeMedium: {}
+  MuiButton-outlined: {}
   MuiButton-outlinedBci-black:
     backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-outlinedInherit:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
+  MuiButton-outlinedInherit: {}
   MuiButton-outlinedSecondary:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-cool-bci}"
     rounded: "{rounded.radius-control}"
-  MuiButton-outlinedSizeMedium:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
+  MuiButton-outlinedSizeMedium: {}
   MuiButton-outlinedSizeSmall:
     backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-red-bci}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-root:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-control}"
   MuiButton-sizeLarge:
     backgroundColor: "{colors.color-red-bci}"
     textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-control}"
-  MuiButton-sizeMedium:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-sizeSmall:
-    backgroundColor: "{colors.color-grey-white}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-startIcon:
-    textColor: "{colors.color-grey-black}"
-  MuiButton-text:
-    textColor: "{colors.color-grey-black}"
   MuiButton-textBci-black:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-textInherit:
     textColor: "{colors.color-grey-black}"
   MuiButton-textPrimary:
     textColor: "{colors.color-red-bci}"
@@ -250,27 +182,16 @@ components:
     backgroundColor: "{colors.color-grey-black}"
     textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
-  MuiButton-textSizeMedium:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiButton-textSizeSmall:
-    textColor: "{colors.color-grey-black}"
-  MuiRadio-colorPrimary:
-    textColor: "{colors.color-red-bci}"
-  MuiRadio-root:
-    textColor: "{colors.color-red-bci}"
-  MuiRadio-sizeSmall:
-    textColor: "{colors.color-red-bci}"
+  MuiButton-textSizeMedium: {}
+  MuiRadio-colorPrimary: {}
+  MuiRadio-root: {}
+  MuiRadio-sizeSmall: {}
   MuiSelect-multiple:
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
-  MuiSelect-nativeInput:
-    backgroundColor: "{colors.color-grey-white}"
   MuiSelect-outlined:
-    textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiSelect-select:
-    textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiSwitch-colorPrimary:
     textColor: "{colors.color-grey-white}"
@@ -296,26 +217,15 @@ components:
   MuiTabs-flexContainer:
     textColor: "{colors.color-grey-black}"
   MuiTabs-indicator:
-    backgroundColor: "{colors.color-red-bci}"
     textColor: "{colors.color-grey-black}"
   MuiTabs-root:
     textColor: "{colors.color-grey-black}"
   MuiTabs-scroller:
     textColor: "{colors.color-grey-black}"
-  MuiAvatar-circular:
-    textColor: "{colors.color-grey-white}"
-  MuiAvatar-colorDefault:
-    backgroundColor: "{colors.color-red-light}"
-    textColor: "{colors.color-red-bci}"
-    rounded: "{rounded.radius-control}"
-  MuiAvatar-root:
-    backgroundColor: "{colors.color-red-light}"
-    textColor: "{colors.color-red-bci}"
-    rounded: "{rounded.radius-control}"
+  MuiAvatar-circular: {}
   MuiAvatar-rounded:
     backgroundColor: "{colors.color-red-light}"
     textColor: "{colors.color-red-bci}"
-    rounded: "{rounded.radius-control}"
   MuiBadge-anchorOriginTopRight:
     textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-pill}"
@@ -354,8 +264,7 @@ components:
     rounded: "{rounded.radius-base}"
   MuiAlert-colorInfo:
     rounded: "{rounded.radius-control}"
-  MuiAlert-icon:
-    textColor: "{colors.color-grey-black}"
+  MuiAlert-icon: {}
   MuiAlert-root:
     rounded: "{rounded.radius-control}"
   MuiAlert-standard:
@@ -415,25 +324,13 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiDrawer-root:
     textColor: "{colors.color-grey-black}"
-  Mui-checked:
-    textColor: "{colors.color-red-bci}"
-  Mui-disabled:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
+  Mui-checked: {}
   Mui-error:
     backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
-  Mui-expanded:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
+  Mui-expanded: {}
   Mui-readOnly:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  Mui-selected:
     textColor: "{colors.color-grey-black}"
   MuiAccordionDetails-root:
     textColor: "{colors.color-grey-black}"
@@ -446,14 +343,8 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiAccordionSummary-root:
     textColor: "{colors.color-grey-black}"
-  MuiBackdrop-root:
-    textColor: "{colors.color-grey-white}"
-  MuiBox-root:
-    textColor: "{colors.color-semantic-blue}"
-  MuiButtonBase-root: {}
   MuiChip-colorDefault:
     textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
   MuiChip-colorInfo:
     backgroundColor: "{colors.color-grey-background-blue}"
     textColor: "{colors.color-grey-black}"
@@ -462,13 +353,8 @@ components:
     backgroundColor: "{colors.color-red-bci}"
     textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
-  MuiChip-filled:
-    backgroundColor: "{colors.color-grey-background-blue}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
   MuiChip-filledDefault:
     textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
   MuiChip-filledInfo:
     backgroundColor: "{colors.color-grey-background-blue}"
     textColor: "{colors.color-grey-black}"
@@ -481,22 +367,12 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiChip-iconSmall:
     textColor: "{colors.color-grey-black}"
-  MuiChip-label:
-    textColor: "{colors.color-grey-black}"
   MuiChip-labelMedium:
     textColor: "{colors.color-grey-black}"
-  MuiChip-labelSmall:
-    textColor: "{colors.color-grey-white}"
-  MuiChip-root:
-    backgroundColor: "{colors.color-grey-background-blue}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
   MuiChip-sizeMedium:
     backgroundColor: "{colors.color-grey-background-blue}"
     textColor: "{colors.color-grey-black}"
   MuiChip-sizeSmall:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-base}"
   MuiCircularProgress-circle:
     textColor: "{colors.color-grey-white}"
@@ -510,23 +386,6 @@ components:
     textColor: "{colors.color-grey-white}"
   MuiCircularProgress-svg:
     textColor: "{colors.color-grey-white}"
-  MuiCollapse-entered:
-    textColor: "{colors.color-grey-black}"
-  MuiCollapse-horizontal:
-    textColor: "{colors.color-grey-black}"
-  MuiCollapse-root:
-    textColor: "{colors.color-grey-black}"
-  MuiCollapse-vertical:
-    textColor: "{colors.color-grey-black}"
-  MuiCollapse-wrapper:
-    textColor: "{colors.color-grey-black}"
-  MuiCollapse-wrapperInner:
-    textColor: "{colors.color-grey-black}"
-  MuiContainer-maxWidthLg:
-    textColor: "{colors.color-grey-black}"
-  MuiContainer-root:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
   MuiDialogActions-root:
     textColor: "{colors.color-grey-black}"
   MuiDialogActions-spacing:
@@ -539,8 +398,7 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiFormControl-root:
     textColor: "{colors.color-grey-black}"
-  MuiFormControlLabel-label:
-    textColor: "{colors.color-grey-black}"
+  MuiFormControlLabel-label: {}
   MuiFormControlLabel-labelPlacementEnd:
     textColor: "{colors.color-grey-black}"
   MuiFormControlLabel-labelPlacementStart:
@@ -555,111 +413,17 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiFormLabel-root:
     textColor: "{colors.color-grey-black}"
-  MuiGrid-container:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-md-12:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-md-6:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-sm-12:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-sm-3:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-sm-4:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-sm-6:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-sm-8:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-xs-12:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-grid-xs-2:
-    textColor: "{colors.color-grey-text}"
-  MuiGrid-grid-xs-6:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-item:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-root:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-spacing-xs-1:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-spacing-xs-2:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-spacing-xs-4:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid-spacing-xs-8:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-container:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-direction-xs-row:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-sm-12:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-sm-4:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-sm-6:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-sm-8:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-tablet-3:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-xs-12:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-xs-4:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-xs-6:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-grid-xs-8:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-root:
-    textColor: "{colors.color-grey-black}"
-  MuiGrid2-spacing-xs-2:
-    textColor: "{colors.color-grey-black}"
-  MuiIconButton-root: {}
   MuiIconButton-sizeLarge: {}
-  MuiIconButton-sizeMedium: {}
-  MuiIconButton-sizeSmall: {}
-  MuiInputBase-adornedEnd:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
   MuiInputBase-adornedStart:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiInputBase-colorPrimary:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiInputBase-formControl:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
   MuiInputBase-fullWidth:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiInputBase-input:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiInputBase-inputAdornedEnd:
     textColor: "{colors.color-grey-black}"
   MuiInputBase-inputAdornedStart:
     textColor: "{colors.color-grey-black}"
-  MuiInputBase-inputMultiline:
-    textColor: "{colors.color-grey-black}"
   MuiInputBase-multiline:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiInputBase-readOnly:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiInputBase-root:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
   MuiLink-root:
     textColor: "{colors.color-grey-black}"
   MuiLink-underlineAlways:
@@ -668,78 +432,34 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiList-root:
     textColor: "{colors.color-grey-black}"
-  MuiListItem-gutters:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiListItem-padding:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiListItem-root:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiListItemAvatar-root:
-    textColor: "{colors.color-grey-black}"
-  MuiListItemText-multiline:
-    textColor: "{colors.color-grey-black}"
-  MuiListItemText-primary:
-    textColor: "{colors.color-grey-black}"
-  MuiListItemText-root:
-    textColor: "{colors.color-grey-black}"
-  MuiListItemText-secondary:
-    textColor: "{colors.color-grey-text}"
-  MuiModal-backdrop:
-    textColor: "{colors.color-grey-black}"
-  MuiModal-hidden:
-    textColor: "{colors.color-grey-black}"
-  MuiModal-root:
-    textColor: "{colors.color-grey-black}"
-  MuiOutlinedInput-input:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiOutlinedInput-notchedOutline:
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiOutlinedInput-root:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
+  MuiListItem-gutters: {}
+  MuiListItem-padding: {}
+  MuiListItem-root: {}
+  MuiListItemAvatar-root: {}
+  MuiListItemText-multiline: {}
+  MuiListItemText-root: {}
   MuiPaginationItem-icon:
     textColor: "{colors.color-grey-black}"
   MuiPaginationItem-outlined:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiPaginationItem-page:
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiPaginationItem-previousNext:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiPaginationItem-root:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiPaginationItem-rounded:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiPaginationItem-sizeMedium:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-control}"
-  MuiPaper-elevation:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
-  MuiPaper-elevation0:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-control}"
   MuiPaper-elevation1:
-    backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
   MuiPaper-elevation16:
     backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
@@ -747,23 +467,6 @@ components:
     backgroundColor: "{colors.color-grey-white}"
     textColor: "{colors.color-grey-black}"
     rounded: "{rounded.radius-base}"
-  MuiPaper-root:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
-  MuiPaper-rounded:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-    rounded: "{rounded.radius-base}"
-  MuiStack-root:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-  MuiSvgIcon-fontSizeMedium:
-    textColor: "{colors.color-grey-black}"
-  MuiSvgIcon-fontSizeSmall:
-    textColor: "{colors.color-red-bci}"
-  MuiSvgIcon-root:
-    textColor: "{colors.color-grey-black}"
   MuiTab-fullWidth:
     textColor: "{colors.color-grey-black}"
   MuiTab-iconWrapper:
@@ -776,27 +479,11 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiTableBody-root:
     textColor: "{colors.color-grey-black}"
-  MuiTableCell-alignCenter:
-    backgroundColor: "{colors.color-grey-white}"
-  MuiTableCell-alignLeft:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-text}"
-  MuiTableCell-body:
-    textColor: "{colors.color-grey-black}"
   MuiTableCell-footer:
     textColor: "{colors.color-grey-black}"
-  MuiTableCell-head:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-  MuiTableCell-root:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
-  MuiTableCell-sizeMedium:
-    backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-black}"
+  MuiTableCell-head: {}
   MuiTableCell-stickyHeader:
     backgroundColor: "{colors.color-grey-white}"
-    textColor: "{colors.color-grey-text}"
   MuiTableContainer-root:
     textColor: "{colors.color-grey-black}"
   MuiTableFooter-root:
@@ -812,28 +499,18 @@ components:
   MuiTextField-root:
     textColor: "{colors.color-grey-black}"
   MuiToggleButton-root:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
   MuiToggleButton-sizeMedium:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
   MuiToggleButton-standard:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
   MuiToggleButtonGroup-firstButton:
     backgroundColor: "{colors.color-red-bci}"
     textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
   MuiToggleButtonGroup-grouped:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
   MuiToggleButtonGroup-groupedHorizontal:
-    backgroundColor: "{colors.color-red-bci}"
-    textColor: "{colors.color-grey-white}"
     rounded: "{rounded.radius-base}"
   MuiToggleButtonGroup-lastButton:
     textColor: "{colors.color-grey-cool-bci}"
@@ -847,38 +524,76 @@ components:
     textColor: "{colors.color-grey-black}"
   MuiToolbar-root:
     textColor: "{colors.color-grey-black}"
-  MuiTouchRipple-root: {}
-  MuiTypography-alignCenter: {}
   MuiTypography-alignRight:
     textColor: "{colors.color-grey-black}"
-  MuiTypography-body1:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-body2:
-    textColor: "{colors.color-grey-text}"
   MuiTypography-body3:
     textColor: "{colors.color-grey-text}"
-  MuiTypography-caption:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-h5:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-h6:
-    textColor: "{colors.color-red-bci}"
   MuiTypography-inherit:
     textColor: "{colors.color-grey-black}"
   MuiTypography-large:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-noWrap:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-root:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-subtitle1:
-    textColor: "{colors.color-grey-black}"
-  MuiTypography-subtitle2:
     textColor: "{colors.color-grey-black}"
   MuiTypography-xLarge:
     textColor: "{colors.color-grey-black}"
   MuiTypography-xxLarge:
     textColor: "{colors.color-grey-black}"
+  Mui-focusVisible:
+    textColor: "{colors.color-grey-black}"
+  Mui-focused:
+    backgroundColor: "{colors.color-grey-white}"
+    textColor: "{colors.color-grey-black}"
+    rounded: "{rounded.radius-control}"
+  MuiCheckbox-colorPrimary: {}
+  MuiCheckbox-root: {}
+  MuiCheckbox-sizeMedium: {}
+  MuiMenu-list:
+    textColor: "{colors.color-grey-black}"
+  MuiMenu-paper:
+    backgroundColor: "{colors.color-grey-white}"
+    textColor: "{colors.color-grey-black}"
+    rounded: "{rounded.radius-base}"
+  MuiMenu-root:
+    textColor: "{colors.color-grey-black}"
+  MuiMenuItem-gutters:
+    textColor: "{colors.color-grey-black}"
+  MuiMenuItem-root:
+    textColor: "{colors.color-grey-black}"
+  MuiPaper-elevation8:
+    backgroundColor: "{colors.color-grey-white}"
+    textColor: "{colors.color-grey-black}"
+    rounded: "{rounded.radius-base}"
+  MuiPopover-paper:
+    backgroundColor: "{colors.color-grey-white}"
+    textColor: "{colors.color-grey-black}"
+    rounded: "{rounded.radius-base}"
+  MuiPopover-root:
+    textColor: "{colors.color-grey-black}"
+  MuiRadioGroup-root:
+    textColor: "{colors.color-grey-black}"
+  MuiRadioGroup-row:
+    textColor: "{colors.color-grey-black}"
+  MuiSlider-colorPrimary:
+    textColor: "{colors.color-red-bci}"
+  MuiSlider-rail:
+    backgroundColor: "{colors.color-red-bci}"
+    textColor: "{colors.color-red-bci}"
+    rounded: "{rounded.radius-pill}"
+  MuiSlider-root:
+    textColor: "{colors.color-red-bci}"
+  MuiSlider-sizeMedium:
+    textColor: "{colors.color-red-bci}"
+  MuiSlider-thumb:
+    backgroundColor: "{colors.color-red-bci}"
+    textColor: "{colors.color-red-bci}"
+  MuiSlider-thumbColorPrimary:
+    backgroundColor: "{colors.color-red-bci}"
+    textColor: "{colors.color-red-bci}"
+  MuiSlider-thumbSizeMedium:
+    backgroundColor: "{colors.color-red-bci}"
+    textColor: "{colors.color-red-bci}"
+  MuiSlider-track:
+    backgroundColor: "{colors.color-red-bci}"
+    textColor: "{colors.color-red-bci}"
+    rounded: "{rounded.radius-pill}"
 roundedRelative:
   radius-full: "50%"
 elevation:
@@ -1124,84 +839,66 @@ Regional behaviour lives in the pages, not here: for example Project Detail show
 <!-- gen:components:start — generated by scripts/capture-production/gen_design_md.py; do not edit inside this region -->
 | slot (`data-slot`) | governed background | governed text | border | radius | pages measured | not yet governed (measured) | front-end file |
 |---|---|---|---|---|---|---|---|
-| `MuiButton-colorBci-black` |  | `{colors.color-grey-black}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 9 |  |  |
-| `MuiButton-colorInherit` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 31 | border 1px rgb(233, 233, 233) |  |
-| `MuiButton-colorPrimary` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 31 |  |  |
-| `MuiButton-colorSecondary` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | border 1px rgb(233, 233, 233) |  |
-| `MuiButton-contained` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 31 |  |  |
+| `MuiButton-colorBci-black` |  |  |  |  | 9 |  |  |
+| `MuiButton-colorPrimary` |  |  |  |  | 31 |  |  |
+| `MuiButton-colorSecondary` |  |  |  |  | 7 |  |  |
 | `MuiButton-containedBci-black` | `{colors.color-grey-white}` |  |  | `{rounded.radius-control}` | 2 |  |  |
-| `MuiButton-containedInherit` |  |  |  | `{rounded.radius-base}` | 3 |  |  |
-| `MuiButton-containedPrimary` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 31 |  |  |
+| `MuiButton-containedPrimary` |  |  |  |  | 31 |  |  |
 | `MuiButton-containedSecondary` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 3 |  |  |
 | `MuiButton-containedSizeLarge` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 1 |  |  |
-| `MuiButton-containedSizeMedium` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 30 |  |  |
 | `MuiButton-containedSizeSmall` | `{colors.color-grey-white}` |  |  | `{rounded.radius-control}` | 2 |  |  |
-| `MuiButton-disableElevation` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 32 | border 1px rgb(233, 233, 233) |  |
 | `MuiButton-endIcon` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiButton-fullWidth` | `{colors.color-red-bci}` |  | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 4 |  |  |
-| `MuiButton-icon` |  | `{colors.color-grey-black}` |  |  | 8 |  |  |
-| `MuiButton-iconSizeMedium` |  | `{colors.color-grey-black}` |  |  | 6 |  |  |
-| `MuiButton-iconSizeSmall` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiButton-outlined` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 31 |  |  |
-| `MuiButton-outlinedBci-black` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 4 |  |  |
-| `MuiButton-outlinedInherit` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 31 |  |  |
-| `MuiButton-outlinedSecondary` | `{colors.color-grey-white}` | `{colors.color-grey-cool-bci}` |  | `{rounded.radius-control}` | 3 | border 1px rgb(233, 233, 233) |  |
-| `MuiButton-outlinedSizeMedium` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 31 |  |  |
+| `MuiButton-iconSizeMedium` |  |  |  |  | 6 |  |  |
+| `MuiButton-outlined` |  |  |  |  | 31 |  |  |
+| `MuiButton-outlinedBci-black` | `{colors.color-grey-white}` |  |  |  | 4 |  |  |
+| `MuiButton-outlinedInherit` |  |  |  |  | 31 |  |  |
+| `MuiButton-outlinedSecondary` |  |  |  | `{rounded.radius-control}` | 3 |  |  |
+| `MuiButton-outlinedSizeMedium` |  |  |  |  | 31 |  |  |
 | `MuiButton-outlinedSizeSmall` | `{colors.color-grey-white}` | `{colors.color-red-bci}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 2 |  |  |
-| `MuiButton-root` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 32 | border 1px rgb(233, 233, 233) |  |
 | `MuiButton-sizeLarge` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-control}` | 1 |  |  |
-| `MuiButton-sizeMedium` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 31 |  |  |
-| `MuiButton-sizeSmall` | `{colors.color-grey-white}` |  |  | `{rounded.radius-control}` | 7 | border 1px rgb(233, 233, 233) |  |
-| `MuiButton-startIcon` |  | `{colors.color-grey-black}` |  |  | 8 |  |  |
-| `MuiButton-text` |  | `{colors.color-grey-black}` |  |  | 9 | border 1px rgb(233, 233, 233) |  |
-| `MuiButton-textBci-black` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 6 | border 1px rgb(196, 196, 196) |  |
-| `MuiButton-textInherit` |  | `{colors.color-grey-black}` |  |  | 8 | border 1px rgb(233, 233, 233) |  |
+| `MuiButton-textBci-black` |  | `{colors.color-grey-black}` |  |  | 6 |  |  |
 | `MuiButton-textPrimary` |  | `{colors.color-red-bci}` |  | `{rounded.radius-control}` | 2 |  |  |
 | `MuiButton-textSecondary` | `{colors.color-grey-black}` | `{colors.color-grey-white}` |  | `{rounded.radius-base}` | 1 |  |  |
-| `MuiButton-textSizeMedium` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 9 |  |  |
-| `MuiButton-textSizeSmall` |  | `{colors.color-grey-black}` |  |  | 5 | border 1px rgb(233, 233, 233) |  |
-| `MuiRadio-colorPrimary` |  | `{colors.color-red-bci}` |  | `{roundedRelative.radius-full}` | 3 |  |  |
-| `MuiRadio-root` |  | `{colors.color-red-bci}` |  | `{roundedRelative.radius-full}` | 3 |  |  |
-| `MuiRadio-sizeSmall` |  | `{colors.color-red-bci}` |  | `{roundedRelative.radius-full}` | 3 |  |  |
+| `MuiButton-textSizeMedium` |  |  |  |  | 9 |  |  |
+| `MuiRadio-colorPrimary` |  |  |  | `{roundedRelative.radius-full}` | 3 |  |  |
+| `MuiRadio-root` |  |  |  | `{roundedRelative.radius-full}` | 3 |  |  |
+| `MuiRadio-sizeSmall` |  |  |  | `{roundedRelative.radius-full}` | 3 |  |  |
 | `MuiSelect-multiple` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 1 |  |  |
-| `MuiSelect-nativeInput` | `{colors.color-grey-white}` |  |  |  | 18 | color rgb(0, 0, 0), border 2px rgb(118, 118, 118), font-size 13.33px |  |
-| `MuiSelect-outlined` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 18 |  |  |
-| `MuiSelect-select` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 18 |  |  |
+| `MuiSelect-outlined` |  |  |  | `{rounded.radius-control}` | 18 |  |  |
+| `MuiSelect-select` |  |  |  | `{rounded.radius-control}` | 18 |  |  |
 | `MuiSwitch-colorPrimary` |  | `{colors.color-grey-white}` |  | `{roundedRelative.radius-full}` | 5 |  |  |
 | `MuiSwitch-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
 | `MuiSwitch-sizeMedium` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
 | `MuiSwitch-switchBase` |  | `{colors.color-grey-white}` |  | `{roundedRelative.radius-full}` | 5 |  |  |
 | `MuiSwitch-thumb` | `{colors.color-grey-white}` | `{colors.color-grey-white}` |  | `{roundedRelative.radius-full}` | 5 |  |  |
-| `MuiSwitch-track` |  | `{colors.color-grey-black}` |  |  | 5 | background rgb(200, 200, 200), border 1px rgb(200, 200, 200), border-radius 12px |  |
+| `MuiSwitch-track` |  | `{colors.color-grey-black}` |  |  | 5 | border-radius 12px |  |
 | `MuiPagination-outlined` |  | `{colors.color-grey-black}` |  |  | 7 |  |  |
 | `MuiPagination-root` |  | `{colors.color-grey-black}` |  |  | 7 |  |  |
 | `MuiPagination-ul` |  | `{colors.color-grey-black}` |  |  | 7 |  |  |
 | `MuiTabs-fixed` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
 | `MuiTabs-flexContainer` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
-| `MuiTabs-indicator` | `{colors.color-red-bci}` | `{colors.color-grey-black}` |  |  | 14 |  |  |
+| `MuiTabs-indicator` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
 | `MuiTabs-root` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
 | `MuiTabs-scroller` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
-| `MuiAvatar-circular` |  | `{colors.color-grey-white}` |  | `{roundedRelative.radius-full}` | 3 | background rgba(255, 159, 159, 0.1), font-size 17.5px |  |
-| `MuiAvatar-colorDefault` | `{colors.color-red-light}` | `{colors.color-red-bci}` |  | `{rounded.radius-control}` | 30 |  |  |
-| `MuiAvatar-root` | `{colors.color-red-light}` | `{colors.color-red-bci}` |  | `{rounded.radius-control}` | 30 |  |  |
-| `MuiAvatar-rounded` | `{colors.color-red-light}` | `{colors.color-red-bci}` |  | `{rounded.radius-control}` | 30 |  |  |
-| `MuiBadge-anchorOriginTopRight` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | background rgb(12, 210, 210), font-size 12.25px |  |
-| `MuiBadge-anchorOriginTopRightRectangular` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | background rgb(12, 210, 210), font-size 12.25px |  |
-| `MuiBadge-badge` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | background rgb(12, 210, 210), font-size 12.25px |  |
-| `MuiBadge-colorError` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | background rgb(12, 210, 210), font-size 12.25px |  |
-| `MuiBadge-overlapRectangular` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | background rgb(12, 210, 210), font-size 12.25px |  |
-| `MuiBadge-standard` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | background rgb(12, 210, 210), font-size 12.25px |  |
+| `MuiAvatar-circular` |  |  |  | `{roundedRelative.radius-full}` | 3 | font-size 17.5px |  |
+| `MuiAvatar-rounded` | `{colors.color-red-light}` | `{colors.color-red-bci}` |  |  | 30 |  |  |
+| `MuiBadge-anchorOriginTopRight` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | font-size 12.25px |  |
+| `MuiBadge-anchorOriginTopRightRectangular` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | font-size 12.25px |  |
+| `MuiBadge-badge` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | font-size 12.25px |  |
+| `MuiBadge-colorError` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | font-size 12.25px |  |
+| `MuiBadge-overlapRectangular` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | font-size 12.25px |  |
+| `MuiBadge-standard` |  | `{colors.color-grey-white}` | `{colors.color-grey-white}` | `{rounded.radius-pill}` | 30 | font-size 12.25px |  |
 | `MuiTable-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
 | `MuiTable-stickyHeader` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiAccordion-gutters` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 3 |  |  |
+| `MuiAccordion-gutters` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 |  |  |
 | `MuiAccordion-region` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiAccordion-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 3 |  |  |
-| `MuiAccordion-rounded` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 3 |  |  |
-| `MuiAlert-colorInfo` |  |  |  | `{rounded.radius-control}` | 3 | background rgba(0, 57, 255, 0.05), color rgb(42, 42, 46), border 1px rgba(0, 57, 255, 0.1), font-size 13.01px |  |
-| `MuiAlert-icon` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiAlert-root` |  |  |  | `{rounded.radius-control}` | 3 | background rgba(0, 57, 255, 0.05), color rgb(42, 42, 46), border 1px rgba(0, 57, 255, 0.1), font-size 13.01px |  |
-| `MuiAlert-standard` |  |  |  | `{rounded.radius-control}` | 3 | background rgba(0, 57, 255, 0.05), color rgb(42, 42, 46), border 1px rgba(0, 57, 255, 0.1), font-size 13.01px |  |
-| `MuiAlert-standardInfo` |  |  |  | `{rounded.radius-control}` | 3 | background rgba(0, 57, 255, 0.05), color rgb(42, 42, 46), border 1px rgba(0, 57, 255, 0.1), font-size 13.01px |  |
+| `MuiAccordion-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 |  |  |
+| `MuiAccordion-rounded` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 |  |  |
+| `MuiAlert-colorInfo` |  |  |  | `{rounded.radius-control}` | 3 | background rgba(0, 57, 255, 0.05), color rgb(42, 42, 46), border-top 1px solid rgba(0, 57, 255, 0.1), border-right 1px solid rgba(0, 57, 255, 0.1), border-bottom 1px solid rgba(0, 57, 255, 0.1), border-left 1px solid rgba(0, 57, 255, 0.1), font-size 13.006px |  |
+| `MuiAlert-icon` |  |  |  |  | 3 |  |  |
+| `MuiAlert-root` |  |  |  | `{rounded.radius-control}` | 3 | font-size 13.006px |  |
+| `MuiAlert-standard` |  |  |  | `{rounded.radius-control}` | 3 | font-size 13.006px |  |
+| `MuiAlert-standardInfo` |  |  |  | `{rounded.radius-control}` | 3 | background rgba(0, 57, 255, 0.05), color rgb(42, 42, 46), border-top 1px solid rgba(0, 57, 255, 0.1), border-right 1px solid rgba(0, 57, 255, 0.1), border-bottom 1px solid rgba(0, 57, 255, 0.1), border-left 1px solid rgba(0, 57, 255, 0.1), font-size 13.006px |  |
 | `MuiDialog-container` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
 | `MuiDialog-paper` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 30 |  |  |
 | `MuiDialog-paperFullWidth` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 30 |  |  |
@@ -1216,163 +913,85 @@ Regional behaviour lives in the pages, not here: for example Project Detail show
 | `MuiDialog-scrollPaper` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
 | `MuiDrawer-modal` |  | `{colors.color-grey-black}` |  |  | 29 |  |  |
 | `MuiDrawer-paper` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 29 |  |  |
-| `MuiDrawer-paperAnchorBottom` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 1 | border-radius 16px |  |
+| `MuiDrawer-paperAnchorBottom` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 1 | border-radius 16px 16px 0px 0px |  |
 | `MuiDrawer-paperAnchorLeft` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 29 |  |  |
 | `MuiDrawer-root` |  | `{colors.color-grey-black}` |  |  | 29 |  |  |
-| `Mui-checked` |  | `{colors.color-red-bci}` |  | `{roundedRelative.radius-full}` | 4 |  |  |
-| `Mui-disabled` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 11 |  |  |
-| `Mui-error` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 2 |  |  |
-| `Mui-expanded` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 3 |  |  |
-| `Mui-readOnly` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 9 |  |  |
-| `Mui-selected` |  | `{colors.color-grey-black}` |  |  | 15 | font-size 12.25px |  |
+| `Mui-checked` |  |  |  | `{roundedRelative.radius-full}` | 4 |  |  |
+| `Mui-error` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 2 | font-size 11.998px |  |
+| `Mui-expanded` |  |  |  |  | 3 |  |  |
+| `Mui-readOnly` |  | `{colors.color-grey-black}` |  |  | 9 |  |  |
 | `MuiAccordionDetails-root` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
 | `MuiAccordionSummary-content` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
 | `MuiAccordionSummary-contentGutters` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
 | `MuiAccordionSummary-expandIconWrapper` |  |  | `{colors.color-grey-new-gray}` | `{roundedRelative.radius-full}` | 3 | color rgba(0, 0, 0, 0.54) |  |
 | `MuiAccordionSummary-gutters` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
 | `MuiAccordionSummary-root` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiBackdrop-root` |  | `{colors.color-grey-white}` |  |  | 30 | background rgba(0, 0, 0, 0.5) |  |
-| `MuiBox-root` |  | `{colors.color-semantic-blue}` |  |  | 33 |  |  |
-| `MuiButtonBase-root` |  |  |  | `{roundedRelative.radius-full}` | 32 | color rgba(0, 0, 0, 0.54), font-size 21px |  |
-| `MuiChip-colorDefault` |  | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 4 | font-size 11.38px |  |
-| `MuiChip-colorInfo` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 | font-size 11.38px |  |
-| `MuiChip-colorPrimary` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-base}` | 6 | font-size 11.38px |  |
-| `MuiChip-filled` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 9 | font-size 11.38px |  |
-| `MuiChip-filledDefault` |  | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 4 | font-size 11.38px |  |
-| `MuiChip-filledInfo` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 | font-size 11.38px |  |
-| `MuiChip-filledPrimary` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-base}` | 6 | font-size 11.38px |  |
+| `MuiChip-colorDefault` |  | `{colors.color-grey-black}` |  |  | 4 | font-size 11.375px |  |
+| `MuiChip-colorInfo` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 | font-size 11.375px |  |
+| `MuiChip-colorPrimary` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-base}` | 6 | font-size 11.375px |  |
+| `MuiChip-filledDefault` |  | `{colors.color-grey-black}` |  |  | 4 | font-size 11.375px |  |
+| `MuiChip-filledInfo` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 3 | font-size 11.375px |  |
+| `MuiChip-filledPrimary` | `{colors.color-red-bci}` | `{colors.color-grey-white}` |  | `{rounded.radius-base}` | 6 | font-size 11.375px |  |
 | `MuiChip-icon` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
 | `MuiChip-iconSmall` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiChip-label` |  | `{colors.color-grey-black}` |  |  | 9 | font-size 11.38px |  |
 | `MuiChip-labelMedium` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiChip-labelSmall` |  | `{colors.color-grey-white}` |  |  | 9 | font-size 11.38px |  |
-| `MuiChip-root` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 9 | font-size 11.38px |  |
-| `MuiChip-sizeMedium` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  |  | 1 | border-radius 6px, font-size 11.38px |  |
-| `MuiChip-sizeSmall` | `{colors.color-red-bci}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 9 | font-size 11.38px |  |
+| `MuiChip-sizeMedium` | `{colors.color-grey-background-blue}` | `{colors.color-grey-black}` |  |  | 1 | border-radius 6px, font-size 11.375px |  |
+| `MuiChip-sizeSmall` |  |  |  | `{rounded.radius-base}` | 9 | font-size 11.375px |  |
 | `MuiCircularProgress-circle` |  | `{colors.color-grey-white}` |  |  | 30 |  |  |
 | `MuiCircularProgress-circleIndeterminate` |  | `{colors.color-grey-white}` |  |  | 30 |  |  |
 | `MuiCircularProgress-colorInherit` |  | `{colors.color-grey-white}` |  |  | 30 |  |  |
 | `MuiCircularProgress-indeterminate` |  | `{colors.color-grey-white}` |  |  | 30 |  |  |
 | `MuiCircularProgress-root` |  | `{colors.color-grey-white}` |  |  | 30 |  |  |
 | `MuiCircularProgress-svg` |  | `{colors.color-grey-white}` |  |  | 30 |  |  |
-| `MuiCollapse-entered` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiCollapse-horizontal` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiCollapse-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiCollapse-vertical` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiCollapse-wrapper` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiCollapse-wrapperInner` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiContainer-maxWidthLg` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiContainer-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 33 |  |  |
-| `MuiDialogActions-root` |  | `{colors.color-grey-black}` | `{colors.color-grey-regular}` |  | 7 |  |  |
-| `MuiDialogActions-spacing` |  | `{colors.color-grey-black}` | `{colors.color-grey-regular}` |  | 7 |  |  |
+| `MuiDialogActions-root` |  | `{colors.color-grey-black}` |  |  | 7 |  |  |
+| `MuiDialogActions-spacing` |  | `{colors.color-grey-black}` |  |  | 7 |  |  |
 | `MuiDialogContent-root` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
 | `MuiDialogTitle-root` |  | `{colors.color-red-bci}` |  |  | 30 |  |  |
 | `MuiFormControl-fullWidth` |  | `{colors.color-grey-black}` |  |  | 13 |  |  |
 | `MuiFormControl-root` |  | `{colors.color-grey-black}` |  |  | 21 |  |  |
-| `MuiFormControlLabel-label` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
+| `MuiFormControlLabel-label` |  |  |  |  | 3 |  |  |
 | `MuiFormControlLabel-labelPlacementEnd` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
 | `MuiFormControlLabel-labelPlacementStart` |  | `{colors.color-grey-black}` |  |  | 4 |  |  |
 | `MuiFormControlLabel-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
 | `MuiFormGroup-root` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
 | `MuiFormGroup-row` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiFormLabel-colorPrimary` |  | `{colors.color-grey-black}` |  |  | 4 |  |  |
-| `MuiFormLabel-root` |  | `{colors.color-grey-black}` |  |  | 4 |  |  |
-| `MuiGrid-container` |  | `{colors.color-grey-black}` |  |  | 8 |  |  |
-| `MuiGrid-grid-md-12` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid-grid-md-6` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid-grid-sm-12` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiGrid-grid-sm-3` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiGrid-grid-sm-4` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid-grid-sm-6` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiGrid-grid-sm-8` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid-grid-xs-12` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid-grid-xs-2` |  | `{colors.color-grey-text}` |  |  | 1 |  |  |
-| `MuiGrid-grid-xs-6` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid-item` |  | `{colors.color-grey-black}` |  |  | 8 |  |  |
-| `MuiGrid-root` |  | `{colors.color-grey-black}` |  |  | 8 |  |  |
-| `MuiGrid-spacing-xs-1` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid-spacing-xs-2` |  | `{colors.color-grey-black}` |  |  | 4 |  |  |
-| `MuiGrid-spacing-xs-4` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid-spacing-xs-8` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-container` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid2-direction-xs-row` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid2-grid-sm-12` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-grid-sm-4` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-grid-sm-6` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-grid-sm-8` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-grid-tablet-3` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-grid-xs-12` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid2-grid-xs-4` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid2-grid-xs-6` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-grid-xs-8` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiGrid2-root` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiGrid2-spacing-xs-2` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiIconButton-root` |  |  |  | `{roundedRelative.radius-full}` | 30 | color rgba(0, 0, 0, 0.54), font-size 21px |  |
-| `MuiIconButton-sizeLarge` |  |  | `{colors.color-grey-regular}` | `{roundedRelative.radius-full}` | 3 | color rgba(0, 0, 0, 0.54), font-size 24.5px |  |
-| `MuiIconButton-sizeMedium` |  |  |  | `{roundedRelative.radius-full}` | 29 | color rgba(0, 0, 0, 0.54), font-size 21px |  |
-| `MuiIconButton-sizeSmall` |  |  |  | `{roundedRelative.radius-full}` | 30 | color rgba(0, 0, 0, 0.54), font-size 15.75px |  |
-| `MuiInputBase-adornedEnd` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 6 |  |  |
-| `MuiInputBase-adornedStart` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 15 |  |  |
-| `MuiInputBase-colorPrimary` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 23 |  |  |
-| `MuiInputBase-formControl` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 21 |  |  |
-| `MuiInputBase-fullWidth` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 10 |  |  |
-| `MuiInputBase-input` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 23 |  |  |
-| `MuiInputBase-inputAdornedEnd` |  | `{colors.color-grey-black}` |  |  | 6 |  |  |
+| `MuiFormLabel-colorPrimary` |  | `{colors.color-grey-black}` |  |  | 4 | font-size 11.998px |  |
+| `MuiFormLabel-root` |  | `{colors.color-grey-black}` |  |  | 4 | font-size 11.998px |  |
+| `MuiIconButton-sizeLarge` |  |  |  | `{roundedRelative.radius-full}` | 3 | color rgba(0, 0, 0, 0.54), font-size 24.5px |  |
+| `MuiInputBase-adornedStart` |  | `{colors.color-grey-black}` |  |  | 15 | font-size 11.998px |  |
+| `MuiInputBase-fullWidth` |  | `{colors.color-grey-black}` |  |  | 10 | font-size 11.998px |  |
 | `MuiInputBase-inputAdornedStart` |  | `{colors.color-grey-black}` |  |  | 15 |  |  |
-| `MuiInputBase-inputMultiline` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiInputBase-multiline` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 3 |  |  |
-| `MuiInputBase-readOnly` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 9 |  |  |
-| `MuiInputBase-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 23 |  |  |
+| `MuiInputBase-multiline` |  |  |  | `{rounded.radius-control}` | 3 | font-size 11.998px |  |
+| `MuiInputBase-readOnly` |  | `{colors.color-grey-black}` |  |  | 9 |  |  |
 | `MuiLink-root` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
 | `MuiLink-underlineAlways` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
 | `MuiList-padding` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
 | `MuiList-root` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
-| `MuiListItem-gutters` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 3 | border 1px rgb(251, 251, 251) |  |
-| `MuiListItem-padding` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 3 | border 1px rgb(251, 251, 251) |  |
-| `MuiListItem-root` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 3 | border 1px rgb(251, 251, 251) |  |
-| `MuiListItemAvatar-root` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiListItemText-multiline` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiListItemText-primary` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiListItemText-root` |  | `{colors.color-grey-black}` |  |  | 3 |  |  |
-| `MuiListItemText-secondary` |  | `{colors.color-grey-text}` |  |  | 3 |  |  |
-| `MuiModal-backdrop` |  | `{colors.color-grey-black}` |  |  | 30 | background rgba(0, 0, 0, 0.5) |  |
-| `MuiModal-hidden` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
-| `MuiModal-root` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
-| `MuiOutlinedInput-input` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 23 |  |  |
-| `MuiOutlinedInput-notchedOutline` |  | `{colors.color-grey-black}` | `{colors.color-grey-light-gray}` | `{rounded.radius-control}` | 23 |  |  |
-| `MuiOutlinedInput-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 23 |  |  |
+| `MuiListItem-gutters` |  |  |  |  | 3 |  |  |
+| `MuiListItem-padding` |  |  |  |  | 3 |  |  |
+| `MuiListItem-root` |  |  |  |  | 3 |  |  |
+| `MuiListItemAvatar-root` |  |  |  |  | 3 |  |  |
+| `MuiListItemText-multiline` |  |  |  |  | 3 |  |  |
+| `MuiListItemText-root` |  |  |  |  | 3 |  |  |
 | `MuiPaginationItem-icon` |  | `{colors.color-grey-black}` |  |  | 7 | font-size 17.5px |  |
-| `MuiPaginationItem-outlined` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 7 | font-size 13.01px |  |
-| `MuiPaginationItem-page` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | background rgba(0, 0, 0, 0.08), border 1px rgba(0, 0, 0, 0.23), font-size 13.01px |  |
-| `MuiPaginationItem-previousNext` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 7 | font-size 13.01px |  |
-| `MuiPaginationItem-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 7 | font-size 13.01px |  |
-| `MuiPaginationItem-rounded` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 7 | font-size 13.01px |  |
-| `MuiPaginationItem-sizeMedium` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-control}` | 7 | font-size 13.01px |  |
-| `MuiPaper-elevation` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 31 |  |  |
-| `MuiPaper-elevation0` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | border 1px rgba(0, 57, 255, 0.1) |  |
-| `MuiPaper-elevation1` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 18 |  |  |
+| `MuiPaginationItem-outlined` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | font-size 13.006px |  |
+| `MuiPaginationItem-page` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | border-top 1px solid rgba(0, 0, 0, 0.23), border-right 1px solid rgba(0, 0, 0, 0.23), border-bottom 1px solid rgba(0, 0, 0, 0.23), border-left 1px solid rgba(0, 0, 0, 0.23), font-size 13.006px |  |
+| `MuiPaginationItem-previousNext` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | font-size 13.006px |  |
+| `MuiPaginationItem-root` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | font-size 13.006px |  |
+| `MuiPaginationItem-rounded` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | font-size 13.006px |  |
+| `MuiPaginationItem-sizeMedium` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 7 | font-size 13.006px |  |
+| `MuiPaper-elevation1` |  | `{colors.color-grey-black}` |  |  | 18 |  |  |
 | `MuiPaper-elevation16` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 29 |  |  |
 | `MuiPaper-elevation24` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 30 |  |  |
-| `MuiPaper-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 31 |  |  |
-| `MuiPaper-rounded` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` | 31 |  |  |
-| `MuiStack-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` | `{colors.color-grey-gray94}` |  | 31 |  |  |
-| `MuiSvgIcon-fontSizeMedium` |  | `{colors.color-grey-black}` |  |  | 7 | font-size 17.5px |  |
-| `MuiSvgIcon-fontSizeSmall` |  | `{colors.color-red-bci}` |  |  | 3 | font-size 17.5px |  |
-| `MuiSvgIcon-root` |  | `{colors.color-grey-black}` |  |  | 10 | font-size 17.5px |  |
 | `MuiTab-fullWidth` |  | `{colors.color-grey-black}` |  |  | 4 | font-size 12.25px |  |
 | `MuiTab-iconWrapper` |  | `{colors.color-grey-black}` |  |  | 5 | font-size 12.25px |  |
 | `MuiTab-labelIcon` |  | `{colors.color-grey-black}` |  |  | 5 | font-size 12.25px |  |
-| `MuiTab-root` |  | `{colors.color-grey-black}` |  |  | 14 | font-size 12.25px |  |
-| `MuiTab-textColorPrimary` |  | `{colors.color-grey-black}` |  |  | 14 | font-size 12.25px |  |
+| `MuiTab-root` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
+| `MuiTab-textColorPrimary` |  | `{colors.color-grey-black}` |  |  | 14 |  |  |
 | `MuiTableBody-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiTableCell-alignCenter` | `{colors.color-grey-white}` |  |  |  | 2 |  |  |
-| `MuiTableCell-alignLeft` | `{colors.color-grey-white}` | `{colors.color-grey-text}` |  |  | 1 |  |  |
-| `MuiTableCell-body` |  | `{colors.color-grey-black}` |  |  | 5 | font-size 13.01px |  |
 | `MuiTableCell-footer` |  | `{colors.color-grey-black}` |  |  | 2 | font-size 10.5px |  |
-| `MuiTableCell-head` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiTableCell-root` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiTableCell-sizeMedium` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  |  | 5 |  |  |
-| `MuiTableCell-stickyHeader` | `{colors.color-grey-white}` | `{colors.color-grey-text}` |  |  | 3 |  |  |
+| `MuiTableCell-head` |  |  |  |  | 5 |  |  |
+| `MuiTableCell-stickyHeader` | `{colors.color-grey-white}` |  |  |  | 3 |  |  |
 | `MuiTableContainer-root` |  | `{colors.color-grey-black}` |  |  | 4 |  |  |
 | `MuiTableFooter-root` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
 | `MuiTableHead-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
@@ -1380,53 +999,124 @@ Regional behaviour lives in the pages, not here: for example Project Detail show
 | `MuiTableRow-head` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
 | `MuiTableRow-root` |  | `{colors.color-grey-black}` |  |  | 5 |  |  |
 | `MuiTextField-root` |  | `{colors.color-grey-black}` |  |  | 18 |  |  |
-| `MuiToggleButton-root` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
-| `MuiToggleButton-sizeMedium` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
-| `MuiToggleButton-standard` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
+| `MuiToggleButton-root` |  |  | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
+| `MuiToggleButton-sizeMedium` |  |  | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
+| `MuiToggleButton-standard` |  |  | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
 | `MuiToggleButtonGroup-firstButton` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
-| `MuiToggleButtonGroup-grouped` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
-| `MuiToggleButtonGroup-groupedHorizontal` | `{colors.color-red-bci}` | `{colors.color-grey-white}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
+| `MuiToggleButtonGroup-grouped` |  |  | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
+| `MuiToggleButtonGroup-groupedHorizontal` |  |  | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 |  |  |
 | `MuiToggleButtonGroup-lastButton` |  | `{colors.color-grey-cool-bci}` | `{colors.color-grey-regular}` | `{rounded.radius-base}` | 1 | background rgb(244, 244, 244) |  |
 | `MuiToggleButtonGroup-root` |  | `{colors.color-grey-black}` |  | `{rounded.radius-control}` | 1 |  |  |
 | `MuiToolbar-gutters` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
 | `MuiToolbar-regular` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
 | `MuiToolbar-root` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiTouchRipple-root` |  |  |  | `{roundedRelative.radius-full}` | 32 | color rgba(0, 0, 0, 0.54), font-size 21px |  |
-| `MuiTypography-alignCenter` |  |  |  |  | 30 | color rgb(20, 184, 94) |  |
 | `MuiTypography-alignRight` |  | `{colors.color-grey-black}` |  |  | 2 |  |  |
-| `MuiTypography-body1` |  | `{colors.color-grey-black}` |  |  | 25 |  |  |
-| `MuiTypography-body2` |  | `{colors.color-grey-text}` |  |  | 30 | font-size 13.01px |  |
-| `MuiTypography-body3` |  | `{colors.color-grey-text}` |  |  | 1 |  |  |
-| `MuiTypography-caption` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
-| `MuiTypography-h5` |  | `{colors.color-grey-black}` |  |  | 1 | font-size 21px |  |
-| `MuiTypography-h6` |  | `{colors.color-red-bci}` |  |  | 30 |  |  |
+| `MuiTypography-body3` |  | `{colors.color-grey-text}` |  |  | 1 | font-size 11.004px |  |
 | `MuiTypography-inherit` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
 | `MuiTypography-large` |  | `{colors.color-grey-black}` |  |  | 3 | font-size 20.02px |  |
-| `MuiTypography-noWrap` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
-| `MuiTypography-root` |  | `{colors.color-grey-black}` |  |  | 31 |  |  |
-| `MuiTypography-subtitle1` |  | `{colors.color-grey-black}` |  |  | 9 | font-size 17.99px |  |
-| `MuiTypography-subtitle2` |  | `{colors.color-grey-black}` |  |  | 30 |  |  |
-| `MuiTypography-xLarge` |  | `{colors.color-grey-black}` |  |  | 1 | font-size 21.99px |  |
-| `MuiTypography-xxLarge` |  | `{colors.color-grey-black}` |  |  | 1 |  |  |
+| `MuiTypography-xLarge` |  | `{colors.color-grey-black}` |  |  | 1 | font-size 21.994px |  |
+| `MuiTypography-xxLarge` |  | `{colors.color-grey-black}` |  |  | 1 | font-size 23.996px |  |
+| `Mui-focusVisible` |  | `{colors.color-grey-black}` |  |  |  | background rgba(255, 0, 0, 0.2), font-size 11.998px |  |
+| `Mui-focused` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-control}` |  | font-size 11.998px |  |
+| `MuiCheckbox-colorPrimary` |  |  |  | `{roundedRelative.radius-full}` |  |  |  |
+| `MuiCheckbox-root` |  |  |  | `{roundedRelative.radius-full}` |  |  |  |
+| `MuiCheckbox-sizeMedium` |  |  |  | `{roundedRelative.radius-full}` |  |  |  |
+| `MuiMenu-list` |  | `{colors.color-grey-black}` |  |  |  |  |  |
+| `MuiMenu-paper` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` |  |  |  |
+| `MuiMenu-root` |  | `{colors.color-grey-black}` |  |  |  |  |  |
+| `MuiMenuItem-gutters` |  | `{colors.color-grey-black}` |  |  |  | font-size 11.998px; instances disagree, nothing asserted for: background rgba(0, 0, 0, 0) ×1, rgba(255, 0, 0, 0.2) ×1; background rgba(0, 0, 0, 0) ×12, rgba(255, 0, 0, 0.2) ×2; background rgba(0, 0, 0, 0) ×12, rgba(255, 0, 0, 0.2) ×3; background rgba(0, 0, 0, 0) ×2, rgba(255, 0, 0, 0.2) ×2; background rgba(0, 0, 0, 0) ×3, rgba(255, 0, 0, 0.2) ×1; background rgba(0, 0, 0, 0) ×6, rgba(255, 0, 0, 0.2) ×2; background rgba(0, 0, 0, 0) ×8, rgba(255, 0, 0, 0.2) ×2 |  |
+| `MuiMenuItem-root` |  | `{colors.color-grey-black}` |  |  |  | font-size 11.998px; instances disagree, nothing asserted for: background rgba(0, 0, 0, 0) ×1, rgba(255, 0, 0, 0.2) ×1; background rgba(0, 0, 0, 0) ×12, rgba(255, 0, 0, 0.2) ×2; background rgba(0, 0, 0, 0) ×12, rgba(255, 0, 0, 0.2) ×3; background rgba(0, 0, 0, 0) ×2, rgba(255, 0, 0, 0.2) ×2; background rgba(0, 0, 0, 0) ×3, rgba(255, 0, 0, 0.2) ×1; background rgba(0, 0, 0, 0) ×6, rgba(255, 0, 0, 0.2) ×2; background rgba(0, 0, 0, 0) ×8, rgba(255, 0, 0, 0.2) ×2 |  |
+| `MuiPaper-elevation8` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` |  |  |  |
+| `MuiPopover-paper` | `{colors.color-grey-white}` | `{colors.color-grey-black}` |  | `{rounded.radius-base}` |  |  |  |
+| `MuiPopover-root` |  | `{colors.color-grey-black}` |  |  |  |  |  |
+| `MuiRadioGroup-root` |  | `{colors.color-grey-black}` |  |  |  |  |  |
+| `MuiRadioGroup-row` |  | `{colors.color-grey-black}` |  |  |  |  |  |
+| `MuiSlider-colorPrimary` |  | `{colors.color-red-bci}` |  |  |  | border-radius 12px |  |
+| `MuiSlider-rail` | `{colors.color-red-bci}` | `{colors.color-red-bci}` |  | `{rounded.radius-pill}` |  |  |  |
+| `MuiSlider-root` |  | `{colors.color-red-bci}` |  |  |  | border-radius 12px |  |
+| `MuiSlider-sizeMedium` |  | `{colors.color-red-bci}` |  |  |  | border-radius 12px |  |
+| `MuiSlider-thumb` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{roundedRelative.radius-full}` |  |  |  |
+| `MuiSlider-thumbColorPrimary` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{roundedRelative.radius-full}` |  |  |  |
+| `MuiSlider-thumbSizeMedium` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{roundedRelative.radius-full}` |  |  |  |
+| `MuiSlider-track` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{colors.color-red-bci}` | `{rounded.radius-pill}` |  |  |  |
+| `MuiButton-colorInherit` | — | — | — | — | — | **nothing asserted (31 page(s), 402 instance(s)). instances disagree: background rgb(255, 0, 0) ×203, rgba(0, 0, 0, 0) ×139, rgb(255, 255, 255) ×29 +2 more; color rgb(255, 255, 255) ×203, rgb(69, 69, 80) ×117, rgb(255, 0, 0) ×42 +4 more; border-top none ×344, 1px\|solid\|rgb(233, 233, 233) ×13, 1px\|solid\|rgb(232, 232, 232) ×11 +5 more; border-right none ×344, 1px\|solid\|rgb(233, 233, 233) ×13, 1px\|solid\|rgb(232, 232, 232) ×11 +5 more; border-bottom none ×344, 1px\|solid\|rgb(233, 233, 233) ×13, 1px\|solid\|rgb(232, 232, 232) ×11 +5 more; border-left none ×344, 1px\|solid\|rgb(233, 233, 233) ×13, 1px\|solid\|rgb(232, 232, 232) ×11 +5 more; border-radius 4px 4px 4px 4px ×315, 22px 22px 22px 22px ×26, 8px 8px 8px 8px ×26 +4 more; font-size 14px ×381, 12px ×12, 16px ×9** |  |
+| `MuiButton-contained` | — | — | — | — | — | **nothing asserted (31 page(s), 228 instance(s)). instances disagree: background rgb(255, 0, 0) ×157, rgba(0, 0, 0, 0) ×28, rgba(0, 0, 0, 0.12) ×24 +2 more; color rgb(255, 255, 255) ×157, rgb(69, 69, 80) ×40, rgba(0, 0, 0, 0.26) ×24 +2 more; border-top none ×219, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-right none ×219, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-bottom none ×219, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-left none ×219, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-radius 4px 4px 4px 4px ×211, 8px 8px 8px 8px ×17; font-size 14px ×219, 16px ×9** |  |
+| `MuiButton-containedInherit` | — | — | — | — | — | **nothing asserted (3 page(s), 27 instance(s)). instances disagree: background rgb(255, 0, 0) ×9, rgba(0, 0, 0, 0) ×9, rgb(249, 250, 252) ×5 +1 more; color rgb(69, 69, 80) ×14, rgb(255, 255, 255) ×9, rgb(106, 106, 115) ×4; border-top none ×18, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-right none ×18, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-bottom none ×18, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-left none ×18, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-radius 8px 8px 8px 8px ×14, 4px 4px 4px 4px ×13; font-size 14px ×18, 16px ×9** |  |
+| `MuiButton-containedSizeMedium` | — | — | — | — | — | **nothing asserted (30 page(s), 212 instance(s)). instances disagree: background rgb(255, 0, 0) ×147, rgba(0, 0, 0, 0) ×28, rgba(0, 0, 0, 0.12) ×24 +2 more; color rgb(255, 255, 255) ×147, rgb(69, 69, 80) ×37, rgba(0, 0, 0, 0.26) ×24 +1 more; border-top none ×203, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-right none ×203, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-bottom none ×203, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-left none ×203, 1px\|solid\|rgb(245, 247, 250) ×5, 1px\|solid\|rgb(224, 224, 224) ×4; border-radius 4px 4px 4px 4px ×195, 8px 8px 8px 8px ×17; font-size 14px ×203, 16px ×9** |  |
+| `MuiButton-disableElevation` | — | — | — | — | — | **nothing asserted (32 page(s), 703 instance(s)). instances disagree: background rgb(255, 0, 0) ×351, rgba(0, 0, 0, 0) ×213, rgb(255, 255, 255) ×74 +4 more; color rgb(255, 255, 255) ×361, rgb(69, 69, 80) ×204, rgb(255, 0, 0) ×62 +4 more; border-top none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-right none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-bottom none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-left none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-radius 4px 4px 4px 4px ×582, 8px 8px 8px 8px ×60, 22px 22px 22px 22px ×26 +4 more; font-size 14px ×682, 12px ×12, 16px ×9** |  |
+| `MuiButton-fullWidth` | — | — | — | — | — | **nothing asserted (4 page(s), 17 instance(s)). instances disagree: background rgb(255, 0, 0) ×13, rgba(0, 0, 0, 0) ×3, rgb(255, 255, 255) ×1; color rgb(255, 255, 255) ×13, rgb(69, 69, 80) ×4; border-top none ×13, 1px\|solid\|rgb(232, 232, 232) ×4; border-right none ×13, 1px\|solid\|rgb(232, 232, 232) ×4; border-bottom none ×13, 1px\|solid\|rgb(232, 232, 232) ×4; border-left none ×13, 1px\|solid\|rgb(232, 232, 232) ×4; border-radius 8px 8px 8px 8px ×9, 4px 4px 4px 4px ×8; font-size 16px ×9, 14px ×8** |  |
+| `MuiButton-icon` | — | — | — | — | — | **nothing asserted (8 page(s), 70 instance(s)). instances disagree: color rgb(69, 69, 80) ×50, rgb(255, 255, 255) ×8, rgb(255, 0, 0) ×8 +1 more; font-size 14px ×58, 12px ×12** |  |
+| `MuiButton-iconSizeSmall` | — | — | — | — | — | **nothing asserted (3 page(s), 20 instance(s)). instances disagree: color rgb(69, 69, 80) ×12, rgb(255, 0, 0) ×8; font-size 12px ×12, 14px ×8** |  |
+| `MuiButton-root` | — | — | — | — | — | **nothing asserted (32 page(s), 703 instance(s)). instances disagree: background rgb(255, 0, 0) ×351, rgba(0, 0, 0, 0) ×213, rgb(255, 255, 255) ×74 +4 more; color rgb(255, 255, 255) ×361, rgb(69, 69, 80) ×204, rgb(255, 0, 0) ×62 +4 more; border-top none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-right none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-bottom none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-left none ×602, 1px\|solid\|rgb(232, 232, 232) ×36, 1px\|solid\|rgb(233, 233, 233) ×22 +7 more; border-radius 4px 4px 4px 4px ×582, 8px 8px 8px 8px ×60, 22px 22px 22px 22px ×26 +4 more; font-size 14px ×682, 12px ×12, 16px ×9** |  |
+| `MuiButton-sizeMedium` | — | — | — | — | — | **nothing asserted (31 page(s), 621 instance(s)). instances disagree: background rgb(255, 0, 0) ×341, rgba(0, 0, 0, 0) ×158, rgb(255, 255, 255) ×57 +4 more; color rgb(255, 255, 255) ×351, rgb(69, 69, 80) ×154, rgb(255, 0, 0) ×43 +4 more; border-top none ×531, 1px\|solid\|rgb(232, 232, 232) ×30, 1px\|solid\|rgb(233, 233, 233) ×17 +7 more; border-right none ×531, 1px\|solid\|rgb(232, 232, 232) ×30, 1px\|solid\|rgb(233, 233, 233) ×17 +7 more; border-bottom none ×531, 1px\|solid\|rgb(232, 232, 232) ×30, 1px\|solid\|rgb(233, 233, 233) ×17 +7 more; border-left none ×531, 1px\|solid\|rgb(232, 232, 232) ×30, 1px\|solid\|rgb(233, 233, 233) ×17 +7 more; border-radius 4px 4px 4px 4px ×522, 8px 8px 8px 8px ×48, 22px 22px 22px 22px ×26 +3 more; font-size 14px ×612, 16px ×9** |  |
+| `MuiButton-sizeSmall` | — | — | — | — | — | **nothing asserted (7 page(s), 72 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×55, rgb(255, 255, 255) ×17; color rgb(69, 69, 80) ×50, rgb(255, 0, 0) ×19, rgb(128, 128, 128) ×3; border-top none ×61, 1px\|solid\|rgb(232, 232, 232) ×6, 1px\|solid\|rgb(233, 233, 233) ×5; border-right none ×61, 1px\|solid\|rgb(232, 232, 232) ×6, 1px\|solid\|rgb(233, 233, 233) ×5; border-bottom none ×61, 1px\|solid\|rgb(232, 232, 232) ×6, 1px\|solid\|rgb(233, 233, 233) ×5; border-left none ×61, 1px\|solid\|rgb(232, 232, 232) ×6, 1px\|solid\|rgb(233, 233, 233) ×5; border-radius 4px 4px 4px 4px ×50, 8px 8px 8px 8px ×12, 3px 3px 3px 3px ×10; font-size 14px ×60, 12px ×12** |  |
+| `MuiButton-startIcon` | — | — | — | — | — | **nothing asserted (8 page(s), 58 instance(s)). instances disagree: color rgb(69, 69, 80) ×38, rgb(255, 255, 255) ×8, rgb(255, 0, 0) ×8 +1 more; font-size 14px ×46, 12px ×12** |  |
+| `MuiButton-text` | — | — | — | — | — | **nothing asserted (9 page(s), 207 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×157, rgb(245, 245, 245) ×26, rgb(255, 255, 255) ×14 +1 more; color rgb(69, 69, 80) ×136, rgb(255, 0, 0) ×33, rgb(224, 224, 224) ×26 +2 more; border-top none ×181, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|dashed\|rgb(196, 196, 196) ×6 +2 more; border-right none ×181, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|dashed\|rgb(196, 196, 196) ×6 +2 more; border-bottom none ×181, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|dashed\|rgb(196, 196, 196) ×6 +2 more; border-left none ×181, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|dashed\|rgb(196, 196, 196) ×6 +2 more; border-radius 4px 4px 4px 4px ×128, 8px 8px 8px 8px ×28, 22px 22px 22px 22px ×26 +3 more; font-size 14px ×195, 12px ×12** |  |
+| `MuiButton-textInherit` | — | — | — | — | — | **nothing asserted (8 page(s), 144 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×104, rgb(245, 245, 245) ×26, rgb(255, 255, 255) ×14; color rgb(69, 69, 80) ×97, rgb(224, 224, 224) ×26, rgb(255, 0, 0) ×19 +1 more; border-top none ×124, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|solid\|rgb(240, 240, 240) ×6 +1 more; border-right none ×124, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|solid\|rgb(240, 240, 240) ×6 +1 more; border-bottom none ×124, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|solid\|rgb(240, 240, 240) ×6 +1 more; border-left none ×124, 1px\|solid\|rgb(242, 242, 242) ×9, 1px\|solid\|rgb(240, 240, 240) ×6 +1 more; border-radius 4px 4px 4px 4px ×81, 22px 22px 22px 22px ×26, 8px 8px 8px 8px ×12 +3 more; font-size 14px ×132, 12px ×12** |  |
+| `MuiButton-textSizeSmall` | — | — | — | — | — | **nothing asserted (5 page(s), 60 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×55, rgb(255, 255, 255) ×5; color rgb(69, 69, 80) ×47, rgb(255, 0, 0) ×13; border-top none ×55, 1px\|solid\|rgb(233, 233, 233) ×5; border-right none ×55, 1px\|solid\|rgb(233, 233, 233) ×5; border-bottom none ×55, 1px\|solid\|rgb(233, 233, 233) ×5; border-left none ×55, 1px\|solid\|rgb(233, 233, 233) ×5; border-radius 4px 4px 4px 4px ×38, 8px 8px 8px 8px ×12, 3px 3px 3px 3px ×10; font-size 14px ×48, 12px ×12** |  |
 | `MuiInput-input` | — | — | — | — | — | **present on 1 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiInput-root` | — | — | — | — | — | **present on 1 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiInput-underline` | — | — | — | — | — | **present on 1 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
-| `MuiSwitch-input` | — | — | — | — | — | **nothing asserted. ungoverned: color rgb(0, 0, 0), font-size 13.33px** |  |
-| `MuiBadge-root` | — | — | — | — | — | **nothing asserted. ungoverned: color rgba(0, 0, 0, 0.54), font-size 21px** |  |
+| `MuiSelect-nativeInput` | — | — | — | — | — | **nothing asserted (18 page(s), 318 instance(s)). instances disagree: background rgb(255, 255, 255) ×315, rgba(239, 239, 239, 0.3) ×3; color rgb(0, 0, 0) ×315, rgb(84, 84, 84) ×3; border-top 2px\|inset\|rgb(118, 118, 118) ×315, 2px\|inset\|rgba(118, 118, 118, 0.3) ×3; border-right 2px\|inset\|rgb(118, 118, 118) ×315, 2px\|inset\|rgba(118, 118, 118, 0.3) ×3; border-bottom 2px\|inset\|rgb(118, 118, 118) ×315, 2px\|inset\|rgba(118, 118, 118, 0.3) ×3; border-left 2px\|inset\|rgb(118, 118, 118) ×315, 2px\|inset\|rgba(118, 118, 118, 0.3) ×3. ungoverned: font-size 13.3333px** |  |
+| `MuiSwitch-input` | — | — | — | — | — | **nothing asserted (5 page(s), 65 instance(s)). instances disagree: color rgb(0, 0, 0) ×64, rgb(84, 84, 84) ×1. ungoverned: font-size 13.3333px** |  |
+| `MuiAvatar-colorDefault` | — | — | — | — | — | **nothing asserted (30 page(s), 252 instance(s)). instances disagree: background rgba(255, 159, 159, 0.1) ×148, rgb(255, 232, 232) ×96, rgba(255, 0, 0, 0.2) ×8; color rgb(255, 255, 255) ×148, rgb(255, 0, 0) ×104; border-radius 50% 50% 50% 50% ×156, 4px 4px 4px 4px ×95, 20px 20px 20px 20px ×1; font-size 17.5px ×156, 20px ×95, 40px ×1** |  |
+| `MuiAvatar-root` | — | — | — | — | — | **nothing asserted (30 page(s), 252 instance(s)). instances disagree: background rgba(255, 159, 159, 0.1) ×148, rgb(255, 232, 232) ×96, rgba(255, 0, 0, 0.2) ×8; color rgb(255, 255, 255) ×148, rgb(255, 0, 0) ×104; border-radius 50% 50% 50% 50% ×156, 4px 4px 4px 4px ×95, 20px 20px 20px 20px ×1; font-size 17.5px ×156, 20px ×95, 40px ×1** |  |
+| `MuiBadge-root` | — | — | — | — | — | **nothing asserted (30 page(s), 95 instance(s)). instances disagree: font-size 21px ×92, 15.75px ×3. ungoverned: color rgba(0, 0, 0, 0.54)** |  |
 | `MuiAlert-colorSuccess` | — | — | — | — | — | **present on 4 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
-| `MuiAlert-message` | — | — | — | — | — | **nothing asserted. ungoverned: color rgb(42, 42, 46), font-size 13.01px** |  |
+| `MuiAlert-message` | — | — | — | — | — | **nothing asserted (3 page(s), 40 instance(s)). instances disagree: color rgb(5, 66, 22) ×25, rgb(42, 42, 46) ×15. ungoverned: font-size 13.006px** |  |
 | `MuiAlert-standardSuccess` | — | — | — | — | — | **present on 4 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
-| `MuiCollapse-hidden` | — | — | — | — | — | **present on 2 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
+| `Mui-disabled` | — | — | — | — | — | **nothing asserted (11 page(s), 159 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×53, rgb(255, 255, 255) ×44, rgb(245, 245, 245) ×26 +3 more; color rgb(69, 69, 80) ×57, rgba(0, 0, 0, 0.26) ×42, rgba(0, 0, 0, 0.38) ×28 +2 more; border-top none ×112, 1px\|solid\|rgb(224, 224, 224) ×44, 1px\|solid\|rgb(202, 200, 200) ×3; border-right none ×112, 1px\|solid\|rgb(224, 224, 224) ×44, 1px\|solid\|rgb(202, 200, 200) ×3; border-bottom none ×112, 1px\|solid\|rgb(224, 224, 224) ×44, 1px\|solid\|rgb(202, 200, 200) ×3; border-left none ×112, 1px\|solid\|rgb(224, 224, 224) ×44, 1px\|solid\|rgb(202, 200, 200) ×3; border-radius 4px 4px 4px 4px ×80, 0px 0px 0px 0px ×31, 22px 22px 22px 22px ×26 +2 more; font-size 14px ×92, 13.006px ×44, 12px ×12 +3 more** |  |
+| `Mui-selected` | — | — | — | — | — | **nothing asserted (15 page(s), 123 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×68, rgba(0, 0, 0, 0.08) ×28, rgba(255, 0, 0, 0.2) ×15 +2 more; color rgb(69, 69, 80) ×114, rgb(255, 255, 255) ×9; border-top none ×83, 1px\|solid\|rgba(0, 0, 0, 0.23) ×28, 1px\|solid\|rgb(224, 224, 224) ×9 +1 more; border-right none ×83, 1px\|solid\|rgba(0, 0, 0, 0.23) ×28, 1px\|solid\|rgb(224, 224, 224) ×9 +1 more; border-bottom none ×38, 1px\|solid\|rgb(224, 224, 224) ×33, 1px\|solid\|rgba(0, 0, 0, 0.23) ×28 +2 more; border-left none ×83, 1px\|solid\|rgba(0, 0, 0, 0.23) ×28, 1px\|solid\|rgb(224, 224, 224) ×9 +1 more; border-radius 0px 0px 0px 0px ×83, 4px 4px 4px 4px ×31, 8px 8px 0px 0px ×9; font-size 12.25px ×50, 13.006px ×28, 16px ×21 +2 more** |  |
+| `MuiChip-filled` | — | — | — | — | — | **nothing asserted (9 page(s), 353 instance(s)). instances disagree: background rgb(245, 247, 250) ×326, rgb(255, 0, 0) ×20, rgb(255, 255, 255) ×7; color rgb(69, 69, 80) ×333, rgb(255, 255, 255) ×20; border-radius 8px 8px 8px 8px ×347, 6px 6px 6px 6px ×6. ungoverned: font-size 11.375px** |  |
+| `MuiChip-label` | — | — | — | — | — | **nothing asserted (9 page(s), 353 instance(s)). instances disagree: color rgb(69, 69, 80) ×326, rgb(255, 255, 255) ×20, rgb(139, 0, 193) ×7; font-size 11.375px ×340, 11px ×7, 14px ×6** |  |
+| `MuiChip-labelSmall` | — | — | — | — | — | **nothing asserted (9 page(s), 347 instance(s)). instances disagree: color rgb(69, 69, 80) ×320, rgb(255, 255, 255) ×20, rgb(139, 0, 193) ×7; font-size 11.375px ×340, 11px ×7** |  |
+| `MuiChip-root` | — | — | — | — | — | **nothing asserted (9 page(s), 353 instance(s)). instances disagree: background rgb(245, 247, 250) ×326, rgb(255, 0, 0) ×20, rgb(255, 255, 255) ×7; color rgb(69, 69, 80) ×333, rgb(255, 255, 255) ×20; border-radius 8px 8px 8px 8px ×347, 6px 6px 6px 6px ×6. ungoverned: font-size 11.375px** |  |
 | `MuiDivider-flexItem` | — | — | — | — | — | **present on 1 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiDivider-fullWidth` | — | — | — | — | — | **present on 31 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiDivider-root` | — | — | — | — | — | **present on 31 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiDivider-vertical` | — | — | — | — | — | **present on 1 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
+| `MuiIconButton-root` | — | — | — | — | — | **nothing asserted (30 page(s), 1223 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×1156, rgb(255, 255, 255) ×54, rgb(251, 251, 251) ×8 +2 more; color rgba(0, 0, 0, 0.54) ×1219, rgba(0, 0, 0, 0.26) ×4; border-top none ×929, 1px\|solid\|rgb(224, 224, 224) ×247, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-right none ×929, 1px\|solid\|rgb(224, 224, 224) ×247, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-bottom none ×929, 1px\|solid\|rgb(224, 224, 224) ×247, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-left none ×929, 1px\|solid\|rgb(224, 224, 224) ×247, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-radius 50% 50% 50% 50% ×1188, 3px 3px 3px 3px ×10, 0px 4px 4px 0px ×8 +3 more; font-size 15.75px ×980, 21px ×201, 24.5px ×42** |  |
+| `MuiIconButton-sizeMedium` | — | — | — | — | — | **nothing asserted (29 page(s), 201 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×197, rgb(255, 255, 255) ×2, rgb(232, 232, 232) ×2; color rgba(0, 0, 0, 0.54) ×200, rgba(0, 0, 0, 0.26) ×1; border-radius 50% 50% 50% 50% ×195, 4px 4px 4px 4px ×4, 100% 100% 100% 100% ×2. ungoverned: font-size 21px** |  |
+| `MuiIconButton-sizeSmall` | — | — | — | — | — | **nothing asserted (30 page(s), 980 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×917, rgb(255, 255, 255) ×52, rgb(251, 251, 251) ×8 +1 more; color rgba(0, 0, 0, 0.54) ×977, rgba(0, 0, 0, 0.26) ×3; border-top none ×725, 1px\|solid\|rgb(224, 224, 224) ×208, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-right none ×725, 1px\|solid\|rgb(224, 224, 224) ×208, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-bottom none ×725, 1px\|solid\|rgb(224, 224, 224) ×208, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-left none ×725, 1px\|solid\|rgb(224, 224, 224) ×208, 1px\|solid\|rgb(176, 176, 176) ×25 +3 more; border-radius 50% 50% 50% 50% ×951, 3px 3px 3px 3px ×10, 0px 4px 4px 0px ×8 +2 more. ungoverned: font-size 15.75px** |  |
 | `MuiInputAdornment-outlined` | — | — | — | — | — | **present on 13 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiInputAdornment-positionEnd` | — | — | — | — | — | **present on 3 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiInputAdornment-positionStart` | — | — | — | — | — | **present on 12 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiInputAdornment-root` | — | — | — | — | — | **present on 13 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
 | `MuiInputAdornment-sizeMedium` | — | — | — | — | — | **present on 13 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
+| `MuiInputBase-adornedEnd` | — | — | — | — | — | **nothing asserted (6 page(s), 32 instance(s)). instances disagree: background rgb(255, 255, 255) ×25, rgb(251, 251, 251) ×7; color rgb(69, 69, 80) ×30, rgba(0, 0, 0, 0.38) ×2; border-radius 4px 4px 4px 4px ×29, 8px 8px 8px 8px ×3. ungoverned: font-size 11.998px** |  |
+| `MuiInputBase-colorPrimary` | — | — | — | — | — | **nothing asserted (23 page(s), 482 instance(s)). instances disagree: background rgb(255, 255, 255) ×426, rgb(229, 236, 255) ×26, rgb(251, 251, 251) ×22 +1 more; color rgb(69, 69, 80) ×475, rgba(0, 0, 0, 0.38) ×7; border-radius 4px 4px 4px 4px ×436, 10px 10px 10px 10px ×16, 80px 80px 80px 80px ×10 +3 more. ungoverned: font-size 11.998px** |  |
+| `MuiInputBase-formControl` | — | — | — | — | — | **nothing asserted (21 page(s), 439 instance(s)). instances disagree: background rgb(255, 255, 255) ×391, rgb(229, 236, 255) ×26, rgb(251, 251, 251) ×22; color rgb(69, 69, 80) ×432, rgba(0, 0, 0, 0.38) ×7; border-radius 4px 4px 4px 4px ×401, 10px 10px 10px 10px ×16, 80px 80px 80px 80px ×10 +2 more. ungoverned: font-size 11.998px** |  |
+| `MuiInputBase-input` | — | — | — | — | — | **nothing asserted (23 page(s), 503 instance(s)). instances disagree: color rgb(69, 69, 80) ×494, rgba(0, 0, 0, 0.38) ×9; border-right none ×500, 1px\|solid\|rgb(232, 232, 232) ×3; border-radius 4px 4px 4px 4px ×318, 0px 0px 0px 0px ×185; font-size 14px ×459, 13px ×25, 12px ×11 +1 more** |  |
+| `MuiInputBase-inputAdornedEnd` | — | — | — | — | — | **nothing asserted (6 page(s), 32 instance(s)). instances disagree: color rgb(69, 69, 80) ×30, rgba(0, 0, 0, 0.38) ×2; border-right none ×29, 1px\|solid\|rgb(232, 232, 232) ×3; font-size 14px ×27, 12px ×5** |  |
+| `MuiInputBase-inputMultiline` | — | — | — | — | — | **nothing asserted (3 page(s), 42 instance(s)). instances disagree: color rgb(69, 69, 80) ×38, rgba(0, 0, 0, 0.38) ×4; font-size 14px ×22, 13px ×20** |  |
+| `MuiInputBase-root` | — | — | — | — | — | **nothing asserted (23 page(s), 482 instance(s)). instances disagree: background rgb(255, 255, 255) ×426, rgb(229, 236, 255) ×26, rgb(251, 251, 251) ×22 +1 more; color rgb(69, 69, 80) ×475, rgba(0, 0, 0, 0.38) ×7; border-radius 4px 4px 4px 4px ×436, 10px 10px 10px 10px ×16, 80px 80px 80px 80px ×10 +3 more. ungoverned: font-size 11.998px** |  |
+| `MuiListItemText-primary` | — | — | — | — | — | **nothing asserted (3 page(s), 156 instance(s)). instances disagree: color rgb(69, 69, 80) ×111, rgb(33, 93, 149) ×45; font-size 12px ×88, 14px ×68** |  |
+| `MuiListItemText-secondary` | — | — | — | — | — | **nothing asserted (3 page(s), 156 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×88, rgba(0, 57, 255, 0.05) ×68; color rgb(106, 106, 115) ×88, rgb(69, 69, 80) ×68; border-radius 0px 0px 0px 0px ×88, 28px 28px 28px 28px ×68; font-size 14px ×88, 13.006px ×68** |  |
+| `MuiOutlinedInput-input` | — | — | — | — | — | **nothing asserted (23 page(s), 495 instance(s)). instances disagree: color rgb(69, 69, 80) ×486, rgba(0, 0, 0, 0.38) ×9; border-right none ×492, 1px\|solid\|rgb(232, 232, 232) ×3; border-radius 4px 4px 4px 4px ×318, 0px 0px 0px 0px ×177; font-size 14px ×459, 13px ×25, 12px ×11** |  |
+| `MuiOutlinedInput-notchedOutline` | — | — | — | — | — | **nothing asserted (23 page(s), 474 instance(s)). instances disagree: color rgb(69, 69, 80) ×467, rgba(0, 0, 0, 0.38) ×7; border-top 1px\|solid\|rgb(232, 232, 232) ×378, none ×51, 2px\|solid\|rgb(255, 0, 0) ×20 +3 more; border-right 1px\|solid\|rgb(232, 232, 232) ×378, none ×51, 2px\|solid\|rgb(255, 0, 0) ×20 +3 more; border-bottom 1px\|solid\|rgb(232, 232, 232) ×378, none ×51, 2px\|solid\|rgb(255, 0, 0) ×20 +3 more; border-left 1px\|solid\|rgb(232, 232, 232) ×378, none ×51, 2px\|solid\|rgb(255, 0, 0) ×20 +3 more; border-radius 4px 4px 4px 4px ×436, 10px 10px 10px 10px ×16, 80px 80px 80px 80px ×10 +2 more. ungoverned: font-size 11.998px** |  |
+| `MuiOutlinedInput-root` | — | — | — | — | — | **nothing asserted (23 page(s), 474 instance(s)). instances disagree: background rgb(255, 255, 255) ×426, rgb(229, 236, 255) ×26, rgb(251, 251, 251) ×22; color rgb(69, 69, 80) ×467, rgba(0, 0, 0, 0.38) ×7; border-radius 4px 4px 4px 4px ×436, 10px 10px 10px 10px ×16, 80px 80px 80px 80px ×10 +2 more. ungoverned: font-size 11.998px** |  |
+| `MuiPaper-elevation` | — | — | — | — | — | **nothing asserted (31 page(s), 620 instance(s)). instances disagree: background rgb(255, 255, 255) ×577, rgb(255, 241, 230) ×25, rgba(0, 57, 255, 0.05) ×15 +1 more; color rgb(69, 69, 80) ×580, rgb(5, 66, 22) ×25, rgb(42, 42, 46) ×15; border-top none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-right none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-bottom none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-left none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-radius 8px 8px 8px 8px ×450, 0px 0px 0px 0px ×96, 4px 4px 4px 4px ×58 +3 more; font-size 14px ×580, 13.006px ×40** |  |
+| `MuiPaper-elevation0` | — | — | — | — | — | **nothing asserted (7 page(s), 100 instance(s)). instances disagree: background rgb(255, 255, 255) ×60, rgb(255, 241, 230) ×25, rgba(0, 57, 255, 0.05) ×15; color rgb(69, 69, 80) ×60, rgb(5, 66, 22) ×25, rgb(42, 42, 46) ×15; border-top none ×85, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-right none ×85, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-bottom none ×85, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-left none ×85, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-radius 4px 4px 4px 4px ×55, 8px 8px 8px 8px ×45; font-size 14px ×60, 13.006px ×40** |  |
+| `MuiPaper-root` | — | — | — | — | — | **nothing asserted (31 page(s), 620 instance(s)). instances disagree: background rgb(255, 255, 255) ×577, rgb(255, 241, 230) ×25, rgba(0, 57, 255, 0.05) ×15 +1 more; color rgb(69, 69, 80) ×580, rgb(5, 66, 22) ×25, rgb(42, 42, 46) ×15; border-top none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-right none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-bottom none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-left none ×563, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-radius 8px 8px 8px 8px ×450, 0px 0px 0px 0px ×96, 4px 4px 4px 4px ×58 +3 more; font-size 14px ×580, 13.006px ×40** |  |
+| `MuiPaper-rounded` | — | — | — | — | — | **nothing asserted (31 page(s), 525 instance(s)). instances disagree: background rgb(255, 255, 255) ×482, rgb(255, 241, 230) ×25, rgba(0, 57, 255, 0.05) ×15 +1 more; color rgb(69, 69, 80) ×485, rgb(5, 66, 22) ×25, rgb(42, 42, 46) ×15; border-top none ×468, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-right none ×468, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-bottom none ×468, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-left none ×468, 1px\|solid\|rgb(224, 224, 224) ×42, 1px\|solid\|rgba(0, 57, 255, 0.1) ×15; border-radius 8px 8px 8px 8px ×450, 4px 4px 4px 4px ×58, 0px 16px 16px 16px ×9 +2 more; font-size 14px ×485, 13.006px ×40** |  |
 | `MuiPopper-root` | — | — | — | — | — | **present on 7 page(s); no visible instance in the offline render, so nothing is measured and nothing is asserted** |  |
+| `MuiSvgIcon-fontSizeMedium` | — | — | — | — | — | **nothing asserted (7 page(s), 69 instance(s)). instances disagree: color rgb(69, 69, 80) ×56, rgba(0, 0, 0, 0.26) ×7, rgb(202, 200, 200) ×4 +1 more; font-size 17.5px ×56, 21px ×13** |  |
+| `MuiSvgIcon-fontSizeSmall` | — | — | — | — | — | **nothing asserted (3 page(s), 120 instance(s)). instances disagree: color rgb(202, 200, 200) ×58, rgb(255, 0, 0) ×50, rgba(0, 0, 0, 0.26) ×12. ungoverned: font-size 17.5px** |  |
+| `MuiSvgIcon-root` | — | — | — | — | — | **nothing asserted (10 page(s), 189 instance(s)). instances disagree: color rgb(202, 200, 200) ×62, rgb(69, 69, 80) ×56, rgb(255, 0, 0) ×52 +1 more; font-size 17.5px ×176, 21px ×13** |  |
+| `MuiTableCell-alignCenter` | — | — | — | — | — | **nothing asserted (2 page(s), 720 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×694, rgb(255, 255, 255) ×26; color rgb(106, 106, 115) ×364, rgb(69, 69, 80) ×356; border-bottom 1px\|solid\|rgb(224, 224, 224) ×420, 1px\|solid\|rgb(206, 211, 216) ×288, none ×12; font-size 14px ×420, 13.006px ×300** |  |
+| `MuiTableCell-alignLeft` | — | — | — | — | — | **nothing asserted (1 page(s), 164 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×154, rgb(255, 255, 255) ×10; color rgb(69, 69, 80) ×150, rgb(106, 106, 115) ×14; border-bottom 1px\|solid\|rgb(206, 211, 216) ×96, 1px\|solid\|rgb(224, 224, 224) ×64, none ×4; font-size 13.006px ×100, 14px ×64** |  |
+| `MuiTableCell-body` | — | — | — | — | — | **nothing asserted (5 page(s), 1412 instance(s)). instances disagree: color rgb(69, 69, 80) ×927, rgb(106, 106, 115) ×485; border-bottom 1px\|solid\|rgb(224, 224, 224) ×973, 1px\|solid\|rgb(206, 211, 216) ×384, none ×55; font-size 13.006px ×817, 14px ×595** |  |
+| `MuiTableCell-root` | — | — | — | — | — | **nothing asserted (5 page(s), 1551 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×1434, rgb(255, 255, 255) ×117; color rgb(69, 69, 80) ×995, rgb(106, 106, 115) ×556; border-bottom 1px\|solid\|rgb(224, 224, 224) ×1106, 1px\|solid\|rgb(206, 211, 216) ×384, none ×61; font-size 13.006px ×871, 14px ×674, 10.5px ×6** |  |
+| `MuiTableCell-sizeMedium` | — | — | — | — | — | **nothing asserted (5 page(s), 1551 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×1434, rgb(255, 255, 255) ×117; color rgb(69, 69, 80) ×995, rgb(106, 106, 115) ×556; border-bottom 1px\|solid\|rgb(224, 224, 224) ×1106, 1px\|solid\|rgb(206, 211, 216) ×384, none ×61; font-size 13.006px ×871, 14px ×674, 10.5px ×6** |  |
+| `MuiTypography-alignCenter` | — | — | — | — | — | **nothing asserted (30 page(s), 97 instance(s)). instances disagree: color rgb(20, 184, 94) ×95, rgb(69, 69, 80) ×2; font-size 16.002px ×95, 12px ×2** |  |
+| `MuiTypography-body1` | — | — | — | — | — | **nothing asserted (25 page(s), 2789 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×2743, rgba(0, 57, 255, 0.05) ×46; color rgb(69, 69, 80) ×2374, rgb(106, 106, 115) ×173, rgb(128, 128, 128) ×101 +6 more; border-radius 0px 0px 0px 0px ×2743, 4px 4px 4px 4px ×46; font-size 12px ×2692, 14px ×43, 10px ×43 +3 more** |  |
+| `MuiTypography-body2` | — | — | — | — | — | **nothing asserted (30 page(s), 648 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×580, rgba(0, 57, 255, 0.05) ×68; color rgb(106, 106, 115) ×350, rgb(69, 69, 80) ×262, rgb(128, 128, 128) ×23 +2 more; border-top none ×643, 1px\|solid\|rgb(255, 255, 255) ×5; border-right none ×638, 1px\|solid\|rgb(224, 224, 224) ×5, 1px\|solid\|rgb(255, 255, 255) ×5; border-bottom none ×643, 1px\|solid\|rgb(255, 255, 255) ×5; border-left none ×643, 1px\|solid\|rgb(255, 255, 255) ×5; border-radius 0px 0px 0px 0px ×575, 28px 28px 28px 28px ×68, 8px 8px 8px 8px ×5; font-size 13.006px ×605, 14px ×43** |  |
+| `MuiTypography-caption` | — | — | — | — | — | **nothing asserted (30 page(s), 3560 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×3557, rgb(255, 235, 237) ×3; color rgb(69, 69, 80) ×2703, rgb(106, 106, 115) ×282, rgb(255, 0, 0) ×252 +6 more; border-radius 0px 0px 0px 0px ×3557, 10px 10px 10px 10px ×3; font-size 14px ×3548, 12px ×10, 16px ×2** |  |
+| `MuiTypography-h5` | — | — | — | — | — | **nothing asserted (1 page(s), 20 instance(s)). instances disagree: color rgb(69, 69, 80) ×10, rgb(96, 130, 255) ×10. ungoverned: font-size 21px** |  |
+| `MuiTypography-h6` | — | — | — | — | — | **nothing asserted (30 page(s), 452 instance(s)). instances disagree: color rgb(69, 69, 80) ×311, rgb(255, 0, 0) ×141; border-bottom none ×311, 1px\|solid\|rgb(224, 224, 224) ×141; font-size 17.5px ×311, 16px ×141** |  |
+| `MuiTypography-noWrap` | — | — | — | — | — | **nothing asserted (30 page(s), 1611 instance(s)). instances disagree: color rgb(69, 69, 80) ×1383, rgb(106, 106, 115) ×120, rgb(128, 128, 128) ×84 +2 more; font-size 14px ×1321, 13.006px ×125, 12px ×120 +1 more** |  |
+| `MuiTypography-subtitle1` | — | — | — | — | — | **nothing asserted (9 page(s), 148 instance(s)). instances disagree: color rgb(69, 69, 80) ×134, rgb(255, 255, 255) ×8, rgb(106, 106, 115) ×6. ungoverned: font-size 17.99px** |  |
+| `MuiTypography-subtitle2` | — | — | — | — | — | **nothing asserted (30 page(s), 2136 instance(s)). instances disagree: background rgba(0, 0, 0, 0) ×2126, rgb(255, 236, 179) ×10; color rgb(69, 69, 80) ×1865, rgb(255, 0, 0) ×123, rgb(20, 184, 94) ×95 +6 more. ungoverned: font-size 16.002px** |  |
 <!-- gen:components:end -->
 
 ## Do's and Don'ts
@@ -1586,5 +1276,5 @@ _No media.json yet — run gen_assets.py._
 
 > tokens.json says: SINGLE SOURCE OF TRUTH for Atlas (LeadManager). Extracted 1:1 from the production app hubexo/frontendweb_react_tnlm -> apps/leadmanager (APAC) (layout/theme/MainThemeMUI5.ts, styles/colors.ts, styles/_variables.scss, styles/_colors.scss + app/index.scss, styles/custom.scss). Leaf names are the production token names in kebab-case (redBci -> red-bci, greyRegular -> grey-regular) so any value can be traced back to colors.ts. This file is the PALETTE — each value appears exactly once. Which token plays which ROLE (text.primary, border, body background) is documented in README.md, not duplicated here. Edit here, then run `npm run build:tokens` to regenerate design-system/atlas/build/.
 
-Generated 2026-11-11 by `scripts/capture-production/gen_design_md.py`.
+Generated 2026-11-17 by `scripts/capture-production/gen_design_md.py`.
 <!-- gen:sources:end -->
