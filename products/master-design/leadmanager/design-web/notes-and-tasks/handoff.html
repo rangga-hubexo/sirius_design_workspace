@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "approved",
-  "ticket": null,
-  "branch": "fix/ds-component-layer-instances",
-  "updated": "2026-11-17",
+  "ticket": "AG-248",
+  "branch": "2026-11/AG-248",
+  "updated": "2026-11-19",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -230,23 +230,51 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "readiness": {
     "agent_ready": true,
     "blocked_by": [],
-    "unfilled_slots": []
+    "unfilled_slots": [
+      "task-list-empty-modern",
+      "task-list-empty-buckets"
+    ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render of index.html matches reference/leadmanager/notes-and-tasks-core-anz/ — measured 0.186% pixel delta at seed time (verify-report.json, passed)."
+      "statement": "Empty-state group anchored a fixed gap (32px proposed) below the toolbar, centred on list-area width; everything else unchanged.",
+      "acceptance": "With Today at 0 the group's top sits the gap below the toolbar, horizontally centred, not vertically centred; no new element."
     },
     {
       "id": "VIS-02",
-      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 4086 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "statement": "The vertically centred state is replaced; the prototype shows a before/after pair with no transition.",
+      "acceptance": "Before frame is centred vertically, after frame is top-anchored; the gap stays constant whatever the height."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Modern and classic NoData share the same top gap and centring, each keeping its own styling.",
+      "acceptance": "Both variants are identical in position, with existing styling kept."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "One frame per bucket; group top fixed; subtitles use existing wording or the 'EXAMPLE, not approved:' prefix; provisional.",
+      "acceptance": "Five frames, illustration and title do not move, and unconfirmed subtitles are prefixed."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "At every width the gap below the (wrapped) toolbar and the centring hold; the subtitle wraps centred.",
+      "acceptance": "Narrow and wide frames keep the gap and centring."
     },
     {
       "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+      "statement": "Layout-only: the empty state mounts under the same conditions; no data or behaviour change.",
+      "acceptance": "Per Jira AC: the empty state appears exactly when the list is empty, as it does today."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Lite keeps the vertically centred empty state; no Lite frame.",
+      "acceptance": "Per Jira AC: a Lite user sees the centred empty state."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "EmptyFilter is excluded.",
+      "acceptance": "Per Jira AC: no follow-up-task screen, state or flow is created."
     }
   ],
   "overview": {
@@ -321,6 +349,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Muiinputbase formcontrol",
         "classification": "REUSE",
         "trigger": "5 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "task-list",
+        "callout": 11,
+        "name": "Tasks tab empty task list",
+        "classification": "NET-NEW",
+        "trigger": "Shown when the selected bucket in the left bucket list has no tasks (Core tier)."
       }
     ]
   },
@@ -361,7 +396,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-2",
@@ -399,7 +435,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-3",
@@ -449,55 +486,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-4",
-      "callout": 4,
-      "name": "Muiiconbutton sizesmall",
-      "classification": "REUSE",
-      "component": "atlas/MuiIconButton-sizeSmall",
-      "change": "None — seeded from production. 22 instance(s) of data-slot=\"MuiIconButton-sizeSmall\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "26 × 26px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "15.75px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "3px 3px 3px 3px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
       },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-sizeSmall\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      "states_source": {}
     },
     {
       "id": "part-5",
@@ -535,7 +525,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-6",
@@ -579,7 +570,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiFormControl-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-7",
@@ -627,7 +619,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiInputBase-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-8",
@@ -675,7 +668,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiOutlinedInput-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-9",
@@ -723,7 +717,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiInputBase-colorPrimary\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-10",
@@ -771,6 +766,91 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiInputBase-formControl\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "task-list",
+      "callout": 11,
+      "name": "Tasks tab empty task list",
+      "classification": "NET-NEW",
+      "component": "_proposed/tasks-empty-state",
+      "change": "Empty-state group (illustration, 'No Tasks', bucket subtitle) moves from vertically centred to anchored a fixed gap below the toolbar and centred on the list-area width.",
+      "spec": [
+        {
+          "prop": "align-items / justify-content",
+          "value": "column flex; centred horizontally, flex-start vertically (top-anchored)",
+          "token": null
+        },
+        {
+          "prop": "padding-top (gap below toolbar)",
+          "value": "32px proposed, unconfirmed",
+          "token": "spacing-4"
+        },
+        {
+          "prop": "centring axis",
+          "value": "list-area width, never browser width",
+          "token": null
+        },
+        {
+          "prop": "illustration, type styles, inner spacing",
+          "value": "Unchanged from production",
+          "token": null
+        },
+        {
+          "prop": "subtitle wrapping",
+          "value": "Wraps centred at narrow widths (proposal); group grows downward only",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Classic NoData group top-anchored and horizontally centred in the list area.",
+        "task-list-empty-today": "Today bucket at 0: 'No Tasks' / 'There are no Tasks due today', 32px below toolbar, centred.",
+        "task-list-empty-before": "Before frame: group vertically centred (previous layout), paired with the top-anchored after frame.",
+        "task-list-empty-modern": "missing: OPEN-1",
+        "task-list-empty-buckets": "missing: OPEN-2",
+        "task-list-vp-widths": "Narrow and wide frames keep the gap below the (wrapped) toolbar and centring; subtitle wraps centred.",
+        "tier-lite": "n/a: Lite keeps the vertically centred state; no Lite frame (FUNC-02).",
+        "follow-up-empty-filter": "n/a: EmptyFilter excluded from this ticket (FUNC-03).",
+        "task-list-loading": "n/a: layout-only change, no new loading state.",
+        "task-list-error": "n/a: layout-only change, no new error state."
+      },
+      "copy": {
+        "title": "No Tasks",
+        "subtitle_today": "There are no Tasks due today"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager EmptyTasks (empty-tasks.tsx) and pages/Tasks/components/NoData.tsx",
+        "rules": "Container layout only; props unchanged; update EmptyTasks and NoData together; Core tier only.",
+        "action": "modify"
+      },
+      "trigger": "Shown when the selected bucket in the left bucket list has no tasks (Core tier).",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "task-list-empty-today": {
+          "from": "designed",
+          "ref": null
+        },
+        "task-list-empty-before": {
+          "from": "designed",
+          "ref": null
+        },
+        "task-list-empty-modern": {
+          "from": "missing",
+          "ref": null
+        },
+        "task-list-empty-buckets": {
+          "from": "missing",
+          "ref": null
+        },
+        "task-list-vp-widths": {
+          "from": "designed",
+          "ref": null
+        }
       }
     }
   ],
@@ -793,6 +873,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
+      "changes": [
+        "Added part task-list: Tasks tab empty state top-anchored 32px (proposed) below the toolbar and centred on list-area width, Core only.",
+        "Applied Epic feedback: 'Keep Lite vertically centred and apply the top-aligned, horizontally centred position only to Core'.",
+        "Added before/after and responsive-width frames; modern variant and per-bucket subtitles left open."
+      ],
+      "version": "1.1.0",
+      "ticket": "AG-248",
+      "date": "2026-11-19"
+    },
+    {
       "version": "1.0.0",
       "ticket": null,
       "date": "2026-11-17",
@@ -808,12 +898,53 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "No raw hex / every governed colour resolves to a atlas token",
       "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 4086 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/notes-and-tasks/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "task-list-empty-today (No Tasks: No tasks match the selected bucket) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real task-list-empty-today state at reference/leadmanager/notes-and-tasks-task-list-empty-today/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "task-list-empty-before (No Tasks: Previous vertically centred empty state is replaced) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real task-list-empty-before state at reference/leadmanager/notes-and-tasks-task-list-empty-before/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "task-list-vp-widths (No Tasks: Narrower and wider list area widths) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real task-list-vp-widths state at reference/leadmanager/notes-and-tasks-task-list-vp-widths/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-4."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-6, part-7, part-8, part-9, part-10.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "None open at seed time.",
+      "label": "There is no capture of the modern NoData variant's styling, so its frame cannot be drawn without inventing styling.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Production subtitle wording for the All, Upcoming, Overdue and Completed buckets is needed for the five bucket frames.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Confirm the 32px top gap below the toolbar.",
       "owner": "design",
       "blocking": false
     }
@@ -823,7 +954,95 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "at": "2026-11-16T18:09:07Z",
     "content_sha256": "c160292f00922002bbe0fa03effb2411b5e90f7cdc0778988074ad8c3b04731e",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  }
+  },
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "task-list": "default"
+      },
+      "req": [
+        "VIS-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-today",
+      "label": "No Tasks: No tasks match the selected bucket",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-empty-today"
+      },
+      "req": [
+        "VIS-01",
+        "FUNC-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-before",
+      "label": "No Tasks: Previous vertically centred empty state is replaced",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-empty-before"
+      },
+      "req": [
+        "VIS-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-modern",
+      "label": "No Tasks: modern empty-state variant",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-empty-modern"
+      },
+      "req": [
+        "VIS-03"
+      ],
+      "open": "OPEN-1"
+    },
+    {
+      "id": "task-list-empty-buckets",
+      "label": "No Tasks: Switching between All, Today, Upcoming, Overdue and Completed while each is empty",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-empty-buckets"
+      },
+      "req": [
+        "VIS-04"
+      ],
+      "open": "OPEN-2"
+    },
+    {
+      "id": "task-list-vp-widths",
+      "label": "No Tasks: Narrower and wider list area widths",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-vp-widths"
+      },
+      "req": [
+        "VIS-05"
+      ],
+      "open": null
+    }
+  ]
 }
 </script>
 
