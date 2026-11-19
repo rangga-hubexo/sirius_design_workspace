@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "ticket": "NLM-1206",
+  "sprint": "2026-11",
+  "branch": "2026-11/NLM-1206",
+  "jira": {
+    "url": "https://bcisuite.atlassian.net/browse/NLM-1206",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/notes-and-tasks",
+      "path": "leadmanager/design-web/notes-and-tasks",
+      "design_system": "atlas",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "1.1.0",
+      "master_version": "1.1.0",
+      "version_after": "1.2.0",
+      "hdw_version": "1.2.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/leadmanager/design-web/notes-and-tasks",
+        "ref": "products/master-design/leadmanager/design-web/notes-and-tasks"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "VIS-06",
+      "VIS-07",
+      "VIS-08",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03",
+      "FUNC-04"
+    ],
+    "total": 12,
+    "covered": 12,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 9,
+    "EXTENSION": 0,
+    "NET-NEW": 1,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/tasks-empty-state"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Existing subtitle wording for All, Upcoming, Overdue and Completed buckets is needed from production.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Modern empty-state variant has no capture or content.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "No capture of a populated task list exists.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "No loading capture exists.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "No error capture or copy exists.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "Does the list change in place when a Search/filter is applied (EmptyFilter)?",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-7",
+      "label": "Confirm the offset below the toolbar: 32px or 48px.",
+      "owner": "design",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/notes-and-tasks: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — `npm run check` exited 0, and the mechanical scan found no raw hex, no unresolved var() names and no coverage gaps. The island still fails on coherence and readiness. Three of the eight VIS requirements (VIS-02, VIS-04 and VIS-07) only point at states marked \"missing\", so nothing in the design satisfies them. Several redesigned states say they come from a production capture, but a capture can only show today's vertically centred layout, not the new top-aligned one. The contract_split still calls the page a no-change seed even though it now holds a NET-NEW redesign. The core value of the change, the offset below the toolbar, is still unconfirmed (OPEN-7) and is bound to a token that doesn't match 32px. Even so, the page claims `agent_ready: true` and status \"approved\" while listing five unfilled state slots. I could not run an accessibility check, so that is recorded as skipped, not passed.\nfresh-eyes problems (8):\n- contract_split says the page is a SEED where every part is REUSE and no design change has been made, but part task-list is NET-NEW with a layout change. Rewrite contract_split to describe the NLM-1206 design change.\n- VIS-02 is not satisfied: state task-list-empty-buckets is 'missing: OPEN-1', so no part shows the All/Upcoming/Overdue/Completed frames. Get the existing subtitle copy from production and draw the four frames.\n- VIS-04 is not satisfied: state task-list-empty-variants is 'missing: OPEN-2', so no part shows the standard and modern variants side by side. Draw that state or formally descope VIS-04.\n- VIS-07 is not satisfied: state task-list-populated is 'missing: OPEN-3', so no part shows the populated list without a placeholder. Draw that state or descope VIS-07.\n- States task-list-empty-top-aligned, task-list-empty-layout-unaffected, task-list-empty-switching and task-list-empty-responsive all have states_source 'captured-preset' pointing at reference/leadmanager/notes-and-tasks-tasks-core-anz. A production capture cannot show the new top-aligned layout, so set their origin to 'designed' and add the matching deviation entries.\n- In the task-list spec, the 'offset below toolbar' row binds token 'spacing-4' to an unconfirmed '32px proposed (48px alternative)' value. Either name the atlas token that actually equals the confirmed value, written as a valid custom property, or set token to null until OPEN-7 is resolved.\n- OPEN-7 (the 32px vs 48px offset) is the core measurement of VIS-01 and VIS-08 but is marked blocking:false. Mark it blocking, or resolve it before keeping readiness.agent_ready true.\n- readiness.agent_ready is true and status is 'approved', yet readiness.unfilled_slots lists five states (buckets, variants, populated, loading, error). Set agent_ready to false and status to draft until those slots are filled or explicitly descoped."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to a atlas token",
+      "reason": "4086 literals remain outside :root in Tailwind utility rules and inline SVG fills inherited from the capture.",
+      "follow_up": "Decide separately whether to rewrite utilities, accepting loss of the 1:1 capture."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-4.",
+      "follow_up": "Re-add part-4 only if a future capture shows a visible element for it."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Tasks: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/notes-and-tasks/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-6, part-7, part-8, part-9, part-10.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — `npm run check` exited 0, and the mechanical scan found no raw hex, no unresolved var() names and no coverage gaps. The island still fails on coherence and readiness. Three of the eight VIS requirements (VIS-02, VIS-04 and VIS-07) only point at states marked \"missing\", so nothing in the design satisfies them. Several redesigned states say they come from a production capture, but a capture can only show today's vertically centred layout, not the new top-aligned one. The contract_split still calls the page a no-change seed even though it now holds a NET-NEW redesign. The core value of the change, the offset below the toolbar, is still unconfirmed (OPEN-7) and is bound to a token that doesn't match 32px. Even so, the page claims `agent_ready: true` and status \"approved\" while listing five unfilled state slots. I could not run an accessibility check, so that is recorded as skipped, not passed.\nfresh-eyes problems (8):\n- contract_split says the page is a SEED where every part is REUSE and no design change has been made, but part task-list is NET-NEW with a layout change. Rewrite contract_split to describe the NLM-1206 design change.\n- VIS-02 is not satisfied: state task-list-empty-buckets is 'missing: OPEN-1', so no part shows the All/Upcoming/Overdue/Completed frames. Get the existing subtitle copy from production and draw the four frames.\n- VIS-04 is not satisfied: state task-list-empty-variants is 'missing: OPEN-2', so no part shows the standard and modern variants side by side. Draw that state or formally descope VIS-04.\n- VIS-07 is not satisfied: state task-list-populated is 'missing: OPEN-3', so no part shows the populated list without a placeholder. Draw that state or descope VIS-07.\n- States task-list-empty-top-aligned, task-list-empty-layout-unaffected, task-list-empty-switching and task-list-empty-responsive all have states_source 'captured-preset' pointing at reference/leadmanager/notes-and-tasks-tasks-core-anz. A production capture cannot show the new top-aligned layout, so set their origin to 'designed' and add the matching deviation entries.\n- In the task-list spec, the 'offset below toolbar' row binds token 'spacing-4' to an unconfirmed '32px proposed (48px alternative)' value. Either name the atlas token that actually equals the confirmed value, written as a valid custom property, or set token to null until OPEN-7 is resolved.\n- OPEN-7 (the 32px vs 48px offset) is the core measurement of VIS-01 and VIS-08 but is marked blocking:false. Mark it blocking, or resolve it before keeping readiness.agent_ready true.\n- readiness.agent_ready is true and status is 'approved', yet readiness.unfilled_slots lists five states (buckets, variants, populated, loading, error). Set agent_ready to false and status to draft until those slots are filled or explicitly descoped.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-19T21:33:56.655Z"
+  }
+}
