@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Handoff — part manifest</title>
+<style>
+  :root{
+    --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ink:#15171C; --ink-2:#2C3138; --muted:#4A5058; --faint:#7C838C;
+    --paper:#E8E6E0; --panel:#FFFFFF; --panel-2:#FBFAF7; --panel-3:#F8F7F4;
+    --line:#E2E0DA; --line-soft:#EEEDE8; --line-strong:#D9D6CE;
+    --accent:#0E6E5C; --accent-deep:#0A5546; --accent-soft:#E3F0EC;
+    --amber-bg:#FDF0DC; --amber-ink:#8A4B08;
+    --green-bg:#DCF3E4; --green-ink:#146338;
+    --blue-bg:#E3E9F5;  --blue-ink:#2B4C8C;
+    --red-bg:#F8E4DF;   --red-ink:#A3341F;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 20px 56px;background:var(--paper);font-family:var(--sans);
+    font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  code,.ref{font-family:var(--mono);font-size:12.5px;background:#F2F1ED;padding:2px 7px;border-radius:4px;color:var(--ink)}
+
+  .err-banner{max-width:1080px;margin:0 auto 14px;background:var(--red-bg);color:var(--red-ink);
+    border:1px solid #EBD5CF;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600}
+  .err-banner code{background:rgba(255,255,255,.6)}
+  .warn-banner{max-width:1080px;margin:0 auto 14px;background:var(--amber-bg);color:var(--amber-ink);
+    border:1px solid #F3DDB8;border-radius:10px;padding:12px 18px;font-size:13.5px}
+
+  .sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:14px;overflow:clip;box-shadow:0 20px 50px -30px rgba(21,23,28,.35)}
+  .hd{padding:24px 28px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  /* The left column must be allowed to shrink: without min-width:0 its min-content
+     width plus an unshrinkable right column overflows the sheet, and .sheet uses
+     overflow:clip, so the version line gets cut off rather than wrapping. */
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px;flex-wrap:wrap}
+  .hd-top>div:first-child{flex:1 1 320px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hd h1{margin:6px 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word}
+  .product{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .product code{font-size:13px}
+  .hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;min-width:0;text-align:right}
+  .version{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:999px;background:currentColor}
+  .status-ready{background:var(--green-bg);color:var(--green-ink)}
+  .status-blocked{background:var(--amber-bg);color:var(--amber-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;padding:3px 9px;max-width:100%;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel-3)}
+  .chip b{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);flex:none}
+  .chip span{font-weight:500;overflow-wrap:anywhere}
+
+  /* A zero row gap made wrapped stat rows collide. */
+  .statline{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 28px;
+    border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px}
+  .statline .s{display:inline-flex;align-items:baseline;gap:7px}
+  .statline .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .statline .v{font-weight:600}
+  .statline .s.ok .v{color:var(--accent-deep)} .statline .s.warn .v{color:var(--amber-ink)} .statline .s.bad .v{color:var(--red-ink)}
+
+  .main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:28px;min-width:0}
+  h2{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  h2 small{font-size:13px;font-weight:400;color:var(--faint)}
+  .lede{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:78ch}
+
+  .table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tscroll{overflow-x:auto}
+  .trow{display:grid;border-bottom:1px solid var(--line-soft);align-items:start}
+  .trow:last-child{border-bottom:none}
+  .thead{background:var(--panel-3);border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .trow>span{padding:8px 12px;min-width:0;word-break:break-word}
+  .trow .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .trow .body{font-size:13.5px;color:var(--ink-2)}
+  .t-map{min-width:660px}.t-map .trow{grid-template-columns:44px minmax(0,1.1fr) 110px minmax(0,1.6fr)}
+  .t-req{min-width:640px}.t-req .trow{grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.4fr)}
+  .t-tok{min-width:640px}.t-tok .trow{grid-template-columns:minmax(0,1.2fr) 170px 118px minmax(0,1.4fr)}
+  .t-tier{min-width:720px}.t-tier .trow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .t-log{min-width:600px}.t-log .trow{grid-template-columns:88px 108px 104px minmax(0,2fr)}
+  .gap{border:1px solid #F3DDB8;background:var(--amber-bg);color:var(--amber-ink);
+    border-radius:8px;padding:11px 14px;font-size:13.5px}
+  .none{border:1px dashed var(--line-strong);border-radius:8px;padding:11px 14px;
+    font-size:13px;color:var(--faint);background:var(--panel-2)}
+  .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--amber-bg);color:var(--amber-ink)}
+
+  .co{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--accent);
+    color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;line-height:18px;justify-content:center;flex:none;vertical-align:text-bottom}
+  .cls{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap;display:inline-block}
+  .cls-REUSE{background:var(--accent-soft);color:var(--accent-deep)}
+  .cls-EXTENSION{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-NET-NEW{background:var(--amber-bg);color:var(--amber-ink)}
+  .cls-MOVED{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-REMOVED{background:var(--red-bg);color:var(--red-ink)}
+
+  .comp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .comp:last-child{margin-bottom:0}
+  .comp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .comp-hd h3{font-size:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .comp-hd .ref{min-width:0;overflow-wrap:anywhere}
+  .comp-hd .where{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .comp-bd{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .comp-note{font-size:13.5px;color:var(--ink-2);max-width:88ch;margin:0}
+
+  .panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+  .blk{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;min-width:0}
+  .blk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .kv{display:grid;gap:3px 18px;font-family:var(--mono);font-size:12px}
+  .kv .sp{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px;align-items:baseline}
+  .kv b{color:var(--faint);font-weight:400}
+  .kv i{font-style:normal;color:var(--ink-2)}
+  .copykv .sp b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .copykv .sp i{font-family:var(--sans);font-size:13px;color:var(--ink)}
+
+  .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .rel .r{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel-3);padding:3px 10px}
+  .rel .r b{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--faint)}
+
+  .femap{border:1px solid #BFDCD4;border-radius:8px;background:var(--accent-soft);padding:11px 14px}
+  .femap .blk-h{color:var(--accent-deep)}
+  .femap p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+
+  .gal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;padding:0 0 8px}
+  .gallery{display:flex;flex-wrap:wrap;gap:10px}
+  .specimen{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;max-width:100%}
+  .specimen .sp-l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .gal-cap{font-size:12.5px;color:var(--faint);margin:8px 0 0;max-width:88ch}
+
+  .devs{display:flex;flex-direction:column;gap:10px}
+  .dev{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dev.blocking{border-color:#EBD5CF;background:#FDF6F4}
+  .dev .tag{flex:none;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--amber-bg);color:var(--amber-ink)}
+  .dev.blocking .tag{background:var(--red-bg);color:var(--red-ink)}
+  .dev .dbody{display:flex;flex-direction:column;gap:3px}
+  .dev .drule{font-size:14px;font-weight:600}
+  .dev .reason{font-size:13.5px;color:var(--ink-2);max-width:88ch}
+  .dev .owner{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  .foot{padding:14px 28px 20px;border-top:1px solid var(--line);background:var(--panel-3);font-size:12.5px;color:var(--faint)}
+  .foot code{font-size:11.5px}
+
+  @media (max-width:1000px){
+    body{padding:14px 10px 40px}
+    .hd{padding:18px 16px 14px}.hd h1{font-size:23px}
+    .statline{padding:10px 16px}.main{padding:16px 16px 24px;gap:22px}
+    .comp-hd .where{margin-left:0;width:100%}
+  }
+  /* Once the right column has wrapped onto its own row, right-aligning it under the
+     title reads as a mistake rather than a choice. */
+  @media (max-width:700px){
+    .hd-right{align-items:flex-start;text-align:left;width:100%}
+  }
+  @media print{body{background:var(--panel);padding:0}.sheet{border:none;box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<noscript><div class="warn-banner">This handoff needs JavaScript to render. The data is still readable:
+view source and read the <code>#design-manifest</code> JSON island.</div></noscript>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DESIGN HANDOFF FORMAT · manifest 3.1 · kind: parts
+     Authors edit ONLY the JSON island below. The renderer projects it
+     into the page. Rules & field reference: developer-handoff.md
+     The island ships with a small instructional sample (2 parts) —
+     replace its content with your ticket's data, keep the structure.
+
+     `parts[]` is deliberately NOT called blocks[]: this same document carries
+     open[].blocking and readiness.blocked_by[], and the statline renders the two
+     side by side. It is not called sections[] either — Antares ships a governed
+     `section` component (.section / .section__title) and this page's own chapters
+     are sections, so that word already carries three jobs.
+
+     Four keys exist because Model B (AGENTS.md) requires them and nothing else
+     carries them:
+       page.tiers[]   which design tiers this page serves — must match meta.json
+       tier_locks[]   what each tier WITHHOLDS. One master page serves every tier,
+                      so a difference inside a page is always a lock; a genuinely
+                      different layout would be a separate page. Rendered whenever
+                      the page serves >1 tier EVEN WHEN EMPTY, as a Gap.
+       changelog[]    Result #3 of the pipeline, one entry per ticket. git history
+                      is not a substitute: it says which ticket touched the page,
+                      not what changed in design terms.
+       deviations[]   rules knowingly broken + the way back. Rendered even when
+                      empty, because an undocumented deviation is a bug.
+
+     Naming a part: say what it IS, in the design system's own words. `dialog`, not
+     `modal` — Antares, its README and production all say dialog and none of them
+     says modal. Do not restate `component` or `classification` in the name, and put
+     the context in `change`, not in the name: `name` renders in three places and a
+     long one breaks the overview table.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="design-manifest">
+{
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "bidocean/design-web/settings",
+    "design_system": "antares",
+    "tiers": [
+      "lite",
+      "core"
+    ]
+  },
+  "title": "Bid Ocean | A Hubexo Product — Settings: labelled subscription-tier field",
+  "version": "1.2.0",
+  "status": "ready-for-build",
+  "ticket": "AG-246",
+  "branch": "2026-11/AG-237",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states and copy of the labelled subscription-tier field on the Settings profile card. Tier resolution, whitelist validation and the response property name live in the ticket's acceptance criteria (FUNC-01..03); an agent must read both.",
+  "resolve_from_ds": "Everything not listed under parts, including the unchanged badge treatment and the rest of the profile card, resolves from design-system/antares and the existing production page.",
+  "translation_rules": [
+    "The badge inside the field reuses the existing standalone badge styling verbatim; FE moves it, it does not restyle it.",
+    "The 'Subscription' label copies the Renewal Date label style (t-caption, color-grey-text) exactly.",
+    "Hidden states render nothing: no wrapper, no reserved space, no em dash.",
+    "FE copies from the spec rows, never from the prototype's inline CSS."
+  ],
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": [
+      "profile-card-vp-md",
+      "sidebar-sub-pages",
+      "sidebar-lead-manager-unchanged",
+      "sidebar-drawer-settings-once"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "VIS-01",
+      "statement": "Core-only gear Settings item using the existing gear icon and standard sidebar item style; default uses inactive colours.",
+      "acceptance": "Dashboard frame shows Dashboard active and Settings default; Settings-page frame shows Settings active."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Hover tooltip reads exactly 'Settings' using the existing sidebar tooltip.",
+      "acceptance": "Hover frame shows 'Settings' tooltip identical in style to the Dashboard tooltip."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Rework: Settings in position 2 — Dashboard, Settings, Project Search, Project Tracker; spacing unchanged.",
+      "acceptance": "Settings appears directly below Dashboard and above Project Search."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Clicking Settings opens the existing Settings page in the same tab.",
+      "acceptance": "Journey ends on the current Settings page with Settings the only active item."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Target route /main/setting; existing page-view tracking covers it.",
+      "acceptance": "Per Jira AC (AG-246); not verified here."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "On the Settings page, Settings uses the existing active style; others default.",
+      "acceptance": "Settings active; Dashboard, Project Search, Project Tracker default."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "On Dashboard, Project Search and Project Tracker only that item is active; Settings default.",
+      "acceptance": "Three frames, each with only that page's item active."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Existing items' icons, tooltips and behaviour unchanged.",
+      "acceptance": "Only sidebar difference is the Settings slot in position 2."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Settings has no package check; Project Tracker keeps its check.",
+      "acceptance": "Per Jira AC (AG-246); not verified here."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Settings active state on sub-pages is undecided.",
+      "acceptance": "No sub-page state presented as final."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Profile menu route unchanged; flow shows two routes into the same frame.",
+      "acceptance": "Flow diagram shows both routes into the Settings frame with sidebar Settings active."
+    },
+    {
+      "id": "VIS-10",
+      "statement": "Lite sidebar has no Settings item; reference frame shows My Alerts only.",
+      "acceptance": "Reference frame shows My Alerts only."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Settings route added only to the Core tier route list.",
+      "acceptance": "Per Jira AC (AG-246); not verified here."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Lead Manager sidebar unchanged; design file notes Core-only scope.",
+      "acceptance": "Core-only note present; no Lead Manager frames changed."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "Mobile drawer lists Settings once via its profile-section entry.",
+      "acceptance": "Per Jira AC (AG-246); engineering to verify."
+    },
+    {
+      "id": "VIS-12",
+      "statement": "Add the new sidebar-to-Settings journey and update four flows with the second route.",
+      "acceptance": "New journey and four updated diagrams show the sidebar route."
+    }
+  ],
+  "overview": {
+    "map": [
+      {
+        "part": "profile-card",
+        "callout": 1,
+        "name": "Profile card — subscription-tier field",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load of Settings; the tier field renders only when the subscription response carries Core or Lite."
+      },
+      {
+        "part": "sidebar",
+        "callout": 2,
+        "name": "Left sidebar: Settings item (Core only)",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load on every desktop page that shows the left sidebar for a Core user."
+      },
+      {
+        "part": "profile-menu",
+        "callout": 3,
+        "name": "Top-bar profile menu: Settings option",
+        "classification": "REUSE",
+        "trigger": "Opens when the user clicks their avatar in the top right."
+      },
+      {
+        "part": "journeys",
+        "callout": 4,
+        "name": "Journey and flow diagrams: second route into Settings",
+        "classification": "NET-NEW",
+        "trigger": "Shown in the design file as review documentation, not in the product UI."
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "profile-card",
+      "callout": 1,
+      "name": "Profile card — subscription-tier field",
+      "classification": "NET-NEW",
+      "component": "_proposed/card",
+      "variant": "profile card with labelled read-only subscription-tier field",
+      "change": "Unchanged by AG-246; reclassified as NET-NEW (_proposed/card) because 'card' is not a governed component.",
+      "spec": [
+        {
+          "prop": "label type",
+          "value": "14px / 400, same as Renewal Date label",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "label colour",
+          "value": "same as Renewal Date label",
+          "token": "color-grey-text"
+        },
+        {
+          "prop": "label-to-badge gap",
+          "value": "4px vertical",
+          "token": "spacing-05"
+        },
+        {
+          "prop": "badge",
+          "value": "existing badge treatment unchanged",
+          "token": "radius-badge"
+        }
+      ],
+      "states": {
+        "default": "Settings page as it loads; also the landing frame of the sidebar Settings journey.",
+        "profile-card-tier-core": "Line 1 'Subscription', Line 2 badge 'CORE'.",
+        "profile-card-tier-lite": "Identical to Core; badge reads 'LITE'.",
+        "profile-card-tier-hidden-empty": "Field and label omitted; no gap.",
+        "profile-card-tier-hidden-unrecognized": "Renders identically to hidden-empty.",
+        "profile-card-tier-read-only": "Static display; no controls or hover/focus.",
+        "profile-card-vp-md": "missing: OPEN-5",
+        "profile-card-loading": "n/a: no loading state is introduced.",
+        "profile-card-error": "n/a: the card has no error surface.",
+        "profile-card-long-text": "n/a: only Core/Lite render.",
+        "tier-lite": "n/a: tier-agnostic component."
+      },
+      "copy": {
+        "label": "Subscription",
+        "value_core": "CORE",
+        "value_lite": "LITE"
+      },
+      "relationships": {
+        "opened_by": [
+          "sidebar",
+          "profile-menu"
+        ]
+      },
+      "fe_mapping": {
+        "target": "SettingUS profile card component (apps/onebid)",
+        "rules": "No change in AG-246.",
+        "action": "document"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "sidebar",
+      "callout": 2,
+      "name": "Left sidebar: Settings item (Core only)",
+      "classification": "NET-NEW",
+      "component": "_proposed/navigation-shell-sidebar",
+      "variant": "Core sidebar with a gear Settings item in position 2",
+      "change": "Adds a Core-only gear Settings item in position 2 (Dashboard, Settings, Project Search, Project Tracker), with default, hover-tooltip and active states, linking to /main/setting.",
+      "spec": [
+        {
+          "prop": "order",
+          "value": "Dashboard, Settings, Project Search, Project Tracker; existing item-to-item spacing unchanged",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "icon",
+          "value": "existing profile-menu gear icon 'setting', same size as other sidebar icons",
+          "token": null
+        },
+        {
+          "prop": "default background",
+          "value": "same as inactive sidebar items",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "default icon colour",
+          "value": "same as inactive sidebar item icons",
+          "token": "color-grey-text"
+        },
+        {
+          "prop": "active background",
+          "value": "existing active grey, same shape and corners",
+          "token": "color-grey-light"
+        },
+        {
+          "prop": "active icon colour",
+          "value": "existing active red",
+          "token": "color-red-bci"
+        },
+        {
+          "prop": "item corners",
+          "value": "same as existing items",
+          "token": "radius-base"
+        },
+        {
+          "prop": "tooltip",
+          "value": "existing sidebar tooltip, text 'Settings', same anchor, offset, pointer and typography; no new timing",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "sidebar width",
+          "value": "unchanged",
+          "token": "layout-sidebar-w"
+        }
+      ],
+      "states": {
+        "sidebar-settings-item-default": "Dashboard active; Settings second, in default style matching inactive items.",
+        "sidebar-settings-tooltip": "Hover on Settings shows tooltip 'Settings' styled like the Dashboard tooltip.",
+        "sidebar-settings-placement": "Settings directly below Dashboard and above Project Search; spacing unchanged.",
+        "sidebar-settings-click-open": "Click navigates to /main/setting in the same tab; no modal, drawer or new tab.",
+        "sidebar-settings-active": "On the Settings page Settings has grey background and red icon; all other items default.",
+        "sidebar-settings-other-pages": "On Dashboard, Project Search or Project Tracker only that item is active; Settings default.",
+        "sidebar-existing-items-unchanged": "Existing items keep icons, tooltips, behaviour and relative order; only the Settings slot is added.",
+        "sidebar-no-package-check": "Core user without Project Tracker package: Settings still shown; Project Tracker hidden by its existing check.",
+        "sidebar-sub-pages": "missing: OPEN-1",
+        "sidebar-tier-lite": "Reference: Lite sidebar shows My Alerts only, no Settings item.",
+        "sidebar-lead-manager-unchanged": "missing: OPEN-2",
+        "sidebar-drawer-settings-once": "missing: OPEN-3"
+      },
+      "copy": {
+        "tooltip": "Settings",
+        "aria_label": "Settings",
+        "core_only_note": "The Settings item and its states apply to Core Bid Ocean only; Lite and Lead Manager sidebars are unchanged."
+      },
+      "relationships": {
+        "opens": [
+          "profile-card"
+        ]
+      },
+      "fe_mapping": {
+        "target": "existing shared sidebar component (Navigation Shell)",
+        "rules": "Add Settings route /main/setting to the Core tier route list only, at index 1; no package check; reuse the existing item, active and tooltip styles.",
+        "action": "extend"
+      },
+      "trigger": "Visible on page load on every desktop page that shows the left sidebar for a Core user.",
+      "states_source": {
+        "sidebar-settings-item-default": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-settings-tooltip": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-settings-placement": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-settings-click-open": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-settings-active": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-settings-other-pages": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-existing-items-unchanged": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-no-package-check": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-sub-pages": {
+          "from": "missing",
+          "ref": null
+        },
+        "sidebar-tier-lite": {
+          "from": "designed",
+          "ref": null
+        },
+        "sidebar-lead-manager-unchanged": {
+          "from": "missing",
+          "ref": null
+        },
+        "sidebar-drawer-settings-once": {
+          "from": "missing",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "profile-menu",
+      "callout": 3,
+      "name": "Top-bar profile menu: Settings option",
+      "classification": "REUSE",
+      "component": "MuiMenu-root",
+      "change": "Unchanged; documented as the first of two routes into the Settings page.",
+      "spec": [
+        {
+          "prop": "menu",
+          "value": "existing profile menu unchanged",
+          "token": "shadow-popover"
+        }
+      ],
+      "states": {
+        "profile-menu-settings-route": "Avatar, then Settings opens /main/setting as today; sidebar Settings shows active on landing."
+      },
+      "copy": {
+        "item": "Settings"
+      },
+      "relationships": {
+        "opens": [
+          "profile-card"
+        ]
+      },
+      "fe_mapping": {
+        "target": "existing profile menu component",
+        "rules": "No change.",
+        "action": "reuse"
+      },
+      "trigger": "Opens when the user clicks their avatar in the top right.",
+      "states_source": {
+        "profile-menu-settings-route": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "journeys",
+      "callout": 4,
+      "name": "Journey and flow diagrams: second route into Settings",
+      "classification": "NET-NEW",
+      "component": "_proposed/journey-flow-diagram",
+      "change": "Adds the journey 'Open the Settings page from the sidebar Settings item' and updates four flows to show both routes into Settings.",
+      "spec": [
+        {
+          "prop": "routes",
+          "value": "profile menu (unchanged) and sidebar item (new) land on the same Settings frame with Settings active",
+          "token": null
+        }
+      ],
+      "states": {
+        "journeys-settings-routes": "Flow: profile menu and sidebar Settings both land on the Settings page with sidebar Settings active."
+      },
+      "copy": {
+        "new_journey": "Open the Settings page from the sidebar Settings item"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "design file journey diagrams",
+        "rules": "Documentation only; no app work.",
+        "action": "document"
+      },
+      "trigger": "Shown in the design file as review documentation, not in the product UI.",
+      "states_source": {
+        "journeys-settings-routes": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    }
+  ],
+  "token_delta": [],
+  "tier_locks": [
+    {
+      "tier": "lite",
+      "note": "Identical rendering to core; the field is tier-agnostic and driven by the subscription response value."
+    },
+    {
+      "tier": "core",
+      "note": "Identical rendering to lite; no per-tier layout or behaviour difference."
+    }
+  ],
+  "changelog": [
+    {
+      "changes": [
+        "Rework applied: \"saya mau setting icon berada di posisi ke 2\" — Settings now sits second: Dashboard, Settings, Project Search, Project Tracker (replaces Options A and B).",
+        "Added a Core-only gear Settings item to the left sidebar with default, tooltip and active states, routing to /main/setting.",
+        "Documented the profile menu as the unchanged first route and added journey diagrams showing both routes into Settings.",
+        "Recorded sub-page state, Lead Manager and drawer as missing (OPEN-1..3) and the tooltip wiring as OPEN-4.",
+        "Reclassified profile-card as NET-NEW _proposed/card to fix the governed-name validator failure."
+      ],
+      "version": "1.2.0",
+      "ticket": "AG-246",
+      "date": "2026-11-19"
+    },
+    {
+      "version": "1.1.0",
+      "ticket": "AG-71",
+      "date": "2026-09-29",
+      "changes": [
+        "Rework applied: \"rerun\".",
+        "Replaced the standalone unlabelled subscription badge with a labelled read-only field ('Subscription' / CORE or LITE) beside Renewal Date on the profile card.",
+        "Defined hidden behaviour for absent and unrecognised tier values: no field, label, em dash or reserved space.",
+        "Recorded the tablet stacked layout as missing (OPEN-1) and the tier property name as open (OPEN-2)."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-09-29",
+      "changes": [
+        "Seeded the master from the verified production capture reference/bidocean/settings (0.282% pixel delta).",
+        "Bound the page to design-system/antares.",
+        "Wrote a manifest-3.1 island: 10 parts, every spec row measured from the page's own baseline."
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "No raw hex / every governed colour resolves to an antares token",
+      "reason": "Inherited from the seed: literals remain in untouched regions.",
+      "follow_up": "Decide separately on utility rewriting; this ticket only tokenises the new sidebar item markup."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Settings: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/bidocean/settings/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-item-default (Settings: Default state, visible when the Dashboard loads) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-item-default state at reference/bidocean/settings-sidebar-settings-item-default/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-tooltip (Settings: Hover shows a tooltip) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-tooltip state at reference/bidocean/settings-sidebar-settings-tooltip/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-placement (Settings: Placement in the sidebar order) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-placement state at reference/bidocean/settings-sidebar-settings-placement/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-click-open (Settings: Click opens the Settings page in the same tab) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-click-open state at reference/bidocean/settings-sidebar-settings-click-open/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-active (Settings: Active state on the Settings page) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-active state at reference/bidocean/settings-sidebar-settings-active/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-other-pages (Settings: Default state on other pages) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-other-pages state at reference/bidocean/settings-sidebar-settings-other-pages/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-existing-items-unchanged (Settings: Existing items unchanged after the new item is added) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-existing-items-unchanged state at reference/bidocean/settings-sidebar-existing-items-unchanged/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-no-package-check (Settings: Shows without any package check) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-no-package-check state at reference/bidocean/settings-sidebar-no-package-check/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-menu-settings-route (Settings: Existing route from the profile menu) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-menu-settings-route state at reference/bidocean/settings-profile-menu-settings-route/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-tier-lite (Settings: No Settings item for Lite) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-tier-lite state at reference/bidocean/settings-sidebar-tier-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "journeys-settings-routes (Settings: Updated journeys showing the second route into Settings) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real journeys-settings-routes state at reference/bidocean/settings-journeys-settings-routes/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Key question 2: is Settings active on My Preferences and Change Password sub-pages (VIS-08)? Pending Product.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "No Lead Manager sidebar capture to show it unchanged (VIS-11).",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "No mobile drawer capture; engineering to verify Settings listed once (FUNC-04).",
+      "owner": "engineering",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Settings tooltip hover interaction is not wired in the prototype.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "No tablet capture for the profile card subscription details block (AG-71 VIS-06).",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "Confirm subscription tier property name and comparison rule (AG-71 FUNC-03).",
+      "owner": "engineering",
+      "blocking": false
+    }
+  ],
+  "updated": "2026-11-19",
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Settings: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {},
+      "req": [
+        "VIS-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-settings-item-default",
+      "label": "Settings: Default state, visible when the Dashboard loads",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-settings-item-default"
+      },
+      "req": [
+        "VIS-01",
+        "VIS-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-settings-tooltip",
+      "label": "Settings: Hover shows a tooltip",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-settings-tooltip"
+      },
+      "req": [
+        "VIS-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-settings-placement",
+      "label": "Settings: Placement in the sidebar order",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-settings-placement"
+      },
+      "req": [
+        "VIS-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-settings-click-open",
+      "label": "Settings: Click opens the Settings page in the same tab",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-settings-click-open"
+      },
+      "req": [
+        "VIS-04",
+        "FUNC-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-settings-active",
+      "label": "Settings: Active state on the Settings page",
+      "category": "selection",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-settings-active"
+      },
+      "req": [
+        "VIS-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-settings-other-pages",
+      "label": "Settings: Default state on other pages",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-settings-other-pages"
+      },
+      "req": [
+        "VIS-06"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-existing-items-unchanged",
+      "label": "Settings: Existing items unchanged after the new item is added",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-existing-items-unchanged"
+      },
+      "req": [
+        "VIS-07"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-no-package-check",
+      "label": "Settings: Shows without any package check",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-no-package-check"
+      },
+      "req": [
+        "FUNC-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-sub-pages",
+      "label": "Settings: State on the sub-pages (undecided)",
+      "category": "selection",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-sub-pages"
+      },
+      "req": [
+        "VIS-08"
+      ],
+      "open": "OPEN-1"
+    },
+    {
+      "id": "profile-menu-settings-route",
+      "label": "Settings: Existing route from the profile menu",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "profile-menu": "profile-menu-settings-route"
+      },
+      "req": [
+        "VIS-09"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-tier-lite",
+      "label": "Settings: No Settings item for Lite",
+      "category": "tier",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-tier-lite"
+      },
+      "req": [
+        "VIS-10",
+        "FUNC-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "sidebar-lead-manager-unchanged",
+      "label": "Settings: Lead Manager sidebar unchanged",
+      "category": "tier",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-lead-manager-unchanged"
+      },
+      "req": [
+        "VIS-11"
+      ],
+      "open": "OPEN-2"
+    },
+    {
+      "id": "sidebar-drawer-settings-once",
+      "label": "Settings: Drawer lists Settings once (no design work)",
+      "category": "default",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "sidebar": "sidebar-drawer-settings-once"
+      },
+      "req": [
+        "FUNC-04"
+      ],
+      "open": "OPEN-3"
+    },
+    {
+      "id": "journeys-settings-routes",
+      "label": "Settings: Updated journeys showing the second route into Settings",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "journeys": "journeys-settings-routes"
+      },
+      "req": [
+        "VIS-12",
+        "VIS-09"
+      ],
+      "open": null
+    }
+  ]
+}
+</script>
+
+<div id="root"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("root");
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fail(msg) {
+    root.innerHTML = '<div class="err-banner">Handoff format error: ' + esc(msg) +
+      ' — fix the <code>#design-manifest</code> island. See developer-handoff.md.</div>';
+  }
+
+  try {
+    var el = document.getElementById("design-manifest");
+    if (!el) { fail("the #design-manifest island is missing"); return; }
+    var M;
+    try { M = JSON.parse(el.textContent); }
+    catch (e) { fail("the island is not valid JSON (" + e.message + ")"); return; }
+
+    var TOP = ["manifest_version","kind","page","version","status","ticket","contract_split",
+               "resolve_from_ds","translation_rules","readiness","requirements","overview",
+               "parts","token_delta","tier_locks","changelog","deviations","open"];
+    for (var i = 0; i < TOP.length; i++) {
+      if (!(TOP[i] in M)) { fail("required field missing: " + TOP[i]); return; }
+    }
+    if (!M.page || !M.page.id || !M.page.design_system) { fail("page.id and page.design_system are required"); return; }
+    if (!(M.page.tiers instanceof Array) || !M.page.tiers.length) {
+      fail("page.tiers[] is required and must be a non-empty array of lite | core — it must match meta.json"); return;
+    }
+    var LEGAL_TIERS = ["lite","core"];
+    for (var t = 0; t < M.page.tiers.length; t++) {
+      if (LEGAL_TIERS.indexOf(M.page.tiers[t]) === -1) {
+        fail("page.tiers[" + t + "] is \"" + M.page.tiers[t] + "\" — legal design tiers are lite | core (runtime names resolve via product.json -> tierMap)"); return;
+      }
+    }
+
+    if (!M.readiness || typeof M.readiness !== "object" || M.readiness instanceof Array) { fail("readiness must be an object"); return; }
+    if (!(M.requirements instanceof Array)) { fail("requirements must be an array"); return; }
+    if (!M.overview || typeof M.overview !== "object" || M.overview instanceof Array || !(M.overview.map instanceof Array)) {
+      fail("overview.map must be an array"); return;
+    }
+    if ("frames" in M.overview && !(M.overview.frames instanceof Array)) { fail("overview.frames must be an array"); return; }
+
+    if (!(M.parts instanceof Array) || M.parts.length === 0) { fail("parts[] must be a non-empty array"); return; }
+    if (!(M.token_delta instanceof Array)) { fail("token_delta must be an array"); return; }
+    if (!(M.open instanceof Array)) { fail("open must be an array"); return; }
+    if (!(M.tier_locks instanceof Array)) { fail("tier_locks must be an array (empty is fine on a single-tier page)"); return; }
+    if (!(M.deviations instanceof Array)) { fail("deviations must be an array (empty is fine — and is rendered, because an undocumented deviation is a bug)"); return; }
+    if (!(M.changelog instanceof Array) || !M.changelog.length) {
+      fail("changelog[] must be a non-empty array — one entry per ticket. This is Result #3 of the pipeline; git history is not a substitute"); return;
+    }
+    for (var c = 0; c < M.changelog.length; c++) {
+      var CL = ["version","ticket","date","changes"];
+      for (var q = 0; q < CL.length; q++) {
+        if (!(CL[q] in M.changelog[c])) { fail("required field missing: changelog[" + c + "]." + CL[q]); return; }
+      }
+      if (!(M.changelog[c].changes instanceof Array)) { fail("changelog[" + c + "].changes must be an array of strings"); return; }
+    }
+    if (M.changelog[0].version !== M.version) {
+      fail("changelog[0].version is " + M.changelog[0].version + " but the manifest says " + M.version +
+           " — the newest entry must be this version, and both must match meta.json and registry.json"); return;
+    }
+    if (M.changelog[0].ticket !== M.ticket) {
+      fail("changelog[0].ticket is " + M.changelog[0].ticket + " but the manifest says " + M.ticket +
+           " — one changelog entry per ticket"); return;
+    }
+    for (var d = 0; d < M.deviations.length; d++) {
+      var DV = ["rule","reason","follow_up"];
+      for (var e2 = 0; e2 < DV.length; e2++) {
+        if (!(DV[e2] in M.deviations[d])) { fail("required field missing: deviations[" + d + "]." + DV[e2]); return; }
+      }
+    }
+
+    var PART = ["id","callout","name","classification","component","change","spec","states","copy","relationships","fe_mapping"];
+    var CLASSES = ["REUSE","EXTENSION","NET-NEW","MOVED","REMOVED"];
+    for (var b = 0; b < M.parts.length; b++) {
+      var blk = M.parts[b], where = "parts[" + b + "]";
+      for (var f = 0; f < PART.length; f++) {
+        if (!(PART[f] in blk)) { fail("required field missing: " + where + "." + PART[f]); return; }
+      }
+      if (CLASSES.indexOf(blk.classification) === -1) {
+        fail(where + ".classification must be one of " + CLASSES.join(" | ")); return;
+      }
+      if (!(blk.spec instanceof Array)) { fail(where + ".spec must be an array of {prop, value} entries"); return; }
+      if (!blk.states || typeof blk.states !== "object" || blk.states instanceof Array) { fail(where + ".states must be an object"); return; }
+      if (!blk.copy || typeof blk.copy !== "object" || blk.copy instanceof Array) { fail(where + ".copy must be an object"); return; }
+      if (!blk.relationships || typeof blk.relationships !== "object" || blk.relationships instanceof Array) { fail(where + ".relationships must be an object"); return; }
+      if (!blk.fe_mapping || typeof blk.fe_mapping !== "object" || blk.fe_mapping instanceof Array) { fail(where + ".fe_mapping must be an object"); return; }
+      if (typeof blk.callout !== "number") { fail(where + ".callout must be a number"); return; }
+    }
+
+    var r = M.readiness;
+    if (r.agent_ready) {
+      var unfilled = M.parts.filter(function (x) { return !x.fe_mapping || !x.fe_mapping.target; });
+      var blocking = (M.open || []).filter(function (o) { return o.blocking; });
+      if (unfilled.length) { fail("readiness.agent_ready is true but " + unfilled[0].id + ".fe_mapping.target is empty"); return; }
+      if (blocking.length) { fail("readiness.agent_ready is true but " + blocking[0].id + " is a blocking open item"); return; }
+    }
+
+    var warnings = [];
+    if (M.manifest_version !== "3.1") {
+      warnings.push("This shell renders manifest 3.1 · kind: parts; the island declares " +
+        esc(M.manifest_version) + ". Rendering anyway — sections it does not know are ignored.");
+    }
+
+    function kvRows(entries) {
+      return entries.map(function (s) {
+        var v = esc(s.value) + (s.token ? " — <span style=\"color:var(--amber-ink)\">" + esc(s.token) + "</span>" : "") +
+                (s.note ? " · " + esc(s.note) : "");
+        return '<div class="sp"><b>' + esc(s.prop) + '</b><i>' + v + '</i></div>';
+      }).join("");
+    }
+    function mapRows(obj) {
+      return Object.keys(obj).map(function (k) {
+        return '<div class="sp"><b>' + esc(k) + '</b><i>' + esc(obj[k]) + '</i></div>';
+      }).join("");
+    }
+    function relStrip(rel) {
+      var out = [];
+      (rel.opened_by || []).forEach(function (x) { out.push('<span class="r"><b>opened by</b> ' + esc(x) + '</span>'); });
+      (rel.opens || []).forEach(function (x) { out.push('<span class="r"><b>opens</b> ' + esc(x) + '</span>'); });
+      if (rel.closes_to) out.push('<span class="r"><b>closes to</b> ' + esc(rel.closes_to) + '</span>');
+      return out.join("");
+    }
+    function frames(list, caption) {
+      if (!list || !list.length) return "";
+      return '<div class="gal"><span class="lbl">Preview — rendered frames (illustration, never implementation)</span>' +
+        '<div class="gallery">' + list.map(function (fr) {
+          return '<div class="specimen"><span class="sp-l">' + esc(fr.label) + '</span>' + fr.html + '</div>';
+        }).join("") + '</div>' + (caption ? '<p class="gal-cap">' + esc(caption) + '</p>' : "") + '</div>';
+    }
+
+    function render() {
+      var counts = {};
+      M.parts.forEach(function (b) { counts[b.classification] = (counts[b.classification] || 0) + 1; });
+      var countStr = M.parts.length + " — " + Object.keys(counts).map(function (k) {
+        return counts[k] + " " + k.toLowerCase(); }).join(" · ");
+
+      var ready = M.readiness.agent_ready;
+
+      var h = warnings.map(function (w) { return '<div class="warn-banner">' + w + '</div>'; }).join("");
+
+      h += '<div class="sheet"><header class="hd"><div class="hd-top"><div>' +
+        '<div class="eyebrow">Design handoff · part manifest</div>' +
+        '<h1>' + esc(M.title || M.ticket) + '</h1>' +
+        '<div class="product"><code>' + esc(M.page.id) + '</code> · design system <code>' +
+        esc(M.page.design_system) + '</code> · ' + M.parts.length + ' parts</div></div>' +
+        '<div class="hd-right"><span class="status ' + (ready ? "status-ready" : "status-blocked") + '">' +
+        '<span class="dot"></span>' + esc(M.status) + '</span>' +
+        '<span class="version">v' + esc(M.version) + ' · manifest ' + esc(M.manifest_version) + '</span></div></div>' +
+        '<div class="chips">' +
+        (M.jira ? '<a class="chip" href="' + esc(M.jira) + '"><b>ticket</b><span>' + esc(M.ticket) + '</span></a>'
+                : '<span class="chip"><b>ticket</b><span>' + esc(M.ticket) + '</span></span>') +
+        '<span class="chip"><b>functional acs</b><span>Jira ' + esc(M.ticket) + ' — not in this file</span></span>' +
+        (M.branch ? '<span class="chip"><b>branch</b><span>' + esc(M.branch) + '</span></span>' : "") +
+        (M.updated ? '<span class="chip"><b>updated</b><span>' + esc(M.updated) + '</span></span>' : "") +
+        '</div></header>';
+
+      h += '<div class="statline">' +
+        '<span class="s"><span class="k">parts</span><span class="v">' + esc(countStr) + '</span></span>' +
+        '<span class="s ' + (M.token_delta.length ? "warn" : "ok") + '"><span class="k">new tokens</span><span class="v">' +
+        M.token_delta.length + '</span></span>' +
+        '<span class="s ' + (M.page.tiers.length > 1 && !M.tier_locks.length ? "bad" : "ok") + '"><span class="k">tiers</span><span class="v">' +
+        esc(M.page.tiers.join(" + ")) + (M.page.tiers.length > 1
+          ? " · " + (M.tier_locks.length ? M.tier_locks.length + " locked" : "no locks documented")
+          : " · single tier") + '</span></span>' +
+        '<span class="s ' + (ready ? "ok" : "bad") + '"><span class="k">readiness</span><span class="v">' +
+        (ready ? "agent-ready ✓" : "blocked") + '</span></span></div>';
+
+      h += '<div class="main"><section><h2>What this is</h2><p class="lede">' +
+        esc(M.contract_split) + '</p><p class="lede">' + esc(M.resolve_from_ds) + '</p></section>';
+
+      h += '<section><h2>Overview <small>— the full picture, then the parts</small></h2>' +
+        frames(M.overview.frames) +
+        '<div style="height:14px"></div><div class="tscroll"><div class="table t-map">' +
+        '<div class="trow thead"><span>#</span><span>Part</span><span>Class</span><span>Trigger graph</span></div>' +
+        M.overview.map.map(function (m) {
+          return '<div class="trow"><span><span class="co">' + m.callout + '</span></span>' +
+            '<span class="body"><b>' + esc(m.name) + '</b></span>' +
+            '<span><span class="cls cls-' + esc(m.classification) + '">' + esc(m.classification) + '</span></span>' +
+            '<span class="body">' + esc(m.trigger) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Requirements <small>— visual acceptance; functional ACs live in the ticket</small></h2>' +
+        '<div class="tscroll"><div class="table t-req">' +
+        '<div class="trow thead"><span>ID</span><span>Statement</span><span>Acceptance</span></div>' +
+        M.requirements.map(function (q) {
+          return '<div class="trow"><span class="mono">' + esc(q.id) + '</span>' +
+            '<span class="body">' + esc(q.statement) + '</span><span class="body">' + esc(q.acceptance) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Parts</h2>' + M.parts.map(function (b) {
+        return '<div class="comp"><div class="comp-hd"><span class="co">' + b.callout + '</span>' +
+          '<span class="cls cls-' + esc(b.classification) + '">' + esc(b.classification) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3><span class="ref">' +
+          esc(b.component || "no governed component") +
+          (b.variant ? " · " + esc(b.variant) : "") + '</span></div>' +
+          '<div class="comp-bd"><p class="comp-note">' + esc(b.change) + '</p>' +
+          '<div class="panes"><div class="blk"><div class="blk-h">Spec</div><div class="kv">' + kvRows(b.spec) + '</div></div>' +
+          '<div class="blk"><div class="blk-h">States &amp; copy</div><div class="kv copykv">' +
+          mapRows(b.copy) + mapRows(b.states) + '</div></div></div>' +
+          '<div class="rel">' + relStrip(b.relationships) + '</div>' +
+          '<div class="femap"><div class="blk-h">FE mapping</div><p><strong>' +
+          esc(b.fe_mapping.target || "— unfilled: FE lead names the target at handoff review") +
+          '</strong>' + (b.fe_mapping.rules ? " — " + esc(b.fe_mapping.rules) : "") + '</p></div>' +
+          frames(b.preview && b.preview.frames) + '</div></div>';
+      }).join("") + '</section>';
+
+      h += '<section><h2>Token delta <small>— what the DS build cannot resolve today</small></h2>';
+      if (M.token_delta.length) {
+        h += '<div class="tscroll"><div class="table t-tok">' +
+          '<div class="trow thead"><span>Token</span><span>Value</span><span>Status</span><span>Used for</span></div>' +
+          M.token_delta.map(function (t) {
+            return '<div class="trow"><span class="mono">' + esc(t.name) + '</span><span class="mono">' + esc(t.value) +
+              '</span><span class="mono">' + esc(t.status) + '</span><span class="body">' + esc(t.used_for) + '</span></div>';
+          }).join("") + '</div></div>';
+      } else {
+        h += '<p class="lede">' + esc(M.token_note || "None — every value resolves from governed tokens.") + '</p>';
+      }
+      h += '</section>';
+
+      /* Tier locks — one master page serves every tier, so a difference INSIDE a page is always a
+         lock; a genuinely different layout would be a separate page. Shown whenever the page serves
+         more than one tier EVEN WITH NO ROWS: there, an empty table is a missing spec, not a clean
+         bill of health. */
+      var TL = M.tier_locks, tiers = M.page.tiers;
+      if (TL.length || tiers.length > 1) {
+        h += '<section><h2>Tier locks <small>— what each design tier withholds</small></h2>';
+        if (TL.length) {
+          h += '<div class="tscroll"><div class="table t-tier">' +
+            '<div class="trow thead"><span>Surface</span><span>Part</span><span>core</span><span>lite</span><span>Note</span></div>' +
+            TL.map(function (t) {
+              var cell = function (v) {
+                var s = esc(v == null ? '—' : v);
+                return /^LOCKED/.test(String(v)) ? '<span class="lock">LOCKED</span> ' + s.replace(/^LOCKED\s*—?\s*/, '') : s;
+              };
+              return '<div class="trow"><span class="body"><b>' + esc(t.surface) + '</b></span>' +
+                '<span class="mono">' + esc(t.part || '—') + '</span>' +
+                '<span class="body">' + cell(t.core) + '</span><span class="body">' + cell(t.lite) + '</span>' +
+                '<span class="body">' + esc(t.note || '') + '</span></div>';
+            }).join('') + '</div></div>';
+        } else {
+          h += '<div class="gap"><strong>Gap.</strong> This page serves ' + esc(tiers.join(' + ')) +
+            ' but documents no tier locks. Either every surface is identical across tiers — then say so in a row — ' +
+            'or the per-tier differences are missing and a developer will have to guess them.</div>';
+        }
+        h += '</section>';
+      }
+
+      /* deviations[], changelog[] and open[] are NOT rendered here.
+         They stay REQUIRED in the island — the validator still enforces every rule on them,
+         including changelog[0] matching this manifest's version and ticket — because the island
+         remains their single source of truth. What changed is where a human reads them: the
+         design-creation agent posts them as a comment on the ticket when it finishes.
+         Do not re-render them here and do not delete them from the island: the first would
+         duplicate the ticket comment, the second would leave the comment with nothing to say. */
+
+      h += '</div>';
+
+      h += '<div class="foot">Source of truth: the <code>#design-manifest</code> JSON island — this page is a projection of it. ' +
+        'Design-only contract: this file owns placement, appearance, visual states, copy, and the trigger graph; ' +
+        'business logic lives in the Jira ticket. Deviations, change log and open items are posted as a ticket comment ' +
+        'by the design-creation agent, not rendered here. Readiness: <code>agent_ready: ' + ready + '</code>.</div></div>';
+
+      root.innerHTML = h;
+    }
+    render();
+  } catch (e) {
+    fail("unexpected error while rendering — " + e.message);
+  }
+})();
+</script>
+</body>
+</html>

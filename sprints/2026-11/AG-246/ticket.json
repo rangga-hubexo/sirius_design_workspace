@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "ticket": "AG-246",
+  "sprint": "2026-11",
+  "branch": "2026-11/AG-237",
+  "jira": {
+    "url": "https://bcisuite.atlassian.net/browse/AG-246",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "bidocean/design-web/settings",
+      "path": "bidocean/design-web/settings",
+      "design_system": "antares",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "1.1.0",
+      "master_version": "1.1.0",
+      "version_after": "1.2.0",
+      "hdw_version": "3.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/bidocean/design-web/settings",
+        "ref": "products/master-design/bidocean/design-web/settings"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "FUNC-01",
+      "VIS-05",
+      "VIS-06",
+      "VIS-07",
+      "FUNC-02",
+      "VIS-08",
+      "VIS-09",
+      "VIS-10",
+      "FUNC-03",
+      "VIS-11",
+      "FUNC-04",
+      "VIS-12"
+    ],
+    "total": 16,
+    "covered": 16,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 1,
+    "EXTENSION": 0,
+    "NET-NEW": 3,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/card",
+      "_proposed/navigation-shell-sidebar",
+      "_proposed/journey-flow-diagram"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Key question 2: is Settings active on My Preferences and Change Password sub-pages (VIS-08)? Pending Product.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "No Lead Manager sidebar capture to show it unchanged (VIS-11).",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "No mobile drawer capture; engineering to verify Settings listed once (FUNC-04).",
+      "owner": "engineering",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Settings tooltip hover interaction is not wired in the prototype.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "No tablet capture for the profile card subscription details block (AG-71 VIS-06).",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "Confirm subscription tier property name and comparison rule (AG-71 FUNC-03).",
+      "owner": "engineering",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "bidocean/design-web/settings: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The shipped check exited 0 and the deterministic findings list nothing, so the mechanical layer is clean. The sidebar part covers most of AG-246 well: position 2, default, tooltip, active, Lite reference and the Core-only note. The open[] items are all non-blocking, so agent_ready: true does not contradict them. Accessibility was SKIPPED, not passed.\n\nThe island still fails on coherence. The top-level framing still describes AG-71's subscription-tier field, not the AG-246 sidebar change. The tier_locks claim Lite and Core render the same, which contradicts the Core-only sidebar item. VIS-06 and VIS-12 each ask for several frames or diagrams, and each has only a single state, so they are name-checked rather than shown.\nfresh-eyes problems (6):\n- The island `title` ('Settings: labelled subscription-tier field') and `contract_split` still describe AG-71: they say FUNC-01..03 cover tier resolution, whitelist validation and the property name, but in AG-246 FUNC-01..04 cover the /main/setting route, the package check, the Core route list and the drawer. Rewrite both to describe the AG-246 sidebar Settings item.\n- `translation_rules` cover only the profile-card tier badge and say nothing about the sidebar Settings item. Add rules for it: reuse the existing item, active and tooltip styles; Core route list only; index 1.\n- `tier_locks` say Lite and Core render identically, which contradicts VIS-10/FUNC-03 (Settings item is Core-only; the Lite sidebar shows My Alerts only). Update the core and lite tier_lock notes to record the sidebar difference.\n- VIS-06 asks for three frames, one each for Dashboard, Project Search and Project Tracker, but part `sidebar` has a single state, `sidebar-settings-other-pages`. Add one state/prototype frame per page, each with only that page's item active and Settings default.\n- VIS-12 asks for the new journey plus four named updated flows ('Use the sidebar primary navigation', 'Review the dashboard greeting and global navigation chrome', app-shell navigation, 'Manage Account and Application Settings'), but part `journeys` has one state, `journeys-settings-routes`, and names none of them. Add a state or spec row for each updated diagram.\n- VIS-02 is mapped to state `sidebar-settings-tooltip` as 'designed', but OPEN-4 says the tooltip hover is not wired in the prototype. Either render a static tooltip frame in that state, or mark the state as missing and link it to OPEN-4."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to an antares token",
+      "reason": "Inherited from the seed: literals remain in untouched regions.",
+      "follow_up": "Decide separately on utility rewriting; this ticket only tokenises the new sidebar item markup."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Settings: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/bidocean/settings/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-item-default (Settings: Default state, visible when the Dashboard loads) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-item-default state at reference/bidocean/settings-sidebar-settings-item-default/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-tooltip (Settings: Hover shows a tooltip) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-tooltip state at reference/bidocean/settings-sidebar-settings-tooltip/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-placement (Settings: Placement in the sidebar order) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-placement state at reference/bidocean/settings-sidebar-settings-placement/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-click-open (Settings: Click opens the Settings page in the same tab) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-click-open state at reference/bidocean/settings-sidebar-settings-click-open/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-active (Settings: Active state on the Settings page) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-active state at reference/bidocean/settings-sidebar-settings-active/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-settings-other-pages (Settings: Default state on other pages) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-settings-other-pages state at reference/bidocean/settings-sidebar-settings-other-pages/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-existing-items-unchanged (Settings: Existing items unchanged after the new item is added) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-existing-items-unchanged state at reference/bidocean/settings-sidebar-existing-items-unchanged/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-no-package-check (Settings: Shows without any package check) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-no-package-check state at reference/bidocean/settings-sidebar-no-package-check/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "profile-menu-settings-route (Settings: Existing route from the profile menu) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real profile-menu-settings-route state at reference/bidocean/settings-profile-menu-settings-route/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "sidebar-tier-lite (Settings: No Settings item for Lite) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real sidebar-tier-lite state at reference/bidocean/settings-sidebar-tier-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "journeys-settings-routes (Settings: Updated journeys showing the second route into Settings) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real journeys-settings-routes state at reference/bidocean/settings-journeys-settings-routes/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The shipped check exited 0 and the deterministic findings list nothing, so the mechanical layer is clean. The sidebar part covers most of AG-246 well: position 2, default, tooltip, active, Lite reference and the Core-only note. The open[] items are all non-blocking, so agent_ready: true does not contradict them. Accessibility was SKIPPED, not passed.\n\nThe island still fails on coherence. The top-level framing still describes AG-71's subscription-tier field, not the AG-246 sidebar change. The tier_locks claim Lite and Core render the same, which contradicts the Core-only sidebar item. VIS-06 and VIS-12 each ask for several frames or diagrams, and each has only a single state, so they are name-checked rather than shown.\nfresh-eyes problems (6):\n- The island `title` ('Settings: labelled subscription-tier field') and `contract_split` still describe AG-71: they say FUNC-01..03 cover tier resolution, whitelist validation and the property name, but in AG-246 FUNC-01..04 cover the /main/setting route, the package check, the Core route list and the drawer. Rewrite both to describe the AG-246 sidebar Settings item.\n- `translation_rules` cover only the profile-card tier badge and say nothing about the sidebar Settings item. Add rules for it: reuse the existing item, active and tooltip styles; Core route list only; index 1.\n- `tier_locks` say Lite and Core render identically, which contradicts VIS-10/FUNC-03 (Settings item is Core-only; the Lite sidebar shows My Alerts only). Update the core and lite tier_lock notes to record the sidebar difference.\n- VIS-06 asks for three frames, one each for Dashboard, Project Search and Project Tracker, but part `sidebar` has a single state, `sidebar-settings-other-pages`. Add one state/prototype frame per page, each with only that page's item active and Settings default.\n- VIS-12 asks for the new journey plus four named updated flows ('Use the sidebar primary navigation', 'Review the dashboard greeting and global navigation chrome', app-shell navigation, 'Manage Account and Application Settings'), but part `journeys` has one state, `journeys-settings-routes`, and names none of them. Add a state or spec row for each updated diagram.\n- VIS-02 is mapped to state `sidebar-settings-tooltip` as 'designed', but OPEN-4 says the tooltip hover is not wired in the prototype. Either render a static tooltip frame in that state, or mark the state as missing and link it to OPEN-4.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-19T08:11:03.538Z"
+  }
+}
