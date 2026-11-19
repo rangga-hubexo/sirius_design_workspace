@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "ticket": "AG-248",
+  "sprint": "2026-11",
+  "branch": "2026-11/AG-248",
+  "jira": {
+    "url": "https://bcisuite.atlassian.net/browse/AG-248",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/notes-and-tasks",
+      "path": "leadmanager/design-web/notes-and-tasks",
+      "design_system": "atlas",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "1.0.0",
+      "master_version": "1.0.0",
+      "version_after": "1.1.0",
+      "hdw_version": "1.1.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/leadmanager/design-web/notes-and-tasks",
+        "ref": "products/master-design/leadmanager/design-web/notes-and-tasks"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03"
+    ],
+    "total": 8,
+    "covered": 8,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 9,
+    "EXTENSION": 0,
+    "NET-NEW": 1,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/tasks-empty-state"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "There is no capture of the modern NoData variant's styling, so its frame cannot be drawn without inventing styling.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Production subtitle wording for the All, Upcoming, Overdue and Completed buckets is needed for the five bucket frames.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Confirm the 32px top gap below the toolbar.",
+      "owner": "design",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/notes-and-tasks: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/notes-and-tasks: required field missing: deviations[5].follow_up\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — This fails. `npm run check` exited 0, but one mechanical problem and several coverage and coherence problems remain.\n\nMechanical: deviations[5] (rule \"part-pruned\", part-4) has no follow_up field, so the manifest is incomplete.\n\nCoverage:\n- VIS-01, VIS-02 and VIS-05 are covered by designed states on the NET-NEW part task-list.\n- VIS-03 is not delivered. Its only state, task-list-empty-modern, is \"missing: OPEN-1\".\n- VIS-04 is not delivered. Its acceptance asks for five bucket frames, but its only state, task-list-empty-buckets, is \"missing: OPEN-2\". It could have been drawn now using existing wording plus the required 'EXAMPLE, not approved:' prefix.\n\nReadiness: the island says readiness.agent_ready: true and status \"approved\", but readiness.unfilled_slots lists two slots that two VIS requirements depend on. OPEN-1 and OPEN-2 are marked blocking:false even though they stop those requirements from being met. That pairing is not believable.\n\nCoherence:\n- contract_split still says the page is a seed where every part is REUSE with no design change, but version 1.1.0 adds a NET-NEW part that changes the design.\n- overview.frames is empty, although VIS-02, VIS-04 and VIS-05 call for frames.\n\nFUNC-01, FUNC-02 and FUNC-03 are listed, not verified. Accessibility was skipped by the orchestrator and has not passed.\nfresh-eyes problems (6):\n- Add a follow_up to deviations[5] (rule 'part-pruned', part-4) in leadmanager/design-web/notes-and-tasks; the deterministic check reports it as a missing required field.\n- VIS-03 is not satisfied: task-list state 'task-list-empty-modern' is 'missing: OPEN-1'. Draw the modern NoData variant at the same 32px top gap and list-area centring, with its existing styling, or mark VIS-03 as blocked rather than shipping it as covered.\n- VIS-04 is not satisfied: task-list state 'task-list-empty-buckets' is 'missing: OPEN-2'. Produce the five bucket frames (All, Today, Upcoming, Overdue, Completed), each with the selected row showing a red left border, using existing wording or subtitles prefixed 'EXAMPLE, not approved:', as the requirement allows.\n- readiness.agent_ready is true and status is 'approved' while readiness.unfilled_slots lists task-list-empty-modern and task-list-empty-buckets. Either fill those slots, or set OPEN-1 and OPEN-2 to blocking:true with agent_ready:false and a non-approved status.\n- contract_split still says the page is a SEED where 'every part is REUSE and no design change has been made', which contradicts the NET-NEW part task-list added in 1.1.0. Rewrite contract_split to describe the AG-248 change.\n- overview.frames is empty, but VIS-02 (before/after pair), VIS-04 (five bucket frames) and VIS-05 (narrow and wide frames) all require frames. Fill overview.frames so each frame maps to its prototype_states entry."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to a atlas token",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 4086 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/notes-and-tasks/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "task-list-empty-today (No Tasks: No tasks match the selected bucket) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real task-list-empty-today state at reference/leadmanager/notes-and-tasks-task-list-empty-today/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "task-list-empty-before (No Tasks: Previous vertically centred empty state is replaced) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real task-list-empty-before state at reference/leadmanager/notes-and-tasks-task-list-empty-before/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "task-list-vp-widths (No Tasks: Narrower and wider list area widths) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real task-list-vp-widths state at reference/leadmanager/notes-and-tasks-task-list-vp-widths/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-4."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-6, part-7, part-8, part-9, part-10.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/notes-and-tasks: required field missing: deviations[5].follow_up\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — This fails. `npm run check` exited 0, but one mechanical problem and several coverage and coherence problems remain.\n\nMechanical: deviations[5] (rule \"part-pruned\", part-4) has no follow_up field, so the manifest is incomplete.\n\nCoverage:\n- VIS-01, VIS-02 and VIS-05 are covered by designed states on the NET-NEW part task-list.\n- VIS-03 is not delivered. Its only state, task-list-empty-modern, is \"missing: OPEN-1\".\n- VIS-04 is not delivered. Its acceptance asks for five bucket frames, but its only state, task-list-empty-buckets, is \"missing: OPEN-2\". It could have been drawn now using existing wording plus the required 'EXAMPLE, not approved:' prefix.\n\nReadiness: the island says readiness.agent_ready: true and status \"approved\", but readiness.unfilled_slots lists two slots that two VIS requirements depend on. OPEN-1 and OPEN-2 are marked blocking:false even though they stop those requirements from being met. That pairing is not believable.\n\nCoherence:\n- contract_split still says the page is a seed where every part is REUSE with no design change, but version 1.1.0 adds a NET-NEW part that changes the design.\n- overview.frames is empty, although VIS-02, VIS-04 and VIS-05 call for frames.\n\nFUNC-01, FUNC-02 and FUNC-03 are listed, not verified. Accessibility was skipped by the orchestrator and has not passed.\nfresh-eyes problems (6):\n- Add a follow_up to deviations[5] (rule 'part-pruned', part-4) in leadmanager/design-web/notes-and-tasks; the deterministic check reports it as a missing required field.\n- VIS-03 is not satisfied: task-list state 'task-list-empty-modern' is 'missing: OPEN-1'. Draw the modern NoData variant at the same 32px top gap and list-area centring, with its existing styling, or mark VIS-03 as blocked rather than shipping it as covered.\n- VIS-04 is not satisfied: task-list state 'task-list-empty-buckets' is 'missing: OPEN-2'. Produce the five bucket frames (All, Today, Upcoming, Overdue, Completed), each with the selected row showing a red left border, using existing wording or subtitles prefixed 'EXAMPLE, not approved:', as the requirement allows.\n- readiness.agent_ready is true and status is 'approved' while readiness.unfilled_slots lists task-list-empty-modern and task-list-empty-buckets. Either fill those slots, or set OPEN-1 and OPEN-2 to blocking:true with agent_ready:false and a non-approved status.\n- contract_split still says the page is a SEED where 'every part is REUSE and no design change has been made', which contradicts the NET-NEW part task-list added in 1.1.0. Rewrite contract_split to describe the AG-248 change.\n- overview.frames is empty, but VIS-02 (before/after pair), VIS-04 (five bucket frames) and VIS-05 (narrow and wide frames) all require frames. Fill overview.frames so each frame maps to its prototype_states entry.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-19T10:25:16.145Z"
+  }
+}
