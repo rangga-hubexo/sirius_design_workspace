@@ -325,6 +325,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "trigger": "Visible on page load of Settings; the tier field renders only when the subscription response carries Core or Lite."
       },
       {
+        "part": "sss",
+        "callout": 5,
+        "name": "SSS (Sistem Support Section)",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load of the Settings page (/main/setting), below the Profile card."
+      },
+      {
         "part": "sidebar",
         "callout": 2,
         "name": "Left sidebar: Settings item (Core only)",
@@ -408,6 +415,52 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "document"
       },
       "states_source": {}
+    },
+    {
+      "id": "sss",
+      "trigger": "Visible on page load of the Settings page (/main/setting), below the Profile card.",
+      "callout": 5,
+      "name": "SSS (Sistem Support Section)",
+      "classification": "NET-NEW",
+      "component": "_proposed/sss-support-section",
+      "change": "Reviewer rework 'tambahin SSS di unchanged': adds an SSS (Sistem Support Section) card on the Settings page directly after the Profile card; the rest of the page stays unchanged. Content is a proposal pending reviewer confirmation.",
+      "spec": [
+        {
+          "prop": "position",
+          "value": "directly below the Profile card, above General Settings",
+          "token": null
+        },
+        {
+          "prop": "surface",
+          "value": "white card, 1px border, base radius, card shadow",
+          "token": "shadow-card"
+        },
+        {
+          "prop": "title",
+          "value": "subtitle1, semibold",
+          "token": "font-size-subtitle1"
+        },
+        {
+          "prop": "body",
+          "value": "body2, subtitle colour",
+          "token": "font-size-body2"
+        }
+      ],
+      "states": {},
+      "copy": {
+        "title": "SSS (Sistem Support Section)",
+        "body": "Support information for your account and the application."
+      },
+      "relationships": {
+        "opened_by": [
+          "profile-menu"
+        ]
+      },
+      "fe_mapping": {
+        "target": "src/pages/Settings (new section component)",
+        "rules": "Render after the Profile card and before General Settings; no route change.",
+        "action": "create"
+      }
     },
     {
       "id": "sidebar",
@@ -589,32 +642,31 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Journey and flow diagrams: second route into Settings",
       "classification": "NET-NEW",
       "component": "_proposed/journey-flow-diagram",
-      "change": "Adds the journey 'Open the Settings page from the sidebar Settings item' and updates four flows to show both routes into Settings.",
+      "change": "Adds the journey 'Open the Settings page from the sidebar Settings item' and updates four flows to show both routes into Settings; the landing frame now notes the SSS section after the Profile card.",
       "spec": [
         {
           "prop": "routes",
           "value": "profile menu (unchanged) and sidebar item (new) land on the same Settings frame with Settings active",
           "token": null
+        },
+        {
+          "prop": "landing frame",
+          "value": "Profile card, then SSS (Sistem Support Section), then General Settings",
+          "token": null
         }
       ],
       "states": {
-        "journeys-settings-routes": "Flow: profile menu and sidebar Settings both land on the Settings page with sidebar Settings active."
+        "journeys-settings-routes": "Flow: profile menu and sidebar Settings both land on the Settings page with sidebar Settings active; landing frame shows the SSS section after the Profile card."
       },
       "copy": {
-        "new_journey": "Open the Settings page from the sidebar Settings item"
+        "new_journey": "Open the Settings page from the sidebar Settings item",
+        "sss_note": "Settings page landing frame: Profile card, then the new SSS (Sistem Support Section), then General Settings; the rest of the page is unchanged."
       },
       "relationships": {},
       "fe_mapping": {
         "target": "design file journey diagrams",
         "rules": "Documentation only; no app work.",
         "action": "document"
-      },
-      "trigger": "Shown in the design file as review documentation, not in the product UI.",
-      "states_source": {
-        "journeys-settings-routes": {
-          "from": "designed",
-          "ref": null
-        }
       }
     }
   ],
@@ -636,7 +688,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "Added a Core-only gear Settings item to the left sidebar with default, tooltip and active states, routing to /main/setting.",
         "Documented the profile menu as the unchanged first route and added journey diagrams showing both routes into Settings.",
         "Recorded sub-page state, Lead Manager and drawer as missing (OPEN-1..3) and the tooltip wiring as OPEN-4.",
-        "Reclassified profile-card as NET-NEW _proposed/card to fix the governed-name validator failure."
+        "Reclassified profile-card as NET-NEW _proposed/card to fix the governed-name validator failure.",
+        "Applied the REWORK \"tambahin SSS di unchanged\": added a new SSS (Sistem Support Section) card after the Profile card and noted it in the journeys landing frame; the profile menu is unchanged."
       ],
       "version": "1.2.0",
       "ticket": "AG-246",
