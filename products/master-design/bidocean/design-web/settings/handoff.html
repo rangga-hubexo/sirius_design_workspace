@@ -211,7 +211,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Bid Ocean | A Hubexo Product — Settings: labelled subscription-tier field",
-  "version": "1.2.0",
+  "version": "1.1.1",
   "status": "ready-for-build",
   "ticket": "AG-246",
   "branch": "2026-11/AG-237",
@@ -327,7 +327,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       {
         "part": "sss",
         "callout": 5,
-        "name": "SSS (Sistem Support Section)",
+        "name": "tyo (formerly SSS)",
         "classification": "NET-NEW",
         "trigger": "Visible on page load of the Settings page (/main/setting), below the Profile card."
       },
@@ -418,12 +418,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "sss",
-      "trigger": "Visible on page load of the Settings page (/main/setting), below the Profile card.",
       "callout": 5,
-      "name": "SSS (Sistem Support Section)",
+      "name": "tyo (formerly SSS)",
       "classification": "NET-NEW",
       "component": "_proposed/sss-support-section",
-      "change": "Reviewer rework 'tambahin SSS di unchanged': adds an SSS (Sistem Support Section) card on the Settings page directly after the Profile card; the rest of the page stays unchanged. Content is a proposal pending reviewer confirmation.",
+      "change": "Rework 'ubah ini jadi tyo': the card added after the Profile card is renamed from 'SSS (Sistem Support Section)' to 'tyo'; position, surface and body are unchanged. The reviewer's 'ini' is read as this latest-added card (OPEN-7).",
       "spec": [
         {
           "prop": "position",
@@ -437,7 +436,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "title",
-          "value": "subtitle1, semibold",
+          "value": "subtitle1, semibold; text now 'tyo'",
           "token": "font-size-subtitle1"
         },
         {
@@ -448,7 +447,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       ],
       "states": {},
       "copy": {
-        "title": "SSS (Sistem Support Section)",
+        "title": "tyo",
         "body": "Support information for your account and the application."
       },
       "relationships": {
@@ -458,9 +457,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "src/pages/Settings (new section component)",
-        "rules": "Render after the Profile card and before General Settings; no route change.",
+        "rules": "Render after the Profile card and before General Settings; no route change. Title text is 'tyo'.",
         "action": "create"
-      }
+      },
+      "trigger": "Visible on page load of the Settings page (/main/setting), below the Profile card.",
+      "states_source": {}
     },
     {
       "id": "sidebar",
@@ -642,7 +643,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Journey and flow diagrams: second route into Settings",
       "classification": "NET-NEW",
       "component": "_proposed/journey-flow-diagram",
-      "change": "Adds the journey 'Open the Settings page from the sidebar Settings item' and updates four flows to show both routes into Settings; the landing frame now notes the SSS section after the Profile card.",
+      "change": "Landing-frame note updated for the rework: the section after the Profile card is now called 'tyo'. Routes and flows are unchanged.",
       "spec": [
         {
           "prop": "routes",
@@ -651,22 +652,29 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "landing frame",
-          "value": "Profile card, then SSS (Sistem Support Section), then General Settings",
+          "value": "Profile card, then tyo, then General Settings",
           "token": null
         }
       ],
       "states": {
-        "journeys-settings-routes": "Flow: profile menu and sidebar Settings both land on the Settings page with sidebar Settings active; landing frame shows the SSS section after the Profile card."
+        "journeys-settings-routes": "Flow: profile menu and sidebar Settings both land on the Settings page with sidebar Settings active; landing frame shows the tyo section after the Profile card."
       },
       "copy": {
         "new_journey": "Open the Settings page from the sidebar Settings item",
-        "sss_note": "Settings page landing frame: Profile card, then the new SSS (Sistem Support Section), then General Settings; the rest of the page is unchanged."
+        "sss_note": "Settings page landing frame: Profile card, then the tyo section (formerly SSS), then General Settings; the rest of the page is unchanged."
       },
       "relationships": {},
       "fe_mapping": {
         "target": "design file journey diagrams",
         "rules": "Documentation only; no app work.",
         "action": "document"
+      },
+      "trigger": "Shown in the design file as review documentation, not in the product UI.",
+      "states_source": {
+        "journeys-settings-routes": {
+          "from": "designed",
+          "ref": null
+        }
       }
     }
   ],
@@ -684,14 +692,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Rework applied: \"saya mau setting icon berada di posisi ke 2\" — Settings now sits second: Dashboard, Settings, Project Search, Project Tracker (replaces Options A and B).",
-        "Added a Core-only gear Settings item to the left sidebar with default, tooltip and active states, routing to /main/setting.",
-        "Documented the profile menu as the unchanged first route and added journey diagrams showing both routes into Settings.",
-        "Recorded sub-page state, Lead Manager and drawer as missing (OPEN-1..3) and the tooltip wiring as OPEN-4.",
-        "Reclassified profile-card as NET-NEW _proposed/card to fix the governed-name validator failure.",
-        "Applied the REWORK \"tambahin SSS di unchanged\": added a new SSS (Sistem Support Section) card after the Profile card and noted it in the journeys landing frame; the profile menu is unchanged."
+        "Rework applied: \"ubah ini jadi tyo\" — the card added after the Profile card is renamed from 'SSS (Sistem Support Section)' to 'tyo' (title, part name and journey landing-frame note).",
+        "The rework does not say what 'ini' refers to; it was read as the most recently added SSS card and recorded as OPEN-7 for the Designer to confirm.",
+        "Sidebar Settings item (position 2), the profile menu route and all other parts are unchanged."
       ],
-      "version": "1.2.0",
+      "version": "1.1.1",
       "ticket": "AG-246",
       "date": "2026-11-19"
     },
@@ -819,6 +824,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "OPEN-6",
       "label": "Confirm subscription tier property name and comparison rule (AG-71 FUNC-03).",
       "owner": "engineering",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-7",
+      "label": "Rework 'ubah ini jadi tyo' does not name its target; applied to the SSS card title. Confirm this is the intended element, or say which element should read 'tyo'.",
+      "owner": "design",
       "blocking": false
     }
   ],
