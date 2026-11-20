@@ -215,9 +215,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "status": "approved",
-  "ticket": "NLM-1206",
+  "ticket": "NLM-1222",
   "branch": "2026-11/NLM-1206",
   "updated": "2026-11-20",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
@@ -233,70 +233,78 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "unfilled_slots": [
       "task-list-empty-buckets",
       "task-list-empty-variants",
-      "task-list-populated",
-      "task-list-loading",
-      "task-list-error"
+      "task-list-populated"
     ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Empty stack pinned a fixed offset below the toolbar, centred on the list area, no longer vertically centred; styling and copy unchanged.",
-      "acceptance": "In the Today empty frame the stack top sits the offset below the toolbar, centred on the list area, nothing new below."
+      "statement": "EmptyTasks group anchored to the top of the list area at the offset token, centred on the list area; order, spacing, sizes unchanged.",
+      "acceptance": "Group top-anchored on the list centre line, offset annotated as a token, plain background below, no transition."
     },
     {
       "id": "VIS-02",
-      "statement": "One frame per bucket with the placeholder in the identical top-centre position; only subtitle wording changes.",
-      "acceptance": "Illustration and heading align pixel for pixel across five frames; subtitles use existing wording."
+      "statement": "Classic NoData illustration and subtitle moved as one unit to top centre at the shared offset.",
+      "acceptance": "Asset and subtitle unchanged; any placeholder copy prefixed 'EXAMPLE, not approved:'."
     },
     {
       "id": "VIS-03",
-      "statement": "Journey frames showing the vertically centred placeholder use the top-centre layout.",
-      "acceptance": "No journey frame shows the placeholder in the vertical middle."
+      "statement": "Modern NoData in its own frame, styling kept, top-centred at the shared offset.",
+      "acceptance": "Same offset as classic; switching views does not shift it."
     },
     {
       "id": "VIS-04",
-      "statement": "Standard and modern variants shown side by side, both top-centre, as a page state.",
-      "acceptance": "Both variants share placement with unchanged content; neither is a new screen."
+      "statement": "Legacy EmptyFilter gets the same placement only if the badge is confirmed the same.",
+      "acceptance": "Matches Tasks position, or labelled 'current, unchanged' with an open question."
     },
     {
       "id": "VIS-05",
-      "statement": "Sidebar and toolbar unchanged; placeholder stays in the list area with a clear gap.",
-      "acceptance": "Sidebar, counts, toolbar and Search keep position/size/styling; no overlap or crowding."
+      "statement": "Two-frame sequence populated then empty bucket; group in the first-row region.",
+      "acceptance": "Two frames; bucket controls and populated list unchanged."
     },
     {
       "id": "VIS-06",
-      "statement": "Switching empty buckets/variants keeps the same position; only the subtitle changes.",
-      "acceptance": "Illustration and heading do not jump; no centred empty state."
+      "statement": "No empty group when tasks exist; list layout unchanged.",
+      "acceptance": "Populated frame shows no badge or illustration."
     },
     {
       "id": "VIS-07",
-      "statement": "Populated list unaffected, no placeholder.",
-      "acceptance": "Populated frame matches today's list with no placeholder."
+      "statement": "Top-anchored, centred at all widths; one desktop frame per surface.",
+      "acceptance": "Desktop frames present; narrow widths raised as open."
     },
     {
       "id": "VIS-08",
-      "statement": "Placeholder centred on list-area width, top-pinned on tall windows, same offset unclipped on short windows.",
-      "acceptance": "Narrow, wide, tall and short frames show it top-centre, unclipped."
+      "statement": "Four Current/New pairs with offset and centre-line annotations.",
+      "acceptance": "Four pairs line up identically."
     },
     {
       "id": "FUNC-01",
-      "statement": "EmptyTasks container in empty-tasks.tsx becomes flex-start + horizontally centred; props unchanged; non-interactive.",
-      "acceptance": "Per Jira AC: container top-aligned, props unchanged."
+      "statement": "Only EmptyTasks MUI positioning styles change.",
+      "acceptance": "Per Jira AC: diff limited to positioning in empty-tasks.tsx."
     },
     {
       "id": "FUNC-02",
-      "statement": "NoData (mounted by ListData.tsx) gets the same alignment if it renders on the Tasks tab.",
+      "statement": "Only NoData.tsx positioning changes; ListData mount condition unchanged.",
       "acceptance": "Per Jira AC."
     },
     {
       "id": "FUNC-03",
-      "statement": "All Tasks-tab empty states (EmptyTasks, NoData, possibly EmptyFilter) share positioning.",
-      "acceptance": "Per Jira AC: no mixed alignments."
+      "statement": "Modern view mounts NoData under the same condition; styling only.",
+      "acceptance": "Per Jira AC."
     },
     {
       "id": "FUNC-04",
-      "statement": "Display conditions unchanged; TaskStatusSidebar unchanged.",
+      "statement": "EmptyFilter makeStyles changes only after badge sameness is confirmed.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Bucket browse flow unchanged; loading and error untouched.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "Empty-state display logic unchanged.",
       "acceptance": "Per Jira AC."
     }
   ],
@@ -798,46 +806,46 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Tasks tab empty task list",
       "classification": "NET-NEW",
       "component": "_proposed/tasks-empty-state",
-      "change": "EmptyTasks/NoData stack (illustration, 'No Tasks', bucket subtitle) moves from vertically centred to pinned a fixed offset below the filter toolbar, centred on the list-area width.",
+      "change": "Empty-task group (illustration, status badge, subtitle) on EmptyTasks, classic and modern NoData and legacy EmptyFilter moves from vertical centre to top of the list area, horizontally centred on the list area.",
       "spec": [
         {
           "prop": "container layout",
-          "value": "Column flex; justify-content flex-start, align-items center (top-pinned, horizontally centred).",
+          "value": "Column flex; justify-content flex-start, align-items center.",
           "token": null
         },
         {
-          "prop": "offset below toolbar",
-          "value": "32px proposed (48px alternative), unconfirmed — OPEN-7.",
+          "prop": "top offset",
+          "value": "32px proposed, still open (OPEN-7); shared by all four surfaces.",
           "token": "spacing-4"
         },
         {
           "prop": "centring axis",
-          "value": "Task list area width (right of status sidebar), never page width.",
+          "value": "List area width, never the window.",
           "token": null
         },
         {
-          "prop": "illustration, inner spacing, type styles, copy",
-          "value": "Unchanged from production (illustration_no_followup_task.svg).",
+          "prop": "group order, gap, sizes, copy",
+          "value": "Unchanged; illustration_no_followup_task.svg at current size.",
           "token": null
         },
         {
-          "prop": "area below stack",
-          "value": "Blank; no new elements; stack never clipped on short windows.",
+          "prop": "area below group",
+          "value": "Plain list background; no fill, border, divider or animation.",
           "token": null
         }
       ],
       "states": {
-        "default": "Today bucket at 0 with the stack top-pinned and horizontally centred in the list area.",
-        "task-list-empty-today": "Today at 0: 'No Tasks' / 'There are no Tasks due today', offset below toolbar, centred.",
+        "default": "Tasks screen as today with the list area shown.",
+        "task-list-empty-today": "EmptyTasks group top-anchored at the offset, centred on the list area.",
         "task-list-empty-buckets": "missing: OPEN-1",
-        "task-list-empty-top-aligned": "Journey frame redrawn with the stack top-aligned instead of vertically centred.",
+        "task-list-empty-top-aligned": "Modern NoData frame: modern styling kept, group top-centred at the same offset.",
         "task-list-empty-variants": "missing: OPEN-2",
-        "task-list-empty-layout-unaffected": "Sidebar buckets, counts, toolbar and Search Tasks unchanged; clear gap above the illustration.",
-        "task-list-empty-switching": "Same top-centre position across buckets; only the subtitle changes.",
+        "task-list-empty-switching": "Two frames: populated bucket, then empty bucket with the group in the first-row region.",
         "task-list-populated": "missing: OPEN-3",
-        "task-list-empty-responsive": "Narrow/wide/tall/short windows keep the stack top-centre with the same offset, unclipped.",
-        "task-list-loading": "missing: OPEN-4",
-        "task-list-error": "missing: OPEN-5"
+        "task-list-empty-responsive": "Desktop frame per surface, top-centred; narrow widths open (OPEN-8).",
+        "task-list-empty-layout-unaffected": "Four Current (vertically centred) / New (top-centred) pairs with offset and centre-line annotations.",
+        "task-list-loading": "n/a: loading is out of scope per FUNC-05.",
+        "task-list-error": "n/a: error is out of scope per FUNC-05."
       },
       "copy": {
         "title": "No Tasks",
@@ -845,11 +853,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager EmptyTasks (empty-tasks.tsx) and pages/Tasks/components/NoData.tsx",
-        "rules": "Container styling only (flex-start + horizontal centre); EmptyTasksProps unchanged; non-interactive; all Tasks-tab empty states share the positioning; display conditions unchanged.",
+        "target": "EmptyTasks (features/task/components/empty-tasks.tsx), NoData.tsx, FollowupTask/Misc/EmptyFilter.jsx",
+        "rules": "Positioning styles only; display conditions and content unchanged; EmptyFilter only after badge sameness is confirmed.",
         "action": "modify"
       },
-      "trigger": "Shown when the selected status bucket on the Tasks tab returns no tasks.",
+      "trigger": "Shown when the selected status bucket returns no tasks.",
       "states_source": {
         "default": {
           "from": "designed",
@@ -871,10 +879,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "missing",
           "ref": null
         },
-        "task-list-empty-layout-unaffected": {
-          "from": "captured-preset",
-          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
-        },
         "task-list-empty-switching": {
           "from": "captured-preset",
           "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
@@ -887,13 +891,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "captured-preset",
           "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
         },
-        "task-list-loading": {
-          "from": "missing",
-          "ref": null
-        },
-        "task-list-error": {
-          "from": "missing",
-          "ref": null
+        "task-list-empty-layout-unaffected": {
+          "from": "captured-preset",
+          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
         }
       }
     }
@@ -916,6 +916,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     }
   ],
   "changelog": [
+    {
+      "changes": [
+        "Re-targeted task-list to NLM-1222: top-centre placement across EmptyTasks, classic NoData, modern NoData and legacy EmptyFilter.",
+        "Replaced requirements with NLM-1222 VIS-01..08 and FUNC-01..06.",
+        "Marked loading and error n/a per FUNC-05; added open items for legacy badge sameness and narrow widths."
+      ],
+      "version": "1.2.0",
+      "ticket": "NLM-1222",
+      "date": "2026-11-20"
+    },
     {
       "changes": [
         "Applied rework: 'design-context was reworked, so this stage's input changed. Original feedback on design-context: rerun again'.",
@@ -974,43 +984,31 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Existing subtitle wording for All, Upcoming, Overdue and Completed buckets is needed from production.",
+      "label": "Production bucket subtitle wording for classic NoData has no capture.",
       "owner": "design",
       "blocking": false
     },
     {
       "id": "OPEN-2",
-      "label": "Modern empty-state variant has no capture or content.",
-      "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-3",
-      "label": "No capture of a populated task list exists.",
-      "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-4",
-      "label": "No loading capture exists.",
-      "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-5",
-      "label": "No error capture or copy exists.",
-      "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-6",
-      "label": "Does the list change in place when a Search/filter is applied (EmptyFilter)?",
+      "label": "Legacy EmptyFilter: no capture; confirm the badge is the same before restyling.",
       "owner": "ticket author",
       "blocking": false
     },
     {
+      "id": "OPEN-3",
+      "label": "No populated task list capture exists.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
       "id": "OPEN-7",
-      "label": "Confirm the offset below the toolbar: 32px or 48px.",
+      "label": "Confirm the shared top offset (proposed 32px).",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-8",
+      "label": "Narrow-width behaviour beyond centring is unspecified.",
       "owner": "design",
       "blocking": false
     }
@@ -1037,7 +1035,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "task-list-empty-today",
-      "label": "No Tasks: Empty state shown when the selected bucket (Today) has no tasks",
+      "label": "No Tasks: Empty state shown when the selected status bucket has no tasks",
       "category": "data-variant",
       "origin": "captured-preset",
       "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
@@ -1052,7 +1050,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "task-list-empty-buckets",
-      "label": "No Tasks: Empty state for the All, Upcoming, Overdue and Completed buckets",
+      "label": "No Tasks: Placeholder shown when the selected bucket returns no tasks",
       "category": "data-variant",
       "origin": "missing",
       "ref": null,
@@ -1067,7 +1065,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "task-list-empty-top-aligned",
-      "label": "No Tasks: Updated journey: the empty state is now top-aligned and horizontally centred",
+      "label": "No Tasks: Modern-styled placeholder shown when the selected bucket returns no tasks",
       "category": "data-variant",
       "origin": "captured-preset",
       "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
@@ -1075,13 +1073,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "task-list": "task-list-empty-top-aligned"
       },
       "req": [
-        "VIS-03"
+        "VIS-03",
+        "FUNC-03"
       ],
       "open": null
     },
     {
       "id": "task-list-empty-variants",
-      "label": "No Tasks: Standard and modern empty-state variants, both repositioned to top centre",
+      "label": "No Tasks: Empty state shown when no follow-up tasks match",
       "category": "data-variant",
       "origin": "missing",
       "ref": null,
@@ -1089,27 +1088,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "task-list": "task-list-empty-variants"
       },
       "req": [
-        "VIS-04"
+        "VIS-04",
+        "FUNC-04"
       ],
       "open": "OPEN-2"
     },
     {
-      "id": "task-list-empty-layout-unaffected",
-      "label": "No Tasks: Surrounding layout unaffected while the placeholder is shown",
-      "category": "data-variant",
-      "origin": "captured-preset",
-      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
-      "parts": {
-        "task-list": "task-list-empty-layout-unaffected"
-      },
-      "req": [
-        "VIS-05"
-      ],
-      "open": null
-    },
-    {
       "id": "task-list-empty-switching",
-      "label": "No Tasks: Switching between empty buckets or variants with no change in alignment",
+      "label": "No Tasks: Moving between a bucket with tasks and an empty bucket",
       "category": "data-variant",
       "origin": "captured-preset",
       "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
@@ -1117,14 +1103,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "task-list": "task-list-empty-switching"
       },
       "req": [
-        "VIS-06",
-        "FUNC-03"
+        "VIS-05",
+        "FUNC-05"
       ],
       "open": null
     },
     {
       "id": "task-list-populated",
-      "label": "No Tasks: Tasks exist for the selected bucket",
+      "label": "No Tasks: Empty state is not shown when tasks exist",
       "category": "data-variant",
       "origin": "missing",
       "ref": null,
@@ -1132,14 +1118,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "task-list": "task-list-populated"
       },
       "req": [
-        "VIS-07",
-        "FUNC-04"
+        "VIS-06",
+        "FUNC-06"
       ],
       "open": "OPEN-3"
     },
     {
       "id": "task-list-empty-responsive",
-      "label": "No Tasks: Placeholder position at different list area widths and heights",
+      "label": "No Tasks: Empty state across screen widths",
       "category": "data-variant",
       "origin": "captured-preset",
       "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
@@ -1147,33 +1133,23 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "task-list": "task-list-empty-responsive"
       },
       "req": [
-        "VIS-08"
+        "VIS-07"
       ],
       "open": null
     },
     {
-      "id": "task-list-loading",
-      "label": "No Tasks: Loading",
+      "id": "task-list-empty-layout-unaffected",
+      "label": "No Tasks: Before and after comparison for review",
       "category": "data-variant",
-      "origin": "missing",
-      "ref": null,
+      "origin": "captured-preset",
+      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
       "parts": {
-        "task-list": "task-list-loading"
+        "task-list": "task-list-empty-layout-unaffected"
       },
-      "req": [],
-      "open": "OPEN-4"
-    },
-    {
-      "id": "task-list-error",
-      "label": "No Tasks: Error",
-      "category": "data-variant",
-      "origin": "missing",
-      "ref": null,
-      "parts": {
-        "task-list": "task-list-error"
-      },
-      "req": [],
-      "open": "OPEN-5"
+      "req": [
+        "VIS-08"
+      ],
+      "open": null
     }
   ]
 }
