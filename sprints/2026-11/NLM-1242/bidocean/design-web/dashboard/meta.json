@@ -1,0 +1,65 @@
+{
+  "product": "bidocean",
+  "platform": "design-web",
+  "page": "dashboard",
+  "status": "in-review",
+  "version": "1.2.0",
+  "ticket": "NLM-1242",
+  "tiers": [
+    "core"
+  ],
+  "design_system": null,
+  "updated_at": "2026-11-20T10:55:32.923Z",
+  "route": "/main/dashboard",
+  "access": "authenticated",
+  "notes": "Seeded dari capture produksi 2026-07-29 lalu dibangun ulang sebagai prototipe interaktif dengan state machine panel. handoff.html masih membawa scaffold lite/core lama dan perlu diregenerasi.",
+  "seeded_from_capture": {
+    "reference": "reference/bidocean/dashboard",
+    "source_url": "https://portal.bidocean.com/main/dashboard",
+    "captured_at": "2026-08-20T07:50:58.223Z",
+    "verified": true,
+    "pr_gate_rules_not_yet_met": [
+      "no raw hex — NARROWED 2026-08-24: every colour variable now resolves from the antares build. What remains is third-party Swiper CSS, one theme-color meta tag, and two color=\"#808080\" Divider attributes.",
+      "shared Tailwind utilities only — no custom CSS (a 1:1 capture is all custom CSS; wholly unmet)"
+    ],
+    "tokenisation": {
+      "date": "2026-08-24",
+      "aliased_colour_vars": 26,
+      "how": "The antares token layer (design-system/antares/build/tokens.css) is injected into index.html and the page's OWN colour variables now alias it (--redBci: var(--color-red-bci)). Production's variable names are kept so the CSS keeps the shape it was captured with; only the source of each value changed. Verified pixel-identical: 0% delta between the master before and after.",
+      "still_literal": "Third-party Swiper CSS (--swiper-theme-color #007aff, --swiper-pagination-bullet-inactive-color #d9d9d9, and its preloader/progressbar defaults) — no governed equivalent exists, which is why they are the 3 unmatched colours the console reports. Plus a <meta name=theme-color> tag and two color=\"#808080\" attributes on MUI Dividers (#808080 = color.grey.cool-bci) — HTML attributes in captured markup, not CSS."
+    }
+  },
+  "source": "design",
+  "reference": "reference/bidocean/dashboard",
+  "debt": [
+    {
+      "rule": "no-raw-hex",
+      "reason": "seeded 1:1 dari capture produksi yang terverifikasi; tokenisasi belum dikerjakan",
+      "granted_by": "maureen",
+      "granted_at": "2026-08-05",
+      "follow_up": "NLM-581"
+    },
+    {
+      "rule": "tailwind-utilities-only",
+      "reason": "seeded 1:1 dari capture produksi yang terverifikasi; tokenisasi belum dikerjakan",
+      "granted_by": "maureen",
+      "granted_at": "2026-08-05",
+      "follow_up": "NLM-582"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "scope": "tier:lite",
+      "note": "rute lite belum dicakup master ini"
+    }
+  ],
+  "supersedes": [
+    "BidOcean/Master-design/tall/dashboard-my-alerts"
+  ],
+  "tokenized": false,
+  "routes": [
+    "/main/dashboard"
+  ],
+  "page_file": "apps/onebid/src/pages/DashboardUS/index.tsx",
+  "hdw_version": "1.2.0-RC"
+}

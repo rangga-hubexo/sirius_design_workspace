@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "ticket": "NLM-1242",
+  "sprint": "2026-11",
+  "branch": "2026-11/NLM-1242",
+  "jira": {
+    "url": "https://bcisuite.atlassian.net/browse/NLM-1242",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "bidocean/design-web/dashboard",
+      "path": "bidocean/design-web/dashboard",
+      "design_system": "antares",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "1.1.0",
+      "master_version": "1.1.0",
+      "version_after": "1.2.0",
+      "hdw_version": "1.2.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/bidocean/design-web/dashboard",
+        "ref": "products/master-design/bidocean/design-web/dashboard"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "VIS-06",
+      "VIS-07",
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03",
+      "FUNC-04",
+      "FUNC-05",
+      "FUNC-06"
+    ],
+    "total": 13,
+    "covered": 13,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 10,
+    "EXTENSION": 1,
+    "NET-NEW": 0,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": []
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "No capture of the existing Save Search Dialog exists to show the dialog-open state.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "No capture or content exists for the existing saved-search entries.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "At-limit view and backend-rejection view are undefined.",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "No loading capture exists for the saved-search row.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "No error capture or copy exists for the saved-search row.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "How the three-slot row behaves at narrower widths.",
+      "owner": "ticket author",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "bidocean/design-web/dashboard: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — This fails. `npm run check` exited 0 and there were no deterministic findings, so the mechanical checks are clean. The problem is coverage: two visual requirements are not actually met by any part, only listed.\n\n- **VIS-03 is not met.** Its acceptance needs three Dashboard states: default, third-slot hover/focus, and the existing Save Search Dialog open. Part `saved-search-row` has no hover/focus/pressed state at all. The dialog-open state (`saved-search-row-third-slot-create-flow`) is marked \"missing: OPEN-1\".\n- **VIS-04 is not met.** The resized existing entries (`saved-search-row-entries-resized`) are also \"missing: OPEN-2\". Nothing shows the entries at the new width or with the existing truncation.\n- **The island contradicts itself.** `contract_split` still says the page is a seed where every part is REUSE and nothing has changed. But version 1.2.0 adds an EXTENSION part and a design change.\n- **Token names are inconsistent.** The `saved-search-row` spec writes tokens without the `--` prefix (\"spacing-2\", \"radius-base\", \"color-grey-light-gray\", \"font-size-caption\"). The other parts use the prefix. \"spacing-2\" matches no token used anywhere else in the island.\n- **Readiness is questionable.** `readiness.agent_ready` is true and `blocked_by` is empty. No open item is marked blocking, so this isn't a strict contradiction. But OPEN-1 and OPEN-2 leave required VIS-03 and VIS-04 states undelivered, so the page isn't really ready.\n\nThe quoted island also ends without closing its `open` array. That may just be cut off in this prompt, so I'm not counting it.\n\nThe other visual requirements look covered by designed states: VIS-01, VIS-02, VIS-05, VIS-06 and VIS-07. VIS-02 and VIS-06 correctly push narrow widths and the at-limit view to open questions. FUNC-01 to FUNC-06 are listed, not verified. Accessibility was skipped, not passed.\nfresh-eyes problems (5):\n- VIS-03: part saved-search-row has no hover/focus/pressed state for the third slot; add a designed (or captured) third-slot hover/focus state to its states and states_source.\n- VIS-03: the dialog-open state (saved-search-row-third-slot-create-flow) is 'missing: OPEN-1'; show the existing, unchanged Save Search Dialog over the Dashboard as a state, or escalate OPEN-1 to blocking and set readiness.agent_ready to false.\n- VIS-04: saved-search-row-entries-resized is 'missing: OPEN-2', so nothing shows existing entries at the new width with the existing truncation; design that state, or mark OPEN-2 blocking and set agent_ready to false.\n- The island's contract_split still says the page is a seed where every part is REUSE and no design change was made, which contradicts the 1.2.0 EXTENSION part saved-search-row; update contract_split to describe the NLM-1242 change.\n- In the saved-search-row spec, write tokens with the '--' prefix like the other parts (--radius-base, --color-grey-light-gray, --font-size-caption) and check that 'spacing-2' is a real antares token, or set it to null and give the measured value."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to a antares token",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/antares by tokenise-master.mjs at 0% pixel change, but 2818 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "components/antares.css gives antares/MuiButton-root a border-radius of --radius-control",
+      "reason": "Measured --radius-base on this page — the DS component layer and the rendered page disagree.",
+      "follow_up": "Re-run gen_ds_components.py if the DS is stale, or add the variant on the next ticket that touches this component. Never edit the capture."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/bidocean/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "saved-search-row-three-slots (Saved-search row: Default view with three 'Add New Saved Search' slots) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real saved-search-row-three-slots state at reference/bidocean/dashboard-saved-search-row-three-slots/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "saved-search-row-width-alignment (Saved-search row: Width alignment with the row above) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real saved-search-row-width-alignment state at reference/bidocean/dashboard-saved-search-row-width-alignment/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "saved-search-row-no-saved-searches (Saved-search row: CORE subscriber with no saved searches yet) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real saved-search-row-no-saved-searches state at reference/bidocean/dashboard-saved-search-row-no-saved-searches/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "saved-search-row-slot-label (Saved-search row: Slot label) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real saved-search-row-slot-label state at reference/bidocean/dashboard-saved-search-row-slot-label/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-7, part-8.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — This fails. `npm run check` exited 0 and there were no deterministic findings, so the mechanical checks are clean. The problem is coverage: two visual requirements are not actually met by any part, only listed.\n\n- **VIS-03 is not met.** Its acceptance needs three Dashboard states: default, third-slot hover/focus, and the existing Save Search Dialog open. Part `saved-search-row` has no hover/focus/pressed state at all. The dialog-open state (`saved-search-row-third-slot-create-flow`) is marked \"missing: OPEN-1\".\n- **VIS-04 is not met.** The resized existing entries (`saved-search-row-entries-resized`) are also \"missing: OPEN-2\". Nothing shows the entries at the new width or with the existing truncation.\n- **The island contradicts itself.** `contract_split` still says the page is a seed where every part is REUSE and nothing has changed. But version 1.2.0 adds an EXTENSION part and a design change.\n- **Token names are inconsistent.** The `saved-search-row` spec writes tokens without the `--` prefix (\"spacing-2\", \"radius-base\", \"color-grey-light-gray\", \"font-size-caption\"). The other parts use the prefix. \"spacing-2\" matches no token used anywhere else in the island.\n- **Readiness is questionable.** `readiness.agent_ready` is true and `blocked_by` is empty. No open item is marked blocking, so this isn't a strict contradiction. But OPEN-1 and OPEN-2 leave required VIS-03 and VIS-04 states undelivered, so the page isn't really ready.\n\nThe quoted island also ends without closing its `open` array. That may just be cut off in this prompt, so I'm not counting it.\n\nThe other visual requirements look covered by designed states: VIS-01, VIS-02, VIS-05, VIS-06 and VIS-07. VIS-02 and VIS-06 correctly push narrow widths and the at-limit view to open questions. FUNC-01 to FUNC-06 are listed, not verified. Accessibility was skipped, not passed.\nfresh-eyes problems (5):\n- VIS-03: part saved-search-row has no hover/focus/pressed state for the third slot; add a designed (or captured) third-slot hover/focus state to its states and states_source.\n- VIS-03: the dialog-open state (saved-search-row-third-slot-create-flow) is 'missing: OPEN-1'; show the existing, unchanged Save Search Dialog over the Dashboard as a state, or escalate OPEN-1 to blocking and set readiness.agent_ready to false.\n- VIS-04: saved-search-row-entries-resized is 'missing: OPEN-2', so nothing shows existing entries at the new width with the existing truncation; design that state, or mark OPEN-2 blocking and set agent_ready to false.\n- The island's contract_split still says the page is a seed where every part is REUSE and no design change was made, which contradicts the 1.2.0 EXTENSION part saved-search-row; update contract_split to describe the NLM-1242 change.\n- In the saved-search-row spec, write tokens with the '--' prefix like the other parts (--radius-base, --color-grey-light-gray, --font-size-caption) and check that 'spacing-2' is a real antares token, or set it to null and give the measured value.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-20T10:56:22.678Z"
+  }
+}
