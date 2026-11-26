@@ -109,7 +109,7 @@ Promotion out of `_proposed/` is never part of the ticket PR — it is a separat
 
 ## meta.json fields that carry rules
 
-- **`ticket`** — the Jira key of the last ticket that changed this page, or `null` while no design ticket has touched it yet. `null` is legal only when `source !== "design"`; `""` is legal only inside `templates/`. Updated only by a change that bumps the version.
+- **`ticket`** — the Jira key of the last ticket that changed this page (a page built by a strategic design in HDW carries the HDW project id, or the roadmap ref such as `SRSSANDBOX-F-2`, until a Jira design ticket takes it over), or `null` while no design ticket has touched it yet. `null` is legal only when `source !== "design"`; `""` is legal only inside `templates/`. Updated only by a change that bumps the version.
 - **`source`** — `design` | `capture` | `template`: where the current master came from.
 - **`reference`** — the page's capture folder, or `null`. This is the **explicit join** to the capture layer, paired with `master_page` in `capture-meta.json`. Reference folder names are capture history and follow production routes; master page names follow Model B — so `project` ↔ `project-detail`, `project-pipeline` ↔ `project-tracker`, `setting` ↔ `settings`. **Never pair them by slug similarity, and never rename a reference folder to force a match.**
 - **`debt[]`** — a rule knowingly not met yet, each entry `{ rule, reason, granted_by, granted_at, follow_up }`. An **approved** page may carry debt, but every entry must name a follow-up Jira ticket; `build-registry.mjs --check` fails otherwise. `debt` replaces the old ad-hoc `pr_gate_rules_not_yet_met`, and a `no-raw-hex` entry is what "not tokenised yet" means — there is no separate `tokenized` field.

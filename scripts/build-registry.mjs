@@ -24,6 +24,9 @@ const TIERS = ['lite', 'core'];
 const SOURCES = ['design', 'capture', 'template'];
 const SEMVER = /^\d+\.\d+\.\d+$/;
 const TICKET = /^[A-Z][A-Z0-9]+-\d+$/;
+// A page's `ticket` may also name a STRATEGIC design (built in HDW before any Jira ticket exists):
+// the HDW project id (a UUID) the agent stamps, or a roadmap record ref (SRSSANDBOX-F-2, PROD-E-12).
+const STRATEGIC_REF = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[A-Z][A-Z0-9]+-[A-Z]-\d+)$/;
 const PAGE_ANATOMY = ['index.html', 'handoff.html', 'meta.json', 'assets'];
 
 const errors = [];
@@ -107,9 +110,9 @@ for (const product of Object.keys(products)) {
       // provenance
       if (!SOURCES.includes(m.source)) err(id, `source "${m.source}" is not one of ${SOURCES.join(' | ')}`);
 
-      // ticket: a Jira key, or null while the page has not been touched by a design ticket
+      // ticket: a Jira key (or a strategic HDW project id / roadmap ref), or null while the page has not been touched by a design ticket
       if (m.ticket === '') err(id, 'ticket is "" — use null for "not yet worked", "" is only legal in templates/');
-      else if (m.ticket !== null && !TICKET.test(m.ticket)) err(id, `ticket "${m.ticket}" is not a Jira key`);
+      else if (m.ticket !== null && !TICKET.test(m.ticket) && !STRATEGIC_REF.test(m.ticket)) err(id, `ticket "${m.ticket}" is not a Jira key, an HDW project id or a roadmap ref`);
       else if (m.ticket === null && m.source === 'design') err(id, 'ticket is null but source is "design" — a design change always has a ticket');
 
       // design system: null = inherit from product.json
