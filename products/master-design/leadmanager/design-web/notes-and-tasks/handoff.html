@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "status": "approved",
-  "ticket": null,
-  "branch": "feat/lm-states",
-  "updated": "2026-09-28",
+  "ticket": "NLM-1222",
+  "branch": "2026-11/NLM-1206",
+  "updated": "2026-11-20",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -230,23 +230,82 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "readiness": {
     "agent_ready": true,
     "blocked_by": [],
-    "unfilled_slots": []
+    "unfilled_slots": [
+      "task-list-empty-buckets",
+      "task-list-empty-variants",
+      "task-list-populated"
+    ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render of index.html matches reference/leadmanager/notes-and-tasks-core-anz/ — measured 0.186% pixel delta at seed time (verify-report.json, passed)."
+      "statement": "EmptyTasks group anchored to the top of the list area at the offset token, centred on the list area; order, spacing, sizes unchanged.",
+      "acceptance": "Group top-anchored on the list centre line, offset annotated as a token, plain background below, no transition."
     },
     {
       "id": "VIS-02",
-      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 4086 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "statement": "Classic NoData illustration and subtitle moved as one unit to top centre at the shared offset.",
+      "acceptance": "Asset and subtitle unchanged; any placeholder copy prefixed 'EXAMPLE, not approved:'."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Modern NoData in its own frame, styling kept, top-centred at the shared offset.",
+      "acceptance": "Same offset as classic; switching views does not shift it."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Legacy EmptyFilter gets the same placement only if the badge is confirmed the same.",
+      "acceptance": "Matches Tasks position, or labelled 'current, unchanged' with an open question."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "Two-frame sequence populated then empty bucket; group in the first-row region.",
+      "acceptance": "Two frames; bucket controls and populated list unchanged."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "No empty group when tasks exist; list layout unchanged.",
+      "acceptance": "Populated frame shows no badge or illustration."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Top-anchored, centred at all widths; one desktop frame per surface.",
+      "acceptance": "Desktop frames present; narrow widths raised as open."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Four Current/New pairs with offset and centre-line annotations.",
+      "acceptance": "Four pairs line up identically."
     },
     {
       "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+      "statement": "Only EmptyTasks MUI positioning styles change.",
+      "acceptance": "Per Jira AC: diff limited to positioning in empty-tasks.tsx."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Only NoData.tsx positioning changes; ListData mount condition unchanged.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Modern view mounts NoData under the same condition; styling only.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "EmptyFilter makeStyles changes only after badge sameness is confirmed.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Bucket browse flow unchanged; loading and error untouched.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "Empty-state display logic unchanged.",
+      "acceptance": "Per Jira AC."
     }
   ],
   "overview": {
@@ -255,72 +314,79 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       {
         "part": "part-1",
         "callout": 1,
-        "name": "Muibox root",
-        "classification": "REUSE",
-        "trigger": "162 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-2",
-        "callout": 2,
-        "name": "Muitypography root",
-        "classification": "REUSE",
-        "trigger": "108 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-3",
-        "callout": 3,
         "name": "Muitypography caption",
         "classification": "REUSE",
         "trigger": "76 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "part-4",
-        "callout": 4,
+        "part": "part-2",
+        "callout": 2,
         "name": "Muitypography nowrap",
         "classification": "REUSE",
         "trigger": "61 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "part-5",
-        "callout": 5,
-        "name": "Muistack root",
-        "classification": "REUSE",
-        "trigger": "44 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-6",
-        "callout": 6,
-        "name": "Muibuttonbase root",
-        "classification": "REUSE",
-        "trigger": "32 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-7",
-        "callout": 7,
-        "name": "Muitouchripple root",
-        "classification": "REUSE",
-        "trigger": "28 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "part-8",
-        "callout": 8,
+        "part": "part-3",
+        "callout": 3,
         "name": "Muiiconbutton root",
         "classification": "REUSE",
         "trigger": "24 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "part-9",
-        "callout": 9,
+        "part": "part-4",
+        "callout": 4,
         "name": "Muiiconbutton sizesmall",
         "classification": "REUSE",
         "trigger": "22 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "part-10",
-        "callout": 10,
+        "part": "part-5",
+        "callout": 5,
         "name": "Muitypography subtitle2",
         "classification": "REUSE",
         "trigger": "20 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-6",
+        "callout": 6,
+        "name": "Muiformcontrol root",
+        "classification": "REUSE",
+        "trigger": "6 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-7",
+        "callout": 7,
+        "name": "Muiinputbase root",
+        "classification": "REUSE",
+        "trigger": "5 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-8",
+        "callout": 8,
+        "name": "Muioutlinedinput root",
+        "classification": "REUSE",
+        "trigger": "5 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-9",
+        "callout": 9,
+        "name": "Muiinputbase colorprimary",
+        "classification": "REUSE",
+        "trigger": "5 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-10",
+        "callout": 10,
+        "name": "Muiinputbase formcontrol",
+        "classification": "REUSE",
+        "trigger": "5 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "task-list",
+        "callout": 11,
+        "name": "Tasks tab empty task list",
+        "classification": "NET-NEW",
+        "trigger": "Shown when the selected bucket in the left bucket list has no tasks (Core tier)."
       }
     ]
   },
@@ -328,80 +394,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "part-1",
       "callout": 1,
-      "name": "Muibox root",
-      "classification": "REUSE",
-      "component": "atlas/MuiBox-root",
-      "change": "None — seeded from production. 162 instance(s) of data-slot=\"MuiBox-root\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "42 × 40px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(33, 93, 149)",
-          "token": "--color-semantic-blue"
-        },
-        {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiBox-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-2",
-      "callout": 2,
-      "name": "Muitypography root",
-      "classification": "REUSE",
-      "component": "atlas/MuiTypography-root",
-      "change": "None — seeded from production. 108 instance(s) of data-slot=\"MuiTypography-root\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "103 × 23px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "16px / 700",
-          "token": "--font-size-subtitle2",
-          "note": "the weight has no token"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
-      },
-      "copy": {
-        "sample": "Notes & Tasks"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-3",
-      "callout": 3,
       "name": "Muitypography caption",
       "classification": "REUSE",
       "component": "atlas/MuiTypography-caption",
@@ -435,11 +427,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
-      "id": "part-4",
-      "callout": 4,
+      "id": "part-2",
+      "callout": 2,
       "name": "Muitypography nowrap",
       "classification": "REUSE",
       "component": "atlas/MuiTypography-noWrap",
@@ -473,156 +466,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
-      "id": "part-5",
-      "callout": 5,
-      "name": "Muistack root",
-      "classification": "REUSE",
-      "component": "atlas/MuiStack-root",
-      "change": "None — seeded from production. 44 instance(s) of data-slot=\"MuiStack-root\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "60 × 900px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "background",
-          "value": "rgb(255, 255, 255)",
-          "token": "--color-grey-white"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "border",
-          "value": "1px solid rgb(240, 240, 240)",
-          "token": "--color-grey-gray94",
-          "note": "colour token shown; the 1px width has no token"
-        },
-        {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
-        },
-        {
-          "prop": "padding",
-          "value": "8px 8px 8px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiStack-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-6",
-      "callout": 6,
-      "name": "Muibuttonbase root",
-      "classification": "REUSE",
-      "component": "atlas/MuiButtonBase-root",
-      "change": "None — seeded from production. 32 instance(s) of data-slot=\"MuiButtonBase-root\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "36 × 36px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "21px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "8px 8px 8px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
-      },
-      "copy": {
-        "sample": "15"
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiButtonBase-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-7",
-      "callout": 7,
-      "name": "Muitouchripple root",
-      "classification": "REUSE",
-      "component": "atlas/MuiTouchRipple-root",
-      "change": "None — seeded from production. 28 instance(s) of data-slot=\"MuiTouchRipple-root\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "36 × 36px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "21px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiTouchRipple-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-8",
-      "callout": 8,
+      "id": "part-3",
+      "callout": 3,
       "name": "Muiiconbutton root",
       "classification": "REUSE",
       "component": "atlas/MuiIconButton-root",
@@ -668,59 +517,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-9",
-      "callout": 9,
-      "name": "Muiiconbutton sizesmall",
-      "classification": "REUSE",
-      "component": "atlas/MuiIconButton-sizeSmall",
-      "change": "None — seeded from production. 22 instance(s) of data-slot=\"MuiIconButton-sizeSmall\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "26 × 26px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "15.75px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "3px 3px 3px 3px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
       },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-sizeSmall\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      "states_source": {}
     },
     {
-      "id": "part-10",
-      "callout": 10,
+      "id": "part-5",
+      "callout": 5,
       "name": "Muitypography subtitle2",
       "classification": "REUSE",
       "component": "atlas/MuiTypography-subtitle2",
@@ -754,6 +556,345 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-6",
+      "callout": 6,
+      "name": "Muiformcontrol root",
+      "classification": "REUSE",
+      "component": "atlas/MuiFormControl-root",
+      "change": "None — seeded from production. 6 instance(s) of data-slot=\"MuiFormControl-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "273 × 67px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "16px 16px 16px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Wesly (paidanz_wesly) - Administrator - Myself​"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiFormControl-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Muiinputbase root",
+      "classification": "REUSE",
+      "component": "atlas/MuiInputBase-root",
+      "change": "None — seeded from production. 5 instance(s) of data-slot=\"MuiInputBase-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "241 × 35px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
+        },
+        {
+          "prop": "type",
+          "value": "12px / 400",
+          "token": "--font-size-body1",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Wesly (paidanz_wesly) - Administrator - Myself​"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiInputBase-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Muioutlinedinput root",
+      "classification": "REUSE",
+      "component": "atlas/MuiOutlinedInput-root",
+      "change": "None — seeded from production. 5 instance(s) of data-slot=\"MuiOutlinedInput-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "241 × 35px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
+        },
+        {
+          "prop": "type",
+          "value": "12px / 400",
+          "token": "--font-size-body1",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Wesly (paidanz_wesly) - Administrator - Myself​"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiOutlinedInput-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Muiinputbase colorprimary",
+      "classification": "REUSE",
+      "component": "atlas/MuiInputBase-colorPrimary",
+      "change": "None — seeded from production. 5 instance(s) of data-slot=\"MuiInputBase-colorPrimary\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "241 × 35px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
+        },
+        {
+          "prop": "type",
+          "value": "12px / 400",
+          "token": "--font-size-body1",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Wesly (paidanz_wesly) - Administrator - Myself​"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiInputBase-colorPrimary\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-10",
+      "callout": 10,
+      "name": "Muiinputbase formcontrol",
+      "classification": "REUSE",
+      "component": "atlas/MuiInputBase-formControl",
+      "change": "None — seeded from production. 5 instance(s) of data-slot=\"MuiInputBase-formControl\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "241 × 35px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 255, 255)",
+          "token": "--color-grey-white"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
+        },
+        {
+          "prop": "type",
+          "value": "12px / 400",
+          "token": "--font-size-body1",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/notes-and-tasks-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Wesly (paidanz_wesly) - Administrator - Myself​"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiInputBase-formControl\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "task-list",
+      "callout": 11,
+      "name": "Tasks tab empty task list",
+      "classification": "NET-NEW",
+      "component": "_proposed/tasks-empty-state",
+      "change": "Empty-task group (illustration, status badge, subtitle) on EmptyTasks, classic and modern NoData and legacy EmptyFilter moves from vertical centre to top of the list area, horizontally centred on the list area.",
+      "spec": [
+        {
+          "prop": "container layout",
+          "value": "Column flex; justify-content flex-start, align-items center.",
+          "token": null
+        },
+        {
+          "prop": "top offset",
+          "value": "32px proposed, still open (OPEN-7); shared by all four surfaces.",
+          "token": "spacing-4"
+        },
+        {
+          "prop": "centring axis",
+          "value": "List area width, never the window.",
+          "token": null
+        },
+        {
+          "prop": "group order, gap, sizes, copy",
+          "value": "Unchanged; illustration_no_followup_task.svg at current size.",
+          "token": null
+        },
+        {
+          "prop": "area below group",
+          "value": "Plain list background; no fill, border, divider or animation.",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Tasks screen as today with the list area shown.",
+        "task-list-empty-today": "EmptyTasks group top-anchored at the offset, centred on the list area.",
+        "task-list-empty-buckets": "missing: OPEN-1",
+        "task-list-empty-top-aligned": "Modern NoData frame: modern styling kept, group top-centred at the same offset.",
+        "task-list-empty-variants": "missing: OPEN-2",
+        "task-list-empty-switching": "Two frames: populated bucket, then empty bucket with the group in the first-row region.",
+        "task-list-populated": "missing: OPEN-3",
+        "task-list-empty-responsive": "Desktop frame per surface, top-centred; narrow widths open (OPEN-8).",
+        "task-list-empty-layout-unaffected": "Four Current (vertically centred) / New (top-centred) pairs with offset and centre-line annotations.",
+        "task-list-loading": "n/a: loading is out of scope per FUNC-05.",
+        "task-list-error": "n/a: error is out of scope per FUNC-05."
+      },
+      "copy": {
+        "title": "No Tasks",
+        "subtitle_today": "There are no Tasks due today"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "EmptyTasks (features/task/components/empty-tasks.tsx), NoData.tsx, FollowupTask/Misc/EmptyFilter.jsx",
+        "rules": "Positioning styles only; display conditions and content unchanged; EmptyFilter only after badge sameness is confirmed.",
+        "action": "modify"
+      },
+      "trigger": "Shown when the selected status bucket returns no tasks.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "task-list-empty-today": {
+          "from": "captured-preset",
+          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
+        },
+        "task-list-empty-buckets": {
+          "from": "missing",
+          "ref": null
+        },
+        "task-list-empty-top-aligned": {
+          "from": "captured-preset",
+          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
+        },
+        "task-list-empty-variants": {
+          "from": "missing",
+          "ref": null
+        },
+        "task-list-empty-switching": {
+          "from": "captured-preset",
+          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
+        },
+        "task-list-populated": {
+          "from": "missing",
+          "ref": null
+        },
+        "task-list-empty-responsive": {
+          "from": "captured-preset",
+          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
+        },
+        "task-list-empty-layout-unaffected": {
+          "from": "captured-preset",
+          "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz"
+        }
       }
     }
   ],
@@ -776,9 +917,41 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
+      "changes": [
+        "Re-targeted task-list to NLM-1222: top-centre placement across EmptyTasks, classic NoData, modern NoData and legacy EmptyFilter.",
+        "Replaced requirements with NLM-1222 VIS-01..08 and FUNC-01..06.",
+        "Marked loading and error n/a per FUNC-05; added open items for legacy badge sameness and narrow widths."
+      ],
+      "version": "1.2.0",
+      "ticket": "NLM-1222",
+      "date": "2026-11-20"
+    },
+    {
+      "changes": [
+        "Applied rework: 'design-context was reworked, so this stage's input changed. Original feedback on design-context: rerun again'.",
+        "Re-keyed task-list states to the NLM-1206 worksheet (today, buckets, top-aligned journey, variants, layout-unaffected, switching, populated, responsive, loading, error).",
+        "Replaced requirements with NLM-1206 VIS-01..08 and FUNC-01..04; open items OPEN-1..7 recorded.",
+        "Added missing follow_up to the part-pruned deviation.",
+        "Applied the Rework comment \"change with this icon. Use icon alert-i: <i class=\"tnlm-font alert-i\"></i>\" by swapping the page.icon-25 icon class from all-menu to alert-i. The existing 1.3em size is kept."
+      ],
+      "version": "1.1.1",
+      "ticket": "NLM-1206",
+      "date": "2026-11-20"
+    },
+    {
+      "changes": [
+        "Added part task-list: Tasks tab empty state top-anchored 32px (proposed) below the toolbar and centred on list-area width, Core only.",
+        "Applied Epic feedback: 'Keep Lite vertically centred and apply the top-aligned, horizontally centred position only to Core'.",
+        "Added before/after and responsive-width frames; modern variant and per-bucket subtitles left open."
+      ],
+      "version": "1.1.0",
+      "ticket": "AG-248",
+      "date": "2026-11-19"
+    },
+    {
       "version": "1.0.0",
       "ticket": null,
-      "date": "2026-09-28",
+      "date": "2026-11-17",
       "changes": [
         "Seeded the master from the verified production capture reference/leadmanager/notes-and-tasks-core-anz (0.186% pixel delta).",
         "Bound the page to design-system/atlas.",
@@ -789,24 +962,196 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "No raw hex / every governed colour resolves to a atlas token",
-      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 4086 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
-      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+      "reason": "4086 literals remain outside :root in Tailwind utility rules and inline SVG fills inherited from the capture.",
+      "follow_up": "Decide separately whether to rewrite utilities, accepting loss of the 1:1 capture."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-4.",
+      "follow_up": "Re-add part-4 only if a future capture shows a visible element for it."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Tasks: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/notes-and-tasks/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-6, part-7, part-8, part-9, part-10.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "None open at seed time.",
+      "label": "Production bucket subtitle wording for classic NoData has no capture.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Legacy EmptyFilter: no capture; confirm the badge is the same before restyling.",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "No populated task list capture exists.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-7",
+      "label": "Confirm the shared top offset (proposed 32px).",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-8",
+      "label": "Narrow-width behaviour beyond centring is unspecified.",
       "owner": "design",
       "blocking": false
     }
   ],
   "_generated": {
     "by": "gen_island.py",
-    "at": "2026-09-28T07:39:18Z",
-    "content_sha256": "c8ec8a65309e27f8403c37f71b8ae582b7aaf257c2bba95e3b2aa9bbf72d5c5e",
+    "at": "2026-11-16T18:09:07Z",
+    "content_sha256": "c160292f00922002bbe0fa03effb2411b5e90f7cdc0778988074ad8c3b04731e",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  }
+  },
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Tasks: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "task-list": "default"
+      },
+      "req": [],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-today",
+      "label": "No Tasks: Empty state shown when the selected status bucket has no tasks",
+      "category": "data-variant",
+      "origin": "captured-preset",
+      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
+      "parts": {
+        "task-list": "task-list-empty-today"
+      },
+      "req": [
+        "VIS-01",
+        "FUNC-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-buckets",
+      "label": "No Tasks: Placeholder shown when the selected bucket returns no tasks",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-empty-buckets"
+      },
+      "req": [
+        "VIS-02",
+        "FUNC-02"
+      ],
+      "open": "OPEN-1"
+    },
+    {
+      "id": "task-list-empty-top-aligned",
+      "label": "No Tasks: Modern-styled placeholder shown when the selected bucket returns no tasks",
+      "category": "data-variant",
+      "origin": "captured-preset",
+      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
+      "parts": {
+        "task-list": "task-list-empty-top-aligned"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-variants",
+      "label": "No Tasks: Empty state shown when no follow-up tasks match",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-empty-variants"
+      },
+      "req": [
+        "VIS-04",
+        "FUNC-04"
+      ],
+      "open": "OPEN-2"
+    },
+    {
+      "id": "task-list-empty-switching",
+      "label": "No Tasks: Moving between a bucket with tasks and an empty bucket",
+      "category": "data-variant",
+      "origin": "captured-preset",
+      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
+      "parts": {
+        "task-list": "task-list-empty-switching"
+      },
+      "req": [
+        "VIS-05",
+        "FUNC-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-populated",
+      "label": "No Tasks: Empty state is not shown when tasks exist",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "task-list": "task-list-populated"
+      },
+      "req": [
+        "VIS-06",
+        "FUNC-06"
+      ],
+      "open": "OPEN-3"
+    },
+    {
+      "id": "task-list-empty-responsive",
+      "label": "No Tasks: Empty state across screen widths",
+      "category": "data-variant",
+      "origin": "captured-preset",
+      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
+      "parts": {
+        "task-list": "task-list-empty-responsive"
+      },
+      "req": [
+        "VIS-07"
+      ],
+      "open": null
+    },
+    {
+      "id": "task-list-empty-layout-unaffected",
+      "label": "No Tasks: Before and after comparison for review",
+      "category": "data-variant",
+      "origin": "captured-preset",
+      "ref": "reference/leadmanager/notes-and-tasks-tasks-core-anz",
+      "parts": {
+        "task-list": "task-list-empty-layout-unaffected"
+      },
+      "req": [
+        "VIS-08"
+      ],
+      "open": null
+    }
+  ]
 }
 </script>
 
