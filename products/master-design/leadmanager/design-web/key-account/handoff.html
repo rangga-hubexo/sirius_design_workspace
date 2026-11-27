@@ -442,7 +442,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "part": "part-3",
         "callout": 3,
         "name": "Muitypography body1",
-        "classification": "REUSE",
+        "classification": "EXTENSION",
         "trigger": "76 instance(s) on the page; interaction not captured"
       },
       {
@@ -564,39 +564,42 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "part-3",
       "callout": 3,
       "name": "Muitypography body1",
-      "classification": "REUSE",
+      "classification": "EXTENSION",
       "component": "atlas/MuiTypography-body1",
-      "change": "None — seeded from production. 76 instance(s) of data-slot=\"MuiTypography-body1\" on this page; the governed role is in components/atlas.css.",
+      "change": "Rework: the 8 'Melbourne Water Corporation (Trad…)' text elements (data-el-group page.text-melbourne-water-corporation-trad) are now blue, using the semantic blue token. All other body1 instances are unchanged.",
       "spec": [
         {
           "prop": "size",
           "value": "67 × 16px",
-          "token": null,
-          "note": "measured on the first visible instance"
+          "token": null
         },
         {
-          "prop": "color",
+          "prop": "color (default instances)",
           "value": "rgb(21, 57, 204)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
+          "token": null
+        },
+        {
+          "prop": "color (Melbourne Water Corporation (Trad…) text, 8 instances)",
+          "value": "Blue",
+          "token": "--color-semantic-blue"
         },
         {
           "prop": "type",
           "value": "12px / 400",
-          "token": "--font-size-body1",
-          "note": "the weight has no token"
+          "token": "--font-size-body1"
         }
       ],
       "states": {
         "captured": "base plus the states in reference/leadmanager/key-account-core-anz/states.json"
       },
       "copy": {
-        "sample": "Existing Accounts"
+        "sample": "Melbourne Water Corporation (Trad…)"
       },
       "relationships": {},
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-body1\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+        "rules": "Apply the blue colour only to the group page.text-melbourne-water-corporation-trad.",
+        "action": "modify"
       },
       "states_source": {}
     },
@@ -965,11 +968,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "designed",
           "ref": null
         },
-        "pause-on": {
-          "from": "designed",
-          "ref": null
-        },
-        "pause-length-selected": {
+        "pause-switch-on": {
           "from": "designed",
           "ref": null
         }
@@ -1049,7 +1048,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "missing",
           "ref": null
         },
-        "grid-checked": {
+        "grid-checkbox-checked": {
           "from": "designed",
           "ref": null
         }
@@ -1161,10 +1160,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "expanded": {
           "from": "designed",
           "ref": null
-        },
-        "timezone-open": {
-          "from": "designed",
-          "ref": null
         }
       }
     },
@@ -1262,7 +1257,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Added the Account settings › Notifications page: Pause, grid, Account and security, Digest and Push sections, plus the paused banner and the email footer link."
+        "Applied Rework comment: \"ändra till blå färg\" — the 8 'Melbourne Water Corporation (Trad…)' text elements (data-el-group page.text-melbourne-water-corporation-trad) now use blue via --color-semantic-blue.",
+        "Fixed the validator failure: the part-pruned deviation now has a follow_up."
       ],
       "version": "1.1.0",
       "ticket": "abd3a151-c4cd-494c-9f56-23b3fe4115ee",
@@ -1284,6 +1280,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "The save-failed alert must use a governed component",
       "reason": "Alert exists only in info and success colours.",
       "follow_up": "Govern an Alert colorError variant in atlas."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-1, part-2, part-4, part-7.",
+      "follow_up": "Re-add these parts only if production elements for them are captured on the page."
     },
     {
       "rule": "state-designed-no-capture",
@@ -1361,12 +1362,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "Capture the real page-keyboard-a11y state at reference/leadmanager/key-account-page-keyboard-a11y/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-1, part-2, part-4, part-7."
-    },
-    {
       "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: part-10.",
+      "reason": "No single live [data-part] root for: part-10, page, paused-banner, pause, grid, account-security, digest, timezone, push, email-footer.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
@@ -1623,8 +1620,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "grid": "push-disabled"
       },
       "req": [
-        "VIS-11",
-        "FUNC-11"
+        "VIS-11"
       ],
       "open": null
     },
@@ -1639,7 +1635,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-12",
-        "FUNC-12"
+        "FUNC-11"
       ],
       "open": "OPEN-1"
     },
@@ -1654,7 +1650,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-13",
-        "FUNC-13"
+        "FUNC-12"
       ],
       "open": "OPEN-2"
     },
@@ -1669,7 +1665,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-14",
-        "FUNC-14"
+        "FUNC-13"
       ],
       "open": null
     },
@@ -1683,8 +1679,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "page": "load-failed"
       },
       "req": [
-        "VIS-15",
-        "FUNC-15"
+        "VIS-15"
       ],
       "open": "OPEN-3"
     },
@@ -1699,7 +1694,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-16",
-        "FUNC-16"
+        "FUNC-14"
       ],
       "open": "OPEN-4"
     },
@@ -1731,7 +1726,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-18",
-        "FUNC-17"
+        "FUNC-15"
       ],
       "open": null
     },

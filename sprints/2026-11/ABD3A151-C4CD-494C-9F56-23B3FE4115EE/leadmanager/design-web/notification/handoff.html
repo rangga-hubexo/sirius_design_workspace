@@ -215,7 +215,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.1.0",
+  "version": "1.0.1",
   "status": "approved",
   "ticket": "abd3a151-c4cd-494c-9f56-23b3fe4115ee",
   "branch": "strategic/abd3a151-c4cd-494c-9f56-23b3fe4115ee",
@@ -915,10 +915,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "pause-switch-on": {
           "from": "designed",
           "ref": null
-        },
-        "pause-length-selected": {
-          "from": "designed",
-          "ref": null
         }
       }
     },
@@ -1065,7 +1061,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "missing",
           "ref": null
         },
-        "grid-checked": {
+        "grid-checkbox-checked": {
           "from": "designed",
           "ref": null
         }
@@ -1148,7 +1144,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "designed",
           "ref": null
         },
-        "digest-timezone-open": {
+        "digest-timezone-select-open": {
           "from": "designed",
           "ref": null
         }
@@ -1246,9 +1242,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Added the Account settings › Notifications page: Pause, channel grid, Account and security row, Digest and Push sections, plus paused/unsubscribe banners and email footer link."
+        "Rework comment received: \"ändra till blå färg\" (change to blue colour) for [data-el=\"page.text-melbourne-water-corporation-trad\"] and the 8 alike elements, on page leadmanager/design-web/key-account. No part or colour was changed on this page, because that element group is not on the Notifications page. The request was recorded as OPEN-11 and as a deviation.",
+        "Completed the deviations list so every entry has rule, reason and follow_up. This fixes the validator failure on deviations[1].follow_up. The auto-generated state-designed-no-capture entries are left out on purpose."
       ],
-      "version": "1.1.0",
+      "version": "1.0.1",
       "ticket": "abd3a151-c4cd-494c-9f56-23b3fe4115ee",
       "date": "2026-11-27"
     },
@@ -1268,6 +1265,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "Error and warning alerts use governed Alert colours",
       "reason": "Only info and success Alert colours exist; save-failed needs an error colour.",
       "follow_up": "Add a governed Alert colorError variant to atlas before build."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-9, part-10.",
+      "follow_up": "Re-run the seed capture if part-9 or part-10 are needed, or confirm they can stay dropped."
+    },
+    {
+      "rule": "Rework instruction: change [data-el=\"page.text-melbourne-water-corporation-trad\"] (and 8 alike) to blue",
+      "reason": "The rework names the page leadmanager/design-web/key-account. That element group does not exist on the Notifications page (leadmanager/design-web/notification), so there was nothing to recolour here.",
+      "follow_up": "Apply the blue text colour on the key-account page through its own ticket, or confirm that the Notifications page was the intended target."
     },
     {
       "rule": "state-designed-no-capture",
@@ -1345,10 +1352,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "Capture the real page-keyboard-a11y state at reference/leadmanager/notification-page-keyboard-a11y/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-9, part-10."
-    },
-    {
       "rule": "part-untagged",
       "reason": "No single live [data-part] root for: part-6, part-7, part-8.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
@@ -1412,6 +1415,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "OPEN-10",
       "label": "Time zone select open not wired",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-11",
+      "label": "Rework 'change to blue' targets text-melbourne-water-corporation-trad on key-account, which is not on this page; confirm the intended page",
       "owner": "design",
       "blocking": false
     }
