@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "approved",
-  "ticket": null,
-  "branch": "fix/ds-component-layer-instances",
-  "updated": "2026-11-17",
+  "ticket": "abd3a151-c4cd-494c-9f56-23b3fe4115ee",
+  "branch": "strategic/abd3a151-c4cd-494c-9f56-23b3fe4115ee",
+  "updated": "2026-11-27",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -228,25 +228,197 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
   "readiness": {
-    "agent_ready": true,
-    "blocked_by": [],
-    "unfilled_slots": []
+    "agent_ready": false,
+    "blocked_by": [
+      "OPEN-1",
+      "OPEN-2",
+      "OPEN-3",
+      "OPEN-4"
+    ],
+    "unfilled_slots": [
+      "paused-banner.copy.date"
+    ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render of index.html matches reference/leadmanager/key-account-core-anz/ — measured 0.29% pixel delta at seed time (verify-report.json, passed)."
+      "statement": "Page layout and section order.",
+      "acceptance": "Nav item selected; title and intro; five sections; no Save."
     },
     {
       "id": "VIS-02",
-      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 5554 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "statement": "New-user defaults.",
+      "acceptance": "Baseline frame matches the defaults."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "All-off grid.",
+      "acceptance": "Grid stays legible with the 'Always on' row."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Pause section.",
+      "acceptance": "Switch, four lengths, stacked on mobile."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "Paused banner.",
+      "acceptance": "Banner with Resume now."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Grid with auto-save.",
+      "acceptance": "Column/row order and 'Saved' shown."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Row with no channel ticked.",
+      "acceptance": "No warning."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Account and security row.",
+      "acceptance": "Lock icon and 'Always on', no controls."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Digest section.",
+      "acceptance": "Radios, send time and time zone line."
+    },
+    {
+      "id": "VIS-10",
+      "statement": "Inline time zone select.",
+      "acceptance": "Expanded frame."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Push off.",
+      "acceptance": "Push column disabled with a text reason."
+    },
+    {
+      "id": "VIS-12",
+      "statement": "Push blocked.",
+      "acceptance": "Inline message; Push column stays greyed."
+    },
+    {
+      "id": "VIS-13",
+      "statement": "Unsubscribe arrival.",
+      "acceptance": "Banner and highlighted row."
+    },
+    {
+      "id": "VIS-14",
+      "statement": "Save failed.",
+      "acceptance": "Exact message and Try again."
+    },
+    {
+      "id": "VIS-15",
+      "statement": "Load failure.",
+      "acceptance": "Standard error with Retry."
+    },
+    {
+      "id": "VIS-16",
+      "statement": "Email footer link.",
+      "acceptance": "Muted footer link."
+    },
+    {
+      "id": "VIS-17",
+      "statement": "Small screen.",
+      "acceptance": "Event cards and full-width buttons."
+    },
+    {
+      "id": "VIS-18",
+      "statement": "Accessibility.",
+      "acceptance": "Focus rings, contrast, state never shown by colour alone."
     },
     {
       "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+      "statement": "Both entry points open the same page; changes auto-save.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Defaults.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Users with all email off keep it off.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "Pause saves.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Resume now.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "Each tick persists.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "An event with no channel is allowed.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "Account and security row cannot be changed.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-09",
+      "statement": "Digest settings persist.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-10",
+      "statement": "Time zone saves.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-11",
+      "statement": "Push is per device.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-12",
+      "statement": "No re-prompt after refusal.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-13",
+      "statement": "Unsubscribe arrival.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-14",
+      "statement": "Failed save reverts the control.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-15",
+      "statement": "Load retry.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-16",
+      "statement": "Footer link in all notification templates.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-17",
+      "statement": "WCAG 2.1 AA.",
+      "acceptance": "Per Jira AC."
+    },
+    {
+      "id": "FUNC-18",
+      "statement": "Analytics events.",
+      "acceptance": "Per Jira AC."
     }
   ],
   "overview": {
@@ -321,104 +493,73 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Muiformcontrol root",
         "classification": "REUSE",
         "trigger": "16 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "page",
+        "callout": 11,
+        "name": "Notifications page layout",
+        "classification": "NET-NEW",
+        "trigger": "Visible when the Notifications nav item or the email footer link is opened."
+      },
+      {
+        "part": "paused-banner",
+        "callout": 12,
+        "name": "Paused banner",
+        "classification": "EXTENSION",
+        "trigger": "Shown while notifications are paused."
+      },
+      {
+        "part": "pause",
+        "callout": 13,
+        "name": "Pause notifications",
+        "classification": "REUSE",
+        "trigger": "Visible on page load."
+      },
+      {
+        "part": "grid",
+        "callout": 14,
+        "name": "What we notify you about grid",
+        "classification": "REUSE",
+        "trigger": "Visible on page load."
+      },
+      {
+        "part": "account-security",
+        "callout": 15,
+        "name": "Account and security row",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load under the grid."
+      },
+      {
+        "part": "digest",
+        "callout": 16,
+        "name": "Digest",
+        "classification": "REUSE",
+        "trigger": "Visible on page load."
+      },
+      {
+        "part": "timezone",
+        "callout": 17,
+        "name": "Time zone line",
+        "classification": "NET-NEW",
+        "trigger": "Expands when 'Change' is clicked."
+      },
+      {
+        "part": "push",
+        "callout": 18,
+        "name": "Push",
+        "classification": "REUSE",
+        "trigger": "Visible on page load."
+      },
+      {
+        "part": "email-footer",
+        "callout": 19,
+        "name": "Notification email footer link",
+        "classification": "NET-NEW",
+        "trigger": "Shown in every notification email footer."
       }
     ]
   },
   "parts": [
-    {
-      "id": "part-1",
-      "callout": 1,
-      "name": "Muitablecell root",
-      "classification": "REUSE",
-      "component": "atlas/MuiTableCell-root",
-      "change": "None — seeded from production. 82 instance(s) of data-slot=\"MuiTableCell-root\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "49 × 71px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "background",
-          "value": "rgb(255, 255, 255)",
-          "token": "--color-grey-white"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "13.01px / 500",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "15px 8px 15px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/key-account-core-anz/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-2",
-      "callout": 2,
-      "name": "Muitablecell sizemedium",
-      "classification": "REUSE",
-      "component": "atlas/MuiTableCell-sizeMedium",
-      "change": "None — seeded from production. 82 instance(s) of data-slot=\"MuiTableCell-sizeMedium\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "49 × 71px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "background",
-          "value": "rgb(255, 255, 255)",
-          "token": "--color-grey-white"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "13.01px / 500",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "15px 8px 15px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/key-account-core-anz/states.json"
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-sizeMedium\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
     {
       "id": "part-3",
       "callout": 3,
@@ -456,49 +597,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-body1\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-4",
-      "callout": 4,
-      "name": "Muitablecell body",
-      "classification": "REUSE",
-      "component": "atlas/MuiTableCell-body",
-      "change": "None — seeded from production. 72 instance(s) of data-slot=\"MuiTableCell-body\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "49 × 94px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
-        },
-        {
-          "prop": "type",
-          "value": "13.01px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "15px 8px 15px 8px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/key-account-core-anz/states.json"
       },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-body\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      "states_source": {}
     },
     {
       "id": "part-5",
@@ -536,7 +636,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-6",
@@ -586,67 +687,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-7",
-      "callout": 7,
-      "name": "Muiiconbutton sizesmall",
-      "classification": "REUSE",
-      "component": "atlas/MuiIconButton-sizeSmall",
-      "change": "None — seeded from production. 29 instance(s) of data-slot=\"MuiIconButton-sizeSmall\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "30 × 31px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "background",
-          "value": "rgb(255, 255, 255)",
-          "token": "--color-grey-white"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border",
-          "value": "1px solid rgb(233, 233, 233)",
-          "token": null,
-          "note": "colour token shown; the 1px width has no token"
-        },
-        {
-          "prop": "border-radius",
-          "value": "3px",
-          "token": null,
-          "note": "no radius token holds this value"
-        },
-        {
-          "prop": "type",
-          "value": "15.75px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "3px 6px 3px 6px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/key-account-core-anz/states.json"
       },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-sizeSmall\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      "states_source": {}
     },
     {
       "id": "part-8",
@@ -685,7 +727,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-9",
@@ -723,7 +766,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-10",
@@ -761,6 +805,440 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiFormControl-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "page",
+      "callout": 11,
+      "name": "Notifications page layout",
+      "classification": "NET-NEW",
+      "component": "_proposed/notifications-settings-page",
+      "change": "Adds the Account settings › Notifications page, with the nav item selected, a title, intro text, a banner slot and five card sections in a fixed order.",
+      "spec": [
+        {
+          "prop": "section gap",
+          "value": "Large spacing between section cards",
+          "token": "spacing-4"
+        },
+        {
+          "prop": "inner gap",
+          "value": "Medium spacing between heading/helper text and controls",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "card",
+          "value": "MuiPaper surface with card shadow",
+          "token": "shadow-card"
+        },
+        {
+          "prop": "title",
+          "value": "Page heading style",
+          "token": "font-size-x-large"
+        }
+      ],
+      "states": {
+        "default": "New-user defaults frame (VIS-02).",
+        "page-structure": "Five sections in order; no Save/Cancel; banner slot above Pause.",
+        "unsubscribe-arrival": "missing: OPEN-2",
+        "load-failed": "missing: OPEN-3",
+        "small-screen": "Sections stack; banner and Turn on push buttons are full width.",
+        "keyboard-a11y": "Visible focus rings; Saved announced politely, failures as alerts."
+      },
+      "copy": {
+        "title": "Notifications",
+        "intro": "Choose what we notify you about, how, and when."
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Account settings layout — Notifications page component",
+        "rules": "No Save button and no action bar; every control auto-saves.",
+        "action": null
+      },
+      "trigger": "Visible when the Notifications nav item or the email footer link is opened.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "page-structure": {
+          "from": "designed",
+          "ref": null
+        },
+        "unsubscribe-arrival": {
+          "from": "missing",
+          "ref": null
+        },
+        "load-failed": {
+          "from": "missing",
+          "ref": null
+        },
+        "small-screen": {
+          "from": "designed",
+          "ref": null
+        },
+        "keyboard-a11y": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "paused-banner",
+      "callout": 12,
+      "name": "Paused banner",
+      "classification": "EXTENSION",
+      "component": "MuiAlert-standardInfo",
+      "change": "Full-width info alert under the intro with a right-aligned outlined 'Resume now' button.",
+      "spec": [
+        {
+          "prop": "width",
+          "value": "Full width of the content column",
+          "token": null
+        },
+        {
+          "prop": "background",
+          "value": "Info light",
+          "token": "color-semantic-blue-light"
+        }
+      ],
+      "states": {
+        "shown": "Banner visible; Pause switch on. On small screens the button is full width below the text."
+      },
+      "copy": {
+        "message": "Notifications paused until [day, date, time]",
+        "action": "Resume now"
+      },
+      "relationships": {
+        "opened_by": [
+          "pause"
+        ]
+      },
+      "fe_mapping": {
+        "target": "Notifications page banner slot",
+        "rules": "Announced without taking focus.",
+        "action": "create"
+      },
+      "trigger": "Shown while notifications are paused.",
+      "states_source": {
+        "shown": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "pause",
+      "callout": 13,
+      "name": "Pause notifications",
+      "classification": "REUSE",
+      "component": "MuiSwitch-root",
+      "change": "Section heading with a right-aligned switch and a row radio group for the four pause lengths.",
+      "spec": [
+        {
+          "prop": "lengths",
+          "value": "MuiRadioGroup-row; stacks vertically on small screens",
+          "token": null
+        }
+      ],
+      "states": {
+        "on": "Switch on with a length selected; 'Saved' shown."
+      },
+      "copy": {
+        "heading": "Pause notifications",
+        "helper": "Stop all notifications for a while. Account and security emails still arrive.",
+        "options": "1 day | 1 week | 2 weeks | Until I turn it back on"
+      },
+      "relationships": {
+        "opens": [
+          "paused-banner"
+        ]
+      },
+      "fe_mapping": {
+        "target": "Notifications page — Pause section",
+        "rules": "Accessible names: 'Pause notifications' and 'Pause length'.",
+        "action": "create"
+      },
+      "trigger": "Visible on page load.",
+      "states_source": {
+        "on": {
+          "from": "designed",
+          "ref": null
+        },
+        "pause-on": {
+          "from": "designed",
+          "ref": null
+        },
+        "pause-length-selected": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "grid",
+      "callout": 14,
+      "name": "What we notify you about grid",
+      "classification": "REUSE",
+      "component": "MuiTable-root",
+      "change": "Table with four event rows and three centred channel columns of checkboxes, plus an inline 'Saved' status.",
+      "spec": [
+        {
+          "prop": "dividers",
+          "value": "Subtle row dividers",
+          "token": "color-grey-table-border"
+        },
+        {
+          "prop": "saved",
+          "value": "Caption with a check icon at the right of the heading row",
+          "token": "font-size-caption"
+        }
+      ],
+      "states": {
+        "new-user-default": "Instant email ticked for assigned and mentions; Digest ticked for all four.",
+        "all-email-off": "All Instant email and Digest boxes unticked.",
+        "saved": "'Saved' shown after a change.",
+        "row-none-ticked": "One row with all boxes unticked, 'Saved' shown and no warning.",
+        "push-disabled": "Push column disabled, with the note 'Turn on push below to choose'.",
+        "save-failed": "Error alert with Try again; the control is reverted.",
+        "small-screen": "One card per event; Account and security card last.",
+        "loading": "missing: OPEN-5"
+      },
+      "copy": {
+        "heading": "What we notify you about",
+        "error": "We couldn't save your last change. Your previous setting is still in place. Check your connection and try again.",
+        "retry": "Try again"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Notifications page — channel grid",
+        "rules": "Real table headers for rows and columns.",
+        "action": "create"
+      },
+      "trigger": "Visible on page load.",
+      "states_source": {
+        "new-user-default": {
+          "from": "designed",
+          "ref": null
+        },
+        "all-email-off": {
+          "from": "designed",
+          "ref": null
+        },
+        "saved": {
+          "from": "designed",
+          "ref": null
+        },
+        "row-none-ticked": {
+          "from": "designed",
+          "ref": null
+        },
+        "push-disabled": {
+          "from": "designed",
+          "ref": null
+        },
+        "save-failed": {
+          "from": "designed",
+          "ref": null
+        },
+        "small-screen": {
+          "from": "designed",
+          "ref": null
+        },
+        "loading": {
+          "from": "missing",
+          "ref": null
+        },
+        "grid-checked": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "account-security",
+      "callout": 15,
+      "name": "Account and security row",
+      "classification": "NET-NEW",
+      "component": "_proposed/always-on-row",
+      "change": "Read-only row under the grid with a lock icon and 'Always on'; no controls.",
+      "spec": [
+        {
+          "prop": "divider",
+          "value": "Stronger top divider",
+          "token": "color-grey-border"
+        }
+      ],
+      "states": {
+        "always-on": "Lock icon and 'Always on by email'; not a tab stop."
+      },
+      "copy": {
+        "label": "Account and security",
+        "helper": "Password, sign-in and billing emails",
+        "value": "Always on"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Notifications page — grid footer row",
+        "action": "create"
+      },
+      "trigger": "Visible on page load under the grid.",
+      "states_source": {
+        "always-on": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "digest",
+      "callout": 16,
+      "name": "Digest",
+      "classification": "REUSE",
+      "component": "MuiRadioGroup-root",
+      "change": "Vertical frequency radios and an hourly 'Send time' select.",
+      "spec": [
+        {
+          "prop": "select",
+          "value": "MuiSelect-outlined, 24 hourly options",
+          "token": null
+        }
+      ],
+      "states": {
+        "frequency-time": "Daily is selected; send time 08:00 and enabled."
+      },
+      "copy": {
+        "heading": "Digest",
+        "helper": "One email that rounds up the events you ticked under Digest.",
+        "options": "Daily | Weekly (Mondays) | Off",
+        "label": "Send time"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Notifications page — Digest section",
+        "action": "create"
+      },
+      "trigger": "Visible on page load.",
+      "states_source": {
+        "frequency-time": {
+          "from": "designed",
+          "ref": null
+        },
+        "digest-send-time-open": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "timezone",
+      "callout": 17,
+      "name": "Time zone line",
+      "classification": "NET-NEW",
+      "component": "_proposed/searchable-select",
+      "change": "Muted time zone line with a 'Change' link that opens an inline searchable select.",
+      "spec": [
+        {
+          "prop": "text",
+          "value": "Muted caption",
+          "token": "color-grey-text"
+        }
+      ],
+      "states": {
+        "expanded": "Searchable select shown inline; collapses after a pick and shows 'Saved'."
+      },
+      "copy": {
+        "line": "Times are in your time zone: London (GMT+1).",
+        "link": "Change"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Notifications page — Digest time zone",
+        "action": "create"
+      },
+      "trigger": "Expands when 'Change' is clicked.",
+      "states_source": {
+        "expanded": {
+          "from": "designed",
+          "ref": null
+        },
+        "timezone-open": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "push",
+      "callout": 18,
+      "name": "Push",
+      "classification": "REUSE",
+      "component": "MuiButton-containedPrimary",
+      "change": "Push status with a device icon, a 'Turn on push' button and a helper line.",
+      "spec": [
+        {
+          "prop": "button",
+          "value": "Left-aligned; full width on small screens",
+          "token": null
+        }
+      ],
+      "states": {
+        "off": "'Push is off on this device' and the Turn on push button.",
+        "blocked": "missing: OPEN-1"
+      },
+      "copy": {
+        "heading": "Push",
+        "status": "Push is off on this device",
+        "action": "Turn on push",
+        "helper": "Push is set separately on each device you use."
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Notifications page — Push section",
+        "rules": "Hands off to the Push sign-up feature.",
+        "action": "create"
+      },
+      "trigger": "Visible on page load.",
+      "states_source": {
+        "off": {
+          "from": "designed",
+          "ref": null
+        },
+        "blocked": {
+          "from": "missing",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "email-footer",
+      "callout": 19,
+      "name": "Notification email footer link",
+      "classification": "NET-NEW",
+      "component": "_proposed/email-footer-link",
+      "change": "Adds one small muted settings link on its own line in the email footer.",
+      "spec": [
+        {
+          "prop": "type",
+          "value": "Small muted footer text",
+          "token": "font-size-small"
+        }
+      ],
+      "states": {
+        "link": "missing: OPEN-4"
+      },
+      "copy": {},
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Notification email templates footer",
+        "action": null
+      },
+      "trigger": "Shown in every notification email footer.",
+      "states_source": {
+        "link": {
+          "from": "missing",
+          "ref": null
+        }
       }
     }
   ],
@@ -783,6 +1261,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
+      "changes": [
+        "Added the Account settings › Notifications page: Pause, grid, Account and security, Digest and Push sections, plus the paused banner and the email footer link."
+      ],
+      "version": "1.1.0",
+      "ticket": "abd3a151-c4cd-494c-9f56-23b3fe4115ee",
+      "date": "2026-11-27"
+    },
+    {
       "version": "1.0.0",
       "ticket": null,
       "date": "2026-11-17",
@@ -795,15 +1281,159 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "deviations": [
     {
-      "rule": "No raw hex / every governed colour resolves to a atlas token",
-      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 5554 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
-      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+      "rule": "The save-failed alert must use a governed component",
+      "reason": "Alert exists only in info and success colours.",
+      "follow_up": "Govern an Alert colorError variant in atlas."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Notifications: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/key-account/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "page-structure (Notifications: Page structure and section order) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real page-structure state at reference/leadmanager/key-account-page-structure/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "grid-new-user-default (What we notify you about: Default state for a new user) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real grid-new-user-default state at reference/leadmanager/key-account-grid-new-user-default/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "grid-all-email-off (What we notify you about: First visit by an existing user who had all email switched off) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real grid-all-email-off state at reference/leadmanager/key-account-grid-all-email-off/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "pause-on (Pause notifications: Turning a pause on and choosing its length) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real pause-on state at reference/leadmanager/key-account-pause-on/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "paused-banner-shown (Paused banner: Paused state with Resume now) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real paused-banner-shown state at reference/leadmanager/key-account-paused-banner-shown/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "grid-saved (What we notify you about: Ticking and unticking a channel for an event, with auto-save) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real grid-saved state at reference/leadmanager/key-account-grid-saved/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "grid-row-none-ticked (What we notify you about: An event with no channel ticked) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real grid-row-none-ticked state at reference/leadmanager/key-account-grid-row-none-ticked/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "account-security-always-on (Account and security: Always on, not changeable) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real account-security-always-on state at reference/leadmanager/key-account-account-security-always-on/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "digest-frequency-time (Digest: Choosing digest frequency and send time) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real digest-frequency-time state at reference/leadmanager/key-account-digest-frequency-time/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "timezone-expanded (Time zone: Changing the time zone from this page) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real timezone-expanded state at reference/leadmanager/key-account-timezone-expanded/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "push-off (Push: Push off on this device, with the Push column greyed out) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real push-off state at reference/leadmanager/key-account-push-off/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "grid-save-failed (What we notify you about: Save failed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real grid-save-failed state at reference/leadmanager/key-account-grid-save-failed/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "page-small-screen (Notifications: Small-screen layout) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real page-small-screen state at reference/leadmanager/key-account-page-small-screen/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "page-keyboard-a11y (Notifications: Keyboard and screen reader use) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real page-keyboard-a11y state at reference/leadmanager/key-account-page-keyboard-a11y/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-1, part-2, part-4, part-7."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-10.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "None open at seed time.",
+      "label": "Copy for the push-blocked message",
+      "owner": "product",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Copy for the unsubscribe banner",
+      "owner": "product",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Copy for the standard page error",
+      "owner": "design",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Email footer link text and representative footer",
+      "owner": "product",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-5",
+      "label": "Grid loading state",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "Wire the pause switch interaction",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-7",
+      "label": "Wire the pause length selection",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-8",
+      "label": "Wire the grid checkbox interaction",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-9",
+      "label": "Wire the send time select",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-10",
+      "label": "Wire the time zone select",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-11",
+      "label": "Error-colour Alert is not governed",
       "owner": "design",
       "blocking": false
     }
@@ -813,7 +1443,311 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "at": "2026-11-16T18:09:05Z",
     "content_sha256": "91da5046483b521540c58c5bc5dc6b9663b1e69f9c8eb61ea48df7ca3609b70d",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  }
+  },
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Notifications: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "page": "default"
+      },
+      "req": [
+        "VIS-01",
+        "VIS-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "page-structure",
+      "label": "Notifications: Page structure and section order",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "page": "page-structure"
+      },
+      "req": [
+        "VIS-01",
+        "FUNC-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "grid-new-user-default",
+      "label": "What we notify you about: Default state for a new user",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "grid": "new-user-default"
+      },
+      "req": [
+        "VIS-02",
+        "FUNC-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "grid-all-email-off",
+      "label": "What we notify you about: First visit by an existing user who had all email switched off",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "grid": "all-email-off"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "pause-on",
+      "label": "Pause notifications: Turning a pause on and choosing its length",
+      "category": "selection",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "pause": "on"
+      },
+      "req": [
+        "VIS-04",
+        "FUNC-04"
+      ],
+      "open": null
+    },
+    {
+      "id": "paused-banner-shown",
+      "label": "Paused banner: Paused state with Resume now",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "paused-banner": "shown",
+        "pause": "on"
+      },
+      "req": [
+        "VIS-05",
+        "FUNC-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "grid-saved",
+      "label": "What we notify you about: Ticking and unticking a channel for an event, with auto-save",
+      "category": "selection",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "grid": "saved"
+      },
+      "req": [
+        "VIS-06",
+        "FUNC-06"
+      ],
+      "open": null
+    },
+    {
+      "id": "grid-row-none-ticked",
+      "label": "What we notify you about: An event with no channel ticked",
+      "category": "selection",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "grid": "row-none-ticked"
+      },
+      "req": [
+        "VIS-07",
+        "FUNC-07"
+      ],
+      "open": null
+    },
+    {
+      "id": "account-security-always-on",
+      "label": "Account and security: Always on, not changeable",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "account-security": "always-on"
+      },
+      "req": [
+        "VIS-08",
+        "FUNC-08"
+      ],
+      "open": null
+    },
+    {
+      "id": "digest-frequency-time",
+      "label": "Digest: Choosing digest frequency and send time",
+      "category": "selection",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "digest": "frequency-time"
+      },
+      "req": [
+        "VIS-09",
+        "FUNC-09"
+      ],
+      "open": null
+    },
+    {
+      "id": "timezone-expanded",
+      "label": "Time zone: Changing the time zone from this page",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "timezone": "expanded"
+      },
+      "req": [
+        "VIS-10",
+        "FUNC-10"
+      ],
+      "open": null
+    },
+    {
+      "id": "push-off",
+      "label": "Push: Push off on this device, with the Push column greyed out",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "push": "off",
+        "grid": "push-disabled"
+      },
+      "req": [
+        "VIS-11",
+        "FUNC-11"
+      ],
+      "open": null
+    },
+    {
+      "id": "push-blocked",
+      "label": "Push: Push blocked by the device",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "push": "blocked"
+      },
+      "req": [
+        "VIS-12",
+        "FUNC-12"
+      ],
+      "open": "OPEN-1"
+    },
+    {
+      "id": "page-unsubscribe-arrival",
+      "label": "Notifications: Arrived from an email's unsubscribe link",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "page": "unsubscribe-arrival"
+      },
+      "req": [
+        "VIS-13",
+        "FUNC-13"
+      ],
+      "open": "OPEN-2"
+    },
+    {
+      "id": "grid-save-failed",
+      "label": "What we notify you about: Save failed",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "grid": "save-failed"
+      },
+      "req": [
+        "VIS-14",
+        "FUNC-14"
+      ],
+      "open": null
+    },
+    {
+      "id": "page-load-failed",
+      "label": "Notifications: Page fails to load",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "page": "load-failed"
+      },
+      "req": [
+        "VIS-15",
+        "FUNC-15"
+      ],
+      "open": "OPEN-3"
+    },
+    {
+      "id": "email-footer-link",
+      "label": "Notification email footer: Link to the Notifications page",
+      "category": "default",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "email-footer": "link"
+      },
+      "req": [
+        "VIS-16",
+        "FUNC-16"
+      ],
+      "open": "OPEN-4"
+    },
+    {
+      "id": "page-small-screen",
+      "label": "Notifications: Small-screen layout",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "page": "small-screen",
+        "grid": "small-screen"
+      },
+      "req": [
+        "VIS-17",
+        "VIS-04",
+        "VIS-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "page-keyboard-a11y",
+      "label": "Notifications: Keyboard and screen reader use",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "page": "keyboard-a11y"
+      },
+      "req": [
+        "VIS-18",
+        "FUNC-17"
+      ],
+      "open": null
+    },
+    {
+      "id": "grid-loading",
+      "label": "What we notify you about: Loading",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "grid": "loading"
+      },
+      "req": [],
+      "open": "OPEN-5"
+    }
+  ]
 }
 </script>
 
