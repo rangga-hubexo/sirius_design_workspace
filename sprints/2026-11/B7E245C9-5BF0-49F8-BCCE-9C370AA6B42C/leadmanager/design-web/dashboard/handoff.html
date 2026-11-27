@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Handoff — part manifest</title>
+<style>
+  :root{
+    --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ink:#15171C; --ink-2:#2C3138; --muted:#4A5058; --faint:#7C838C;
+    --paper:#E8E6E0; --panel:#FFFFFF; --panel-2:#FBFAF7; --panel-3:#F8F7F4;
+    --line:#E2E0DA; --line-soft:#EEEDE8; --line-strong:#D9D6CE;
+    --accent:#0E6E5C; --accent-deep:#0A5546; --accent-soft:#E3F0EC;
+    --amber-bg:#FDF0DC; --amber-ink:#8A4B08;
+    --green-bg:#DCF3E4; --green-ink:#146338;
+    --blue-bg:#E3E9F5;  --blue-ink:#2B4C8C;
+    --red-bg:#F8E4DF;   --red-ink:#A3341F;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 20px 56px;background:var(--paper);font-family:var(--sans);
+    font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  code,.ref{font-family:var(--mono);font-size:12.5px;background:#F2F1ED;padding:2px 7px;border-radius:4px;color:var(--ink)}
+
+  .err-banner{max-width:1080px;margin:0 auto 14px;background:var(--red-bg);color:var(--red-ink);
+    border:1px solid #EBD5CF;border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600}
+  .err-banner code{background:rgba(255,255,255,.6)}
+  .warn-banner{max-width:1080px;margin:0 auto 14px;background:var(--amber-bg);color:var(--amber-ink);
+    border:1px solid #F3DDB8;border-radius:10px;padding:12px 18px;font-size:13.5px}
+
+  .sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:14px;overflow:clip;box-shadow:0 20px 50px -30px rgba(21,23,28,.35)}
+  .hd{padding:24px 28px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  /* The left column must be allowed to shrink: without min-width:0 its min-content
+     width plus an unshrinkable right column overflows the sheet, and .sheet uses
+     overflow:clip, so the version line gets cut off rather than wrapping. */
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px;flex-wrap:wrap}
+  .hd-top>div:first-child{flex:1 1 320px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hd h1{margin:6px 0 4px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word}
+  .product{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .product code{font-size:13px}
+  .hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;min-width:0;text-align:right}
+  .version{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:999px;background:currentColor}
+  .status-ready{background:var(--green-bg);color:var(--green-ink)}
+  .status-blocked{background:var(--amber-bg);color:var(--amber-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;padding:3px 9px;max-width:100%;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel-3)}
+  .chip b{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);flex:none}
+  .chip span{font-weight:500;overflow-wrap:anywhere}
+
+  /* A zero row gap made wrapped stat rows collide. */
+  .statline{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 28px;
+    border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px}
+  .statline .s{display:inline-flex;align-items:baseline;gap:7px}
+  .statline .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .statline .v{font-weight:600}
+  .statline .s.ok .v{color:var(--accent-deep)} .statline .s.warn .v{color:var(--amber-ink)} .statline .s.bad .v{color:var(--red-ink)}
+
+  .main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:28px;min-width:0}
+  h2{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  h2 small{font-size:13px;font-weight:400;color:var(--faint)}
+  .lede{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:78ch}
+
+  .table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tscroll{overflow-x:auto}
+  .trow{display:grid;border-bottom:1px solid var(--line-soft);align-items:start}
+  .trow:last-child{border-bottom:none}
+  .thead{background:var(--panel-3);border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .trow>span{padding:8px 12px;min-width:0;word-break:break-word}
+  .trow .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .trow .body{font-size:13.5px;color:var(--ink-2)}
+  .t-map{min-width:660px}.t-map .trow{grid-template-columns:44px minmax(0,1.1fr) 110px minmax(0,1.6fr)}
+  .t-req{min-width:640px}.t-req .trow{grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.4fr)}
+  .t-tok{min-width:640px}.t-tok .trow{grid-template-columns:minmax(0,1.2fr) 170px 118px minmax(0,1.4fr)}
+  .t-tier{min-width:720px}.t-tier .trow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .t-log{min-width:600px}.t-log .trow{grid-template-columns:88px 108px 104px minmax(0,2fr)}
+  .gap{border:1px solid #F3DDB8;background:var(--amber-bg);color:var(--amber-ink);
+    border-radius:8px;padding:11px 14px;font-size:13.5px}
+  .none{border:1px dashed var(--line-strong);border-radius:8px;padding:11px 14px;
+    font-size:13px;color:var(--faint);background:var(--panel-2)}
+  .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--amber-bg);color:var(--amber-ink)}
+
+  .co{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--accent);
+    color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;line-height:18px;justify-content:center;flex:none;vertical-align:text-bottom}
+  .cls{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap;display:inline-block}
+  .cls-REUSE{background:var(--accent-soft);color:var(--accent-deep)}
+  .cls-EXTENSION{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-NET-NEW{background:var(--amber-bg);color:var(--amber-ink)}
+  .cls-MOVED{background:var(--blue-bg);color:var(--blue-ink)}
+  .cls-REMOVED{background:var(--red-bg);color:var(--red-ink)}
+
+  .comp{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .comp:last-child{margin-bottom:0}
+  .comp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .comp-hd h3{font-size:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .comp-hd .ref{min-width:0;overflow-wrap:anywhere}
+  .comp-hd .where{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .comp-bd{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .comp-note{font-size:13.5px;color:var(--ink-2);max-width:88ch;margin:0}
+
+  .panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+  .blk{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;min-width:0}
+  .blk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .kv{display:grid;gap:3px 18px;font-family:var(--mono);font-size:12px}
+  .kv .sp{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px;align-items:baseline}
+  .kv b{color:var(--faint);font-weight:400}
+  .kv i{font-style:normal;color:var(--ink-2)}
+  .copykv .sp b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .copykv .sp i{font-family:var(--sans);font-size:13px;color:var(--ink)}
+
+  .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .rel .r{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel-3);padding:3px 10px}
+  .rel .r b{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--faint)}
+
+  .femap{border:1px solid #BFDCD4;border-radius:8px;background:var(--accent-soft);padding:11px 14px}
+  .femap .blk-h{color:var(--accent-deep)}
+  .femap p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+
+  .gal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;padding:0 0 8px}
+  .gallery{display:flex;flex-wrap:wrap;gap:10px}
+  .specimen{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;max-width:100%}
+  .specimen .sp-l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .gal-cap{font-size:12.5px;color:var(--faint);margin:8px 0 0;max-width:88ch}
+
+  .devs{display:flex;flex-direction:column;gap:10px}
+  .dev{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dev.blocking{border-color:#EBD5CF;background:#FDF6F4}
+  .dev .tag{flex:none;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--amber-bg);color:var(--amber-ink)}
+  .dev.blocking .tag{background:var(--red-bg);color:var(--red-ink)}
+  .dev .dbody{display:flex;flex-direction:column;gap:3px}
+  .dev .drule{font-size:14px;font-weight:600}
+  .dev .reason{font-size:13.5px;color:var(--ink-2);max-width:88ch}
+  .dev .owner{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  .foot{padding:14px 28px 20px;border-top:1px solid var(--line);background:var(--panel-3);font-size:12.5px;color:var(--faint)}
+  .foot code{font-size:11.5px}
+
+  @media (max-width:1000px){
+    body{padding:14px 10px 40px}
+    .hd{padding:18px 16px 14px}.hd h1{font-size:23px}
+    .statline{padding:10px 16px}.main{padding:16px 16px 24px;gap:22px}
+    .comp-hd .where{margin-left:0;width:100%}
+  }
+  /* Once the right column has wrapped onto its own row, right-aligning it under the
+     title reads as a mistake rather than a choice. */
+  @media (max-width:700px){
+    .hd-right{align-items:flex-start;text-align:left;width:100%}
+  }
+  @media print{body{background:var(--panel);padding:0}.sheet{border:none;box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<noscript><div class="warn-banner">This handoff needs JavaScript to render. The data is still readable:
+view source and read the <code>#design-manifest</code> JSON island.</div></noscript>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DESIGN HANDOFF FORMAT · manifest 3.1 · kind: parts
+     Authors edit ONLY the JSON island below. The renderer projects it
+     into the page. Rules & field reference: developer-handoff.md
+     The island ships with a small instructional sample (2 parts) —
+     replace its content with your ticket's data, keep the structure.
+
+     `parts[]` is deliberately NOT called blocks[]: this same document carries
+     open[].blocking and readiness.blocked_by[], and the statline renders the two
+     side by side. It is not called sections[] either — Antares ships a governed
+     `section` component (.section / .section__title) and this page's own chapters
+     are sections, so that word already carries three jobs.
+
+     Four keys exist because Model B (AGENTS.md) requires them and nothing else
+     carries them:
+       page.tiers[]   which design tiers this page serves — must match meta.json
+       tier_locks[]   what each tier WITHHOLDS. One master page serves every tier,
+                      so a difference inside a page is always a lock; a genuinely
+                      different layout would be a separate page. Rendered whenever
+                      the page serves >1 tier EVEN WHEN EMPTY, as a Gap.
+       changelog[]    Result #3 of the pipeline, one entry per ticket. git history
+                      is not a substitute: it says which ticket touched the page,
+                      not what changed in design terms.
+       deviations[]   rules knowingly broken + the way back. Rendered even when
+                      empty, because an undocumented deviation is a bug.
+
+     Naming a part: say what it IS, in the design system's own words. `dialog`, not
+     `modal` — Antares, its README and production all say dialog and none of them
+     says modal. Do not restate `component` or `classification` in the name, and put
+     the context in `change`, not in the name: `name` renders in three places and a
+     long one breaks the overview table.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="design-manifest">
+{
+  "manifest_version": "3.1",
+  "kind": "parts",
+  "page": {
+    "id": "leadmanager/design-web/dashboard",
+    "design_system": "atlas",
+    "tiers": [
+      "core"
+    ],
+    "regions": [
+      "anz",
+      "asia"
+    ],
+    "title": "LeadManager | A Hubexo Product"
+  },
+  "title": "LeadManager | A Hubexo Product",
+  "version": "1.1.0",
+  "status": "approved",
+  "ticket": "b7e245c9-5bf0-49f8-bcce-9c370aa6b42c",
+  "branch": "2026-11/AG-306",
+  "updated": "2026-11-27",
+  "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
+  "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
+  "translation_rules": [
+    "Every spec row is a MEASUREMENT of reference/leadmanager/dashboard-core-anz/baseline.html — the computed styles of the first visible instance of each data-slot family, via measure-slots.mjs. No value was typed by hand.",
+    "token: null means the DS build holds no token with that value. The measurement is then the contract — never substitute a near neighbour.",
+    "FE copies from the spec rows, never from the prototype's inline CSS."
+  ],
+  "readiness": {
+    "agent_ready": true,
+    "blocked_by": [],
+    "unfilled_slots": []
+  },
+  "requirements": [
+    {
+      "id": "VIS-01",
+      "statement": "News Feed panel placement and container: full-width section between Last update and Pipeline, same container as neighbours, title 'News Feed' with subtitle 'based on your subscription, saved search & pipeline', no header controls, header fixed in every state, built from existing LM Core components.",
+      "acceptance": "The Dashboard frame shows the panel between Last update and Pipeline in a matching container. The header reads 'News Feed' with the subtitle and has no controls. Header position is identical across loading, articles and error frames."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "Eligibility needs the feature flag on, role Member/Manager/Admin, Core tier and a market where LM Core is sold. No upsell or locked treatment. The panel is read-only; the only interaction is Retry.",
+      "acceptance": "Covered by the Jira acceptance criteria (four eligibility checks, no upsell or locked treatment); not verified by this handoff."
+    },
+    {
+      "id": "VIS-02",
+      "statement": "Hidden and absent are merged into one 'news feed hidden' frame (no news, not yet reached by the release stage, simple mode): the panel is fully absent with no placeholder, gap, message, teaser or empty state.",
+      "acceptance": "A single frame shows Last update followed directly by Pipeline with spacing as today; no empty-state or message UI exists in the prototype; no separate hidden and absent frames."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "The panel is not rendered in simple mode, without the News feature, outside an APAC market where LM Core is sold, or when the user has no news. Rollout: internal test users, then CSMs, then all Asia and ANZ users.",
+      "acceptance": "Covered by the Jira acceptance criteria (hiding rules and rollout order); not verified by this handoff."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Loading shows the header plus a DS skeleton of story-shaped rows (thumbnail block, long and short headline bars, one short meta bar), with no text, spinner or percentage.",
+      "acceptance": "The loading frame shows header plus skeleton rows with no spinner or text; panel height matches the scrolling articles state so the Dashboard below does not jump."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Feeds are fetched in parallel with a 3-second timeout per feed; the rest of the Dashboard stays usable; the skeleton is replaced by articles, error, or the panel being hidden.",
+      "acceptance": "Covered by the Jira acceptance criteria (fetch, timeout, transitions); engineering still confirms on-the-fly fetching is acceptable."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Articles: vertical list of equal-height items separated by a divider; fixed-ratio thumbnail left, body-strong headline clamped to two lines, one secondary meta line (source, separator, date) with the source always visible. More than four stories scroll inside the panel. No pagination, load more, filters or search.",
+      "acceptance": "The articles frames show evenly spaced equal-height items with thumbnail, two-line headline and meta line, and no extra controls; the list scrolls inside the panel above four stories. Hover, focus and click treatments are not designed."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "Up to 20 latest stories, newest first across all responding feeds, no feed ranked first; only headline, source, date and thumbnail; fewer stories means no filler rows; a feed with no posts in 90 days is inactive, not a failure. Legal checks publisher terms before launch.",
+      "acceptance": "Covered by the Jira acceptance criteria (20 cap, ordering, fields, inactive-feed rule); not verified by this handoff."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "A story without an image keeps the layout: an empty placeholder at the same fixed ratio and size in a neutral DS surface, no text or publisher logo, optional muted glyph; real thumbnails are cropped to fill, never stretched.",
+      "acceptance": "A frame shows a no-image story beside stories with images; the placeholder size and ratio match and text alignment is unchanged; one placeholder treatment is reused."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Error keeps the header and shows, centred in the list area, an error icon, a one-line message and a white Retry button matching the LM design, at about the skeleton height, inside the panel only with no banner, snackbar or modal.",
+      "acceptance": "The error frame shows header, icon, one-line message and a white Retry button; height matches the skeleton; no page-level error UI; the rest of the Dashboard is unaffected."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "The error appears only when every active feed fails or times out. Retry is proposed to show the loading skeleton again, then the outcome state; this is not decided.",
+      "acceptance": "Covered by the Jira acceptance criteria (error trigger and post-Retry behaviour); not verified by this handoff."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Story-count frames: one story, three stories, and more than four stories (scrolls inside the panel). Only available stories are listed, with no filler rows; panel height follows the content up to the scroll limit.",
+      "acceptance": "The prototype has three articles frames (one story, three stories, more than four scrolling) with no filler rows, which together with the loading, error and hidden frames cover all required states."
+    }
+  ],
+  "overview": {
+    "frames": [],
+    "map": [
+      {
+        "part": "part-1",
+        "callout": 1,
+        "name": "Muitypography caption",
+        "classification": "REUSE",
+        "trigger": "48 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-2",
+        "callout": 2,
+        "name": "Muitypography nowrap",
+        "classification": "REUSE",
+        "trigger": "38 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-3",
+        "callout": 3,
+        "name": "Muitypography body1",
+        "classification": "REUSE",
+        "trigger": "26 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-4",
+        "callout": 4,
+        "name": "Muiavatar root",
+        "classification": "REUSE",
+        "trigger": "18 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-5",
+        "callout": 5,
+        "name": "Muiavatar colordefault",
+        "classification": "REUSE",
+        "trigger": "18 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-6",
+        "callout": 6,
+        "name": "Muitypography subtitle2",
+        "classification": "REUSE",
+        "trigger": "18 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-7",
+        "callout": 7,
+        "name": "Muilistitem root",
+        "classification": "REUSE",
+        "trigger": "17 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-8",
+        "callout": 8,
+        "name": "Muilistitem gutters",
+        "classification": "REUSE",
+        "trigger": "17 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-9",
+        "callout": 9,
+        "name": "Muilistitem padding",
+        "classification": "REUSE",
+        "trigger": "17 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "part-10",
+        "callout": 10,
+        "name": "Muilistitemavatar root",
+        "classification": "REUSE",
+        "trigger": "17 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "news-panel",
+        "callout": 11,
+        "name": "News Feed panel",
+        "classification": "NET-NEW",
+        "trigger": "Visible on Dashboard load for an eligible Core APAC user not in simple mode, between Last update and Pipeline."
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "callout": 1,
+      "name": "Muitypography caption",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-caption",
+      "change": "None — seeded from production. 48 instance(s) of data-slot=\"MuiTypography-caption\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "1332 × 20px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(128, 128, 128)",
+          "token": "--color-grey-cool-bci"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Our researchers have updated the following projects since your last login, check"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-2",
+      "callout": 2,
+      "name": "Muitypography nowrap",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-noWrap",
+      "change": "None — seeded from production. 38 instance(s) of data-slot=\"MuiTypography-noWrap\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "157 × 20px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(128, 128, 128)",
+          "token": "--color-grey-cool-bci"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "All"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-3",
+      "callout": 3,
+      "name": "Muitypography body1",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-body1",
+      "change": "None — seeded from production. 26 instance(s) of data-slot=\"MuiTypography-body1\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "175 × 16px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(128, 128, 128)",
+          "token": "--color-grey-cool-bci"
+        },
+        {
+          "prop": "type",
+          "value": "12px / 400",
+          "token": "--font-size-body1",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Track your Project Opportunities"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-body1\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-4",
+      "callout": 4,
+      "name": "Muiavatar root",
+      "classification": "REUSE",
+      "component": "atlas/MuiAvatar-root",
+      "change": "None — seeded from production. 18 instance(s) of data-slot=\"MuiAvatar-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "40 × 40px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 232, 232)",
+          "token": "--color-red-light"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(255, 0, 0)",
+          "token": "--color-red-bci"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
+        },
+        {
+          "prop": "type",
+          "value": "20px / 400",
+          "token": "--font-size-large",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "W"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiAvatar-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-5",
+      "callout": 5,
+      "name": "Muiavatar colordefault",
+      "classification": "REUSE",
+      "component": "atlas/MuiAvatar-colorDefault",
+      "change": "None — seeded from production. 18 instance(s) of data-slot=\"MuiAvatar-colorDefault\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "40 × 40px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "background",
+          "value": "rgb(255, 232, 232)",
+          "token": "--color-red-light"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(255, 0, 0)",
+          "token": "--color-red-bci"
+        },
+        {
+          "prop": "border-radius",
+          "value": "4px",
+          "token": "--radius-control"
+        },
+        {
+          "prop": "type",
+          "value": "20px / 400",
+          "token": "--font-size-large",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "W"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiAvatar-colorDefault\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-6",
+      "callout": 6,
+      "name": "Muitypography subtitle2",
+      "classification": "REUSE",
+      "component": "atlas/MuiTypography-subtitle2",
+      "change": "None — seeded from production. 18 instance(s) of data-slot=\"MuiTypography-subtitle2\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "197 × 23px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "16px / 700",
+          "token": "--font-size-subtitle2",
+          "note": "the weight has no token"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Speed Up Your Prospecting"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-7",
+      "callout": 7,
+      "name": "Muilistitem root",
+      "classification": "REUSE",
+      "component": "atlas/MuiListItem-root",
+      "change": "None — seeded from production. 17 instance(s) of data-slot=\"MuiListItem-root\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "396 × 60px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "12px 16px 12px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Won0"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-8",
+      "callout": 8,
+      "name": "Muilistitem gutters",
+      "classification": "REUSE",
+      "component": "atlas/MuiListItem-gutters",
+      "change": "None — seeded from production. 17 instance(s) of data-slot=\"MuiListItem-gutters\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "396 × 60px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "12px 16px 12px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Won0"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-gutters\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "part-9",
+      "callout": 9,
+      "name": "Muilistitem padding",
+      "classification": "REUSE",
+      "component": "atlas/MuiListItem-padding",
+      "change": "None — seeded from production. 17 instance(s) of data-slot=\"MuiListItem-padding\" on this page; the governed role is in components/atlas.css.",
+      "spec": [
+        {
+          "prop": "size",
+          "value": "396 × 60px",
+          "token": null,
+          "note": "measured on the first visible instance"
+        },
+        {
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
+        },
+        {
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
+        },
+        {
+          "prop": "padding",
+          "value": "12px 16px 12px 16px",
+          "token": null,
+          "note": "measured"
+        }
+      ],
+      "states": {
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+      },
+      "copy": {
+        "sample": "Won0"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-padding\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "news-panel",
+      "callout": 11,
+      "name": "News Feed panel",
+      "classification": "NET-NEW",
+      "component": "_proposed/dashboard-news-panel",
+      "change": "Reworked: panel is titled 'News Feed' with a subtitle, the hidden and absent frames are merged into one, story-count frames (1, 3, more than 4) are added, and the error Retry button is white. Hover, focus, click, accessible-image, partial-failure, empty, territory, same-layout, view-recorded, narrow and not-designed states are removed.",
+      "spec": [
+        {
+          "prop": "placement",
+          "value": "Full-width Dashboard section directly below Last update and directly above Pipeline; only Pipeline and the sections below shift down.",
+          "token": null
+        },
+        {
+          "prop": "container",
+          "value": "Same width, radius, background, shadow and vertical gap as the neighbouring sections.",
+          "token": "shadow-card"
+        },
+        {
+          "prop": "title",
+          "value": "'News Feed' in the section-heading style used by Last update and Pipeline; no header controls; same position in every state.",
+          "token": "font-size-subtitle2"
+        },
+        {
+          "prop": "subtitle",
+          "value": "'based on your subscription, saved search & pipeline' in secondary caption style under the title.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "subtitle color",
+          "value": "Secondary grey text.",
+          "token": "color-grey-cool-bci"
+        },
+        {
+          "prop": "item",
+          "value": "Fixed-ratio thumbnail on the left; headline in body-strong weight clamped to 2 lines with ellipsis; one secondary meta line (source · date), source always visible; all items equal height.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "item divider",
+          "value": "Divider between items; no extra controls, pagination, load more, filters or search.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "list height",
+          "value": "Panel height follows the content up to a scroll limit of four items; more than four stories scroll inside the panel.",
+          "token": null
+        },
+        {
+          "prop": "thumbnail",
+          "value": "Fixed ratio, cropped to fill, never stretched; ratio is not decided yet.",
+          "token": "radius-control"
+        },
+        {
+          "prop": "no-image placeholder",
+          "value": "Same size and ratio as a thumbnail, neutral surface, no text or logo, optional muted glyph; one treatment reused for every story without an image.",
+          "token": "color-grey-lighter"
+        },
+        {
+          "prop": "loading skeleton",
+          "value": "Rows copy a story item: thumbnail block, one long and one shorter headline bar, one short meta bar; no text, spinner or percentage; rows fill the same height as the scroll-limit list.",
+          "token": "color-grey-lighter"
+        },
+        {
+          "prop": "error content",
+          "value": "Centred inside the list area: error icon, one-line message, then a Retry button; same height as the skeleton; no banner, snackbar or modal.",
+          "token": null
+        },
+        {
+          "prop": "retry button",
+          "value": "White: white background, grey border, dark text (MuiButton outlined, inherit colour), matching the LM design.",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "retry border",
+          "value": "1px grey border on the white button.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "hidden",
+          "value": "Panel is fully absent: no placeholder, gap, message, teaser or empty state; Last update is followed directly by Pipeline.",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Dashboard as it loads for an eligible user, with the News Feed panel between Last update and Pipeline.",
+        "news-panel-shown": "Panel shown for an eligible user: title 'News Feed', subtitle, article list, no header controls.",
+        "news-panel-hidden": "Merged hidden/absent frame (simple mode, outside the rollout stage, no news for the user): the panel is not rendered and Pipeline follows Last update directly.",
+        "news-panel-loading": "Header plus skeleton rows, with no text, spinner or percentage, at the same panel height as the scrolling list.",
+        "news-panel-populated-one": "One story only, no filler rows; panel height follows the content.",
+        "news-panel-populated-three": "Three equal-height stories, no filler rows; panel height follows the content.",
+        "news-panel-populated-many": "More than four stories; the list scrolls inside the panel, with no pagination or load more.",
+        "news-panel-thumbnail-empty": "One story with no image shown next to stories with images; the placeholder has the same size and ratio and the text stays aligned.",
+        "news-panel-error": "Header kept; centred error icon, one-line message and a white Retry button, at skeleton height, inside the panel only.",
+        "news-panel-empty": "n/a: the panel has no empty state; no news means the panel is absent (see news-panel-hidden).",
+        "news-panel-filtered": "n/a: the panel has no filter, search or settings controls.",
+        "news-panel-page-last": "n/a: no pagination or load more; a long list scrolls inside the panel.",
+        "news-panel-long-text": "n/a: the two-line headline clamp with ellipsis shows in every populated frame.",
+        "tier-locked": "n/a: no extra charge, so no locked or upsell view for any tier."
+      },
+      "copy": {
+        "title": "News Feed",
+        "subtitle": "based on your subscription, saved search & pipeline",
+        "date_example": "EXAMPLE, not approved: 12 Mar 2025",
+        "error": "EXAMPLE, not approved: We couldn't load news right now.",
+        "retry": "EXAMPLE, not approved: Retry"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "apps/leadmanager Dashboard — new NewsPanel component",
+        "rules": "Use MuiList/MuiListItem, MuiDivider, MuiButton-outlinedInherit (white) and the DS skeleton; the panel is not rendered at all when hidden; list scrolls inside the panel above four items.",
+        "action": "create"
+      },
+      "trigger": "Visible on Dashboard load for an eligible Core APAC user not in simple mode who has news, between Last update and Pipeline.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-shown": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-hidden": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-loading": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-populated-one": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-populated-three": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-populated-many": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-thumbnail-empty": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-panel-error": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    }
+  ],
+  "token_delta": [],
+  "token_note": "No token was added or changed by this seed; the page resolves entirely from the existing design-system/atlas build.",
+  "tier_locks": [],
+  "region_locks": [
+    {
+      "id": "RL-SHELL-1",
+      "surface": "Topbar profile menu — Fair Usage Policy item",
+      "anz": "LOCKED — no Fair Usage Policy item",
+      "asia": "Item \"Fair Usage Policy\" (links to /main/fair-usage-policy)",
+      "evidence": {
+        "anz": "reference/leadmanager/dashboard-core-anz",
+        "asia": "reference/leadmanager/dashboard-core-asia"
+      },
+      "fe_condition": "userData.source === 'ASIASVC' (layout/main-apac/components/topbar-profile.tsx)",
+      "shell": true
+    },
+    {
+      "id": "RL-DASHBOARD-1",
+      "surface": "Location filter — Advanced Location Options: Council tab",
+      "anz": "Tab \"Council\"",
+      "asia": "LOCKED — no Council tab",
+      "evidence": {
+        "anz": "reference/leadmanager/dashboard-filter-location-advanced-core-anz",
+        "asia": "reference/leadmanager/dashboard-filter-location-advanced-core-asia"
+      },
+      "fe_condition": "userData?.source !== 'ASIASVC' (components/TNLMSearchCmps/LocationPopup/AdvanceLocationSearch.jsx)",
+      "note": "Visible only in the state: open Project Location, then Advanced Location Options. The ANZ State dropdown (Australia + Council tab) sits behind a further selection and is not claimed."
+    }
+  ],
+  "changelog": [
+    {
+      "changes": [
+        "Applied rework: \"judulnya pake 'News Feed' substitle: 'based on your subscription, saved search & pipeline'\" — the panel title is now 'News Feed' with that subtitle.",
+        "Applied rework: \"panel hidden and absent digabung jadi satu\" and \"News: nothing for users coverage → merge ke panel hidden and absent\" — one 'News Feed: Hidden' frame; the panel is fully absent.",
+        "Applied rework: removed the hover/keyboard focus/click, accessible image, partial failure, empty state, territory restriction, same layout, panel view recorded, narrower widths and items-not-designed states.",
+        "Applied rework: \"error with retry — ganti button nya jadi putih\" — the Retry button is now white, matching the LM design.",
+        "Applied rework: added story-count frames — one story, three stories, and more than four stories (scrolls inside the panel).",
+        "Updated requirements to VIS-01..07 and FUNC-01..05 and refreshed the open questions."
+      ],
+      "version": "1.1.0",
+      "ticket": "b7e245c9-5bf0-49f8-bcce-9c370aa6b42c",
+      "date": "2026-11-27"
+    },
+    {
+      "version": "1.0.0",
+      "ticket": null,
+      "date": "2026-11-17",
+      "changes": [
+        "Seeded the master from the verified production capture reference/leadmanager/dashboard-core-anz (0.082% pixel delta).",
+        "Bound the page to design-system/atlas.",
+        "Wrote a manifest-3.1 island: 10 parts, every spec row measured from the page's own baseline."
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "No raw hex / every governed colour resolves to a atlas token",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-10.",
+      "follow_up": "No action needed unless part-10 is reintroduced with real markup."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Dashboard: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-shown (News Feed: Panel shown) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-shown state at reference/leadmanager/dashboard-news-panel-shown/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-hidden (News Feed: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-hidden state at reference/leadmanager/dashboard-news-panel-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-loading (News Feed: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-loading state at reference/leadmanager/dashboard-news-panel-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-populated-one (News Feed: One story) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-populated-one state at reference/leadmanager/dashboard-news-panel-populated-one/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-populated-three (News Feed: Three stories) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-populated-three state at reference/leadmanager/dashboard-news-panel-populated-three/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-populated-many (News Feed: More than four stories (scrollable)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-populated-many state at reference/leadmanager/dashboard-news-panel-populated-many/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-thumbnail-empty (News Feed: Empty thumbnail placeholder) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-thumbnail-empty state at reference/leadmanager/dashboard-news-panel-thumbnail-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-error (News Feed: Error with retry) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-error state at reference/leadmanager/dashboard-news-panel-error/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "What the panel shows after Retry is pressed; proposed: loading skeleton again, then the outcome state.",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Thumbnail ratio and date format are not decided; the examples are not approved.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Engineering to confirm on-the-fly feed fetching is acceptable for Dashboard load time; legal to check publisher terms.",
+      "owner": "engineering",
+      "blocking": false
+    }
+  ],
+  "_generated": {
+    "by": "gen_island.py",
+    "at": "2026-11-16T18:08:57Z",
+    "content_sha256": "c4c99ed228302610f93f688145ad3b9a1b0ad370152fa2b821260560c994eb06",
+    "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
+  },
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Dashboard: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "default"
+      },
+      "req": [
+        "VIS-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-shown",
+      "label": "News Feed: Panel shown",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-shown"
+      },
+      "req": [
+        "VIS-01",
+        "FUNC-01"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-hidden",
+      "label": "News Feed: Hidden",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-hidden"
+      },
+      "req": [
+        "VIS-02",
+        "FUNC-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-loading",
+      "label": "News Feed: Loading",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-loading"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-populated-one",
+      "label": "News Feed: One story",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-populated-one"
+      },
+      "req": [
+        "VIS-04",
+        "VIS-07",
+        "FUNC-04"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-populated-three",
+      "label": "News Feed: Three stories",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-populated-three"
+      },
+      "req": [
+        "VIS-04",
+        "VIS-07",
+        "FUNC-04"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-populated-many",
+      "label": "News Feed: More than four stories (scrollable)",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-populated-many"
+      },
+      "req": [
+        "VIS-04",
+        "VIS-07",
+        "FUNC-04"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-thumbnail-empty",
+      "label": "News Feed: Empty thumbnail placeholder",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-thumbnail-empty"
+      },
+      "req": [
+        "VIS-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-panel-error",
+      "label": "News Feed: Error with retry",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-panel": "news-panel-error"
+      },
+      "req": [
+        "VIS-06",
+        "FUNC-05"
+      ],
+      "open": "OPEN-1"
+    }
+  ]
+}
+</script>
+
+<div id="root"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("root");
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fail(msg) {
+    root.innerHTML = '<div class="err-banner">Handoff format error: ' + esc(msg) +
+      ' — fix the <code>#design-manifest</code> island. See developer-handoff.md.</div>';
+  }
+
+  try {
+    var el = document.getElementById("design-manifest");
+    if (!el) { fail("the #design-manifest island is missing"); return; }
+    var M;
+    try { M = JSON.parse(el.textContent); }
+    catch (e) { fail("the island is not valid JSON (" + e.message + ")"); return; }
+
+    var TOP = ["manifest_version","kind","page","version","status","ticket","contract_split",
+               "resolve_from_ds","translation_rules","readiness","requirements","overview",
+               "parts","token_delta","tier_locks","changelog","deviations","open"];
+    for (var i = 0; i < TOP.length; i++) {
+      if (!(TOP[i] in M)) { fail("required field missing: " + TOP[i]); return; }
+    }
+    if (!M.page || !M.page.id || !M.page.design_system) { fail("page.id and page.design_system are required"); return; }
+    if (!(M.page.tiers instanceof Array) || !M.page.tiers.length) {
+      fail("page.tiers[] is required and must be a non-empty array of lite | core — it must match meta.json"); return;
+    }
+    var LEGAL_TIERS = ["lite","core"];
+    for (var t = 0; t < M.page.tiers.length; t++) {
+      if (LEGAL_TIERS.indexOf(M.page.tiers[t]) === -1) {
+        fail("page.tiers[" + t + "] is \"" + M.page.tiers[t] + "\" — legal design tiers are lite | core (runtime names resolve via product.json -> tierMap)"); return;
+      }
+    }
+
+    if (!M.readiness || typeof M.readiness !== "object" || M.readiness instanceof Array) { fail("readiness must be an object"); return; }
+    if (!(M.requirements instanceof Array)) { fail("requirements must be an array"); return; }
+    if (!M.overview || typeof M.overview !== "object" || M.overview instanceof Array || !(M.overview.map instanceof Array)) {
+      fail("overview.map must be an array"); return;
+    }
+    if ("frames" in M.overview && !(M.overview.frames instanceof Array)) { fail("overview.frames must be an array"); return; }
+
+    if (!(M.parts instanceof Array) || M.parts.length === 0) { fail("parts[] must be a non-empty array"); return; }
+    if (!(M.token_delta instanceof Array)) { fail("token_delta must be an array"); return; }
+    if (!(M.open instanceof Array)) { fail("open must be an array"); return; }
+    if (!(M.tier_locks instanceof Array)) { fail("tier_locks must be an array (empty is fine on a single-tier page)"); return; }
+    if (!(M.deviations instanceof Array)) { fail("deviations must be an array (empty is fine — and is rendered, because an undocumented deviation is a bug)"); return; }
+    if (!(M.changelog instanceof Array) || !M.changelog.length) {
+      fail("changelog[] must be a non-empty array — one entry per ticket. This is Result #3 of the pipeline; git history is not a substitute"); return;
+    }
+    for (var c = 0; c < M.changelog.length; c++) {
+      var CL = ["version","ticket","date","changes"];
+      for (var q = 0; q < CL.length; q++) {
+        if (!(CL[q] in M.changelog[c])) { fail("required field missing: changelog[" + c + "]." + CL[q]); return; }
+      }
+      if (!(M.changelog[c].changes instanceof Array)) { fail("changelog[" + c + "].changes must be an array of strings"); return; }
+    }
+    if (M.changelog[0].version !== M.version) {
+      fail("changelog[0].version is " + M.changelog[0].version + " but the manifest says " + M.version +
+           " — the newest entry must be this version, and both must match meta.json and registry.json"); return;
+    }
+    if (M.changelog[0].ticket !== M.ticket) {
+      fail("changelog[0].ticket is " + M.changelog[0].ticket + " but the manifest says " + M.ticket +
+           " — one changelog entry per ticket"); return;
+    }
+    for (var d = 0; d < M.deviations.length; d++) {
+      var DV = ["rule","reason","follow_up"];
+      for (var e2 = 0; e2 < DV.length; e2++) {
+        if (!(DV[e2] in M.deviations[d])) { fail("required field missing: deviations[" + d + "]." + DV[e2]); return; }
+      }
+    }
+
+    var PART = ["id","callout","name","classification","component","change","spec","states","copy","relationships","fe_mapping"];
+    var CLASSES = ["REUSE","EXTENSION","NET-NEW","MOVED","REMOVED"];
+    for (var b = 0; b < M.parts.length; b++) {
+      var blk = M.parts[b], where = "parts[" + b + "]";
+      for (var f = 0; f < PART.length; f++) {
+        if (!(PART[f] in blk)) { fail("required field missing: " + where + "." + PART[f]); return; }
+      }
+      if (CLASSES.indexOf(blk.classification) === -1) {
+        fail(where + ".classification must be one of " + CLASSES.join(" | ")); return;
+      }
+      if (!(blk.spec instanceof Array)) { fail(where + ".spec must be an array of {prop, value} entries"); return; }
+      if (!blk.states || typeof blk.states !== "object" || blk.states instanceof Array) { fail(where + ".states must be an object"); return; }
+      if (!blk.copy || typeof blk.copy !== "object" || blk.copy instanceof Array) { fail(where + ".copy must be an object"); return; }
+      if (!blk.relationships || typeof blk.relationships !== "object" || blk.relationships instanceof Array) { fail(where + ".relationships must be an object"); return; }
+      if (!blk.fe_mapping || typeof blk.fe_mapping !== "object" || blk.fe_mapping instanceof Array) { fail(where + ".fe_mapping must be an object"); return; }
+      if (typeof blk.callout !== "number") { fail(where + ".callout must be a number"); return; }
+    }
+
+    var r = M.readiness;
+    if (r.agent_ready) {
+      var unfilled = M.parts.filter(function (x) { return !x.fe_mapping || !x.fe_mapping.target; });
+      var blocking = (M.open || []).filter(function (o) { return o.blocking; });
+      if (unfilled.length) { fail("readiness.agent_ready is true but " + unfilled[0].id + ".fe_mapping.target is empty"); return; }
+      if (blocking.length) { fail("readiness.agent_ready is true but " + blocking[0].id + " is a blocking open item"); return; }
+    }
+
+    var warnings = [];
+    if (M.manifest_version !== "3.1") {
+      warnings.push("This shell renders manifest 3.1 · kind: parts; the island declares " +
+        esc(M.manifest_version) + ". Rendering anyway — sections it does not know are ignored.");
+    }
+
+    function kvRows(entries) {
+      return entries.map(function (s) {
+        var v = esc(s.value) + (s.token ? " — <span style=\"color:var(--amber-ink)\">" + esc(s.token) + "</span>" : "") +
+                (s.note ? " · " + esc(s.note) : "");
+        return '<div class="sp"><b>' + esc(s.prop) + '</b><i>' + v + '</i></div>';
+      }).join("");
+    }
+    function mapRows(obj) {
+      return Object.keys(obj).map(function (k) {
+        return '<div class="sp"><b>' + esc(k) + '</b><i>' + esc(obj[k]) + '</i></div>';
+      }).join("");
+    }
+    function relStrip(rel) {
+      var out = [];
+      (rel.opened_by || []).forEach(function (x) { out.push('<span class="r"><b>opened by</b> ' + esc(x) + '</span>'); });
+      (rel.opens || []).forEach(function (x) { out.push('<span class="r"><b>opens</b> ' + esc(x) + '</span>'); });
+      if (rel.closes_to) out.push('<span class="r"><b>closes to</b> ' + esc(rel.closes_to) + '</span>');
+      return out.join("");
+    }
+    function frames(list, caption) {
+      if (!list || !list.length) return "";
+      return '<div class="gal"><span class="lbl">Preview — rendered frames (illustration, never implementation)</span>' +
+        '<div class="gallery">' + list.map(function (fr) {
+          return '<div class="specimen"><span class="sp-l">' + esc(fr.label) + '</span>' + fr.html + '</div>';
+        }).join("") + '</div>' + (caption ? '<p class="gal-cap">' + esc(caption) + '</p>' : "") + '</div>';
+    }
+
+    function render() {
+      var counts = {};
+      M.parts.forEach(function (b) { counts[b.classification] = (counts[b.classification] || 0) + 1; });
+      var countStr = M.parts.length + " — " + Object.keys(counts).map(function (k) {
+        return counts[k] + " " + k.toLowerCase(); }).join(" · ");
+
+      var ready = M.readiness.agent_ready;
+
+      var h = warnings.map(function (w) { return '<div class="warn-banner">' + w + '</div>'; }).join("");
+
+      h += '<div class="sheet"><header class="hd"><div class="hd-top"><div>' +
+        '<div class="eyebrow">Design handoff · part manifest</div>' +
+        '<h1>' + esc(M.title || M.ticket) + '</h1>' +
+        '<div class="product"><code>' + esc(M.page.id) + '</code> · design system <code>' +
+        esc(M.page.design_system) + '</code> · ' + M.parts.length + ' parts</div></div>' +
+        '<div class="hd-right"><span class="status ' + (ready ? "status-ready" : "status-blocked") + '">' +
+        '<span class="dot"></span>' + esc(M.status) + '</span>' +
+        '<span class="version">v' + esc(M.version) + ' · manifest ' + esc(M.manifest_version) + '</span></div></div>' +
+        '<div class="chips">' +
+        (M.jira ? '<a class="chip" href="' + esc(M.jira) + '"><b>ticket</b><span>' + esc(M.ticket) + '</span></a>'
+                : '<span class="chip"><b>ticket</b><span>' + esc(M.ticket) + '</span></span>') +
+        '<span class="chip"><b>functional acs</b><span>Jira ' + esc(M.ticket) + ' — not in this file</span></span>' +
+        (M.branch ? '<span class="chip"><b>branch</b><span>' + esc(M.branch) + '</span></span>' : "") +
+        (M.updated ? '<span class="chip"><b>updated</b><span>' + esc(M.updated) + '</span></span>' : "") +
+        '</div></header>';
+
+      h += '<div class="statline">' +
+        '<span class="s"><span class="k">parts</span><span class="v">' + esc(countStr) + '</span></span>' +
+        '<span class="s ' + (M.token_delta.length ? "warn" : "ok") + '"><span class="k">new tokens</span><span class="v">' +
+        M.token_delta.length + '</span></span>' +
+        '<span class="s ' + (M.page.tiers.length > 1 && !M.tier_locks.length ? "bad" : "ok") + '"><span class="k">tiers</span><span class="v">' +
+        esc(M.page.tiers.join(" + ")) + (M.page.tiers.length > 1
+          ? " · " + (M.tier_locks.length ? M.tier_locks.length + " locked" : "no locks documented")
+          : " · single tier") + '</span></span>' +
+        '<span class="s ' + (ready ? "ok" : "bad") + '"><span class="k">readiness</span><span class="v">' +
+        (ready ? "agent-ready ✓" : "blocked") + '</span></span></div>';
+
+      h += '<div class="main"><section><h2>What this is</h2><p class="lede">' +
+        esc(M.contract_split) + '</p><p class="lede">' + esc(M.resolve_from_ds) + '</p></section>';
+
+      h += '<section><h2>Overview <small>— the full picture, then the parts</small></h2>' +
+        frames(M.overview.frames) +
+        '<div style="height:14px"></div><div class="tscroll"><div class="table t-map">' +
+        '<div class="trow thead"><span>#</span><span>Part</span><span>Class</span><span>Trigger graph</span></div>' +
+        M.overview.map.map(function (m) {
+          return '<div class="trow"><span><span class="co">' + m.callout + '</span></span>' +
+            '<span class="body"><b>' + esc(m.name) + '</b></span>' +
+            '<span><span class="cls cls-' + esc(m.classification) + '">' + esc(m.classification) + '</span></span>' +
+            '<span class="body">' + esc(m.trigger) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Requirements <small>— visual acceptance; functional ACs live in the ticket</small></h2>' +
+        '<div class="tscroll"><div class="table t-req">' +
+        '<div class="trow thead"><span>ID</span><span>Statement</span><span>Acceptance</span></div>' +
+        M.requirements.map(function (q) {
+          return '<div class="trow"><span class="mono">' + esc(q.id) + '</span>' +
+            '<span class="body">' + esc(q.statement) + '</span><span class="body">' + esc(q.acceptance) + '</span></div>';
+        }).join("") + '</div></div></section>';
+
+      h += '<section><h2>Parts</h2>' + M.parts.map(function (b) {
+        return '<div class="comp"><div class="comp-hd"><span class="co">' + b.callout + '</span>' +
+          '<span class="cls cls-' + esc(b.classification) + '">' + esc(b.classification) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3><span class="ref">' +
+          esc(b.component || "no governed component") +
+          (b.variant ? " · " + esc(b.variant) : "") + '</span></div>' +
+          '<div class="comp-bd"><p class="comp-note">' + esc(b.change) + '</p>' +
+          '<div class="panes"><div class="blk"><div class="blk-h">Spec</div><div class="kv">' + kvRows(b.spec) + '</div></div>' +
+          '<div class="blk"><div class="blk-h">States &amp; copy</div><div class="kv copykv">' +
+          mapRows(b.copy) + mapRows(b.states) + '</div></div></div>' +
+          '<div class="rel">' + relStrip(b.relationships) + '</div>' +
+          '<div class="femap"><div class="blk-h">FE mapping</div><p><strong>' +
+          esc(b.fe_mapping.target || "— unfilled: FE lead names the target at handoff review") +
+          '</strong>' + (b.fe_mapping.rules ? " — " + esc(b.fe_mapping.rules) : "") + '</p></div>' +
+          frames(b.preview && b.preview.frames) + '</div></div>';
+      }).join("") + '</section>';
+
+      h += '<section><h2>Token delta <small>— what the DS build cannot resolve today</small></h2>';
+      if (M.token_delta.length) {
+        h += '<div class="tscroll"><div class="table t-tok">' +
+          '<div class="trow thead"><span>Token</span><span>Value</span><span>Status</span><span>Used for</span></div>' +
+          M.token_delta.map(function (t) {
+            return '<div class="trow"><span class="mono">' + esc(t.name) + '</span><span class="mono">' + esc(t.value) +
+              '</span><span class="mono">' + esc(t.status) + '</span><span class="body">' + esc(t.used_for) + '</span></div>';
+          }).join("") + '</div></div>';
+      } else {
+        h += '<p class="lede">' + esc(M.token_note || "None — every value resolves from governed tokens.") + '</p>';
+      }
+      h += '</section>';
+
+      /* Tier locks — one master page serves every tier, so a difference INSIDE a page is always a
+         lock; a genuinely different layout would be a separate page. Shown whenever the page serves
+         more than one tier EVEN WITH NO ROWS: there, an empty table is a missing spec, not a clean
+         bill of health. */
+      var TL = M.tier_locks, tiers = M.page.tiers;
+      if (TL.length || tiers.length > 1) {
+        h += '<section><h2>Tier locks <small>— what each design tier withholds</small></h2>';
+        if (TL.length) {
+          h += '<div class="tscroll"><div class="table t-tier">' +
+            '<div class="trow thead"><span>Surface</span><span>Part</span><span>core</span><span>lite</span><span>Note</span></div>' +
+            TL.map(function (t) {
+              var cell = function (v) {
+                var s = esc(v == null ? '—' : v);
+                return /^LOCKED/.test(String(v)) ? '<span class="lock">LOCKED</span> ' + s.replace(/^LOCKED\s*—?\s*/, '') : s;
+              };
+              return '<div class="trow"><span class="body"><b>' + esc(t.surface) + '</b></span>' +
+                '<span class="mono">' + esc(t.part || '—') + '</span>' +
+                '<span class="body">' + cell(t.core) + '</span><span class="body">' + cell(t.lite) + '</span>' +
+                '<span class="body">' + esc(t.note || '') + '</span></div>';
+            }).join('') + '</div></div>';
+        } else {
+          h += '<div class="gap"><strong>Gap.</strong> This page serves ' + esc(tiers.join(' + ')) +
+            ' but documents no tier locks. Either every surface is identical across tiers — then say so in a row — ' +
+            'or the per-tier differences are missing and a developer will have to guess them.</div>';
+        }
+        h += '</section>';
+      }
+
+      /* deviations[], changelog[] and open[] are NOT rendered here.
+         They stay REQUIRED in the island — the validator still enforces every rule on them,
+         including changelog[0] matching this manifest's version and ticket — because the island
+         remains their single source of truth. What changed is where a human reads them: the
+         design-creation agent posts them as a comment on the ticket when it finishes.
+         Do not re-render them here and do not delete them from the island: the first would
+         duplicate the ticket comment, the second would leave the comment with nothing to say. */
+
+      h += '</div>';
+
+      h += '<div class="foot">Source of truth: the <code>#design-manifest</code> JSON island — this page is a projection of it. ' +
+        'Design-only contract: this file owns placement, appearance, visual states, copy, and the trigger graph; ' +
+        'business logic lives in the Jira ticket. Deviations, change log and open items are posted as a ticket comment ' +
+        'by the design-creation agent, not rendered here. Readiness: <code>agent_ready: ' + ready + '</code>.</div></div>';
+
+      root.innerHTML = h;
+    }
+    render();
+  } catch (e) {
+    fail("unexpected error while rendering — " + e.message);
+  }
+})();
+</script>
+</body>
+</html>

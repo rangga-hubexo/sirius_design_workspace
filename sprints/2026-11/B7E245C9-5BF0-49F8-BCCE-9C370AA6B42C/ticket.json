@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "ticket": "B7E245C9-5BF0-49F8-BCCE-9C370AA6B42C",
+  "sprint": "2026-11",
+  "branch": "2026-11/AG-306",
+  "jira": {
+    "url": "https://roadmap.hubexo.cloud/features/HBXPILM-F-375",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/dashboard",
+      "path": "leadmanager/design-web/dashboard",
+      "design_system": "atlas",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "1.0.0",
+      "master_version": "1.0.0",
+      "version_after": "1.1.0",
+      "hdw_version": "1.1.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/leadmanager/design-web/dashboard",
+        "ref": "products/master-design/leadmanager/design-web/dashboard"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "FUNC-01",
+      "VIS-02",
+      "FUNC-02",
+      "VIS-03",
+      "FUNC-03",
+      "VIS-04",
+      "FUNC-04",
+      "VIS-05",
+      "VIS-06",
+      "FUNC-05",
+      "VIS-07"
+    ],
+    "total": 12,
+    "covered": 12,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 9,
+    "EXTENSION": 0,
+    "NET-NEW": 1,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/dashboard-news-panel"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "What the panel shows after Retry is pressed; proposed: loading skeleton again, then the outcome state.",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Thumbnail ratio and date format are not decided; the examples are not approved.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Engineering to confirm on-the-fly feed fetching is acceptable for Dashboard load time; legal to check publisher terms.",
+      "owner": "engineering",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/dashboard: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The shipped check is clean (exit 0, 0 errors, 67/67 handoff rules, icons in sync) and the deterministic findings are empty. The VIS-* requirements are all named in the island and mostly backed by states and spec rows on the news-panel part. Reading the island cold, I found internal contradictions and gaps that the mechanical checks can't see. These need fixing before it passes. Accessibility was skipped by the orchestrator, so I make no claim about it.\nfresh-eyes problems (6):\n- overview.map lists part-10 (callout 10, 'Muilistitemavatar root'), but the parts[] array has no part with id 'part-10'; it goes from part-9 straight to news-panel. Add the part-10 entry or remove it from the map.\n- contract_split still says 'This page is a SEED… every part is REUSE and no design change has been made', but the news-panel part is NET-NEW and carries a design change. Rewrite contract_split so it no longer contradicts the news-panel part.\n- overview.frames is an empty array, so no prototype frames are listed. VIS-01, VIS-02, VIS-05 and VIS-07 are acceptance-tested against specific frames (dashboard with panel, hidden, loading, error, one-story, three-story, many-story, no-image beside image stories). List those frames in overview.frames so the coverage can be checked.\n- The news-panel spec says the thumbnail 'ratio is not decided yet', and FUNC-05's Retry behaviour is also 'not decided'. The island has readiness.agent_ready: true with blocked_by: []. If these are recorded as blocking open[] items, that is a contradiction. Either set agent_ready to false and fill blocked_by, or record the ratio as a non-blocking assumption, and give the thumbnail a concrete ratio.\n- The overview.map trigger for news-panel ('eligible Core APAC user not in simple mode') leaves out 'who has news', which the part's own trigger and the VIS-02 hidden rule both include. Make the two trigger strings agree.\n- The news-panel spec tokens are written without the '--' prefix ('shadow-card', 'font-size-subtitle2', 'color-grey-border', 'color-grey-white', 'radius-control', 'color-grey-lighter'). Parts 1–9 use '--color-…' form. Use one token notation, and confirm each token exists in design-system/atlas."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to a atlas token",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-10.",
+      "follow_up": "No action needed unless part-10 is reintroduced with real markup."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Dashboard: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-shown (News Feed: Panel shown) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-shown state at reference/leadmanager/dashboard-news-panel-shown/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-hidden (News Feed: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-hidden state at reference/leadmanager/dashboard-news-panel-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-loading (News Feed: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-loading state at reference/leadmanager/dashboard-news-panel-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-populated-one (News Feed: One story) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-populated-one state at reference/leadmanager/dashboard-news-panel-populated-one/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-populated-three (News Feed: Three stories) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-populated-three state at reference/leadmanager/dashboard-news-panel-populated-three/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-populated-many (News Feed: More than four stories (scrollable)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-populated-many state at reference/leadmanager/dashboard-news-panel-populated-many/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-thumbnail-empty (News Feed: Empty thumbnail placeholder) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-thumbnail-empty state at reference/leadmanager/dashboard-news-panel-thumbnail-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-panel-error (News Feed: Error with retry) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-panel-error state at reference/leadmanager/dashboard-news-panel-error/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The shipped check is clean (exit 0, 0 errors, 67/67 handoff rules, icons in sync) and the deterministic findings are empty. The VIS-* requirements are all named in the island and mostly backed by states and spec rows on the news-panel part. Reading the island cold, I found internal contradictions and gaps that the mechanical checks can't see. These need fixing before it passes. Accessibility was skipped by the orchestrator, so I make no claim about it.\nfresh-eyes problems (6):\n- overview.map lists part-10 (callout 10, 'Muilistitemavatar root'), but the parts[] array has no part with id 'part-10'; it goes from part-9 straight to news-panel. Add the part-10 entry or remove it from the map.\n- contract_split still says 'This page is a SEED… every part is REUSE and no design change has been made', but the news-panel part is NET-NEW and carries a design change. Rewrite contract_split so it no longer contradicts the news-panel part.\n- overview.frames is an empty array, so no prototype frames are listed. VIS-01, VIS-02, VIS-05 and VIS-07 are acceptance-tested against specific frames (dashboard with panel, hidden, loading, error, one-story, three-story, many-story, no-image beside image stories). List those frames in overview.frames so the coverage can be checked.\n- The news-panel spec says the thumbnail 'ratio is not decided yet', and FUNC-05's Retry behaviour is also 'not decided'. The island has readiness.agent_ready: true with blocked_by: []. If these are recorded as blocking open[] items, that is a contradiction. Either set agent_ready to false and fill blocked_by, or record the ratio as a non-blocking assumption, and give the thumbnail a concrete ratio.\n- The overview.map trigger for news-panel ('eligible Core APAC user not in simple mode') leaves out 'who has news', which the part's own trigger and the VIS-02 hidden rule both include. Make the two trigger strings agree.\n- The news-panel spec tokens are written without the '--' prefix ('shadow-card', 'font-size-subtitle2', 'color-grey-border', 'color-grey-white', 'radius-control', 'color-grey-lighter'). Parts 1–9 use '--color-…' form. Use one token notation, and confirm each token exists in design-system/atlas.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-27T09:08:33.583Z"
+  }
+}
