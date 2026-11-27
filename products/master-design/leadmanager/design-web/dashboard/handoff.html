@@ -215,9 +215,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "approved",
-  "ticket": "b7e245c9-5bf0-49f8-bcce-9c370aa6b42c",
+  "ticket": "NLM-1322",
   "branch": "2026-11/AG-306",
   "updated": "2026-11-27",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
@@ -772,7 +772,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "News Feed panel",
       "classification": "NET-NEW",
       "component": "_proposed/dashboard-news-panel",
-      "change": "Reworked: panel is titled 'News Feed' with a subtitle, the hidden and absent frames are merged into one, story-count frames (1, 3, more than 4) are added, and the error Retry button is white. Hover, focus, click, accessible-image, partial-failure, empty, territory, same-layout, view-recorded, narrow and not-designed states are removed.",
+      "change": "Rework 'Buat tampilan menjadi 2 kolom': the story list is now a 2-column grid with equal-height cells (thumbnail left, headline + meta right) and a consistent column and row gap; loading skeleton mirrors it in 2 columns; error block still spans the full body.",
       "spec": [
         {
           "prop": "placement",
@@ -800,18 +800,38 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "token": "color-grey-cool-bci"
         },
         {
+          "prop": "list layout",
+          "value": "2-column grid of equal-width columns (minmax(0,1fr)); up to 20 stories flow left-to-right then down; all cells equal height.",
+          "token": null
+        },
+        {
+          "prop": "column gap",
+          "value": "Consistent gap between the two columns.",
+          "token": "spacing-4"
+        },
+        {
+          "prop": "row gap",
+          "value": "Consistent gap between rows.",
+          "token": "spacing-2"
+        },
+        {
           "prop": "item",
-          "value": "Fixed-ratio thumbnail on the left; headline in body-strong weight clamped to 2 lines with ellipsis; one secondary meta line (source · date), source always visible; all items equal height.",
+          "value": "Cell: fixed-ratio thumbnail left; headline in body-strong weight clamped to 2 lines with ellipsis; one secondary meta line (source · date), source always visible; whole cell is one target.",
           "token": "font-size-caption"
         },
         {
           "prop": "item divider",
-          "value": "Divider between items; no extra controls, pagination, load more, filters or search.",
+          "value": "Divider between rows; no extra controls, pagination, load more, filters or search.",
           "token": "color-grey-border"
         },
         {
           "prop": "list height",
-          "value": "Panel height follows the content up to a scroll limit of four items; more than four stories scroll inside the panel.",
+          "value": "Panel height follows the content up to a scroll limit of four rows; more rows scroll inside the panel.",
+          "token": null
+        },
+        {
+          "prop": "narrow widths",
+          "value": "Cells keep thumbnail left, text right with headline wrapping inside the clamp; whether columns drop from 2 to 1 on narrow widths follows neighbouring widgets and is an open point.",
           "token": null
         },
         {
@@ -821,17 +841,17 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "no-image placeholder",
-          "value": "Same size and ratio as a thumbnail, neutral surface, no text or logo, optional muted glyph; one treatment reused for every story without an image.",
+          "value": "Same size and ratio as a thumbnail, neutral surface, no text or logo; one treatment reused for every story without an image.",
           "token": "color-grey-lighter"
         },
         {
           "prop": "loading skeleton",
-          "value": "Rows copy a story item: thumbnail block, one long and one shorter headline bar, one short meta bar; no text, spinner or percentage; rows fill the same height as the scroll-limit list.",
+          "value": "Six skeleton cells in 2 columns (3 rows) copying a story cell: thumbnail block, one long and one shorter headline bar, one short meta bar; no text, spinner or percentage.",
           "token": "color-grey-lighter"
         },
         {
           "prop": "error content",
-          "value": "Centred inside the list area: error icon, one-line message, then a Retry button; same height as the skeleton; no banner, snackbar or modal.",
+          "value": "Centred across the whole list area (not one column): error icon, one-line message, then a Retry button; no banner, snackbar or modal.",
           "token": null
         },
         {
@@ -851,15 +871,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "default": "Dashboard as it loads for an eligible user, with the News Feed panel between Last update and Pipeline.",
-        "news-panel-shown": "Panel shown for an eligible user: title 'News Feed', subtitle, article list, no header controls.",
+        "default": "Dashboard as it loads for an eligible user, with the News Feed panel (2-column story list) between Last update and Pipeline.",
+        "news-panel-shown": "Panel shown for an eligible user: title 'News Feed', subtitle, stories in a 2-column grid, no header controls.",
         "news-panel-hidden": "Merged hidden/absent frame (simple mode, outside the rollout stage, no news for the user): the panel is not rendered and Pipeline follows Last update directly.",
-        "news-panel-loading": "Header plus skeleton rows, with no text, spinner or percentage, at the same panel height as the scrolling list.",
-        "news-panel-populated-one": "One story only, no filler rows; panel height follows the content.",
-        "news-panel-populated-three": "Three equal-height stories, no filler rows; panel height follows the content.",
-        "news-panel-populated-many": "More than four stories; the list scrolls inside the panel, with no pagination or load more.",
-        "news-panel-thumbnail-empty": "One story with no image shown next to stories with images; the placeholder has the same size and ratio and the text stays aligned.",
-        "news-panel-error": "Header kept; centred error icon, one-line message and a white Retry button, at skeleton height, inside the panel only.",
+        "news-panel-loading": "Header plus six skeleton cells in 2 columns, with no text, spinner or percentage, at the same panel height as the scrolling list.",
+        "news-panel-populated-one": "One story only, in the first column, no filler cells; panel height follows the content.",
+        "news-panel-populated-three": "Three equal-height stories (two in the first row, one in the second), no filler cells; panel height follows the content.",
+        "news-panel-populated-many": "More than four rows of stories; the 2-column list scrolls inside the panel, with no pagination or load more.",
+        "news-panel-thumbnail-empty": "Stories with images beside one with no image in the 2-column grid; the placeholder has the same size and ratio and the text stays aligned.",
+        "news-panel-error": "Header kept; centred error icon, one-line message and a white Retry button spanning the full body, inside the panel only.",
         "news-panel-empty": "n/a: the panel has no empty state; no news means the panel is absent (see news-panel-hidden).",
         "news-panel-filtered": "n/a: the panel has no filter, search or settings controls.",
         "news-panel-page-last": "n/a: no pagination or load more; a long list scrolls inside the panel.",
@@ -876,48 +896,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "apps/leadmanager Dashboard — new NewsPanel component",
-        "rules": "Use MuiList/MuiListItem, MuiDivider, MuiButton-outlinedInherit (white) and the DS skeleton; the panel is not rendered at all when hidden; list scrolls inside the panel above four items.",
+        "rules": "Use a 2-column CSS grid (repeat(2, minmax(0,1fr))) of MuiListItem-style cells, MuiDivider, MuiButton-outlinedInherit (white) and the DS skeleton; the panel is not rendered at all when hidden; list scrolls inside the panel above four rows.",
         "action": "create"
       },
-      "trigger": "Visible on Dashboard load for an eligible Core APAC user not in simple mode who has news, between Last update and Pipeline.",
-      "states_source": {
-        "default": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-shown": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-hidden": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-loading": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-populated-one": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-populated-three": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-populated-many": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-thumbnail-empty": {
-          "from": "designed",
-          "ref": null
-        },
-        "news-panel-error": {
-          "from": "designed",
-          "ref": null
-        }
-      }
+      "trigger": "Visible on Dashboard load for an eligible Core APAC user not in simple mode who has news, between Last update and Pipeline."
     }
   ],
   "token_delta": [],
@@ -950,6 +932,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     }
   ],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "ticket": "NLM-1322",
+      "date": "2026-11-27",
+      "changes": [
+        "Applied REWORK \"Buat tampilan menjadi 2 kolom\": the news-panel story list (and its loading, one/three/many and thumbnail-empty copies) is now a 2-column equal-height grid, with the skeleton extended to six cells."
+      ]
+    },
     {
       "changes": [
         "Applied rework: \"judulnya pake 'News Feed' substitle: 'based on your subscription, saved search & pipeline'\" — the panel title is now 'News Feed' with that subtitle.",
