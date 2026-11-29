@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "status": "approved",
-  "ticket": "NLM-1322",
-  "branch": "2026-11/AG-306",
-  "updated": "2026-11-27",
+  "ticket": null,
+  "branch": "fix/ds-component-layer-instances",
+  "updated": "2026-11-17",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -235,63 +235,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "News Feed panel placement and container: full-width section between Last update and Pipeline, same container as neighbours, title 'News Feed' with subtitle 'based on your subscription, saved search & pipeline', no header controls, header fixed in every state, built from existing LM Core components.",
-      "acceptance": "The Dashboard frame shows the panel between Last update and Pipeline in a matching container. The header reads 'News Feed' with the subtitle and has no controls. Header position is identical across loading, articles and error frames."
-    },
-    {
-      "id": "FUNC-01",
-      "statement": "Eligibility needs the feature flag on, role Member/Manager/Admin, Core tier and a market where LM Core is sold. No upsell or locked treatment. The panel is read-only; the only interaction is Retry.",
-      "acceptance": "Covered by the Jira acceptance criteria (four eligibility checks, no upsell or locked treatment); not verified by this handoff."
+      "statement": "The master renders 1:1 with the verified production capture.",
+      "acceptance": "Offline render of index.html matches reference/leadmanager/dashboard-core-anz/ — measured 0.082% pixel delta at seed time (verify-report.json, passed)."
     },
     {
       "id": "VIS-02",
-      "statement": "Hidden and absent are merged into one 'news feed hidden' frame (no news, not yet reached by the release stage, simple mode): the panel is fully absent with no placeholder, gap, message, teaser or empty state.",
-      "acceptance": "A single frame shows Last update followed directly by Pipeline with spacing as today; no empty-state or message UI exists in the prototype; no separate hidden and absent frames."
+      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
+      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 2839 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
     },
     {
-      "id": "FUNC-02",
-      "statement": "The panel is not rendered in simple mode, without the News feature, outside an APAC market where LM Core is sold, or when the user has no news. Rollout: internal test users, then CSMs, then all Asia and ANZ users.",
-      "acceptance": "Covered by the Jira acceptance criteria (hiding rules and rollout order); not verified by this handoff."
-    },
-    {
-      "id": "VIS-03",
-      "statement": "Loading shows the header plus a DS skeleton of story-shaped rows (thumbnail block, long and short headline bars, one short meta bar), with no text, spinner or percentage.",
-      "acceptance": "The loading frame shows header plus skeleton rows with no spinner or text; panel height matches the scrolling articles state so the Dashboard below does not jump."
-    },
-    {
-      "id": "FUNC-03",
-      "statement": "Feeds are fetched in parallel with a 3-second timeout per feed; the rest of the Dashboard stays usable; the skeleton is replaced by articles, error, or the panel being hidden.",
-      "acceptance": "Covered by the Jira acceptance criteria (fetch, timeout, transitions); engineering still confirms on-the-fly fetching is acceptable."
-    },
-    {
-      "id": "VIS-04",
-      "statement": "Articles: vertical list of equal-height items separated by a divider; fixed-ratio thumbnail left, body-strong headline clamped to two lines, one secondary meta line (source, separator, date) with the source always visible. More than four stories scroll inside the panel. No pagination, load more, filters or search.",
-      "acceptance": "The articles frames show evenly spaced equal-height items with thumbnail, two-line headline and meta line, and no extra controls; the list scrolls inside the panel above four stories. Hover, focus and click treatments are not designed."
-    },
-    {
-      "id": "FUNC-04",
-      "statement": "Up to 20 latest stories, newest first across all responding feeds, no feed ranked first; only headline, source, date and thumbnail; fewer stories means no filler rows; a feed with no posts in 90 days is inactive, not a failure. Legal checks publisher terms before launch.",
-      "acceptance": "Covered by the Jira acceptance criteria (20 cap, ordering, fields, inactive-feed rule); not verified by this handoff."
-    },
-    {
-      "id": "VIS-05",
-      "statement": "A story without an image keeps the layout: an empty placeholder at the same fixed ratio and size in a neutral DS surface, no text or publisher logo, optional muted glyph; real thumbnails are cropped to fill, never stretched.",
-      "acceptance": "A frame shows a no-image story beside stories with images; the placeholder size and ratio match and text alignment is unchanged; one placeholder treatment is reused."
-    },
-    {
-      "id": "VIS-06",
-      "statement": "Error keeps the header and shows, centred in the list area, an error icon, a one-line message and a white Retry button matching the LM design, at about the skeleton height, inside the panel only with no banner, snackbar or modal.",
-      "acceptance": "The error frame shows header, icon, one-line message and a white Retry button; height matches the skeleton; no page-level error UI; the rest of the Dashboard is unaffected."
-    },
-    {
-      "id": "FUNC-05",
-      "statement": "The error appears only when every active feed fails or times out. Retry is proposed to show the loading skeleton again, then the outcome state; this is not decided.",
-      "acceptance": "Covered by the Jira acceptance criteria (error trigger and post-Retry behaviour); not verified by this handoff."
-    },
-    {
-      "id": "VIS-07",
-      "statement": "Story-count frames: one story, three stories, and more than four stories (scrolls inside the panel). Only available stories are listed, with no filler rows; panel height follows the content up to the scroll limit.",
-      "acceptance": "The prototype has three articles frames (one story, three stories, more than four scrolling) with no filler rows, which together with the loading, error and hidden frames cover all required states."
+      "id": "FUNC-01",
+      "statement": "The page behaves as production does.",
+      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
     }
   ],
   "overview": {
@@ -366,13 +321,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Muilistitemavatar root",
         "classification": "REUSE",
         "trigger": "17 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "news-panel",
-        "callout": 11,
-        "name": "News Feed panel",
-        "classification": "NET-NEW",
-        "trigger": "Visible on Dashboard load for an eligible Core APAC user not in simple mode, between Last update and Pipeline."
       }
     ]
   },
@@ -413,8 +361,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-2",
@@ -452,8 +399,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-3",
@@ -491,8 +437,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-body1\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-4",
@@ -540,8 +485,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiAvatar-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-5",
@@ -589,8 +533,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiAvatar-colorDefault\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-6",
@@ -628,8 +571,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-7",
@@ -673,8 +615,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-8",
@@ -718,8 +659,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-gutters\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
       "id": "part-9",
@@ -763,143 +703,43 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-padding\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      },
-      "states_source": {}
+      }
     },
     {
-      "id": "news-panel",
-      "callout": 11,
-      "name": "News Feed panel",
-      "classification": "NET-NEW",
-      "component": "_proposed/dashboard-news-panel",
-      "change": "Rework 'Buat tampilan menjadi 2 kolom': the story list is now a 2-column grid with equal-height cells (thumbnail left, headline + meta right) and a consistent column and row gap; loading skeleton mirrors it in 2 columns; error block still spans the full body.",
+      "id": "part-10",
+      "callout": 10,
+      "name": "Muilistitemavatar root",
+      "classification": "REUSE",
+      "component": "atlas/MuiListItemAvatar-root",
+      "change": "None — seeded from production. 17 instance(s) of data-slot=\"MuiListItemAvatar-root\" on this page; the governed role is in components/atlas.css.",
       "spec": [
         {
-          "prop": "placement",
-          "value": "Full-width Dashboard section directly below Last update and directly above Pipeline; only Pipeline and the sections below shift down.",
-          "token": null
+          "prop": "size",
+          "value": "56 × 32px",
+          "token": null,
+          "note": "measured on the first visible instance"
         },
         {
-          "prop": "container",
-          "value": "Same width, radius, background, shadow and vertical gap as the neighbouring sections.",
-          "token": "shadow-card"
+          "prop": "color",
+          "value": "rgb(69, 69, 80)",
+          "token": "--color-grey-black"
         },
         {
-          "prop": "title",
-          "value": "'News Feed' in the section-heading style used by Last update and Pipeline; no header controls; same position in every state.",
-          "token": "font-size-subtitle2"
-        },
-        {
-          "prop": "subtitle",
-          "value": "'based on your subscription, saved search & pipeline' in secondary caption style under the title.",
-          "token": "font-size-caption"
-        },
-        {
-          "prop": "subtitle color",
-          "value": "Secondary grey text.",
-          "token": "color-grey-cool-bci"
-        },
-        {
-          "prop": "list layout",
-          "value": "2-column grid of equal-width columns (minmax(0,1fr)); up to 20 stories flow left-to-right then down; all cells equal height.",
-          "token": null
-        },
-        {
-          "prop": "column gap",
-          "value": "Consistent gap between the two columns.",
-          "token": "spacing-4"
-        },
-        {
-          "prop": "row gap",
-          "value": "Consistent gap between rows.",
-          "token": "spacing-2"
-        },
-        {
-          "prop": "item",
-          "value": "Cell: fixed-ratio thumbnail left; headline in body-strong weight clamped to 2 lines with ellipsis; one secondary meta line (source · date), source always visible; whole cell is one target.",
-          "token": "font-size-caption"
-        },
-        {
-          "prop": "item divider",
-          "value": "Divider between rows; no extra controls, pagination, load more, filters or search.",
-          "token": "color-grey-border"
-        },
-        {
-          "prop": "list height",
-          "value": "Panel height follows the content up to a scroll limit of four rows; more rows scroll inside the panel.",
-          "token": null
-        },
-        {
-          "prop": "narrow widths",
-          "value": "Cells keep thumbnail left, text right with headline wrapping inside the clamp; whether columns drop from 2 to 1 on narrow widths follows neighbouring widgets and is an open point.",
-          "token": null
-        },
-        {
-          "prop": "thumbnail",
-          "value": "Fixed ratio, cropped to fill, never stretched; ratio is not decided yet.",
-          "token": "radius-control"
-        },
-        {
-          "prop": "no-image placeholder",
-          "value": "Same size and ratio as a thumbnail, neutral surface, no text or logo; one treatment reused for every story without an image.",
-          "token": "color-grey-lighter"
-        },
-        {
-          "prop": "loading skeleton",
-          "value": "Six skeleton cells in 2 columns (3 rows) copying a story cell: thumbnail block, one long and one shorter headline bar, one short meta bar; no text, spinner or percentage.",
-          "token": "color-grey-lighter"
-        },
-        {
-          "prop": "error content",
-          "value": "Centred across the whole list area (not one column): error icon, one-line message, then a Retry button; no banner, snackbar or modal.",
-          "token": null
-        },
-        {
-          "prop": "retry button",
-          "value": "White: white background, grey border, dark text (MuiButton outlined, inherit colour), matching the LM design.",
-          "token": "color-grey-white"
-        },
-        {
-          "prop": "retry border",
-          "value": "1px grey border on the white button.",
-          "token": "color-grey-border"
-        },
-        {
-          "prop": "hidden",
-          "value": "Panel is fully absent: no placeholder, gap, message, teaser or empty state; Last update is followed directly by Pipeline.",
-          "token": null
+          "prop": "type",
+          "value": "14px / 400",
+          "token": "--font-size-caption",
+          "note": "the weight has no token"
         }
       ],
       "states": {
-        "default": "Dashboard as it loads for an eligible user, with the News Feed panel (2-column story list) between Last update and Pipeline.",
-        "news-panel-shown": "Panel shown for an eligible user: title 'News Feed', subtitle, stories in a 2-column grid, no header controls.",
-        "news-panel-hidden": "Merged hidden/absent frame (simple mode, outside the rollout stage, no news for the user): the panel is not rendered and Pipeline follows Last update directly.",
-        "news-panel-loading": "Header plus six skeleton cells in 2 columns, with no text, spinner or percentage, at the same panel height as the scrolling list.",
-        "news-panel-populated-one": "One story only, in the first column, no filler cells; panel height follows the content.",
-        "news-panel-populated-three": "Three equal-height stories (two in the first row, one in the second), no filler cells; panel height follows the content.",
-        "news-panel-populated-many": "More than four rows of stories; the 2-column list scrolls inside the panel, with no pagination or load more.",
-        "news-panel-thumbnail-empty": "Stories with images beside one with no image in the 2-column grid; the placeholder has the same size and ratio and the text stays aligned.",
-        "news-panel-error": "Header kept; centred error icon, one-line message and a white Retry button spanning the full body, inside the panel only.",
-        "news-panel-empty": "n/a: the panel has no empty state; no news means the panel is absent (see news-panel-hidden).",
-        "news-panel-filtered": "n/a: the panel has no filter, search or settings controls.",
-        "news-panel-page-last": "n/a: no pagination or load more; a long list scrolls inside the panel.",
-        "news-panel-long-text": "n/a: the two-line headline clamp with ellipsis shows in every populated frame.",
-        "tier-locked": "n/a: no extra charge, so no locked or upsell view for any tier."
+        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
       },
-      "copy": {
-        "title": "News Feed",
-        "subtitle": "based on your subscription, saved search & pipeline",
-        "date_example": "EXAMPLE, not approved: 12 Mar 2025",
-        "error": "EXAMPLE, not approved: We couldn't load news right now.",
-        "retry": "EXAMPLE, not approved: Retry"
-      },
+      "copy": {},
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager Dashboard — new NewsPanel component",
-        "rules": "Use a 2-column CSS grid (repeat(2, minmax(0,1fr))) of MuiListItem-style cells, MuiDivider, MuiButton-outlinedInherit (white) and the DS skeleton; the panel is not rendered at all when hidden; list scrolls inside the panel above four rows.",
-        "action": "create"
-      },
-      "trigger": "Visible on Dashboard load for an eligible Core APAC user not in simple mode who has news, between Last update and Pipeline."
+        "target": "apps/leadmanager — the component behind data-slot=\"MuiListItemAvatar-root\"",
+        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      }
     }
   ],
   "token_delta": [],
@@ -933,27 +773,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
-      "version": "1.2.0",
-      "ticket": "NLM-1322",
-      "date": "2026-11-27",
-      "changes": [
-        "Applied REWORK \"Buat tampilan menjadi 2 kolom\": the news-panel story list (and its loading, one/three/many and thumbnail-empty copies) is now a 2-column equal-height grid, with the skeleton extended to six cells."
-      ]
-    },
-    {
-      "changes": [
-        "Applied rework: \"judulnya pake 'News Feed' substitle: 'based on your subscription, saved search & pipeline'\" — the panel title is now 'News Feed' with that subtitle.",
-        "Applied rework: \"panel hidden and absent digabung jadi satu\" and \"News: nothing for users coverage → merge ke panel hidden and absent\" — one 'News Feed: Hidden' frame; the panel is fully absent.",
-        "Applied rework: removed the hover/keyboard focus/click, accessible image, partial failure, empty state, territory restriction, same layout, panel view recorded, narrower widths and items-not-designed states.",
-        "Applied rework: \"error with retry — ganti button nya jadi putih\" — the Retry button is now white, matching the LM design.",
-        "Applied rework: added story-count frames — one story, three stories, and more than four stories (scrolls inside the panel).",
-        "Updated requirements to VIS-01..07 and FUNC-01..05 and refreshed the open questions."
-      ],
-      "version": "1.1.0",
-      "ticket": "b7e245c9-5bf0-49f8-bcce-9c370aa6b42c",
-      "date": "2026-11-27"
-    },
-    {
       "version": "1.0.0",
       "ticket": null,
       "date": "2026-11-17",
@@ -969,80 +788,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "No raw hex / every governed colour resolves to a atlas token",
       "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
-    },
-    {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-10.",
-      "follow_up": "No action needed unless part-10 is reintroduced with real markup."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "default (Dashboard: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-shown (News Feed: Panel shown) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-shown state at reference/leadmanager/dashboard-news-panel-shown/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-hidden (News Feed: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-hidden state at reference/leadmanager/dashboard-news-panel-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-loading (News Feed: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-loading state at reference/leadmanager/dashboard-news-panel-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-populated-one (News Feed: One story) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-populated-one state at reference/leadmanager/dashboard-news-panel-populated-one/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-populated-three (News Feed: Three stories) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-populated-three state at reference/leadmanager/dashboard-news-panel-populated-three/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-populated-many (News Feed: More than four stories (scrollable)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-populated-many state at reference/leadmanager/dashboard-news-panel-populated-many/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-thumbnail-empty (News Feed: Empty thumbnail placeholder) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-thumbnail-empty state at reference/leadmanager/dashboard-news-panel-thumbnail-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-panel-error (News Feed: Error with retry) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-panel-error state at reference/leadmanager/dashboard-news-panel-error/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
-      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "What the panel shows after Retry is pressed; proposed: loading skeleton again, then the outcome state.",
-      "owner": "ticket author",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-2",
-      "label": "Thumbnail ratio and date format are not decided; the examples are not approved.",
+      "label": "None open at seed time.",
       "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-3",
-      "label": "Engineering to confirm on-the-fly feed fetching is acceptable for Dashboard load time; legal to check publisher terms.",
-      "owner": "engineering",
       "blocking": false
     }
   ],
@@ -1051,146 +803,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "at": "2026-11-16T18:08:57Z",
     "content_sha256": "c4c99ed228302610f93f688145ad3b9a1b0ad370152fa2b821260560c994eb06",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  },
-  "state_contract": "1",
-  "prototype_states": [
-    {
-      "id": "default",
-      "label": "Dashboard: Default",
-      "category": "default",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "default"
-      },
-      "req": [
-        "VIS-01"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-shown",
-      "label": "News Feed: Panel shown",
-      "category": "default",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-shown"
-      },
-      "req": [
-        "VIS-01",
-        "FUNC-01"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-hidden",
-      "label": "News Feed: Hidden",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-hidden"
-      },
-      "req": [
-        "VIS-02",
-        "FUNC-02"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-loading",
-      "label": "News Feed: Loading",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-loading"
-      },
-      "req": [
-        "VIS-03",
-        "FUNC-03"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-populated-one",
-      "label": "News Feed: One story",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-populated-one"
-      },
-      "req": [
-        "VIS-04",
-        "VIS-07",
-        "FUNC-04"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-populated-three",
-      "label": "News Feed: Three stories",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-populated-three"
-      },
-      "req": [
-        "VIS-04",
-        "VIS-07",
-        "FUNC-04"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-populated-many",
-      "label": "News Feed: More than four stories (scrollable)",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-populated-many"
-      },
-      "req": [
-        "VIS-04",
-        "VIS-07",
-        "FUNC-04"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-thumbnail-empty",
-      "label": "News Feed: Empty thumbnail placeholder",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-thumbnail-empty"
-      },
-      "req": [
-        "VIS-05"
-      ],
-      "open": null
-    },
-    {
-      "id": "news-panel-error",
-      "label": "News Feed: Error with retry",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-panel": "news-panel-error"
-      },
-      "req": [
-        "VIS-06",
-        "FUNC-05"
-      ],
-      "open": "OPEN-1"
-    }
-  ]
+  }
 }
 </script>
 
