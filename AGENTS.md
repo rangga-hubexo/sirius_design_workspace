@@ -14,7 +14,7 @@ reference/<product>/<page>[-<state>]/                        design-capture-agen
 sprints/<sprint>/<TICKET>/                                   immutable snapshot: ticket.json + exact page copies
 templates/page/                                              blank per-page anatomy (the format spec — copy to start a page)
 templates/sprint-ticket/ticket.json                          contract for the sprint snapshot record
-scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · build-ds-icons · extract-assets · test-handoff-validator · build-pages-site)
+scripts/                                                     repo build tooling only (build-tokens · new-page · build-registry · extract-icons · build-ds-icons · extract-assets · test-handoff-validator · build-pages-site · sync-master-tokens)
 registry.json                                                GENERATED index (build-registry.mjs) — meta.json is the source of truth
 ```
 
@@ -122,6 +122,7 @@ Promotion out of `_proposed/` is never part of the ticket PR — it is a separat
 ## Self-check before opening the PR
 
 - Page folder has exactly four items: `index.html`, `handoff.html`, `meta.json`, `assets/`.
+- A master that carries `<style id="<ds>-tokens">` carries the CURRENT token build. The design-creation agent keeps a sibling master's `<head>` when it builds a new page and inlines `build/tokens.css` only into a page with no such block, so a stale block hands every new page an old token set and a newer token renders nothing. After `npm run build:tokens` run `npm run build:master-tokens`; `npm run check` fails on a stale block. A page where the sync would change or remove a value the page itself reads is reported and left alone.
 - A page with an app shell marks its content area with `<main>` or `role="main"`; the shell (sidebar, top bar) sits outside it. The design-creation agent builds every NEW page of a product from a sibling master: it keeps everything outside that landmark byte-identical and writes only inside it. A sibling with no landmark makes the agent redraw the whole document, and the shell comes out wrong (HBXPILM-F-379, 2026-11-30: the sidebar rendered as a horizontal block). The attribute changes no pixel. Capture promotion adds it; a master without it is fixed on sight.
 - `npm run check` passes: the handoff island satisfies the shipped manifest 3.1 validator, and `registry.json` is in sync with every `meta.json`.
 - New `changelog[0]` entry for this ticket; its `version` and `ticket` repeat the manifest's own.
