@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>confetti — proposed antares component (demo)</title>
+<link rel="stylesheet" href="../../build/tokens.css">
+<style>
+  /* Preview harness only — not a page, not product UI. */
+  body { margin: 0; padding: 48px; font: 14px/1.5 system-ui, sans-serif; }
+  .row { display: flex; gap: 32px; align-items: center; margin-top: 96px; }
+  button { font: inherit; padding: 8px 12px; border: 1px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>confetti — proposed (NET-NEW)</h1>
+<p>Each button fires the burst from its own top-centre, with the settings OneBid ships. See <a href="spec.md">spec.md</a>.</p>
+<div class="row">
+  <button data-preset="won">won (small button)</button>
+  <button data-preset="won-large">won-large</button>
+  <button data-preset="new-view">new-view</button>
+</div>
+<script src="confetti.js"></script>
+<script>
+  document.querySelectorAll('button[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () { antaresConfetti.burst(b, b.dataset.preset); });
+  });
+</script>
+</body>
+</html>
