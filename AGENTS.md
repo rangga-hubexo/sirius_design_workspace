@@ -122,6 +122,7 @@ Promotion out of `_proposed/` is never part of the ticket PR — it is a separat
 ## Self-check before opening the PR
 
 - Page folder has exactly four items: `index.html`, `handoff.html`, `meta.json`, `assets/`.
+- A page with an app shell marks its content area with `<main>` or `role="main"`; the shell (sidebar, top bar) sits outside it. The design-creation agent builds every NEW page of a product from a sibling master: it keeps everything outside that landmark byte-identical and writes only inside it. A sibling with no landmark makes the agent redraw the whole document, and the shell comes out wrong (HBXPILM-F-379, 2026-11-30: the sidebar rendered as a horizontal block). The attribute changes no pixel. Capture promotion adds it; a master without it is fixed on sight.
 - `npm run check` passes: the handoff island satisfies the shipped manifest 3.1 validator, and `registry.json` is in sync with every `meta.json`.
 - New `changelog[0]` entry for this ticket; its `version` and `ticket` repeat the manifest's own.
 - `meta.json`, the island `page` block, and the generated registry entry agree on version / status / ticket / tiers / design system.
