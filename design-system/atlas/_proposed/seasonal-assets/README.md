@@ -16,13 +16,13 @@ The regions are the ones that occasion is scheduled for — Christmas: Nordics, 
 
 | Surface | Token (occasion part: `christmas-for-nordics-uki-ce-na`, `lunar-new-year-for-apac`, `thanksgiving-for-na`) | Motion |
 | --- | --- | --- |
-| Splash | `asset-occasion-artwork-<occasion part>-splash-1920x1080` — the centre is left empty for the LeadManager logo | still |
+| Splash | `asset-occasion-artwork-<occasion part>-splash-1920x1080` — the centre is left empty for the LeadManager logo | loops: lanterns and ornaments sway, the plum branch stirs, snow, petals and leaves fall |
 | Greeting card icon | `asset-occasion-artwork-<occasion part>-greeting-icon-48x48` | appears once on load; the lantern then sways |
 | Greeting card particles | `asset-occasion-artwork-<occasion part>-greeting-particles-300x80` | falls on a loop |
 | Sidebar badge | `asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17` · `…lunar-new-year-for-apac-sidebar-active-item-badge-20x21` · `…thanksgiving-for-na-sidebar-active-item-badge-22x17` | appears once on load |
 | Logo | `asset-brand-leadmanager-logo-40x40` (the Phase 1 LeadManager logo, not seasonal) | still |
 
-**Motion is inside the artwork.** A page that shows a token gets its animation with it; the page needs no `@keyframes` of its own, and `prefers-reduced-motion` stops it. The splash is a still: the 5-second splash animation is a front-end job (see the handoff's `splash/source/*.jsx`).
+**Motion is inside the artwork.** A page that shows a token gets its animation with it; the page needs no `@keyframes` of its own, and `prefers-reduced-motion` stops it. The splash loops gently around an empty, still centre for the Phase 1 logo; the handoff's full 5-second splash sequence (`splash/source/*.jsx`) remains a front-end job.
 
 ## Using one
 
@@ -33,13 +33,13 @@ The regions are the ones that occasion is scheduled for — Christmas: Nordics, 
 
 ## Asking the agent for it
 
-HDW does not accept an empty rework, and the ticket context alone says the artwork "comes from Maureen" without saying it exists, so the agent may stop and ask for it. Send this rework — plain words, nothing technical; it was tested locally against the real design-creation pipeline (2026-11-30) and gave all seven frames, all three surfaces, the artwork and its motion, with nothing blocking:
+HDW does not accept an empty rework, and the ticket context alone says the artwork "comes from Maureen" without saying it exists, so the agent may stop and ask for it. Send this rework — plain words, nothing technical; it was tested locally against the real design-creation pipeline (2026-11-30): two pages — Splash screen (new) and Dashboard (on its master) — seven frames each, the artwork and its motion, the banner below the search bar, nothing blocking:
 
 ```text
-Maureen's occasion artwork is ready in the design system: Christmas for Nordics, UKI, CE and NA, Lunar New Year for APAC, and Thanksgiving for NA. Show it on the splash screen, the greeting banner and the sidebar, one frame per occasion and region. Keep the logo as it is, let the splash artwork fill the whole splash, and leave review notes out of the page.
+Maureen's occasion artwork is ready in the design system: Christmas for Nordics, UKI, CE and NA, Lunar New Year for APAC, and Thanksgiving for NA. The impacted pages are: Splash screen, Dashboard. On the Dashboard, put the greeting banner directly below the search bar, and the seasonal badge on the active side menu item. Show one frame per occasion and region on each page. Keep the logo as it is, let the splash artwork fill the whole splash, and leave review notes out of the page.
 ```
 
-Do not paste token names, sizes, CSS or state lists into a rework: the agent reads a rework as TOP PRIORITY over the ticket, and a long technical one made it lose the ticket's impacted pages (the page came out named after the brief's heading). For later changes, use a refine and say only what should change.
+Name pages plainly ("Splash screen", not "Splash screen (new page)": the agent matched that to the login page). Do not paste token names, sizes, CSS or state lists into a rework: the agent reads a rework as TOP PRIORITY over the ticket, and a long technical one made it lose the ticket's impacted pages (the page came out named after the brief's heading). For later changes, use a refine and say only what should change.
 
 ## Changing an asset
 
