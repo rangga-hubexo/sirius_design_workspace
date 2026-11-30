@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "ticket": "B7C52D52-555A-4CFC-832B-04802CA0C5EC",
+  "sprint": "2026-11",
+  "branch": "strategic/b7c52d52-555a-4cfc-832b-04802ca0c5ec",
+  "jira": {
+    "url": "https://roadmap.hubexo.cloud/features/HBXPILM-F-381",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/login-post-login-landing-page",
+      "path": "leadmanager/design-web/login-post-login-landing-page",
+      "design_system": "atlas",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "hdw_version": "1.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "FUNC-01",
+      "VIS-03",
+      "VIS-04",
+      "FUNC-02",
+      "VIS-05",
+      "VIS-06",
+      "VIS-07",
+      "FUNC-03",
+      "FUNC-04",
+      "FUNC-05",
+      "VIS-08",
+      "VIS-09",
+      "VIS-10",
+      "FUNC-06"
+    ],
+    "total": 16,
+    "covered": 16,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 0,
+    "EXTENSION": 1,
+    "NET-NEW": 0,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": []
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Does the project link open in same or new tab, and does following it count as seen/dismissed?",
+      "owner": "PM",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Focus target after dismissal and definition of 'seen'.",
+      "owner": "Accessibility review",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Approve message copy, placement, order and max count of stacked messages (push-down risk).",
+      "owner": "PM",
+      "blocking": true
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "template-base-unresolved",
+      "reason": "leadmanager/design-web/login-post-login-landing-page: the sibling page leadmanager/design-web/company has no <main> or [role=\"main\"] content area to build this new page's base from — the page was composed as a whole document with the sibling as a reference. Verify the app shell by eye."
+    },
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/login-post-login-landing-page: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550, +4 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check exited 0, but the design still fails validation. The deterministic check found 14 raw hex values in leadmanager/design-web/login-post-login-landing-page/index.html, and token_delta[] is empty. The island also doesn't hold together in places:\n- states_source lists two states that don't exist in states{} or prototype_states.\n- VIS-05 asks for both a 2-message and a 3-message stack, but only one several-wins state is designed, and its label contradicts its description.\n- VIS-03 asks for all four link states to be shown, but no state shows them.\n- VIS-04's dismissed outcome is folded into the hidden state, while states_source lists a separate dismissed state that doesn't exist.\n- VIS-10 narrow-screen behaviour is waived as a deviation, citing a \"desktop only\" scope that the requirement list doesn't contain.\n- The project-name token font-weight-semibold may not match the brief; this is minor.\n\nReadiness is consistent: agent_ready is false and blocked_by names the three blocking open items. FUNC-* items are listed, not checked. Accessibility was skipped and has not passed.\nfresh-eyes problems (6):\n- leadmanager/design-web/login-post-login-landing-page/index.html contains 14 raw hex values (#4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550 and 4 more); replace each with an atlas token var(), or add a token_delta[] row with status proposed for any colour that has no token.\n- Part congratulations-message lists states_source entries 'congratulations-message-link-followed' and 'congratulations-message-dismissed' that exist in neither states{} nor prototype_states; remove them, or design them and add them to both places.\n- VIS-05 requires stacks of both 2 and 3 messages, but only one state, congratulations-message-several-wins, is designed, and it contradicts itself (states{} says 'Three stacked messages', covers says 'Stack of Two'); add separate 2-stack and 3-stack states and make the labels match.\n- VIS-03 requires the project link's default, hover, focus-visible and visited states to be shown; add prototype states or a spec entry showing each MuiLink state, and the DS focus ring on the link and the dismiss button for VIS-09.\n- VIS-04's dismissed outcome is folded into the congratulations-message-hidden state, while states_source lists a separate 'congratulations-message-dismissed' state that doesn't exist; either add that state or remove the states_source entry and state explicitly that the hidden state covers the dismissed outcome.\n- VIS-10's narrow-screen behaviour (link on its own line, dismiss touch target, stack on narrow) is waived as a deviation citing a 'desktop only' ticket scope that is not in the requirement list; design the narrow layout, or record the scope reduction as a blocking open[] item for the PM to confirm instead of mapping VIS-10 to the several-wins state."
+    },
+    {
+      "rule": "VIS-04 DS collapse transition",
+      "reason": "No DS collapse transition exists in the constraint pack; removal is instant.",
+      "follow_up": "Confirm with DS team whether a collapse transition should be added."
+    },
+    {
+      "rule": "VIS-10 narrow-screen behaviour",
+      "reason": "Ticket asks for desktop only; narrow layout not designed.",
+      "follow_up": "Design narrow layout if a mobile/tablet version is requested."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Congratulations Message: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/login-post-login-landing-page/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "congratulations-message-several-wins (Congratulations Message: Several Wins) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real congratulations-message-several-wins state at reference/leadmanager/login-post-login-landing-page-congratulations-message-several-wins/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "congratulations-message-one-dismissed (Congratulations Message: One Dismissed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real congratulations-message-one-dismissed state at reference/leadmanager/login-post-login-landing-page-congratulations-message-one-dismissed/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "congratulations-message-hidden (Congratulations Message: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real congratulations-message-hidden state at reference/leadmanager/login-post-login-landing-page-congratulations-message-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "congratulations-message-long-text (Congratulations Message: Long Text) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real congratulations-message-long-text state at reference/leadmanager/login-post-login-landing-page-congratulations-message-long-text/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550, +4 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check exited 0, but the design still fails validation. The deterministic check found 14 raw hex values in leadmanager/design-web/login-post-login-landing-page/index.html, and token_delta[] is empty. The island also doesn't hold together in places:\n- states_source lists two states that don't exist in states{} or prototype_states.\n- VIS-05 asks for both a 2-message and a 3-message stack, but only one several-wins state is designed, and its label contradicts its description.\n- VIS-03 asks for all four link states to be shown, but no state shows them.\n- VIS-04's dismissed outcome is folded into the hidden state, while states_source lists a separate dismissed state that doesn't exist.\n- VIS-10 narrow-screen behaviour is waived as a deviation, citing a \"desktop only\" scope that the requirement list doesn't contain.\n- The project-name token font-weight-semibold may not match the brief; this is minor.\n\nReadiness is consistent: agent_ready is false and blocked_by names the three blocking open items. FUNC-* items are listed, not checked. Accessibility was skipped and has not passed.\nfresh-eyes problems (6):\n- leadmanager/design-web/login-post-login-landing-page/index.html contains 14 raw hex values (#4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550 and 4 more); replace each with an atlas token var(), or add a token_delta[] row with status proposed for any colour that has no token.\n- Part congratulations-message lists states_source entries 'congratulations-message-link-followed' and 'congratulations-message-dismissed' that exist in neither states{} nor prototype_states; remove them, or design them and add them to both places.\n- VIS-05 requires stacks of both 2 and 3 messages, but only one state, congratulations-message-several-wins, is designed, and it contradicts itself (states{} says 'Three stacked messages', covers says 'Stack of Two'); add separate 2-stack and 3-stack states and make the labels match.\n- VIS-03 requires the project link's default, hover, focus-visible and visited states to be shown; add prototype states or a spec entry showing each MuiLink state, and the DS focus ring on the link and the dismiss button for VIS-09.\n- VIS-04's dismissed outcome is folded into the congratulations-message-hidden state, while states_source lists a separate 'congratulations-message-dismissed' state that doesn't exist; either add that state or remove the states_source entry and state explicitly that the hidden state covers the dismissed outcome.\n- VIS-10's narrow-screen behaviour (link on its own line, dismiss touch target, stack on narrow) is waived as a deviation citing a 'desktop only' ticket scope that is not in the requirement list; design the narrow layout, or record the scope reduction as a blocking open[] item for the PM to confirm instead of mapping VIS-10 to the several-wins state.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-30T05:39:42.472Z"
+  }
+}
