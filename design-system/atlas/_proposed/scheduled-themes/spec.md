@@ -69,6 +69,9 @@ Sidebar states are unchanged from Default, so their contrast is Default's. Splas
 2. Inline each SVG in the page (pages are self-contained and do not link into `design-system/`).
 3. Classify the three parts `EXTENSION` of the Phase 1 surfaces and point `component` at `design-system/atlas/_proposed/scheduled-themes/`.
 4. Do not redraw, recolour or crop the artwork, and do not draw artwork for a cell the matrix marks Default.
+5. **The page shows the three surfaces and nothing else.** Each frame is the splash, the greeting banner and the sidebar as a user would see them. Do not write requirement text, region chips, state samples (`resting` / `hover` / `selected` / `keyboard focus`) or explanatory notes into the page to show that a requirement is met — that is review commentary, not product UI. The matrix, the fallback rules (asset failed, theme expired, switch off), the contrast results and the "desktop only" scope go in the handoff island (`requirements`, `parts[].states`, `tier_locks`, `open[]`), and a requirement with nothing of its own to show gets no element and no `data-req` in the page.
+6. A frame shows only its own region. Do not list all five regions on every frame.
+7. Sidebar states are shown on the rail itself (hover, selected and keyboard focus on a real item), never as labelled sample chips somewhere else on the page.
 
 ## Still open (not answered by this folder)
 
