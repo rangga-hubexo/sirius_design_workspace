@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "approved",
-  "ticket": null,
-  "branch": "fix/ds-component-layer-instances",
-  "updated": "2026-11-17",
+  "ticket": "5dfc73f3-9f8b-4117-aa55-ccaa300b9371",
+  "branch": "strategic/abd3a151-c4cd-494c-9f56-23b3fe4115ee",
+  "updated": "2026-11-30",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -234,19 +234,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   },
   "requirements": [
     {
-      "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render of index.html matches reference/leadmanager/saved-search-core-anz/ — measured 0.101% pixel delta at seed time (verify-report.json, passed)."
+      "id": "VIS-14",
+      "statement": "Saved searches keeps its existing owner column and shows the successor's name and avatar for reassigned items; no new column.",
+      "acceptance": "The successor appears in the existing owner column; the column count is unchanged."
     },
     {
-      "id": "VIS-02",
-      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 1708 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "id": "FUNC-08",
+      "statement": "Reassigned items are owned by the successor, archived items are archived, kept items stay with their current owner; alerts and shared items keep working.",
+      "acceptance": "See the Jira AC: 'Given ownership changes, then alerts and shared items keep working.'"
     },
     {
-      "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+      "id": "VIS-15",
+      "statement": "Responsive behaviour is not applicable on this page.",
+      "acceptance": "n/a: the ticket does not ask for a mobile or tablet version."
     }
   ],
   "overview": {
@@ -321,6 +321,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Muitypography nowrap",
         "classification": "REUSE",
         "trigger": "11 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "saved-searches",
+        "callout": 11,
+        "name": "Saved searches list – owner after handover",
+        "classification": "EXTENSION",
+        "trigger": "Visible on page load; owner value changes after a handover is applied or auto-applied."
       }
     ]
   },
@@ -372,7 +379,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-2",
@@ -421,7 +429,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-sizeMedium\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-3",
@@ -465,7 +474,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-body\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-4",
@@ -514,7 +524,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTableCell-alignCenter\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-5",
@@ -564,55 +575,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
-    },
-    {
-      "id": "part-6",
-      "callout": 6,
-      "name": "Muiiconbutton sizesmall",
-      "classification": "REUSE",
-      "component": "atlas/MuiIconButton-sizeSmall",
-      "change": "None — seeded from production. 52 instance(s) of data-slot=\"MuiIconButton-sizeSmall\" on this page; the governed role is in components/atlas.css.",
-      "spec": [
-        {
-          "prop": "size",
-          "value": "26 × 26px",
-          "token": null,
-          "note": "measured on the first visible instance"
-        },
-        {
-          "prop": "color",
-          "value": "rgba(0, 0, 0, 0.54)",
-          "token": null,
-          "note": "no token in the build holds this value — the measurement is the contract"
-        },
-        {
-          "prop": "border-radius",
-          "value": "50%",
-          "token": "--radius-full"
-        },
-        {
-          "prop": "type",
-          "value": "15.75px / 400",
-          "token": null,
-          "note": "no token holds this size"
-        },
-        {
-          "prop": "padding",
-          "value": "3px 3px 3px 3px",
-          "token": null,
-          "note": "measured"
-        }
-      ],
-      "states": {
-        "captured": "base plus the states in reference/leadmanager/saved-search-core-anz/states.json"
       },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiIconButton-sizeSmall\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      "states_source": {}
     },
     {
       "id": "part-7",
@@ -650,7 +614,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-8",
@@ -688,7 +653,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTableRow-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-9",
@@ -726,7 +692,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-10",
@@ -764,6 +731,51 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "saved-searches",
+      "callout": 11,
+      "name": "Saved searches list – owner after handover",
+      "classification": "EXTENSION",
+      "component": "atlas/MuiTableRow-root",
+      "change": "The existing owner column on saved-search rows shows the successor's avatar and name for reassigned saved searches. No new column is added.",
+      "spec": [
+        {
+          "prop": "owner cell",
+          "value": "Existing owner cell shows a MuiAvatar plus the successor's full name for reassigned rows",
+          "token": null
+        },
+        {
+          "prop": "avatar",
+          "value": "Circular avatar, existing size used in the owner cell",
+          "token": "radius-full"
+        },
+        {
+          "prop": "kept/failed rows",
+          "value": "Keep their current owner unchanged",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Reassigned rows show the successor in the existing owner column; other rows keep their current owner."
+      },
+      "copy": {
+        "owner_example": "Successor's full name (from the handover)"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "existing Saved Searches table component (apps/leadmanager)",
+        "rules": "Read owner from the saved search record; there is no handover-specific UI on this page.",
+        "action": "extend"
+      },
+      "trigger": "Visible on page load; owner value changes after a handover is applied or auto-applied.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        }
       }
     }
   ],
@@ -786,6 +798,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
+      "changes": [
+        "Saved searches: the existing owner column shows the successor's avatar and name for reassigned saved searches (VIS-14, FUNC-08); no new column added.",
+        "Opened a question about a 'Handed over from…' marker (OPEN-1)."
+      ],
+      "version": "1.1.0",
+      "ticket": "5dfc73f3-9f8b-4117-aa55-ccaa300b9371",
+      "date": "2026-11-30"
+    },
+    {
       "version": "1.0.0",
       "ticket": null,
       "date": "2026-11-17",
@@ -801,13 +822,27 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "No raw hex / every governed colour resolves to a atlas token",
       "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 1708 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Saved Search: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/saved-search/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-6."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-4, part-8.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "None open at seed time.",
-      "owner": "design",
+      "label": "Should reassigned saved searches show a 'Handed over from…' marker, and if so, what does it say?",
+      "owner": "ticket author",
       "blocking": false
     }
   ],
@@ -816,7 +851,28 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "at": "2026-11-16T18:09:20Z",
     "content_sha256": "7a5efd3797819003e548290e3e161a17a28c7d9ebd36a5eda26a22637702f676",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  }
+  },
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Saved Search: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "saved-searches": "default"
+      },
+      "req": [
+        "VIS-14",
+        "FUNC-08"
+      ],
+      "open": null,
+      "covers": [
+        "Ownership Handed Over"
+      ]
+    }
+  ]
 }
 </script>
 
