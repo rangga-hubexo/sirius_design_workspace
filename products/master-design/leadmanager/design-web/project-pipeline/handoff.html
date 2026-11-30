@@ -215,9 +215,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "approved",
-  "ticket": "5dfc73f3-9f8b-4117-aa55-ccaa300b9371",
+  "ticket": "4ce9f642-2d6d-4d07-8f36-a605a10ab0cf",
   "branch": "strategic/abd3a151-c4cd-494c-9f56-23b3fe4115ee",
   "updated": "2026-11-30",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
@@ -235,18 +235,68 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render matches the reference capture."
+      "statement": "Full-width card below the project summary that matches the page's card style, with a title and helper-text header, a 1px divider and a divided read-only entry list.",
+      "acceptance": "Card sits below the summary and above notes/activity, matches the card style, and has no edit/reply/delete controls and no new colour."
     },
     {
       "id": "VIS-02",
-      "statement": "Every governed colour resolves to an atlas token.",
-      "acceptance": "PARTIALLY MET; see deviations."
+      "statement": "Two-line entry: optional icon, author · date on line 1, content on line 2; long notes clamp to about 3 lines with 'show more'.",
+      "acceptance": "Entry shows author · date then content; long notes clamp with an inline show more link."
     },
     {
       "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket ACs."
+      "statement": "Each entry shows only the author, the date and the note text or activity type.",
+      "acceptance": "See the Jira AC: only the author, date and note text/activity type are shown per entry."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Only entries inside the recent period are listed, newest first, and the period is shown in the helper text.",
+      "acceptance": "See the Jira AC: older entries are excluded, the newest is first, and the period appears in the helper text."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Without a handover the card is removed entirely.",
+      "acceptance": "No gap or placeholder is left."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Users in a different account never see the section.",
+      "acceptance": "See the Jira AC: the section is never rendered for them."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Empty state keeps the header and shows 'No earlier notes or activity' centred.",
+      "acceptance": "Header kept; centred secondary-colour copy; no illustration or CTA."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "A 'Former user' grey pill appears beside the author on each entry and in the helper text.",
+      "acceptance": "Pill tags are shown and names and content are unchanged."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Private notes come in two variants: excluded (default) and included with a lock icon.",
+      "acceptance": "Both variants are provided and the included one shows a lock icon beside the date."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Loading shows the header plus 3 two-line skeleton rows.",
+      "acceptance": "Header plus 3 skeleton rows."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Narrow-screen wrapping.",
+      "acceptance": "n/a: the ticket does not ask for a mobile or tablet version."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Lite and Core get the same section design.",
+      "acceptance": "Lite and Core show an identical section."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "Record when a handed-over project is opened with history shown, split by tier, role and region.",
+      "acceptance": "See the Jira AC: the event is recorded with the tier, role and region splits."
     },
     {
       "id": "VIS-14",
@@ -343,6 +393,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Project pipeline table — owner column after handover",
         "classification": "REUSE",
         "trigger": "Visible on page load once a handover has reassigned pipeline items."
+      },
+      {
+        "part": "previous-notes",
+        "callout": 12,
+        "name": "Previous user's notes and activity section",
+        "classification": "NET-NEW",
+        "trigger": "Shown on page load only to the successor on a project handed over to them within the same account."
       }
     ]
   },
@@ -853,6 +910,120 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "ref": null
         }
       }
+    },
+    {
+      "id": "previous-notes",
+      "callout": 12,
+      "name": "Previous user's notes and activity section",
+      "classification": "NET-NEW",
+      "component": "_proposed/previous-owner-history-card",
+      "change": "New read-only full-width card below the project summary listing the previous user's recent notes and activity, newest first.",
+      "spec": [
+        {
+          "prop": "placement",
+          "value": "Full-width card in the main content column, directly below the project summary and above any notes/activity area.",
+          "token": null
+        },
+        {
+          "prop": "surface",
+          "value": "Same card container, radius, border and padding as the other cards on the page.",
+          "token": "shadow-card"
+        },
+        {
+          "prop": "title",
+          "value": "Page's existing section-heading size and weight.",
+          "token": "font-size-subtitle2"
+        },
+        {
+          "prop": "helper text",
+          "value": "One line in secondary text colour under the title.",
+          "token": "color-grey-text"
+        },
+        {
+          "prop": "divider",
+          "value": "1px divider below the header and a light divider between entries.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "entry line 1",
+          "value": "Optional note/activity icon at far left, author in regular weight primary colour, then · date in secondary colour.",
+          "token": "font-weight-regular"
+        },
+        {
+          "prop": "entry line 2",
+          "value": "Note text in body size clamped to about 3 lines with inline 'show more', or activity type as a plain label.",
+          "token": "font-size-body1"
+        },
+        {
+          "prop": "entry spacing",
+          "value": "Even vertical spacing matching other lists on the page.",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "former-user tag",
+          "value": "Pill, grey background, small text.",
+          "token": "radius-pill"
+        },
+        {
+          "prop": "controls",
+          "value": "Read-only: no edit, reply or delete controls; no new colour.",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Title, helper 'From Jane Smith · last 90 days', entries newest first mixing notes and activities, one long note clamped with 'show more'; private notes omitted.",
+        "previous-notes-hidden": "Card not rendered; layout collapses with no gap or placeholder (also other-account users).",
+        "previous-notes-empty": "Header kept; list replaced by centred secondary-colour 'No earlier notes or activity' with padding of about two entry rows; no illustration or CTA.",
+        "previous-notes-former-user": "'Former user' grey pill beside the author on each entry and in the helper text; names and content unchanged.",
+        "previous-notes-private-included": "Private notes listed with the library lock icon beside the date.",
+        "previous-notes-loading": "Header, then 3 two-line skeleton rows in the existing skeleton style."
+      },
+      "copy": {
+        "title": "Notes and activity from the previous owner",
+        "helper": "From Jane Smith · last 90 days",
+        "activity_types": "Call logged | Status changed | Email sent",
+        "show_more": "show more",
+        "date_example": "12 Mar 2025",
+        "empty": "No earlier notes or activity",
+        "former_user_tag": "Former user"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Pipeline project details component (pages/ProjectPipeline)",
+        "rules": "Render only for the successor on a handed-over project in the same account; entries within the period, newest first; record the history-shown event split by tier, role and region (FUNC-04).",
+        "action": null
+      },
+      "trigger": "Shown on page load only to the successor on a project handed over to them within the same account.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "previous-notes-hidden": {
+          "from": "designed",
+          "ref": null
+        },
+        "previous-notes-empty": {
+          "from": "designed",
+          "ref": null
+        },
+        "previous-notes-former-user": {
+          "from": "designed",
+          "ref": null
+        },
+        "previous-notes-private-included": {
+          "from": "designed",
+          "ref": null
+        },
+        "previous-notes-loading": {
+          "from": "designed",
+          "ref": null
+        },
+        "previous-user-notes-expanded": {
+          "from": "designed",
+          "ref": null
+        }
+      }
     }
   ],
   "token_delta": [],
@@ -886,6 +1057,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
+        "Added the previous-notes section (VIS-01, VIS-02, FUNC-01, FUNC-02): a read-only card below the project summary showing the previous user's notes and activity, newest first.",
+        "Designed the hidden (VIS-03, FUNC-03), empty (VIS-04), former-user (VIS-05), private-included (VIS-06) and loading (VIS-07) states.",
+        "Recorded VIS-08 as n/a (desktop only) and VIS-09/FUNC-04 as having the same design for Lite and Core with no visible UI."
+      ],
+      "version": "1.2.0",
+      "ticket": "4ce9f642-2d6d-4d07-8f36-a605a10ab0cf",
+      "date": "2026-11-30"
+    },
+    {
+      "changes": [
         "Added the pipeline part: after a handover is applied, the existing owner column shows the successor for reassigned items (VIS-14, FUNC-08). No new column was added.",
         "Recorded the 'Handed over from…' marker as open question OPEN-1."
       ],
@@ -912,8 +1093,33 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "default (Project Pipeline: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Previous Notes: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/project-pipeline/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "previous-notes-hidden (Previous Notes: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real previous-notes-hidden state at reference/leadmanager/project-pipeline-previous-notes-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "previous-notes-empty (Previous Notes: Empty) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real previous-notes-empty state at reference/leadmanager/project-pipeline-previous-notes-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "previous-notes-former-user (Previous Notes: Former User) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real previous-notes-former-user state at reference/leadmanager/project-pipeline-previous-notes-former-user/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "previous-notes-private-included (Previous Notes: Private Included) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real previous-notes-private-included state at reference/leadmanager/project-pipeline-previous-notes-private-included/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "previous-notes-loading (Previous Notes: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real previous-notes-loading state at reference/leadmanager/project-pipeline-previous-notes-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "part-untagged",
@@ -924,8 +1130,32 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Should reassigned pipeline items show a 'Handed over from…' marker, and if so what does it look like?",
+      "label": "Should reassigned pipeline items show a 'Handed over from…' marker? Also: is the long-note clamp of about 3 lines with an inline 'show more' confirmed?",
       "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "What should the section show when the history fails to load?",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "How many entries are shown before the cut-off, and is it a show more link or a scroll inside the card?",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Confirm the 'recent' period (last 90 days), the included activity types, the private-note handling (Legal check) and the 'Former user' state.",
+      "owner": "product manager",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "Does the app already render a project details card to host this section, or is it new? (fe_mapping.action is unknown)",
+      "owner": "FE lead",
       "blocking": false
     }
   ],
@@ -939,21 +1169,102 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "prototype_states": [
     {
       "id": "default",
-      "label": "Project Pipeline: Default",
+      "label": "Previous Notes: Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "pipeline": "default"
+        "pipeline": "default",
+        "previous-notes": "default"
       },
       "req": [
-        "VIS-14",
-        "FUNC-08"
+        "VIS-01",
+        "VIS-02",
+        "FUNC-01",
+        "FUNC-02"
       ],
       "open": null,
       "covers": [
-        "Successor As Owner"
+        "Successor As Owner",
+        "Section Shown",
+        "Newest First",
+        "Private Excluded"
       ]
+    },
+    {
+      "id": "previous-notes-hidden",
+      "label": "Previous Notes: Hidden",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "previous-notes": "previous-notes-hidden"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-03"
+      ],
+      "open": null,
+      "covers": [
+        "Not Handed Over",
+        "Other Account"
+      ]
+    },
+    {
+      "id": "previous-notes-empty",
+      "label": "Previous Notes: Empty",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "previous-notes": "previous-notes-empty"
+      },
+      "req": [
+        "VIS-04"
+      ],
+      "open": null
+    },
+    {
+      "id": "previous-notes-former-user",
+      "label": "Previous Notes: Former User",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "previous-notes": "previous-notes-former-user"
+      },
+      "req": [
+        "VIS-05"
+      ],
+      "open": null
+    },
+    {
+      "id": "previous-notes-private-included",
+      "label": "Previous Notes: Private Included",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "previous-notes": "previous-notes-private-included"
+      },
+      "req": [
+        "VIS-06"
+      ],
+      "open": null
+    },
+    {
+      "id": "previous-notes-loading",
+      "label": "Previous Notes: Loading",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "previous-notes": "previous-notes-loading"
+      },
+      "req": [
+        "VIS-07"
+      ],
+      "open": null
     }
   ]
 }
