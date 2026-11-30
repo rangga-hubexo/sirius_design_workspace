@@ -225,16 +225,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "blocked_by": [
       "OPEN-1",
       "OPEN-2",
-      "OPEN-3"
+      "OPEN-3",
+      "OPEN-5"
     ],
     "unfilled_slots": [
-      "approved message copy"
+      "approved message copy",
+      "confetti asset file"
     ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Inline non-modal success message at the top of main content, under the global header, above the first content block, pushing content down; icon, emphasised project name, project link, top-right dismiss; same for all roles and tiers.",
+      "statement": "Inline non-modal success message at the top of main content, under the global header, above the first content block, pushing content down; icon, emphasised project name, project link, top-right dismiss, confetti; same for all roles and tiers.",
       "acceptance": "Single-win state shows the inline success message with icon, emphasised project name, link and top-right dismiss; no backdrop or focus trap; with no unseen win the page is unchanged."
     },
     {
@@ -269,8 +271,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-08",
-      "statement": "~120-character project name wraps without truncation; icon on first line; dismiss pinned top-right; link and dismiss usable.",
-      "acceptance": "Long-text variant wraps fully and stays usable."
+      "statement": "Project name wraps rather than truncates; icon stays on the first line; dismiss pinned top-right. Rework override: the long-text (~120-character project name) variant is never built or shown.",
+      "acceptance": "Wrap rule respected for standard names; no long-text variant appears anywhere in the design."
     },
     {
       "id": "VIS-09",
@@ -281,6 +283,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "VIS-10",
       "statement": "Message spans the main content width aligned to the content grid. Only the desktop version is built; the ticket does not ask for a mobile or tablet version.",
       "acceptance": "Desktop message is full content width on the grid; narrow layout not applicable."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Rework: confetti from the existing design assets accompanies the congratulations message when it appears; it must not block use or cover content/controls and respects reduced motion; the long-text version is never used.",
+      "acceptance": "Message includes confetti from the assets, non-blocking, off for reduced motion; no long-text variant."
     },
     {
       "id": "FUNC-01",
@@ -326,12 +333,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Congratulations message",
       "classification": "EXTENSION",
       "component": "MuiAlert-standardSuccess",
-      "variant": "success standard with inline link and close action; stackable",
-      "change": "Inline, non-modal success Alert at the top of main content, one per matched unseen win; absent when there is none.",
+      "variant": "success standard with inline link, close action and confetti; stackable",
+      "change": "Inline, non-modal success Alert at the top of main content, one per matched unseen win, with confetti from the assets on appearance; absent when there is none. The long-text variant is removed per rework.",
       "spec": [
         {
           "prop": "placement",
-          "value": "Full content width at the very top of main content, under the global header, above the first existing block; pushes content down (proposed, not approved).",
+          "value": "Full content width at the top of main content, under the global header, above the first existing block; pushes content down (proposed, not approved).",
           "token": null
         },
         {
@@ -351,7 +358,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "project name",
-          "value": "Emphasised weight; wraps, never truncated (no noWrap).",
+          "value": "Emphasised weight; wraps, never truncated (no noWrap). Only standard-length project names are used.",
           "token": "font-weight-semibold"
         },
         {
@@ -361,17 +368,22 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "dismiss",
-          "value": "MuiIconButton-sizeMedium with close icon pinned top-right; DS focus ring (Mui-focusVisible); minimum touch target.",
+          "value": "MuiIconButton-sizeMedium with close icon pinned top-right; DS focus ring (Mui-focusVisible); minimum touch target; no undo.",
+          "token": null
+        },
+        {
+          "prop": "confetti",
+          "value": "Existing confetti asset plays once over the message when it appears; pointer-events none, never covers content or controls; off under prefers-reduced-motion.",
           "token": null
         },
         {
           "prop": "stack",
-          "value": "Two and three self-contained messages stacked; each has its own icon, text, link and dismiss; no dismiss-all.",
+          "value": "Two and three self-contained messages stacked; each has its own icon, text, link, dismiss and confetti; no dismiss-all.",
           "token": "spacing-2"
         },
         {
-          "prop": "long name",
-          "value": "~120-character project name wraps onto extra lines; icon stays on first line, dismiss stays top-right.",
+          "prop": "dismiss behaviour",
+          "value": "Dismissing removes only that message; the gap closes and content moves up; instant removal as no DS collapse transition exists.",
           "token": null
         },
         {
@@ -381,13 +393,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "default": "One message: icon, \"Congratulations! Your company has been appointed on [Project name].\" with emphasised name, \"View project\" link, top-right dismiss.",
-        "congratulations-message-several-wins": "Stack of two and of three complete messages, full width, small gap, each with own project link and dismiss.",
-        "congratulations-message-hidden": "Message region absent, no placeholder or space; page as today. Also covers seen-not-dismissed next login, other company, pre-launch win, and a single message after dismissal.",
-        "congratulations-message-long-text": "~120-character project name wraps without truncation; link and dismiss visible and usable.",
-        "congratulations-message-dismissed": "Message removed, content below moves up, no undo; with a single message it matches the Hidden state.",
-        "congratulations-message-one-dismissed": "From the stack: only the dismissed message is removed, the others close up the gap and keep their links; no dismiss-all.",
-        "congratulations-message-link-followed": "Link shows standard text-link states and goes to the project page; same/new tab and seen/dismissed effect not asserted."
+        "default": "One message: trophy icon, \"Congratulations! Your company has been appointed on [Project name].\" with emphasised name, \"View project\" link, top-right dismiss, confetti from the assets.",
+        "congratulations-message-several-wins": "Stack of two and of three complete messages, full width, small gap, each with own project link, dismiss and confetti; no dismiss-all.",
+        "congratulations-message-hidden": "Message region absent, no placeholder or space; page as today. Also covers no matched win, seen-not-dismissed next login, other company and pre-launch win."
       },
       "copy": {
         "message": "Congratulations! Your company has been appointed on [Project name].",
@@ -398,9 +406,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "MuiAlert-based CongratulationsMessage component on the post-login landing page",
-        "rules": "Render nothing when no eligible win; one Alert per matched, unseen, post-launch win of the user's own company, keyed by project id for shown/clicked/dismissed events split by tier, role and flag group.",
+        "rules": "Render nothing when no eligible win; one Alert per matched, unseen, post-launch win of the user's own company, keyed by project id for shown/clicked/dismissed events split by tier, role and flag group; confetti is decorative, non-interactive and skipped for reduced motion.",
         "action": "create"
       },
+      "trigger": "Shown on landing page load when the user's company has at least one matched, unseen, post-launch win.",
       "states_source": {
         "default": {
           "from": "designed",
@@ -414,19 +423,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "designed",
           "ref": null
         },
-        "congratulations-message-long-text": {
+        "congratulations-message-dismiss": {
           "from": "designed",
           "ref": null
         },
-        "congratulations-message-dismissed": {
+        "congratulations-message-dismiss-one-of-several": {
           "from": "designed",
           "ref": null
         },
-        "congratulations-message-one-dismissed": {
-          "from": "designed",
-          "ref": null
-        },
-        "congratulations-message-link-followed": {
+        "congratulations-message-project-link": {
           "from": "designed",
           "ref": null
         }
@@ -438,10 +443,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied Rework comment \"Retry\": recomposed the island from the current worksheet and requirements.",
-        "Realigned requirements to the handed VIS-01..VIS-10 and FUNC-01..FUNC-05 ids; the earlier FUNC numbering did not match.",
-        "Congratulations message part: added stack, long-name, accessibility and dismiss specs; states now follow the worksheet (default, several-wins, hidden, long-text) plus the dismissed, one-dismissed and link-followed interactions.",
-        "Removed the hand-authored state-designed-no-capture deviations (generated automatically) and added a non-blocking open question for the accessibility level."
+        "Applied Rework comment \"Refine: Never use the 'long text' version. Also, add in confetti from the assets\": removed the long-text state and the ~120-character project-name variant everywhere.",
+        "Added confetti from the design assets to the congratulations message (VIS-11): non-blocking, decorative, off for reduced motion, on every message in a stack.",
+        "States now follow the worksheet exactly: default, several wins (stack of 2 and 3) and hidden; dismissed, one-dismissed and link-followed are interactions, not states.",
+        "Reworded VIS-08 as the wrap rule only and added VIS-11; added a deviation for the ungoverned confetti effect and an open question for the confetti asset file."
       ],
       "version": "0.1.0",
       "ticket": "b7c52d52-555a-4cfc-832b-04802ca0c5ec",
@@ -465,6 +470,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "DS owner to confirm this composition or add a dismissible-alert variant."
     },
     {
+      "rule": "VIS-11 confetti effect component",
+      "reason": "No governed component covers a decorative animated overlay; the confetti asset is layered over the Alert as a non-interactive effect.",
+      "follow_up": "DS owner to confirm the confetti placement and animation pattern and whether it becomes a governed component."
+    },
+    {
       "rule": "state-designed-no-capture",
       "reason": "default (Congratulations Message: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/login-post-login-landing-page/ (with a passing verify-report.json) and re-anchor it as `captured`."
@@ -478,11 +488,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "state-designed-no-capture",
       "reason": "congratulations-message-hidden (Congratulations Message: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real congratulations-message-hidden state at reference/leadmanager/login-post-login-landing-page-congratulations-message-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "congratulations-message-long-text (Congratulations Message: Long Text) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real congratulations-message-long-text state at reference/leadmanager/login-post-login-landing-page-congratulations-message-long-text/ (with a passing verify-report.json) and re-anchor it as `captured`."
     }
   ],
   "open": [
@@ -509,6 +514,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "label": "Which accessibility level (per the epic) the message must meet.",
       "owner": "Accessibility review",
       "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "Confetti asset: no confetti file was listed among the provided assets, so its filename, format and size are not confirmed.",
+      "owner": "Designer",
+      "blocking": true
     }
   ],
   "branch": "strategic/b7c52d52-555a-4cfc-832b-04802ca0c5ec",
@@ -528,7 +539,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "VIS-01",
         "VIS-02",
         "VIS-03",
-        "VIS-09"
+        "VIS-04",
+        "VIS-09",
+        "VIS-11"
       ],
       "open": null,
       "covers": [
@@ -545,7 +558,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "congratulations-message": "congratulations-message-several-wins"
       },
       "req": [
-        "VIS-05"
+        "VIS-05",
+        "VIS-06",
+        "VIS-11"
       ],
       "open": null,
       "covers": [
@@ -575,20 +590,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "Other Company",
         "Pre-Launch Win"
       ]
-    },
-    {
-      "id": "congratulations-message-long-text",
-      "label": "Congratulations Message: Long Text",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "congratulations-message": "congratulations-message-long-text"
-      },
-      "req": [
-        "VIS-08"
-      ],
-      "open": null
     }
   ]
 }
