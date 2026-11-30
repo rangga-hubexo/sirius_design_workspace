@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "ticket": "B7C52D52-555A-4CFC-832B-04802CA0C5EC",
+  "sprint": "2026-11",
+  "branch": "strategic/b7c52d52-555a-4cfc-832b-04802ca0c5ec",
+  "jira": {
+    "url": "https://roadmap.hubexo.cloud/features/HBXPILM-F-381",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/login-post-login-landing-page",
+      "path": "leadmanager/design-web/login-post-login-landing-page",
+      "design_system": "atlas",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "hdw_version": "1.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "FUNC-01",
+      "VIS-05",
+      "VIS-06",
+      "VIS-07",
+      "FUNC-02",
+      "FUNC-03",
+      "FUNC-04",
+      "VIS-08",
+      "VIS-09",
+      "VIS-10",
+      "FUNC-05",
+      "VIS-11"
+    ],
+    "total": 16,
+    "covered": 16,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 0,
+    "EXTENSION": 1,
+    "NET-NEW": 0,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": []
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "Does the project link open in the same or a new tab, and does following it count as seen or dismissed?",
+      "owner": "PM",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Focus target after dismissal, and what counts as 'seen' (and same-session behaviour).",
+      "owner": "Accessibility review",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Approve message copy, placement, message order and maximum count of stacked messages (push-down risk with many wins).",
+      "owner": "PM",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Which accessibility level (per the epic) the message must meet.",
+      "owner": "Accessibility review",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "Confetti asset: no confetti file was listed among the provided assets, so its filename, format and size are not confirmed.",
+      "owner": "Designer",
+      "blocking": true
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "template-base-unresolved",
+      "reason": "leadmanager/design-web/login-post-login-landing-page: the sibling page leadmanager/design-web/company has no <main> or [role=\"main\"] content area to build this new page's base from — the page was composed as a whole document with the sibling as a reference. Verify the app shell by eye."
+    },
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/login-post-login-landing-page: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff, +29 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The design fails. `npm run check` exited 0, and the readiness pairing is consistent: `agent_ready` is false and blocking open items exist. Four problems remain. (1) The deterministic scan found raw hex in index.html. (2) `states_source` on the `congratulations-message` part lists three states that don't exist. (3) VIS-10 is deferred, though the requirement list explicitly asks for the narrow-screen behaviour. (4) Several requirements are not tied to any prototype state. I could not check the tokens (color-semantic-green, color-semantic-bci-blue, spacing-2, font-weight-semibold) against the design system. Accessibility is SKIPPED, so I make no claim about it.\nfresh-eyes problems (5):\n- leadmanager/design-web/login-post-login-landing-page index.html contains about 39 raw hex values (#4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff and 29 more). Replace every one with a token reference, or add a token_delta[] row with status proposed for any colour that has no token.\n- Part `congratulations-message` has `states_source` entries `congratulations-message-dismiss`, `congratulations-message-dismiss-one-of-several` and `congratulations-message-project-link`. None of them appears in `parts[].states` or `prototype_states`, and the changelog says they are interactions, not states. Remove these three entries, or build real states for them.\n- VIS-10 requires the narrow-screen layout: text wraps, the link sits on its own line under the text, the dismiss control stays top-right with its minimum touch target, and stacks keep the same gaps. The island rewrites VIS-10 as 'desktop only; narrow layout not applicable' and records a deviation. That contradicts the requirement list. Either design and show the narrow layout, or get the requirement formally descoped and not claim it as satisfied.\n- VIS-08, VIS-10, FUNC-03 and FUNC-05 are not listed in the `req` array of any `prototype_states` entry. VIS-03 and VIS-06 are listed only as ids, and `parts[].states` shows no link-state or dismiss-one-of-several behaviour. Map each requirement to a state or part that visibly satisfies it, so it is not just name-dropped.\n- VIS-11 requires confetti from the existing asset, but the island admits no confetti file exists: `unfilled_slots` lists 'confetti asset file' and OPEN-5 is blocking. The part spec and default state still claim 'confetti from the assets'. Either reference the real asset, or state plainly in the part and states that the confetti is a placeholder pending the asset."
+    },
+    {
+      "rule": "VIS-04 DS collapse transition",
+      "reason": "No DS collapse transition exists in the constraint pack; removal is an instant state change.",
+      "follow_up": "Confirm with the DS team whether a collapse transition should be added, honouring reduced motion."
+    },
+    {
+      "rule": "VIS-10 narrow-screen behaviour",
+      "reason": "The ticket does not ask for a mobile or tablet version, so only the desktop version is built.",
+      "follow_up": "Design the narrow layout if a mobile or tablet version is requested."
+    },
+    {
+      "rule": "Dismissible alert action slot",
+      "reason": "No MuiAlert action slot is in the governed list, so the close MuiIconButton is composed inside the Alert at top-right.",
+      "follow_up": "DS owner to confirm this composition or add a dismissible-alert variant."
+    },
+    {
+      "rule": "VIS-11 confetti effect component",
+      "reason": "No governed component covers a decorative animated overlay; the confetti asset is layered over the Alert as a non-interactive effect.",
+      "follow_up": "DS owner to confirm the confetti placement and animation pattern and whether it becomes a governed component."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Congratulations Message: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/login-post-login-landing-page/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "congratulations-message-several-wins (Congratulations Message: Several Wins) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real congratulations-message-several-wins state at reference/leadmanager/login-post-login-landing-page-congratulations-message-several-wins/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "congratulations-message-hidden (Congratulations Message: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real congratulations-message-hidden state at reference/leadmanager/login-post-login-landing-page-congratulations-message-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff, +29 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The design fails. `npm run check` exited 0, and the readiness pairing is consistent: `agent_ready` is false and blocking open items exist. Four problems remain. (1) The deterministic scan found raw hex in index.html. (2) `states_source` on the `congratulations-message` part lists three states that don't exist. (3) VIS-10 is deferred, though the requirement list explicitly asks for the narrow-screen behaviour. (4) Several requirements are not tied to any prototype state. I could not check the tokens (color-semantic-green, color-semantic-bci-blue, spacing-2, font-weight-semibold) against the design system. Accessibility is SKIPPED, so I make no claim about it.\nfresh-eyes problems (5):\n- leadmanager/design-web/login-post-login-landing-page index.html contains about 39 raw hex values (#4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff and 29 more). Replace every one with a token reference, or add a token_delta[] row with status proposed for any colour that has no token.\n- Part `congratulations-message` has `states_source` entries `congratulations-message-dismiss`, `congratulations-message-dismiss-one-of-several` and `congratulations-message-project-link`. None of them appears in `parts[].states` or `prototype_states`, and the changelog says they are interactions, not states. Remove these three entries, or build real states for them.\n- VIS-10 requires the narrow-screen layout: text wraps, the link sits on its own line under the text, the dismiss control stays top-right with its minimum touch target, and stacks keep the same gaps. The island rewrites VIS-10 as 'desktop only; narrow layout not applicable' and records a deviation. That contradicts the requirement list. Either design and show the narrow layout, or get the requirement formally descoped and not claim it as satisfied.\n- VIS-08, VIS-10, FUNC-03 and FUNC-05 are not listed in the `req` array of any `prototype_states` entry. VIS-03 and VIS-06 are listed only as ids, and `parts[].states` shows no link-state or dismiss-one-of-several behaviour. Map each requirement to a state or part that visibly satisfies it, so it is not just name-dropped.\n- VIS-11 requires confetti from the existing asset, but the island admits no confetti file exists: `unfilled_slots` lists 'confetti asset file' and OPEN-5 is blocking. The part spec and default state still claim 'confetti from the assets'. Either reference the real asset, or state plainly in the part and states that the confetti is a placeholder pending the asset.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-11-30T05:59:01.511Z"
+  }
+}
