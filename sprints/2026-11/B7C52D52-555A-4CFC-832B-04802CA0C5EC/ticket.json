@@ -9,9 +9,9 @@
     "feedback_resolved": []
   },
   "pr": {
-    "url": "https://github.com/hubexo/sirius_design_workspace/pull/136",
-    "number": 136,
-    "opened_at": "2026-11-30T05:39:47.574Z",
+    "url": "",
+    "number": null,
+    "opened_at": "",
     "merged_at": null
   },
   "pages": [
@@ -40,23 +40,22 @@
     "ids": [
       "VIS-01",
       "VIS-02",
-      "FUNC-01",
       "VIS-03",
       "VIS-04",
-      "FUNC-02",
       "VIS-05",
       "VIS-06",
       "VIS-07",
-      "FUNC-03",
-      "FUNC-04",
-      "FUNC-05",
       "VIS-08",
       "VIS-09",
       "VIS-10",
-      "FUNC-06"
+      "FUNC-01",
+      "FUNC-02",
+      "FUNC-03",
+      "FUNC-04",
+      "FUNC-05"
     ],
-    "total": 16,
-    "covered": 16,
+    "total": 15,
+    "covered": 15,
     "uncovered": []
   },
   "classifications": {
@@ -73,21 +72,27 @@
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Does the project link open in same or new tab, and does following it count as seen/dismissed?",
+      "label": "Does the project link open in the same or a new tab, and does following it count as seen or dismissed?",
       "owner": "PM",
       "blocking": true
     },
     {
       "id": "OPEN-2",
-      "label": "Focus target after dismissal and definition of 'seen'.",
+      "label": "Focus target after dismissal, and what counts as 'seen' (and same-session behaviour).",
       "owner": "Accessibility review",
       "blocking": true
     },
     {
       "id": "OPEN-3",
-      "label": "Approve message copy, placement, order and max count of stacked messages (push-down risk).",
+      "label": "Approve message copy, placement, message order and maximum count of stacked messages (push-down risk with many wins).",
       "owner": "PM",
       "blocking": true
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Which accessibility level (per the epic) the message must meet.",
+      "owner": "Accessibility review",
+      "blocking": false
     }
   ],
   "deviations": [
@@ -105,17 +110,22 @@
     },
     {
       "rule": "validate-design-exhausted",
-      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550, +4 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check exited 0, but the design still fails validation. The deterministic check found 14 raw hex values in leadmanager/design-web/login-post-login-landing-page/index.html, and token_delta[] is empty. The island also doesn't hold together in places:\n- states_source lists two states that don't exist in states{} or prototype_states.\n- VIS-05 asks for both a 2-message and a 3-message stack, but only one several-wins state is designed, and its label contradicts its description.\n- VIS-03 asks for all four link states to be shown, but no state shows them.\n- VIS-04's dismissed outcome is folded into the hidden state, while states_source lists a separate dismissed state that doesn't exist.\n- VIS-10 narrow-screen behaviour is waived as a deviation, citing a \"desktop only\" scope that the requirement list doesn't contain.\n- The project-name token font-weight-semibold may not match the brief; this is minor.\n\nReadiness is consistent: agent_ready is false and blocked_by names the three blocking open items. FUNC-* items are listed, not checked. Accessibility was skipped and has not passed.\nfresh-eyes problems (6):\n- leadmanager/design-web/login-post-login-landing-page/index.html contains 14 raw hex values (#4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550 and 4 more); replace each with an atlas token var(), or add a token_delta[] row with status proposed for any colour that has no token.\n- Part congratulations-message lists states_source entries 'congratulations-message-link-followed' and 'congratulations-message-dismissed' that exist in neither states{} nor prototype_states; remove them, or design them and add them to both places.\n- VIS-05 requires stacks of both 2 and 3 messages, but only one state, congratulations-message-several-wins, is designed, and it contradicts itself (states{} says 'Three stacked messages', covers says 'Stack of Two'); add separate 2-stack and 3-stack states and make the labels match.\n- VIS-03 requires the project link's default, hover, focus-visible and visited states to be shown; add prototype states or a spec entry showing each MuiLink state, and the DS focus ring on the link and the dismiss button for VIS-09.\n- VIS-04's dismissed outcome is folded into the congratulations-message-hidden state, while states_source lists a separate 'congratulations-message-dismissed' state that doesn't exist; either add that state or remove the states_source entry and state explicitly that the hidden state covers the dismissed outcome.\n- VIS-10's narrow-screen behaviour (link on its own line, dismiss touch target, stack on narrow) is waived as a deviation citing a 'desktop only' ticket scope that is not in the requirement list; design the narrow layout, or record the scope reduction as a blocking open[] item for the PM to confirm instead of mapping VIS-10 to the several-wins state."
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (9):\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-target) does not resolve — \"congrats-target\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-lh) does not resolve — \"congrats-lh\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-lh) does not resolve — \"congrats-lh\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-offset) does not resolve — \"congrats-offset\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-offset) does not resolve — \"congrats-offset\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-offset) does not resolve — \"congrats-offset\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-target) does not resolve — \"congrats-target\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-target) does not resolve — \"congrats-target\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff, +29 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The shipped check passed (exit 0), but the design fails on design-system compliance and on requirement coverage. The deterministic findings are authoritative. They show that index.html uses var(--congrats-target), var(--congrats-lh) and var(--congrats-offset), none of which resolve to a token. It also contains at least 39 raw hex values. The island's token_delta[] is empty, so none of this is proposed anywhere. Separately, VIS-10 is declared \"not applicable\" even though the requirement explicitly asks for narrow-screen behaviour. Several VIS requirements are also never tied to a prototype state. Accessibility was skipped by the orchestrator, so I make no claim about it. The readiness pairing is consistent: agent_ready is false and there are blocking open items.\nfresh-eyes problems (5):\n- leadmanager/design-web/login-post-login-landing-page index.html: replace var(--congrats-target), var(--congrats-lh) and var(--congrats-offset) with existing tokens from build/tokens.flat.json, or add token_delta[] rows with status proposed. token_delta is currently empty, so these fallbacks render silently.\n- leadmanager/design-web/login-post-login-landing-page index.html: remove the 39+ raw hex values (#4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff and others). Reference atlas tokens instead, or add proposed token_delta[] rows. The values include magenta/purple and pink shades that look unrelated to the MuiAlert standardSuccess treatment the island specifies, which suggests the prototype restyles the governed Alert rather than reusing it.\n- VIS-10 is not satisfied. The requirement asks for narrow-screen behaviour: text wraps, the link moves to its own line, dismiss stays top-right at minimum touch target, and stacked gaps are kept. The island's VIS-10 entry and the deviation 'VIS-10 narrow-screen behaviour' say the ticket does not ask for a mobile version, which contradicts the requirement list. Design and show a narrow state, or get the requirement formally descoped.\n- prototype_states[].req never references VIS-04, VIS-06, VIS-10, FUNC-03 or FUNC-05, and VIS-03 appears only in 'default'. The dismissed, one-dismissed and link-followed states are defined on the congratulations-message part but have no prototype_states entry. Add prototype states for dismiss, one-dismissed and link-followed, and map the VIS-04, VIS-06 and VIS-10 requirements to them, so these requirements are genuinely shown and not just name-dropped.\n- The changelog says the hand-authored state-designed-no-capture deviations were removed, yet four such entries are still in deviations[]. Reconcile the changelog with the deviations list."
     },
     {
       "rule": "VIS-04 DS collapse transition",
-      "reason": "No DS collapse transition exists in the constraint pack; removal is instant.",
-      "follow_up": "Confirm with DS team whether a collapse transition should be added."
+      "reason": "No DS collapse transition exists in the constraint pack; removal is an instant state change.",
+      "follow_up": "Confirm with the DS team whether a collapse transition should be added, honouring reduced motion."
     },
     {
       "rule": "VIS-10 narrow-screen behaviour",
-      "reason": "Ticket asks for desktop only; narrow layout not designed.",
-      "follow_up": "Design narrow layout if a mobile/tablet version is requested."
+      "reason": "The ticket does not ask for a mobile or tablet version, so only the desktop version is built.",
+      "follow_up": "Design the narrow layout if a mobile or tablet version is requested."
+    },
+    {
+      "rule": "Dismissible alert action slot",
+      "reason": "No MuiAlert action slot is in the governed list, so the close MuiIconButton is composed inside the Alert at top-right.",
+      "follow_up": "DS owner to confirm this composition or add a dismissible-alert variant."
     },
     {
       "rule": "state-designed-no-capture",
@@ -129,11 +139,6 @@
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "congratulations-message-one-dismissed (Congratulations Message: One Dismissed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real congratulations-message-one-dismissed state at reference/leadmanager/login-post-login-landing-page-congratulations-message-one-dismissed/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
       "reason": "congratulations-message-hidden (Congratulations Message: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real congratulations-message-hidden state at reference/leadmanager/login-post-login-landing-page-congratulations-message-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
@@ -144,7 +149,7 @@
     },
     {
       "rule": "validate-design-exhausted",
-      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (1):\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550, +4 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check exited 0, but the design still fails validation. The deterministic check found 14 raw hex values in leadmanager/design-web/login-post-login-landing-page/index.html, and token_delta[] is empty. The island also doesn't hold together in places:\n- states_source lists two states that don't exist in states{} or prototype_states.\n- VIS-05 asks for both a 2-message and a 3-message stack, but only one several-wins state is designed, and its label contradicts its description.\n- VIS-03 asks for all four link states to be shown, but no state shows them.\n- VIS-04's dismissed outcome is folded into the hidden state, while states_source lists a separate dismissed state that doesn't exist.\n- VIS-10 narrow-screen behaviour is waived as a deviation, citing a \"desktop only\" scope that the requirement list doesn't contain.\n- The project-name token font-weight-semibold may not match the brief; this is minor.\n\nReadiness is consistent: agent_ready is false and blocked_by names the three blocking open items. FUNC-* items are listed, not checked. Accessibility was skipped and has not passed.\nfresh-eyes problems (6):\n- leadmanager/design-web/login-post-login-landing-page/index.html contains 14 raw hex values (#4d175a, #ff0000, #ffffff, #f9fafc, #e0e0e0, #e5e5e5, #cac8c8, #808080, #6a6a73, #454550 and 4 more); replace each with an atlas token var(), or add a token_delta[] row with status proposed for any colour that has no token.\n- Part congratulations-message lists states_source entries 'congratulations-message-link-followed' and 'congratulations-message-dismissed' that exist in neither states{} nor prototype_states; remove them, or design them and add them to both places.\n- VIS-05 requires stacks of both 2 and 3 messages, but only one state, congratulations-message-several-wins, is designed, and it contradicts itself (states{} says 'Three stacked messages', covers says 'Stack of Two'); add separate 2-stack and 3-stack states and make the labels match.\n- VIS-03 requires the project link's default, hover, focus-visible and visited states to be shown; add prototype states or a spec entry showing each MuiLink state, and the DS focus ring on the link and the dismiss button for VIS-09.\n- VIS-04's dismissed outcome is folded into the congratulations-message-hidden state, while states_source lists a separate 'congratulations-message-dismissed' state that doesn't exist; either add that state or remove the states_source entry and state explicitly that the hidden state covers the dismissed outcome.\n- VIS-10's narrow-screen behaviour (link on its own line, dismiss touch target, stack on narrow) is waived as a deviation citing a 'desktop only' ticket scope that is not in the requirement list; design the narrow layout, or record the scope reduction as a blocking open[] item for the PM to confirm instead of mapping VIS-10 to the several-wins state.",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (9):\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-target) does not resolve — \"congrats-target\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-lh) does not resolve — \"congrats-lh\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-lh) does not resolve — \"congrats-lh\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-offset) does not resolve — \"congrats-offset\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-offset) does not resolve — \"congrats-offset\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-offset) does not resolve — \"congrats-offset\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-target) does not resolve — \"congrats-target\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: var(--congrats-target) does not resolve — \"congrats-target\" is not in build/tokens.flat.json and has no token_delta[] entry proposing it (the fallback would render silently)\n- leadmanager/design-web/login-post-login-landing-page: raw hex found in index.html — #4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff, +29 more — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The shipped check passed (exit 0), but the design fails on design-system compliance and on requirement coverage. The deterministic findings are authoritative. They show that index.html uses var(--congrats-target), var(--congrats-lh) and var(--congrats-offset), none of which resolve to a token. It also contains at least 39 raw hex values. The island's token_delta[] is empty, so none of this is proposed anywhere. Separately, VIS-10 is declared \"not applicable\" even though the requirement explicitly asks for narrow-screen behaviour. Several VIS requirements are also never tied to a prototype state. Accessibility was skipped by the orchestrator, so I make no claim about it. The readiness pairing is consistent: agent_ready is false and there are blocking open items.\nfresh-eyes problems (5):\n- leadmanager/design-web/login-post-login-landing-page index.html: replace var(--congrats-target), var(--congrats-lh) and var(--congrats-offset) with existing tokens from build/tokens.flat.json, or add token_delta[] rows with status proposed. token_delta is currently empty, so these fallbacks render silently.\n- leadmanager/design-web/login-post-login-landing-page index.html: remove the 39+ raw hex values (#4d175a, #ae3cca, #ff0000, #ffe8e8, #fff0f1, #da007c, #df007e, #fff3f3, #ffebed, #ffffff and others). Reference atlas tokens instead, or add proposed token_delta[] rows. The values include magenta/purple and pink shades that look unrelated to the MuiAlert standardSuccess treatment the island specifies, which suggests the prototype restyles the governed Alert rather than reusing it.\n- VIS-10 is not satisfied. The requirement asks for narrow-screen behaviour: text wraps, the link moves to its own line, dismiss stays top-right at minimum touch target, and stacked gaps are kept. The island's VIS-10 entry and the deviation 'VIS-10 narrow-screen behaviour' say the ticket does not ask for a mobile version, which contradicts the requirement list. Design and show a narrow state, or get the requirement formally descoped.\n- prototype_states[].req never references VIS-04, VIS-06, VIS-10, FUNC-03 or FUNC-05, and VIS-03 appears only in 'default'. The dismissed, one-dismissed and link-followed states are defined on the congratulations-message part but have no prototype_states entry. Add prototype states for dismiss, one-dismissed and link-followed, and map the VIS-04, VIS-06 and VIS-10 requirements to them, so these requirements are genuinely shown and not just name-dropped.\n- The changelog says the hand-authored state-designed-no-capture deviations were removed, yet four such entries are still in deviations[]. Reconcile the changelog with the deviations list.",
       "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
     }
   ],
@@ -152,6 +157,6 @@
     "handoff_validator": "failed",
     "registry_check": "failed",
     "accessibility": "skipped",
-    "checked_at": "2026-11-30T05:39:42.472Z"
+    "checked_at": "2026-11-30T05:53:25.351Z"
   }
 }

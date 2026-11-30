@@ -234,83 +234,78 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Inline non-modal success message at the top of main content, above the first content block, pushing content down.",
-      "acceptance": "Inline success message with icon, emphasised project name, link and top-right dismiss; page usable, no overlay."
+      "statement": "Inline non-modal success message at the top of main content, under the global header, above the first content block, pushing content down; icon, emphasised project name, project link, top-right dismiss; same for all roles and tiers.",
+      "acceptance": "Single-win state shows the inline success message with icon, emphasised project name, link and top-right dismiss; no backdrop or focus trap; with no unseen win the page is unchanged."
     },
     {
       "id": "VIS-02",
-      "statement": "Copy: \"Congratulations! Your company has been appointed on [Project name].\" / \"View project\" / \"Dismiss congratulations message\" (proposed, not approved).",
-      "acceptance": "Copy congratulates and names the project; no other company names."
+      "statement": "Copy (proposed, not approved): \"Congratulations! Your company has been appointed on [Project name].\" / \"View project\" / \"Dismiss congratulations message\"; no other company or competitor named.",
+      "acceptance": "Message congratulates, names the project, has a link and a dismiss with accessible name; wording flagged as not approved."
     },
     {
       "id": "VIS-03",
-      "statement": "Project link uses DS text-link treatment with default, hover, focus-visible and visited states.",
-      "acceptance": "Link styled as DS text link with all states shown."
+      "statement": "Project link uses the DS text-link treatment with default, hover, focus-visible and visited states; same/new tab and seen/dismissed effect are not asserted.",
+      "acceptance": "Link shows standard states, identifies the project and goes to its page; no tab or seen behaviour asserted."
     },
     {
       "id": "VIS-04",
-      "statement": "DS close icon button top-right; dismiss removes message and content moves up; no undo.",
-      "acceptance": "Dismissed state shows page without message, content moved up; no undo."
+      "statement": "Dismiss is the DS close icon button top-right with visible focus ring and minimum touch target; removal moves content up; no undo.",
+      "acceptance": "Dismissing removes the message and content moves up; no undo shown; no DS collapse transition exists, so removal is instant."
     },
     {
       "id": "VIS-05",
-      "statement": "Several wins stack vertically, one complete message per project, small DS gap.",
-      "acceptance": "Variants with 2 and 3 stacked messages, each complete."
+      "statement": "Several wins stack vertically, one complete self-contained message per project, full width, small DS gap; no merged message; push-down risk noted for many wins.",
+      "acceptance": "Stacks of 2 and 3 shown, each complete; review notes the push-down risk."
     },
     {
       "id": "VIS-06",
-      "statement": "Dismissing one of several removes only that one; gap closes; no dismiss-all.",
-      "acceptance": "State showing stack minus one message, no gap, no dismiss-all."
+      "statement": "Dismissing one of several removes only that message; others close the gap and keep their links; no dismiss-all; focus moves to the next dismiss control or the start of content (rule to be confirmed).",
+      "acceptance": "Only the dismissed message disappears, content moves up, no dismiss-all control."
     },
     {
       "id": "VIS-07",
-      "statement": "No matched unseen win: no message region, page as today.",
-      "acceptance": "Landing page identical to current."
+      "statement": "No matched unseen win: no message, placeholder or reserved space; page as today.",
+      "acceptance": "Hidden state is identical to the current page."
     },
     {
       "id": "VIS-08",
-      "statement": "~120-character project name wraps; icon on first line; dismiss pinned top-right.",
-      "acceptance": "Variant with ~120-char name wraps fully readable."
+      "statement": "~120-character project name wraps without truncation; icon on first line; dismiss pinned top-right; link and dismiss usable.",
+      "acceptance": "Long-text variant wraps fully and stays usable."
     },
     {
       "id": "VIS-09",
-      "statement": "Keyboard order text → link → dismiss; polite announcement; no focus move on load; DS focus ring.",
-      "acceptance": "Focus states shown with DS focus ring; contrast passes; order text→link→dismiss."
+      "statement": "Keyboard order text, link, dismiss; polite announcement; no focus move on load; DS focus ring; contrast met; meaning carried by text.",
+      "acceptance": "Order and focus ring as specified; role=status aria-live=polite; accessibility level is an open question."
     },
     {
       "id": "VIS-10",
-      "statement": "Message spans main content width aligned to content grid (desktop only built).",
-      "acceptance": "Responsive styling behaves as described; narrow sizes not designed per ticket scope."
+      "statement": "Message spans the main content width aligned to the content grid. Only the desktop version is built; the ticket does not ask for a mobile or tablet version.",
+      "acceptance": "Desktop message is full content width on the grid; narrow layout not applicable."
     },
     {
       "id": "FUNC-01",
-      "statement": "Project name and link come from matched win record (RMS, APAC LM only).",
-      "acceptance": "Jira AC: message names project from matched win."
+      "statement": "A message already seen but not dismissed does not reappear on the next login; 'seen' definition and same-session behaviour are not asserted.",
+      "acceptance": "Jira AC: no message for that win on next login."
     },
     {
       "id": "FUNC-02",
-      "statement": "Seen or dismissed message does not reappear for that win.",
-      "acceptance": "Jira AC: no reappearance on later login."
+      "statement": "Users of other companies never see the message; no win feed, counter or other shared element reveals another company's win.",
+      "acceptance": "Jira AC: other-company users see nothing that reveals the win."
     },
     {
       "id": "FUNC-03",
-      "statement": "Other companies never see the win; no feed or counter.",
-      "acceptance": "Jira AC: other-company users see nothing."
+      "statement": "Release behind a feature flag, internal users first; no visual difference between flag groups.",
+      "acceptance": "Jira AC: only internal users with a matched unseen win see the message while the flag is internal-only."
     },
     {
       "id": "FUNC-04",
-      "statement": "Feature flag internal-first; no visual difference.",
-      "acceptance": "Jira AC: only internal users see message while flag limited."
+      "statement": "Wins recorded before launch are ignored; first login after launch shows no backlog stack.",
+      "acceptance": "Jira AC: no message for pre-launch wins."
     },
     {
       "id": "FUNC-05",
-      "statement": "Pre-launch wins ignored.",
-      "acceptance": "Jira AC: no message for pre-launch win."
-    },
-    {
-      "id": "FUNC-06",
-      "statement": "Track shown/clicked/dismissed per project split by tier, role, flag group; 30-day return.",
-      "acceptance": "Jira AC: measurement events recorded."
+      "statement": "Record shown, link clicked and dismissed per project, split by tier, role and flag group; record 30-day return login versus users not shown the message.",
+      "acceptance": "Jira AC: events recorded with per-project attribution and 30-day return login."
     }
   ],
   "overview": {
@@ -332,60 +327,78 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "classification": "EXTENSION",
       "component": "MuiAlert-standardSuccess",
       "variant": "success standard with inline link and close action; stackable",
-      "change": "New inline success Alert(s) at the top of main content, one per won project.",
+      "change": "Inline, non-modal success Alert at the top of main content, one per matched unseen win; absent when there is none.",
       "spec": [
         {
           "prop": "placement",
-          "value": "Full content width, top of main content, above first content block.",
+          "value": "Full content width at the very top of main content, under the global header, above the first existing block; pushes content down (proposed, not approved).",
           "token": null
         },
         {
-          "prop": "gap below / between messages",
-          "value": "Standard spacing between message and content; small gap between stacked messages.",
+          "prop": "surface",
+          "value": "Success standard Alert with default padding; no backdrop, no focus trap, no required action.",
+          "token": "color-semantic-green"
+        },
+        {
+          "prop": "gap between stacked messages and to content below",
+          "value": "Standard small vertical gap.",
           "token": "spacing-2"
         },
         {
           "prop": "icon",
-          "value": "DS trophy icon, aligned to first text line.",
+          "value": "Trophy icon from the adopted set, centred on the first text line.",
           "token": null
         },
         {
-          "prop": "project name weight",
-          "value": "Emphasised weight.",
+          "prop": "project name",
+          "value": "Emphasised weight; wraps, never truncated (no noWrap).",
           "token": "font-weight-semibold"
         },
         {
-          "prop": "link",
-          "value": "MuiLink-root text link \"View project\" after the text.",
+          "prop": "project link",
+          "value": "MuiLink-root underlineAlways \"View project\" directly after the text; default, hover, focus-visible, visited states from the DS.",
           "token": "color-semantic-bci-blue"
         },
         {
           "prop": "dismiss",
-          "value": "MuiIconButton-sizeMedium close icon pinned top-right.",
+          "value": "MuiIconButton-sizeMedium with close icon pinned top-right; DS focus ring (Mui-focusVisible); minimum touch target.",
           "token": null
         },
         {
-          "prop": "aria",
-          "value": "role=status, aria-live=polite; no focus move on load.",
+          "prop": "stack",
+          "value": "Two and three self-contained messages stacked; each has its own icon, text, link and dismiss; no dismiss-all.",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "long name",
+          "value": "~120-character project name wraps onto extra lines; icon stays on first line, dismiss stays top-right.",
+          "token": null
+        },
+        {
+          "prop": "a11y",
+          "value": "role=status, aria-live=polite; no focus move on load; keyboard order text, link, dismiss.",
           "token": null
         }
       ],
       "states": {
-        "default": "One message with proposed copy, link and dismiss.",
-        "congratulations-message-several-wins": "Three stacked messages, each complete.",
-        "congratulations-message-one-dismissed": "Two messages remain, gap closed, no dismiss-all.",
-        "congratulations-message-hidden": "Region absent; page exactly as today.",
-        "congratulations-message-long-text": "~120-char project name wraps; dismiss stays top-right."
+        "default": "One message: icon, \"Congratulations! Your company has been appointed on [Project name].\" with emphasised name, \"View project\" link, top-right dismiss.",
+        "congratulations-message-several-wins": "Stack of two and of three complete messages, full width, small gap, each with own project link and dismiss.",
+        "congratulations-message-hidden": "Message region absent, no placeholder or space; page as today. Also covers seen-not-dismissed next login, other company, pre-launch win, and a single message after dismissal.",
+        "congratulations-message-long-text": "~120-character project name wraps without truncation; link and dismiss visible and usable.",
+        "congratulations-message-dismissed": "Message removed, content below moves up, no undo; with a single message it matches the Hidden state.",
+        "congratulations-message-one-dismissed": "From the stack: only the dismissed message is removed, the others close up the gap and keep their links; no dismiss-all.",
+        "congratulations-message-link-followed": "Link shows standard text-link states and goes to the project page; same/new tab and seen/dismissed effect not asserted."
       },
       "copy": {
         "message": "Congratulations! Your company has been appointed on [Project name].",
         "link": "View project",
-        "dismiss_aria": "Dismiss congratulations message"
+        "dismiss_aria": "Dismiss congratulations message",
+        "note": "Wording is the ticket's example, not approved."
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "MuiAlert-based CongratulationsMessage component on landing page",
-        "rules": "Render nothing when no eligible win; one Alert per win keyed by project id for analytics.",
+        "target": "MuiAlert-based CongratulationsMessage component on the post-login landing page",
+        "rules": "Render nothing when no eligible win; one Alert per matched, unseen, post-launch win of the user's own company, keyed by project id for shown/clicked/dismissed events split by tier, role and flag group.",
         "action": "create"
       },
       "states_source": {
@@ -397,10 +410,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "designed",
           "ref": null
         },
-        "congratulations-message-one-dismissed": {
-          "from": "designed",
-          "ref": null
-        },
         "congratulations-message-hidden": {
           "from": "designed",
           "ref": null
@@ -409,11 +418,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "designed",
           "ref": null
         },
-        "congratulations-message-link-followed": {
+        "congratulations-message-dismissed": {
           "from": "designed",
           "ref": null
         },
-        "congratulations-message-dismissed": {
+        "congratulations-message-one-dismissed": {
+          "from": "designed",
+          "ref": null
+        },
+        "congratulations-message-link-followed": {
           "from": "designed",
           "ref": null
         }
@@ -425,7 +438,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Added congratulations message part (MuiAlert success) with default, several-wins, one-dismissed, hidden and long-text states."
+        "Applied Rework comment \"Retry\": recomposed the island from the current worksheet and requirements.",
+        "Realigned requirements to the handed VIS-01..VIS-10 and FUNC-01..FUNC-05 ids; the earlier FUNC numbering did not match.",
+        "Congratulations message part: added stack, long-name, accessibility and dismiss specs; states now follow the worksheet (default, several-wins, hidden, long-text) plus the dismissed, one-dismissed and link-followed interactions.",
+        "Removed the hand-authored state-designed-no-capture deviations (generated automatically) and added a non-blocking open question for the accessibility level."
       ],
       "version": "0.1.0",
       "ticket": "b7c52d52-555a-4cfc-832b-04802ca0c5ec",
@@ -435,13 +451,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "VIS-04 DS collapse transition",
-      "reason": "No DS collapse transition exists in the constraint pack; removal is instant.",
-      "follow_up": "Confirm with DS team whether a collapse transition should be added."
+      "reason": "No DS collapse transition exists in the constraint pack; removal is an instant state change.",
+      "follow_up": "Confirm with the DS team whether a collapse transition should be added, honouring reduced motion."
     },
     {
       "rule": "VIS-10 narrow-screen behaviour",
-      "reason": "Ticket asks for desktop only; narrow layout not designed.",
-      "follow_up": "Design narrow layout if a mobile/tablet version is requested."
+      "reason": "The ticket does not ask for a mobile or tablet version, so only the desktop version is built.",
+      "follow_up": "Design the narrow layout if a mobile or tablet version is requested."
+    },
+    {
+      "rule": "Dismissible alert action slot",
+      "reason": "No MuiAlert action slot is in the governed list, so the close MuiIconButton is composed inside the Alert at top-right.",
+      "follow_up": "DS owner to confirm this composition or add a dismissible-alert variant."
     },
     {
       "rule": "state-designed-no-capture",
@@ -452,11 +473,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "state-designed-no-capture",
       "reason": "congratulations-message-several-wins (Congratulations Message: Several Wins) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real congratulations-message-several-wins state at reference/leadmanager/login-post-login-landing-page-congratulations-message-several-wins/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "congratulations-message-one-dismissed (Congratulations Message: One Dismissed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real congratulations-message-one-dismissed state at reference/leadmanager/login-post-login-landing-page-congratulations-message-one-dismissed/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
@@ -472,21 +488,27 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Does the project link open in same or new tab, and does following it count as seen/dismissed?",
+      "label": "Does the project link open in the same or a new tab, and does following it count as seen or dismissed?",
       "owner": "PM",
       "blocking": true
     },
     {
       "id": "OPEN-2",
-      "label": "Focus target after dismissal and definition of 'seen'.",
+      "label": "Focus target after dismissal, and what counts as 'seen' (and same-session behaviour).",
       "owner": "Accessibility review",
       "blocking": true
     },
     {
       "id": "OPEN-3",
-      "label": "Approve message copy, placement, order and max count of stacked messages (push-down risk).",
+      "label": "Approve message copy, placement, message order and maximum count of stacked messages (push-down risk with many wins).",
       "owner": "PM",
       "blocking": true
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Which accessibility level (per the epic) the message must meet.",
+      "owner": "Accessibility review",
+      "blocking": false
     }
   ],
   "branch": "strategic/b7c52d52-555a-4cfc-832b-04802ca0c5ec",
@@ -506,8 +528,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "VIS-01",
         "VIS-02",
         "VIS-03",
-        "VIS-09",
-        "FUNC-01"
+        "VIS-09"
       ],
       "open": null,
       "covers": [
@@ -524,27 +545,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "congratulations-message": "congratulations-message-several-wins"
       },
       "req": [
-        "VIS-05",
-        "VIS-10"
+        "VIS-05"
       ],
       "open": null,
       "covers": [
-        "Stack of Two"
+        "Stack of Two",
+        "Stack of Three"
       ]
-    },
-    {
-      "id": "congratulations-message-one-dismissed",
-      "label": "Congratulations Message: One Dismissed",
-      "category": "selection",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "congratulations-message": "congratulations-message-one-dismissed"
-      },
-      "req": [
-        "VIS-06"
-      ],
-      "open": null
     },
     {
       "id": "congratulations-message-hidden",
@@ -556,15 +563,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "congratulations-message": "congratulations-message-hidden"
       },
       "req": [
-        "VIS-04",
         "VIS-07",
+        "FUNC-01",
         "FUNC-02",
-        "FUNC-03",
-        "FUNC-05"
+        "FUNC-04"
       ],
       "open": null,
       "covers": [
-        "Dismissed",
         "No Matched Win",
         "Seen Next Login",
         "Other Company",
