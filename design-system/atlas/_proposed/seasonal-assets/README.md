@@ -23,6 +23,7 @@ The regions are the ones that occasion is scheduled for — Christmas: Nordics, 
 | Logo | `asset-brand-leadmanager-logo-40x40` (the Phase 1 LeadManager logo, not seasonal) | still |
 | Logo with tagline | `asset-brand-leadmanager-logo-with-tagline-200x45` (star + LeadManager + "A Hubexo Product", same artwork as `_shared/media/logo-lead-manager-hubexo-text.svg`) | still |
 | Logo with tagline, animated | `asset-brand-leadmanager-logo-with-tagline-animated-200x45` (the same logo with the production splash intro built in) | the star spins in, LeadManager writes in letter by letter, the tagline fades in; 3 s loop, still after 1.5 s |
+| Splash logo animation | `asset-brand-leadmanager-logo-splash-animation-1920x1080` (the animated logo framed exactly like the splash video: 16:9 canvas, logo 79 % of the width, same place) | same as above; stands in for the video in `#nlm-login-loading` at the same size, so a themed splash state shows the logo no bigger than the Default state |
 
 The animated logo is redrawn from the real logo paths, timed frame by frame against the production splash video (`hubexo_leadmanager_splashscreen_1.webm`, 3.03 s loop). It is not the video itself: an image token cannot carry a video, and a frame-true animated WebP of it weighs 440–630 KB, which every atlas page would carry inside its token block. The video stays in the `splash-screen` master, which the front-end ships.
 
