@@ -211,9 +211,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Post-login landing page – win congratulations message",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "approved",
-  "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+  "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
   "contract_split": "The island is the build contract; index.html is a visual and interaction reference only.",
   "resolve_from_ds": "Everything not written here (Alert padding, colours, icon size, focus ring, link states) resolves from the atlas MuiAlert, MuiLink and MuiIconButton defaults.",
   "translation_rules": [
@@ -225,71 +225,137 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "blocked_by": [
       "OPEN-1",
       "OPEN-2",
-      "OPEN-3"
+      "OPEN-3",
+      "OPEN-11"
     ],
     "unfilled_slots": [
       "captured un-themed splash frame",
       "captured un-themed Dashboard banner and sidebar frames",
       "captured dense table page",
-      "final splash and banner artwork from the design lead",
-      "measured contrast ratios"
+      "captured project search empty state",
+      "approved summary and example flash copy"
     ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Themed splash for ANZ users when the Christmas theme is on: same layout as today, only background colour and decoration change; ticket-proposed subtle pattern of small festive shapes in the outer area; contrast 4.5:1 text, 3:1 non-text; decorative art marked decorative.",
-      "acceptance": "Themed splash frame keeps layout identical to today's, differs only in colour and decoration from the Hubexo palette, art sits only in empty background, contrast ratios noted, art marked decorative."
+      "statement": "News area placement: Option A full-width band below the header (up to 3 equal-width cards, standard gutter) and Option B right column (stacked cards); one container, heading top left; no gap when absent. Desktop only.",
+      "acceptance": "Two placement options designed with container, heading top-left and up to 3 cards; page with the area absent has no gap."
     },
     {
       "id": "VIS-02",
-      "statement": "Un-themed splash when the theme is off: pixel match of today's live splash, captured not redrawn, side by side with the themed frame.",
-      "acceptance": "Prototype shows an un-themed splash reference frame beside the themed one, captured from the live splash, with no festive colour, artwork or decoration."
-    },
-    {
-      "id": "VIS-03",
-      "statement": "Themed greeting banner on the Dashboard between the project search bar and latest project updates (rework); same size, padding, radius, text and button positions; ticket-proposed soft festive gradient with a small illustration at the right; greeting wording unchanged; un-themed reference beside it.",
-      "acceptance": "Dashboard frame shows the themed banner between search bar and latest project updates, geometry unchanged, only colour and imagery differ, un-themed reference alongside, hover and focus themed if they exist today, WCAG 2.1 AA met."
-    },
-    {
-      "id": "VIS-04",
-      "statement": "Themed sidebar on every LeadManager page: same items, order, icons, labels and sizes; ticket-proposed deep brand background, festive accent on the selected item, small motif at the bottom; every existing state themed; selected item not shown by red or green alone.",
-      "acceptance": "Themed and un-themed sidebar frames side by side for default, hover, selected, keyboard focus (and collapsed if it exists), geometry unchanged, contrast noted, art only where no nav items sit."
-    },
-    {
-      "id": "VIS-05",
-      "statement": "Themed sidebar identical on every page, shown on at least two pages (dense table and lighter page); divider unchanged. Drawer and narrow forms are not applicable because the ticket does not ask for a mobile or tablet version.",
-      "acceptance": "Prototype shows the identical themed sidebar on two different pages, divider unchanged."
-    },
-    {
-      "id": "VIS-06",
-      "statement": "One theme for Lite, Core and Pro in any role; themed sidebar shown for each tier's item set where item sets differ.",
-      "acceptance": "A single theme design is used for all tiers; no tier or role variation."
-    },
-    {
-      "id": "VIS-07",
-      "statement": "No toggle, menu item, close button, settings entry or message about the theme anywhere.",
-      "acceptance": "No frame contains any control or message about the theme."
+      "statement": "Populated Pipeline-matched area with 3, 2 and 1 cards, left-aligned, unstretched, optional match line 'Related to a project in your pipeline'; no wording implying a full-article summary.",
+      "acceptance": "Frames for 3, 2 and 1 cards, no placeholder card, match line in caption style."
     },
     {
       "id": "FUNC-01",
-      "statement": "Users outside ANZ never see the theme even when it is on; region comes from the Subscription API entitlement at login; reuses the un-themed baseline frames; no message, badge or teaser.",
-      "acceptance": "Jira AC: with theme on and region not Australia or New Zealand, splash, greeting banner and sidebar are identical to today's, with no new frames."
+      "statement": "Flashes are written by the LLM only from GDELT metadata and the user's own data; no full article text is downloaded or sent.",
+      "acceptance": "Jira AC: content generated only from GDELT metadata and user data."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Settings-matched frame: same layout, only the match line changes to 'Based on your sectors and regions'.",
+      "acceptance": "Separate frame with only the match line changed."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Flash card anatomy in order: headline and meta line, match line, body (1 or 2 paragraphs), article link, CTA, footer with 'Source: GDELT' left and thumbs right; equal heights, bottom-aligned footers.",
+      "acceptance": "All six parts in order, both body variants, equal heights, 'Source: GDELT' exactly."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "'Read original article' uses the standard text link with external-link icon; default, hover, focus, visited shown; new-tab behaviour open.",
+      "acceptance": "Link style and states shown; new-tab left as open question."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Visible 'Source: GDELT' citation, left in the footer, caption size, link-styled, no tooltip, minimum contrast.",
+      "acceptance": "Citation left in footer, always visible, meets contrast."
     },
     {
       "id": "FUNC-02",
-      "statement": "Appearance-only change: behaviour, data, workflow, click areas, tab and focus order, wording, steps and load flow unchanged; decorative layers are non-interactive and not focusable.",
-      "acceptance": "Jira AC: no difference other than colour or decoration between themed and un-themed frames."
+      "statement": "Citation link target is gdeltproject.org.",
+      "acceptance": "Citation link on every flash points to gdeltproject.org."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "'Find matching planned projects' CTA is the most prominent interactive element, between body and footer; default, hover, focus, pressed.",
+      "acceptance": "CTA positioned between body and footer with the four states."
     },
     {
       "id": "FUNC-03",
-      "statement": "Product switches the theme off via a flag without a code release; the theme-off look is the existing baseline frames; no end date, countdown or fade-out is designed.",
-      "acceptance": "Jira AC: switching the flag off restores today's look; no extra screen designed."
+      "statement": "CTA click-through is recorded in PostHog with the flash ID.",
+      "acceptance": "PostHog event with flash ID on CTA click-through."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Project search landing: existing page and chips, full-width info banner above results naming the headline; dismiss, clear and reload behaviour open.",
+      "acceptance": "Banner above results plus sector, region and planned-status chips; behaviours left as open questions."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Pre-filtered search with no results shows the existing empty state with banner and chips still visible; no new wording.",
+      "acceptance": "Existing empty state with banner and chips visible; no new copy."
+    },
+    {
+      "id": "VIS-10",
+      "statement": "Thumbs up/down icon buttons right-aligned in the footer: default outlined neutral, selected filled in primary colour, hover, focus, pressed; names 'Mark as useful' and 'Mark as not useful'; no acknowledgement message.",
+      "acceptance": "Default, selected, hover, focus, pressed shown; accessible names set; no acknowledgement designed."
     },
     {
       "id": "FUNC-04",
-      "statement": "Design lead approval gate: themed and un-themed frames for splash, banner and sidebar in every state with per-element contrast checks, for one-review approval before 7 December 2026.",
-      "acceptance": "Jira AC: deliverable enables one-review approval by the design lead."
+      "statement": "Each rating is recorded in PostHog with the flash ID, for that flash only.",
+      "acceptance": "PostHog event with flash ID per rating."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Changing or removing a rating: frames for the proposed switch and remove behaviour, labelled as a proposal.",
+      "acceptance": "Proposal frames produced and labelled; open questions listed."
+    },
+    {
+      "id": "VIS-12",
+      "statement": "Hidden state when nothing matches: no container, heading, message or reserved space.",
+      "acceptance": "Starting-page frame with no trace of the news area."
+    },
+    {
+      "id": "VIS-13",
+      "statement": "Service unavailable: area hidden, no error or retry UI; identical to the hidden state.",
+      "acceptance": "No separate frame; reuses the hidden state."
+    },
+    {
+      "id": "VIS-14",
+      "statement": "A flash failing the source check is left out; a frame with 2 verified flashes; none left means hidden.",
+      "acceptance": "2-card frame exists; zero verified flashes hides the area."
+    },
+    {
+      "id": "VIS-15",
+      "statement": "Users outside the flagged group or tiers see the current starting page unchanged.",
+      "acceptance": "Current starting page reused; no teaser, upsell or placeholder."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Up to 3 flashes per session and news no older than 7 days (to be confirmed); PostHog 'shown' event with flash ID split by tier, region and role.",
+      "acceptance": "Session cap and age limit are configured values; shown event recorded."
+    },
+    {
+      "id": "VIS-16",
+      "statement": "Loading state is undecided; no skeleton is designed as final.",
+      "acceptance": "No final skeleton; loading approach listed as open question."
+    },
+    {
+      "id": "VIS-17",
+      "statement": "Accessibility at the current LeadManager level: keyboard order headline, article link, call to action, citation, thumbs up, thumbs down with visible focus ring; selected thumb shown by fill as well as colour.",
+      "acceptance": "Focus order as stated; selected thumb distinguished by fill and colour; contrast uses existing tokens."
+    },
+    {
+      "id": "VIS-18",
+      "statement": "Package placement options and the Pipeline-matched, settings-matched, rated and project search landing frames as a clickable concept for 5-8 users.",
+      "acceptance": "Concept contains the listed frames."
+    },
+    {
+      "id": "VIS-19",
+      "statement": "Rework: a written summary of the latest relevant pipeline news sits directly above the 'News for your pipeline' heading in both placement options and disappears with the hidden states.",
+      "acceptance": "Frames show a written-summary section directly above the heading."
     }
   ],
   "overview": {
@@ -300,6 +366,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Dashboard (themed landing page)",
         "classification": "REUSE",
         "trigger": "Visible on page load after sign-in."
+      },
+      {
+        "part": "news-area",
+        "callout": 5,
+        "name": "News area (tailored news flashes)",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load for a flagged Lite or Core user with at least one verified, matching flash; otherwise not rendered at all."
       },
       {
         "part": "christmas-banner",
@@ -321,6 +394,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Login / loading splash (themed)",
         "classification": "NET-NEW",
         "trigger": "Shown while LeadManager loads or signs the user in, when the theme is on and the user is in ANZ."
+      },
+      {
+        "part": "project-search",
+        "callout": 6,
+        "name": "Project search (pre-filtered from a flash)",
+        "classification": "EXTENSION",
+        "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card."
       }
     ]
   },
@@ -368,13 +448,169 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "modify"
       },
       "trigger": "Visible on page load after sign-in.",
+      "states_source": {}
+    },
+    {
+      "id": "news-area",
+      "callout": 5,
+      "name": "News area (tailored news flashes)",
+      "classification": "NET-NEW",
+      "component": "_proposed/news-flash-area",
+      "change": "New self-contained news container on the starting page: written summary of the latest relevant pipeline news, then the 'News for your pipeline' heading, then up to 3 flash cards, in placement Option A (band below the header) or Option B (right column).",
+      "spec": [
+        {
+          "prop": "container",
+          "value": "One self-contained container on the same surface the page's content cards use (card background, corner radius, shadow, inner padding), heading inside, top left.",
+          "token": "shadow-card"
+        },
+        {
+          "prop": "container radius",
+          "value": "Page's standard card corner radius.",
+          "token": "radius-base"
+        },
+        {
+          "prop": "summary section (VIS-19)",
+          "value": "Written summary of the latest relevant pipeline news in body text, directly above the heading and the cards, inside the container.",
+          "token": "font-size-body2"
+        },
+        {
+          "prop": "heading",
+          "value": "'News for your pipeline' at the top left, below the summary section, in the section-heading style.",
+          "token": "font-size-subtitle1"
+        },
+        {
+          "prop": "Option A placement",
+          "value": "Full-width band directly below the page header and above the existing content; up to 3 equal-width cards in one row with the standard gutter.",
+          "token": "spacing-3"
+        },
+        {
+          "prop": "Option B placement",
+          "value": "Column to the right of the existing main content; cards stacked vertically with the standard vertical spacing; the main content keeps its own width rules.",
+          "token": "spacing-3"
+        },
+        {
+          "prop": "insertion rule",
+          "value": "The area is its own row or column; no existing sibling changes width, content only moves down. When hidden nothing is rendered, so no gap or reserved space.",
+          "token": null
+        },
+        {
+          "prop": "card order",
+          "value": "1 headline (card-title) with caption meta line (source name, article date); 2 optional match-context line; 3 body of one or two paragraphs; 4 original-article link; 5 call to action; 6 footer row.",
+          "token": "font-size-subtitle2"
+        },
+        {
+          "prop": "meta and match lines",
+          "value": "Caption style, secondary text colour; match line sits above the body text.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "body",
+          "value": "Standard body style, one-paragraph and two-paragraph variants; wording never implies a full-article summary.",
+          "token": "font-size-body2"
+        },
+        {
+          "prop": "article link",
+          "value": "Standard text link with the open-in-new icon after the label; default, hover, focus and visited states are live pseudo states; new-tab behaviour is open (OPEN-6).",
+          "token": null
+        },
+        {
+          "prop": "call to action",
+          "value": "Secondary outlined button below the body and above the footer; most prominent interactive element on the card; default, hover, focus and pressed are live pseudo states.",
+          "token": null
+        },
+        {
+          "prop": "footer row",
+          "value": "'Source: GDELT' caption-size link to gdeltproject.org on the left, always visible, no tooltip; thumbs pair on the right; footers bottom-aligned across equal-height cards.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "thumbs buttons",
+          "value": "Two icon buttons at the standard icon-button size and gap. Default: outlined, neutral. Selected: filled in the DS primary/selected colour with aria-pressed=true; the other stays outlined. Hover, focus and pressed are live pseudo states. No acknowledgement message.",
+          "token": null
+        },
+        {
+          "prop": "fewer cards",
+          "value": "1 or 2 cards keep the width of a card in a 3-card row and sit left-aligned; no stretched or placeholder card; layout stays flexible for another count.",
+          "token": null
+        },
+        {
+          "prop": "keyboard order",
+          "value": "Headline, article link, call to action, citation, thumbs up, thumbs down, each with the DS visible focus ring.",
+          "token": null
+        },
+        {
+          "prop": "rating change (proposal)",
+          "value": "Proposal, labelled as such: selecting the opposite thumb switches the rating; selecting the same thumb again removes it; scoped to that flash.",
+          "token": null
+        },
+        {
+          "prop": "desktop only",
+          "value": "Desktop version only; no other screen size is designed.",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Option A: summary, 'News for your pipeline' heading, then three Pipeline-matched cards in an equal-width row (mixed one- and two-paragraph bodies), match line 'Related to a project in your pipeline'.",
+        "news-area-right-column": "Option B: same container as a right-hand column beside the main content, summary above the heading, cards stacked vertically.",
+        "news-area-settings-match": "Same layout as default; only the match line changes to 'Based on your sectors and regions'.",
+        "news-area-hidden": "No container, summary, heading, message or gap; the starting page appears as it does today (also covers service unavailable, no verified flash, unflagged users).",
+        "news-area-fewer-cards": "Two verified flashes, left-aligned at normal card width, no placeholder; summary and heading stay above."
+      },
+      "copy": {
+        "heading": "News for your pipeline",
+        "summary": "Written summary of the latest relevant pipeline news; wording pending OPEN-4.",
+        "match_pipeline": "Related to a project in your pipeline",
+        "match_settings": "Based on your sectors and regions",
+        "article_link": "Read original article",
+        "cta": "Find matching planned projects",
+        "citation": "Source: GDELT",
+        "citation_target": "gdeltproject.org",
+        "thumbs_up_name": "Mark as useful",
+        "thumbs_down_name": "Mark as not useful",
+        "limits": "Up to 3 flashes per session; maximum news age of 7 days"
+      },
+      "relationships": {
+        "opens": [
+          "project-search"
+        ]
+      },
+      "fe_mapping": {
+        "target": "_proposed/news-flash-area (new starting-page component)",
+        "rules": "Render only for flagged Lite/Core users with at least one verified flash; render nothing otherwise. Session cap and age limit are configured values. PostHog: 'shown' with flash ID split by tier, region, role; CTA click-through and thumbs rating with flash ID.",
+        "action": "create"
+      },
+      "trigger": "Visible on page load for a flagged Lite or Core user with at least one verified, matching flash; otherwise not rendered at all.",
       "states_source": {
         "default": {
           "from": "designed",
           "ref": null
         },
-        "dashboard-theme-off": {
-          "from": "missing",
+        "news-area-right-column": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-settings-match": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-hidden": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-fewer-cards": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-thumb-selected": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-rating-switched": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-rating-removed": {
+          "from": "designed",
           "ref": null
         }
       }
@@ -438,16 +674,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "extend"
       },
       "trigger": "Visible on the Dashboard when the theme is on and the user is in ANZ.",
-      "states_source": {
-        "default": {
-          "from": "designed",
-          "ref": null
-        },
-        "christmas-banner-theme-off": {
-          "from": "missing",
-          "ref": null
-        }
-      }
+      "states_source": {}
     },
     {
       "id": "sidebar",
@@ -519,24 +746,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "extend"
       },
       "trigger": "Visible on every LeadManager page when the theme is on and the user is in ANZ.",
-      "states_source": {
-        "default": {
-          "from": "designed",
-          "ref": null
-        },
-        "sidebar-theme-off": {
-          "from": "missing",
-          "ref": null
-        },
-        "sidebar-table-page": {
-          "from": "missing",
-          "ref": null
-        },
-        "sidebar-collapsed": {
-          "from": "missing",
-          "ref": null
-        }
-      }
+      "states_source": {}
     },
     {
       "id": "login-splash",
@@ -596,12 +806,71 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "extend"
       },
       "trigger": "Shown while LeadManager loads or signs the user in, when the theme is on and the user is in ANZ.",
+      "states_source": {}
+    },
+    {
+      "id": "project-search",
+      "callout": 6,
+      "name": "Project search (pre-filtered from a flash)",
+      "classification": "EXTENSION",
+      "component": "atlas",
+      "change": "Existing project search page gains an informational banner above the results and arrives with the news-flash filters applied as the existing filter chips.",
+      "spec": [
+        {
+          "prop": "page reuse",
+          "value": "Existing project search page, filter panel and filter chips; no new page.",
+          "token": null
+        },
+        {
+          "prop": "banner",
+          "value": "Informational alert (info variant) the full width of the results column, directly above the results list, naming the headline.",
+          "token": "color-semantic-blue-light"
+        },
+        {
+          "prop": "applied filters",
+          "value": "Sector, region and planned status shown as the existing filter chips so the user can see and edit them.",
+          "token": null
+        },
+        {
+          "prop": "results",
+          "value": "Only planned projects that match the news and are not yet in the user's pipeline.",
+          "token": null
+        },
+        {
+          "prop": "empty results",
+          "value": "Existing empty state with banner and chips still visible; no new empty-state wording.",
+          "token": null
+        },
+        {
+          "prop": "undecided behaviour",
+          "value": "Banner dismissal, whether clearing filters removes the banner, and reload behaviour are not designed (OPEN-9).",
+          "token": null
+        }
+      ],
+      "states": {
+        "project-search-pre-filtered": "Existing project search with the info banner above the results and sector, region and planned-status chips applied.",
+        "project-search-empty": "missing: OPEN-11"
+      },
+      "copy": {
+        "banner": "Showing planned projects related to: [headline], not yet in your pipeline"
+      },
+      "relationships": {
+        "opened_by": [
+          "news-area"
+        ]
+      },
+      "fe_mapping": {
+        "target": "existing Project search page component",
+        "rules": "Accept the flash pre-filter on arrival, apply it as existing chips, render the info banner above the results with the flash headline; no new page.",
+        "action": "modify"
+      },
+      "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card.",
       "states_source": {
-        "login-splash-themed": {
+        "project-search-pre-filtered": {
           "from": "designed",
           "ref": null
         },
-        "login-splash-theme-off": {
+        "project-search-empty": {
           "from": "missing",
           "ref": null
         }
@@ -618,6 +887,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "tier_locks": [],
   "changelog": [
+    {
+      "changes": [
+        "Applied Rework comment \"Above the \"News for your pipeline\" include a section which is a written summary of the latest relevant news for the pipeline.\": the news-area part now holds a written-summary section directly above the 'News for your pipeline' heading in both Option A and Option B (VIS-19); the hidden states show no trace of it.",
+        "Added the news-area part: container, heading, up to 3 flash cards (six-part anatomy, article link, CTA, 'Source: GDELT' citation, thumbs feedback) in Option A band and Option B column, settings-matched, fewer-cards and hidden states.",
+        "Added the project-search part: existing page with an info banner above results and the applied filter chips; the empty state is missing until captured (OPEN-11).",
+        "Requirements replaced by this ticket's VIS-01..19 and FUNC-01..05 (ids previously used by the Festive theme ticket); open ids OPEN-4..10 reused for this ticket's questions, OPEN-11..14 added.",
+        "Existing parts dashboard, christmas-banner, sidebar and login-splash are not touched by this ticket."
+      ],
+      "version": "0.3.0",
+      "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
+      "date": "2026-12-01"
+    },
     {
       "changes": [
         "Applied Rework comment \"Add the Christmas banner to the dashboard between the project search bar and the latest project updates\": the themed Christmas banner is the christmas-banner part, placed on the Dashboard in its own row between the search bar and latest project updates, as a state of the Dashboard.",
@@ -664,80 +945,129 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "Measure each element's ratio at the busiest point of the final artwork and record it before the design lead's approval."
     },
     {
+      "rule": "VIS-09 existing project search empty state shown",
+      "reason": "No capture of the existing project search empty state exists and the ticket forbids new empty-state wording.",
+      "follow_up": "Capture the existing project search empty state and show it under the banner and chips."
+    },
+    {
       "rule": "state-designed-no-capture",
       "reason": "default (Login Post Login Landing Page: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/login-post-login-landing-page/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "login-splash-themed (Login Splash: Themed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real login-splash-themed state at reference/leadmanager/login-post-login-landing-page-login-splash-themed/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-area-right-column (News Area: Right Column) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-right-column state at reference/leadmanager/login-post-login-landing-page-news-area-right-column/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-settings-match (News Area: Settings Match) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-settings-match state at reference/leadmanager/login-post-login-landing-page-news-area-settings-match/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "project-search-pre-filtered (Project Search: Pre-Filtered) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real project-search-pre-filtered state at reference/leadmanager/login-post-login-landing-page-project-search-pre-filtered/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-hidden (News Area: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-hidden state at reference/leadmanager/login-post-login-landing-page-news-area-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-fewer-cards (News Area: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-fewer-cards state at reference/leadmanager/login-post-login-landing-page-news-area-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: dashboard.",
+      "reason": "No single live [data-part] root for: dashboard, christmas-banner, login-splash.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Capture today's live splash from the current interface as the un-themed baseline (VIS-02).",
+      "label": "Capture today's live splash from the current interface as the un-themed baseline.",
       "owner": "design-capture",
       "blocking": true
     },
     {
       "id": "OPEN-2",
-      "label": "Capture today's Dashboard (greeting banner and sidebar) as the un-themed baseline (VIS-03, VIS-04).",
+      "label": "Capture today's Dashboard (greeting banner and sidebar) as the un-themed baseline.",
       "owner": "design-capture",
       "blocking": true
     },
     {
       "id": "OPEN-3",
-      "label": "Capture a dense LeadManager table page to show the themed sidebar beside different content (VIS-05).",
+      "label": "Capture a dense LeadManager table page to show the themed sidebar beside different content.",
       "owner": "design-capture",
       "blocking": true
     },
     {
       "id": "OPEN-4",
-      "label": "Does the sidebar show a different item set on Lite, Core and Pro today, so the themed sidebar must be shown per tier (VIS-06)?",
-      "owner": "design-capture",
+      "label": "What does the written summary above 'News for your pipeline' say, how long is it, and may it use only GDELT metadata and the user's own data (VIS-19, FUNC-01)?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-5",
-      "label": "Does the sidebar collapse today? If so, capture the collapsed form so its themed version can be designed (VIS-04).",
-      "owner": "design-capture",
+      "label": "What example headline, source name, date, body text and filter values should the frames show (VIS-02, VIS-04, VIS-08)?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-6",
-      "label": "Confirm the existing Christmas assets (named for Nordics, UK/I, CE and NA) are the approved ones for ANZ, and that the festive pattern and accent colours come from the Hubexo palette.",
-      "owner": "Maureen (design lead)",
+      "label": "Does 'Read original article' open in a new tab or the same tab (VIS-05)?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-7",
-      "label": "Is festive greeting wording allowed in the banner? The prototype keeps today's wording.",
-      "owner": "PM",
+      "label": "Does an acknowledgement message appear after a thumb is selected; wording and duration (VIS-10)?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-8",
-      "label": "When does an open session pick up the theme being switched off: straight away, next page load or next login?",
-      "owner": "PM",
+      "label": "Can a rating be switched or removed, does a rated flash stay visible, does the rating persist on reload (VIS-11)?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-9",
-      "label": "The congratulations message part is no longer in this page's worksheet and was removed here; confirm where it should live.",
-      "owner": "PM",
+      "label": "Can the project search pre-filter banner be dismissed, does clearing filters remove it, and what happens on reload (VIS-08)?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-10",
-      "label": "Which page shows the greeting banner today? The ticket says to be confirmed; the rework places it on the Dashboard.",
+      "label": "What should the news area show while loading, given a skeleton could appear and then vanish (VIS-16)?",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-11",
+      "label": "Capture the existing project search empty state so it can be shown under the banner and chips (VIS-09).",
+      "owner": "design-capture",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-12",
+      "label": "Which placement wins, Option A band or Option B column (decided from the concept test with 5-8 users)?",
       "owner": "PM",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-13",
+      "label": "Conflict: a flash that fails the source check is left out and the rest shown (designed), versus hiding the whole area; please confirm (VIS-14).",
+      "owner": "PM",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-14",
+      "label": "The adopted icon list has thumbdown but no thumbs-up icon; confirm the design system's thumbs-up icon (VIS-10).",
+      "owner": "design-capture",
       "blocking": false
     }
   ],
@@ -752,104 +1082,154 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "origin": "designed",
       "ref": null,
       "parts": {
-        "dashboard": "default",
-        "christmas-banner": "default",
-        "sidebar": "default"
+        "news-area": "default"
       },
       "req": [
-        "VIS-03",
+        "VIS-01",
+        "VIS-02",
         "VIS-04",
         "VIS-05",
-        "FUNC-02"
+        "VIS-06",
+        "VIS-07",
+        "VIS-10",
+        "VIS-19",
+        "FUNC-02",
+        "FUNC-05"
       ],
       "open": null,
       "covers": [
-        "Themed Banner",
-        "Themed Sidebar",
-        "Selected Item",
-        "Themed Hover Focus"
+        "Pipeline Match",
+        "Written Summary",
+        "Three Cards",
+        "Card Layout",
+        "One Paragraph",
+        "Two Paragraphs",
+        "Article Link",
+        "GDELT Citation",
+        "Call To Action",
+        "Thumbs Default"
       ]
     },
     {
-      "id": "login-splash-themed",
-      "label": "Login Splash: Themed",
+      "id": "news-area-right-column",
+      "label": "News Area: Right Column",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "login-splash": "login-splash-themed"
+        "news-area": "news-area-right-column"
       },
       "req": [
         "VIS-01",
-        "VIS-06",
-        "FUNC-02"
+        "VIS-19"
       ],
       "open": null,
       "covers": [
-        "Themed Splash",
-        "Lite Core Pro"
+        "Option B",
+        "Stacked Cards"
       ]
     },
     {
-      "id": "login-splash-theme-off",
-      "label": "Login Splash: Theme Off",
+      "id": "news-area-settings-match",
+      "label": "News Area: Settings Match",
       "category": "data-variant",
-      "origin": "missing",
+      "origin": "designed",
       "ref": null,
       "parts": {
-        "login-splash": "login-splash-theme-off"
-      },
-      "req": [
-        "VIS-02",
-        "FUNC-01",
-        "FUNC-03"
-      ],
-      "open": "OPEN-1",
-      "covers": [
-        "Non-ANZ User",
-        "Product Switch Off"
-      ]
-    },
-    {
-      "id": "dashboard-theme-off",
-      "label": "Dashboard: Theme Off",
-      "category": "data-variant",
-      "origin": "missing",
-      "ref": null,
-      "parts": {
-        "dashboard": "dashboard-theme-off",
-        "christmas-banner": "christmas-banner-theme-off",
-        "sidebar": "sidebar-theme-off"
+        "news-area": "news-area-settings-match"
       },
       "req": [
         "VIS-03",
-        "VIS-04",
-        "FUNC-01",
-        "FUNC-03"
+        "VIS-19"
       ],
-      "open": "OPEN-2",
+      "open": null,
       "covers": [
-        "Non-ANZ User",
-        "Product Switch Off",
-        "Unchanged Banner",
-        "Unchanged Sidebar"
+        "Sectors and Regions Match"
       ]
     },
     {
-      "id": "sidebar-table-page",
-      "label": "Sidebar: Table Page",
+      "id": "project-search-pre-filtered",
+      "label": "Project Search: Pre-Filtered",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "project-search": "project-search-pre-filtered"
+      },
+      "req": [
+        "VIS-08",
+        "VIS-18"
+      ],
+      "open": null,
+      "covers": [
+        "Banner Above Results",
+        "Applied Filter Chips"
+      ]
+    },
+    {
+      "id": "project-search-empty",
+      "label": "Project Search: Empty",
       "category": "data-variant",
       "origin": "missing",
       "ref": null,
       "parts": {
-        "sidebar": "sidebar-table-page"
+        "project-search": "project-search-empty"
       },
       "req": [
-        "VIS-05"
+        "VIS-09",
+        "VIS-18"
       ],
-      "open": "OPEN-3",
+      "open": "OPEN-11",
       "covers": [
-        "Consistent Theme"
+        "Banner Still Visible",
+        "Chips Still Visible"
+      ]
+    },
+    {
+      "id": "news-area-hidden",
+      "label": "News Area: Hidden",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-area": "news-area-hidden"
+      },
+      "req": [
+        "VIS-12",
+        "VIS-13",
+        "VIS-14",
+        "VIS-15",
+        "VIS-01",
+        "VIS-19"
+      ],
+      "open": null,
+      "covers": [
+        "Nothing Matches",
+        "Service Unavailable",
+        "No Verified Flashes",
+        "Outside Flagged Group",
+        "Outside Tiers"
+      ]
+    },
+    {
+      "id": "news-area-fewer-cards",
+      "label": "News Area: Fewer Cards",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-area": "news-area-fewer-cards"
+      },
+      "req": [
+        "VIS-02",
+        "VIS-14",
+        "VIS-19"
+      ],
+      "open": null,
+      "covers": [
+        "Two Cards",
+        "One Card",
+        "Two Verified Flashes"
       ]
     }
   ]
