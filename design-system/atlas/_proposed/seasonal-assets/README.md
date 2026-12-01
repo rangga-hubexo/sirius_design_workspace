@@ -21,6 +21,22 @@ The regions are the ones that occasion is scheduled for — Christmas: Nordics, 
 | Greeting card particles | `asset-occasion-artwork-<occasion part>-greeting-particles-300x80` | falls on a loop |
 | Sidebar badge | `asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17` · `…lunar-new-year-for-apac-sidebar-active-item-badge-20x21` · `…thanksgiving-for-na-sidebar-active-item-badge-22x17` | appears once on load |
 | Logo | `asset-brand-leadmanager-logo-40x40` (the Phase 1 LeadManager logo, not seasonal) | still |
+| Logo with tagline | `asset-brand-leadmanager-logo-with-tagline-200x45` (star + LeadManager + "A Hubexo Product", same artwork as `_shared/media/logo-lead-manager-hubexo-text.svg`) | still |
+| Logo with tagline, animated | `asset-brand-leadmanager-logo-with-tagline-animated-1920x1080` (the Splash screen's logo animation, framed exactly like the splash video: 16:9 canvas, logo 79 % of the width, same place) | the star spins in, LeadManager writes in letter by letter, the tagline fades in; 3 s loop, still after 1.5 s |
+
+**There is one animated logo token, and it is framed like the video on purpose.** Local design-creation runs given a tight 200×45 animated token put it in `#nlm-login-loading` (40 % of the width) and the logo came out 27 % bigger than the video's, because the video leaves a margin round the logo. At 16:9 in the same box this token is the same size and position as the video. The tight `leadmanager-logo-with-tagline-animated-200x45.svg` stays here as the source of the WebP files, not as a token.
+
+The animated logo is redrawn from the real logo paths, timed frame by frame against the production splash video (`hubexo_leadmanager_splashscreen_1.webm`, 3.03 s loop). It is not the video itself: an image token cannot carry a video, and a frame-true animated WebP of it weighs 440–630 KB, which every atlas page would carry inside its token block. The video stays in the `splash-screen` master, which the front-end ships.
+
+**Logo files for the front-end and for decks** (not tokens — the agent reads none of them). Transparent background; the wordmark is dark ink, so use them on a light surface.
+
+| File | Size | Use |
+| --- | --- | --- |
+| `leadmanager-logo-with-tagline-200x45.png` · `-400x90.png` · `-800x180.png` | 4 · 9 · 19 KB | still logo at 1×, 2×, 4× |
+| `leadmanager-logo-with-tagline-animated-400x90.webp` | 224 KB | animated logo up to 200 px wide (2×) |
+| `leadmanager-logo-with-tagline-animated-800x180.webp` | 466 KB | animated logo up to 400 px wide (2×), e.g. the splash |
+
+The PNGs are rendered from `leadmanager-logo-with-tagline-200x45.svg`, the WebPs frame by frame (30 fps, 3 s loop) from `leadmanager-logo-with-tagline-animated-200x45.svg`. Change the SVG, then render them again; never edit a PNG or WebP by hand.
 
 **Motion is inside the artwork.** A page that shows a token gets its animation with it; the page needs no `@keyframes` of its own, and `prefers-reduced-motion` stops it. The splash loops gently around an empty, still centre for the Phase 1 logo; the handoff's full 5-second splash sequence (`splash/source/*.jsx`) remains a front-end job.
 
