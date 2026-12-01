@@ -223,15 +223,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "readiness": {
     "agent_ready": false,
     "blocked_by": [
-      "OPEN-1",
-      "OPEN-2",
-      "OPEN-3",
       "OPEN-11"
     ],
     "unfilled_slots": [
-      "captured un-themed splash frame",
-      "captured un-themed Dashboard banner and sidebar frames",
-      "captured dense table page",
       "captured project search empty state",
       "approved summary and example flash copy"
     ]
@@ -386,43 +380,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "overview": {
     "map": [
       {
-        "part": "dashboard",
-        "callout": 1,
-        "name": "Dashboard (themed landing page)",
-        "classification": "REUSE",
-        "trigger": "Visible on page load after sign-in."
-      },
-      {
         "part": "news-area",
-        "callout": 5,
+        "callout": 1,
         "name": "News area (tailored news flashes)",
         "classification": "NET-NEW",
         "trigger": "Visible on page load for a flagged Lite or Core user with at least one verified, matching flash; otherwise not rendered at all."
       },
       {
-        "part": "christmas-banner",
-        "callout": 2,
-        "name": "Christmas greeting banner",
-        "classification": "NET-NEW",
-        "trigger": "Visible on the Dashboard when the theme is on and the user is in ANZ."
-      },
-      {
-        "part": "sidebar",
-        "callout": 3,
-        "name": "Sidebar (themed)",
-        "classification": "EXTENSION",
-        "trigger": "Visible on every LeadManager page when the theme is on and the user is in ANZ."
-      },
-      {
-        "part": "login-splash",
-        "callout": 4,
-        "name": "Login / loading splash (themed)",
-        "classification": "NET-NEW",
-        "trigger": "Shown while LeadManager loads or signs the user in, when the theme is on and the user is in ANZ."
-      },
-      {
         "part": "project-search",
-        "callout": 6,
+        "callout": 2,
         "name": "Project search (pre-filtered from a flash)",
         "classification": "EXTENSION",
         "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card."
@@ -431,53 +397,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   },
   "parts": [
     {
-      "id": "dashboard",
-      "callout": 1,
-      "name": "Dashboard (themed landing page)",
-      "classification": "REUSE",
-      "component": "atlas",
-      "change": "Existing Dashboard gains one new full-width row, the themed Christmas banner, between the project search bar and the latest project updates; every other region is unchanged.",
-      "spec": [
-        {
-          "prop": "placement order",
-          "value": "Project search bar, then Christmas banner, then latest project updates (rework instruction).",
-          "token": null
-        },
-        {
-          "prop": "insertion",
-          "value": "The banner sits in its own row; no existing row, grid or flex sibling changes width or horizontal position, content only moves down by the banner's own height.",
-          "token": null
-        },
-        {
-          "prop": "theme controls",
-          "value": "No toggle, close button, menu item, settings entry or message about the theme anywhere on the page.",
-          "token": null
-        },
-        {
-          "prop": "behaviour",
-          "value": "Click areas, tab order, wording and load flow identical to the un-themed page.",
-          "token": null
-        }
-      ],
-      "states": {
-        "default": "Dashboard as loaded for an ANZ user with the theme on: themed banner between search bar and latest project updates, themed sidebar beside it.",
-        "dashboard-theme-off": "missing: OPEN-2"
-      },
-      "copy": {
-        "note": "All existing Dashboard copy unchanged; no theme-related text."
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "existing Dashboard page component",
-        "rules": "Render the greeting banner in the row between the search bar and the latest project updates; no other layout change.",
-        "action": "modify"
-      },
-      "trigger": "Visible on page load after sign-in.",
-      "states_source": {}
-    },
-    {
       "id": "news-area",
-      "callout": 5,
+      "callout": 1,
       "name": "News area (tailored news flashes)",
       "classification": "NET-NEW",
       "component": "_proposed/news-flash-area",
@@ -652,201 +573,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       }
     },
     {
-      "id": "christmas-banner",
-      "callout": 2,
-      "name": "Christmas greeting banner",
-      "classification": "NET-NEW",
-      "component": "_proposed/christmas-greeting-banner",
-      "variant": "themed (ANZ, theme on)",
-      "change": "Themed state of today's greeting banner: same size, padding, radius, text and button positions, with only the background and decoration changed.",
-      "spec": [
-        {
-          "prop": "geometry",
-          "value": "Height, width, padding, corner radius, text size, text position and any icon or button positions carried over unchanged from today's banner.",
-          "token": null
-        },
-        {
-          "prop": "background",
-          "value": "Soft brand-coloured festive gradient across the banner (ticket-proposed, not yet approved).",
-          "token": "color-red-light-soft"
-        },
-        {
-          "prop": "gradient end colour",
-          "value": "Gradient ends in a light pink brand tint so dark text keeps contrast at every point it overlaps.",
-          "token": "color-red-pink-light"
-        },
-        {
-          "prop": "greeting text and links",
-          "value": "Dark text on the light gradient; target at least 4.5:1 for text and 3:1 for meaningful icons at every overlap point.",
-          "token": "color-grey-text"
-        },
-        {
-          "prop": "decorative illustration",
-          "value": "Small decorative illustration in the right-hand empty area, inside banner bounds, clipped so the banner never grows; aria-hidden, pointer-events none, not focusable.",
-          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-greeting-particles-300x80"
-        },
-        {
-          "prop": "hover and focus",
-          "value": "Banner links and buttons keep today's hover and focus behaviour in themed colours; contrast must still hold in each.",
-          "token": null
-        },
-        {
-          "prop": "greeting wording",
-          "value": "Exactly as today; no festive wording.",
-          "token": null
-        }
-      ],
-      "states": {
-        "default": "Themed banner between the search bar and latest project updates: gradient background, decorative illustration at the right, today's greeting text and buttons in their usual places.",
-        "christmas-banner-theme-off": "missing: OPEN-2"
-      },
-      "copy": {
-        "greeting": "Unchanged from today's banner; no new or festive wording."
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "existing greeting banner component",
-        "rules": "Add a themed variant applied only when the theme flag is on and the subscription region is Australia or New Zealand; change background and decoration only; decorative layer is non-interactive.",
-        "action": "extend"
-      },
-      "trigger": "Visible on the Dashboard when the theme is on and the user is in ANZ.",
-      "states_source": {}
-    },
-    {
-      "id": "sidebar",
-      "callout": 3,
-      "name": "Sidebar (themed)",
-      "classification": "EXTENSION",
-      "component": "MuiDrawer-paper",
-      "variant": "themed (ANZ, theme on)",
-      "change": "Themed variant of today's sidebar on every LeadManager page: deep brand background, festive accent on the selected item, small decorative motif below the last item; geometry, items and order unchanged.",
-      "spec": [
-        {
-          "prop": "geometry",
-          "value": "Width, item height, spacing, icon size, label size, dividers, item order and the divider with the page stay exactly as today.",
-          "token": "layout-sidebar-w"
-        },
-        {
-          "prop": "background",
-          "value": "Deep brand colour (ticket-proposed, not yet approved).",
-          "token": "color-brand-hubexo-purple"
-        },
-        {
-          "prop": "item label and icon",
-          "value": "Light label and icon on the deep background; labels target at least 4.5:1, icons at least 3:1 in every state.",
-          "token": "color-grey-white"
-        },
-        {
-          "prop": "hover item",
-          "value": "Themed hover tint over the item; label keeps at least 4.5:1.",
-          "token": "color-overlay-nav-item-hover"
-        },
-        {
-          "prop": "selected item",
-          "value": "Festive accent fill plus bold label and the festive badge, so selection is not shown by red or green alone; indicator at least 3:1 against the adjacent colour.",
-          "token": "color-red-bci"
-        },
-        {
-          "prop": "selected badge",
-          "value": "Small festive badge on the selected item, inside the item bounds.",
-          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17"
-        },
-        {
-          "prop": "keyboard focus",
-          "value": "Light focus outline on the focused item, at least 3:1 against the deep background.",
-          "token": "color-grey-white"
-        },
-        {
-          "prop": "decorative motif",
-          "value": "Small motif in the empty area below the last item; aria-hidden, pointer-events none, never behind a label or icon.",
-          "token": null
-        },
-        {
-          "prop": "consistency",
-          "value": "The identical treatment is used on every page, shown beside the Dashboard and a dense table page.",
-          "token": null
-        }
-      ],
-      "states": {
-        "default": "Themed sidebar beside the Dashboard: deep brand background, selected item with festive accent and badge, decorative motif at the bottom; hover and keyboard focus shown as live pseudo states.",
-        "sidebar-theme-off": "missing: OPEN-2",
-        "sidebar-table-page": "missing: OPEN-3"
-      },
-      "copy": {
-        "items": "All item labels unchanged from today; no theme-related item or text."
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "existing Sidebar component",
-        "rules": "Apply the themed variant on every LeadManager page when the theme flag is on and region is AU or NZ; appearance only; decorative motif is non-interactive and not focusable.",
-        "action": "extend"
-      },
-      "trigger": "Visible on every LeadManager page when the theme is on and the user is in ANZ.",
-      "states_source": {}
-    },
-    {
-      "id": "login-splash",
-      "callout": 4,
-      "name": "Login / loading splash (themed)",
-      "classification": "NET-NEW",
-      "component": "_proposed/login-splash-themed",
-      "variant": "themed (ANZ, theme on)",
-      "change": "Themed state of today's splash: identical canvas, logo, loading indicator, fields and buttons; only background colour and decorative accents change.",
-      "spec": [
-        {
-          "prop": "layout",
-          "value": "Canvas size, logo position, loading indicator position, fields, buttons and padding exactly as today; nothing moved, resized, added or removed.",
-          "token": null
-        },
-        {
-          "prop": "background pattern",
-          "value": "Subtle pattern of small festive shapes in the outer background area, brand accent colours at low opacity, centre area left plain (ticket-proposed, not yet approved).",
-          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-splash-1920x1080"
-        },
-        {
-          "prop": "pattern opacity",
-          "value": "Low opacity so the busiest point of the pattern still leaves text at least 4.5:1 and the loading indicator, logo and input borders at least 3:1.",
-          "token": null
-        },
-        {
-          "prop": "clear zone",
-          "value": "No decoration behind or over the logo, loading indicator, text or fields; at least today's padding stays clear.",
-          "token": null
-        },
-        {
-          "prop": "decorative art",
-          "value": "Marked decorative (aria-hidden), non-interactive, not focusable.",
-          "token": null
-        },
-        {
-          "prop": "final artwork",
-          "value": "Prototype is the design direction; final artwork from the design lead (Maureen) by 3 December 2026.",
-          "token": null
-        }
-      ],
-      "states": {
-        "login-splash-themed": "Themed splash: today's splash layout with festive pattern in the outer area only and a plain centre.",
-        "login-splash-theme-off": "missing: OPEN-1"
-      },
-      "copy": {
-        "note": "All splash text, field labels and button labels unchanged from today."
-      },
-      "relationships": {
-        "closes_to": [
-          "dashboard"
-        ]
-      },
-      "fe_mapping": {
-        "target": "existing login / loading splash component",
-        "rules": "Apply the themed variant only when the theme flag is on and region is AU or NZ; background and decoration only; loading and sign-in behaviour unchanged.",
-        "action": "extend"
-      },
-      "trigger": "Shown while LeadManager loads or signs the user in, when the theme is on and the user is in ANZ.",
-      "states_source": {}
-    },
-    {
       "id": "project-search",
-      "callout": 6,
+      "callout": 2,
       "name": "Project search (pre-filtered from a flash)",
       "classification": "EXTENSION",
       "component": "atlas",
@@ -913,14 +641,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       }
     }
   ],
-  "token_delta": [
-    {
-      "name": "opacity-festive-pattern",
-      "value": "low (to be set with final artwork)",
-      "status": "proposed",
-      "used_by": "login-splash"
-    }
-  ],
+  "token_delta": [],
   "tier_locks": [],
   "changelog": [
     {
@@ -960,26 +681,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "deviations": [
     {
-      "rule": "VIS-02 un-themed splash captured, not redrawn",
-      "reason": "No capture of today's live splash exists, so the baseline frame is missing.",
-      "follow_up": "Capture the live splash and add it beside the themed frame."
-    },
-    {
-      "rule": "VIS-03/VIS-04 un-themed banner and sidebar reference frames",
-      "reason": "No capture of today's Dashboard exists, so the un-themed banner and sidebar frames are missing.",
-      "follow_up": "Capture today's Dashboard and add the un-themed frames beside the themed ones."
-    },
-    {
-      "rule": "VIS-05 themed sidebar on a dense table page",
-      "reason": "No capture of a dense LeadManager table page exists.",
-      "follow_up": "Capture a dense table page and show the themed sidebar beside it."
-    },
-    {
-      "rule": "WCAG 2.1 AA measured contrast per element",
-      "reason": "Contrast targets are noted, but ratios cannot be measured until the final artwork from the design lead is available.",
-      "follow_up": "Measure each element's ratio at the busiest point of the final artwork and record it before the design lead's approval."
-    },
-    {
       "rule": "VIS-09 existing project search empty state shown",
       "reason": "No capture of the existing project search empty state exists and the ticket forbids new empty-state wording.",
       "follow_up": "Capture the existing project search empty state and show it under the banner and chips."
@@ -1013,32 +714,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "state-designed-no-capture",
       "reason": "news-area-fewer-cards (News Area: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real news-area-fewer-cards state at reference/leadmanager/login-post-login-landing-page-news-area-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: dashboard, christmas-banner, sidebar, login-splash.",
-      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
-    {
-      "id": "OPEN-1",
-      "label": "Capture today's live splash from the current interface as the un-themed baseline.",
-      "owner": "design-capture",
-      "blocking": true
-    },
-    {
-      "id": "OPEN-2",
-      "label": "Capture today's Dashboard (greeting banner and sidebar) as the un-themed baseline.",
-      "owner": "design-capture",
-      "blocking": true
-    },
-    {
-      "id": "OPEN-3",
-      "label": "Capture a dense LeadManager table page to show the themed sidebar beside different content.",
-      "owner": "design-capture",
-      "blocking": true
-    },
     {
       "id": "OPEN-4",
       "label": "What does the written summary above 'News for your pipeline' say, how long is it, and may it use only GDELT metadata and the user's own data (VIS-19, FUNC-01)?",
@@ -1109,6 +787,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "id": "OPEN-15",
       "label": "Not-wired interaction: news-area-rating-changed (toggle-group → selected) — no reachable selector in the prototype yet",
       "owner": "design owner",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-16",
+      "label": "The congratulations-message part (the win message with its several-wins and hidden states) is still in index.html but no longer in this island: an HBXPILM-F-380 rework removed it from the island on 2026-12-01 (5c77a5f4) and the next rounds were built on that. Restore its part, requirements and state chips from the 0.1.0 handoff (b7c52d52) in a rework of this page.",
+      "owner": "design",
       "blocking": false
     }
   ],
