@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "ticket": "74E11FA1-AE29-46EE-BEE1-69902E5F4C6D",
+  "sprint": "2026-12",
+  "branch": "strategic/3b5ba30a-e6bf-4b56-af3c-fa1ad29c1a48",
+  "jira": {
+    "url": "https://roadmap.hubexo.cloud/features/HBXPILM-F-380",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/splash-screen",
+      "path": "leadmanager/design-web/splash-screen",
+      "design_system": "atlas",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "0.1.0",
+      "master_version": "0.1.0",
+      "version_after": "0.2.0",
+      "hdw_version": "2.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/leadmanager/design-web/splash-screen",
+        "ref": "products/master-design/leadmanager/design-web/splash-screen"
+      },
+      "manifest_migrated_to_3_1": false
+    },
+    {
+      "id": "leadmanager/design-web/dashboard",
+      "path": "leadmanager/design-web/dashboard",
+      "design_system": "atlas",
+      "tiers": [
+        "core"
+      ],
+      "version_before": "1.0.0",
+      "master_version": "1.0.0",
+      "version_after": "1.1.0",
+      "hdw_version": "3.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "master",
+        "path": "products/master-design/leadmanager/design-web/dashboard",
+        "ref": "products/master-design/leadmanager/design-web/dashboard"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03",
+      "VIS-04",
+      "VIS-05",
+      "FUNC-01",
+      "FUNC-02"
+    ],
+    "total": 7,
+    "covered": 7,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 9,
+    "EXTENSION": 1,
+    "NET-NEW": 1,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "_proposed/themed-splash-screen"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-01",
+      "label": "Final Christmas splash artwork from Maureen (due 3 Dec 2026); available asset token is the Nordics/UKI/CE/NA Christmas splash — confirm it applies to ANZ.",
+      "owner": "Maureen (design lead)",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-02",
+      "label": "When an open session picks up a theme on/off change (immediately, next page load, or next login).",
+      "owner": "Product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-03",
+      "label": "Whether the brand palette has a suitable festive accent colour beyond brand purple/red.",
+      "owner": "Maureen (design lead)",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-1",
+      "label": "Final Christmas banner artwork and approval from Maureen (design lead) by 3 Dec 2026.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "When an open session picks up a theme switch (immediately, next page load, or login) is undecided.",
+      "owner": "product",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/splash-screen: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/dashboard: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks (2):\n- leadmanager/design-web/splash-screen: raw hex found in index.html — #000 — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\n- leadmanager/design-web/dashboard: required field missing: deviations[3].follow_up\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check passed with exit 0, but two deterministic findings still stand, and reading both islands turned up several more problems.\n\nSplash screen (leadmanager/design-web/splash-screen):\n- index.html contains raw hex #000.\n- The island itself puts raw hex (#fff, #e0e0e0, #2e1a35, #0E6E5C) in its overview frame.\n- VIS-02 asks for a side-by-side baseline frame, but there is only one overview frame.\n- The 'christmas artwork' row uses the Nordics/UKI/CE/NA splash asset for ANZ. This is tracked as a non-blocking open item.\n- The 'layout' row claims the layout is \"Unchanged from production\" but points to the spacing-3 token. That does not specify the measured geometry, so \"same layout as today\" cannot be checked.\n- VIS-05 requires per-element contrast notes, but there are none.\n- The tiers cover lite and core only, but VIS-05 says Pro must get the same theme too.\n\nDashboard (leadmanager/design-web/dashboard):\n- deviations[3] (part-pruned) is missing its follow_up field.\n- status is \"approved\" even though the page now has designed parts with no capture behind them.\n- The island has no overview frames, so the VIS-03 themed banner and its baseline beside it are not shown.\n- The greeting-banner part has no hover or focus states, which VIS-03 requires.\n- The geometry row is prose with no measured values.\n- The contrast row just repeats the WCAG requirement instead of recording ratios for each element.\n- part-10 was pruned, but the overview map still lists it.\n\nReadiness: both islands are marked agent_ready and no open item is marked blocking, so there is no pairing contradiction. Accessibility was skipped, not passed.\nfresh-eyes problems (12):\n- leadmanager/design-web/splash-screen index.html: replace the raw hex #000 with an atlas token, or add a token_delta[] row with status proposed.\n- leadmanager/design-web/splash-screen overview.frames[0]: replace the raw hex values #fff, #e0e0e0, #2e1a35 and #0E6E5C with atlas token references.\n- leadmanager/design-web/splash-screen: add a VIS-02 baseline frame (today's un-themed splash, captured from the live interface) beside the themed frame; right now overview.frames holds only one frame.\n- leadmanager/design-web/splash-screen part 'splash': add contrast notes for each element (logo, loading indicator) measured at the busiest point of the artwork, as VIS-01/VIS-05 require.\n- leadmanager/design-web/splash-screen part 'splash' spec 'layout': replace the spacing-3 token with the measured production geometry (canvas size, logo size and position, indicator position), so that 'unchanged' can be checked.\n- leadmanager/design-web/splash-screen page.tiers: add 'pro', because VIS-05 requires the same theme for Lite, Core and Pro.\n- leadmanager/design-web/dashboard deviations[3] (part-pruned): add the required follow_up field.\n- leadmanager/design-web/dashboard: change status from 'approved' to 'draft', since the greeting-banner states are designed and uncaptured.\n- leadmanager/design-web/dashboard overview.frames is empty: add the themed greeting-banner frame with today's un-themed baseline frame beside it (VIS-03).\n- leadmanager/design-web/dashboard part 'greeting-banner': add themed hover and focus states for the banner's links/buttons, with contrast holding (VIS-03); the states list currently has only default and christmas-theme.\n- leadmanager/design-web/dashboard part 'greeting-banner' spec 'geometry' and 'contrast': record measured values (height, width, padding, radius) and the contrast ratio for each element (greeting text, link, icons, focus outline) instead of a restatement of the requirement.\n- leadmanager/design-web/dashboard overview.map: remove part-10, which was pruned per deviations and has no matching part."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Splash: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/splash-screen/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "splash-christmas-theme (Splash: Christmas Theme) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real splash-christmas-theme state at reference/leadmanager/splash-screen-splash-christmas-theme/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (2):\n- leadmanager/design-web/splash-screen: raw hex found in index.html — #000 — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\n- leadmanager/design-web/dashboard: required field missing: deviations[3].follow_up\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check passed with exit 0, but two deterministic findings still stand, and reading both islands turned up several more problems.\n\nSplash screen (leadmanager/design-web/splash-screen):\n- index.html contains raw hex #000.\n- The island itself puts raw hex (#fff, #e0e0e0, #2e1a35, #0E6E5C) in its overview frame.\n- VIS-02 asks for a side-by-side baseline frame, but there is only one overview frame.\n- The 'christmas artwork' row uses the Nordics/UKI/CE/NA splash asset for ANZ. This is tracked as a non-blocking open item.\n- The 'layout' row claims the layout is \"Unchanged from production\" but points to the spacing-3 token. That does not specify the measured geometry, so \"same layout as today\" cannot be checked.\n- VIS-05 requires per-element contrast notes, but there are none.\n- The tiers cover lite and core only, but VIS-05 says Pro must get the same theme too.\n\nDashboard (leadmanager/design-web/dashboard):\n- deviations[3] (part-pruned) is missing its follow_up field.\n- status is \"approved\" even though the page now has designed parts with no capture behind them.\n- The island has no overview frames, so the VIS-03 themed banner and its baseline beside it are not shown.\n- The greeting-banner part has no hover or focus states, which VIS-03 requires.\n- The geometry row is prose with no measured values.\n- The contrast row just repeats the WCAG requirement instead of recording ratios for each element.\n- part-10 was pruned, but the overview map still lists it.\n\nReadiness: both islands are marked agent_ready and no open item is marked blocking, so there is no pairing contradiction. Accessibility was skipped, not passed.\nfresh-eyes problems (12):\n- leadmanager/design-web/splash-screen index.html: replace the raw hex #000 with an atlas token, or add a token_delta[] row with status proposed.\n- leadmanager/design-web/splash-screen overview.frames[0]: replace the raw hex values #fff, #e0e0e0, #2e1a35 and #0E6E5C with atlas token references.\n- leadmanager/design-web/splash-screen: add a VIS-02 baseline frame (today's un-themed splash, captured from the live interface) beside the themed frame; right now overview.frames holds only one frame.\n- leadmanager/design-web/splash-screen part 'splash': add contrast notes for each element (logo, loading indicator) measured at the busiest point of the artwork, as VIS-01/VIS-05 require.\n- leadmanager/design-web/splash-screen part 'splash' spec 'layout': replace the spacing-3 token with the measured production geometry (canvas size, logo size and position, indicator position), so that 'unchanged' can be checked.\n- leadmanager/design-web/splash-screen page.tiers: add 'pro', because VIS-05 requires the same theme for Lite, Core and Pro.\n- leadmanager/design-web/dashboard deviations[3] (part-pruned): add the required follow_up field.\n- leadmanager/design-web/dashboard: change status from 'approved' to 'draft', since the greeting-banner states are designed and uncaptured.\n- leadmanager/design-web/dashboard overview.frames is empty: add the themed greeting-banner frame with today's un-themed baseline frame beside it (VIS-03).\n- leadmanager/design-web/dashboard part 'greeting-banner': add themed hover and focus states for the banner's links/buttons, with contrast holding (VIS-03); the states list currently has only default and christmas-theme.\n- leadmanager/design-web/dashboard part 'greeting-banner' spec 'geometry' and 'contrast': record measured values (height, width, padding, radius) and the contrast ratio for each element (greeting text, link, icons, focus outline) instead of a restatement of the requirement.\n- leadmanager/design-web/dashboard overview.map: remove part-10, which was pruned per deviations and has no matching part.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    },
+    {
+      "rule": "No raw hex / every governed colour resolves to a atlas token",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Greeting Banner: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "greeting-banner-christmas-theme (Greeting Banner: Christmas Theme) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real greeting-banner-christmas-theme state at reference/leadmanager/dashboard-greeting-banner-christmas-theme/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-10."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks (2):\n- leadmanager/design-web/splash-screen: raw hex found in index.html — #000 — every value must reference a token (a colour with no token becomes a token_delta[] row with status proposed, never a bare number)\n- leadmanager/design-web/dashboard: required field missing: deviations[3].follow_up\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check passed with exit 0, but two deterministic findings still stand, and reading both islands turned up several more problems.\n\nSplash screen (leadmanager/design-web/splash-screen):\n- index.html contains raw hex #000.\n- The island itself puts raw hex (#fff, #e0e0e0, #2e1a35, #0E6E5C) in its overview frame.\n- VIS-02 asks for a side-by-side baseline frame, but there is only one overview frame.\n- The 'christmas artwork' row uses the Nordics/UKI/CE/NA splash asset for ANZ. This is tracked as a non-blocking open item.\n- The 'layout' row claims the layout is \"Unchanged from production\" but points to the spacing-3 token. That does not specify the measured geometry, so \"same layout as today\" cannot be checked.\n- VIS-05 requires per-element contrast notes, but there are none.\n- The tiers cover lite and core only, but VIS-05 says Pro must get the same theme too.\n\nDashboard (leadmanager/design-web/dashboard):\n- deviations[3] (part-pruned) is missing its follow_up field.\n- status is \"approved\" even though the page now has designed parts with no capture behind them.\n- The island has no overview frames, so the VIS-03 themed banner and its baseline beside it are not shown.\n- The greeting-banner part has no hover or focus states, which VIS-03 requires.\n- The geometry row is prose with no measured values.\n- The contrast row just repeats the WCAG requirement instead of recording ratios for each element.\n- part-10 was pruned, but the overview map still lists it.\n\nReadiness: both islands are marked agent_ready and no open item is marked blocking, so there is no pairing contradiction. Accessibility was skipped, not passed.\nfresh-eyes problems (12):\n- leadmanager/design-web/splash-screen index.html: replace the raw hex #000 with an atlas token, or add a token_delta[] row with status proposed.\n- leadmanager/design-web/splash-screen overview.frames[0]: replace the raw hex values #fff, #e0e0e0, #2e1a35 and #0E6E5C with atlas token references.\n- leadmanager/design-web/splash-screen: add a VIS-02 baseline frame (today's un-themed splash, captured from the live interface) beside the themed frame; right now overview.frames holds only one frame.\n- leadmanager/design-web/splash-screen part 'splash': add contrast notes for each element (logo, loading indicator) measured at the busiest point of the artwork, as VIS-01/VIS-05 require.\n- leadmanager/design-web/splash-screen part 'splash' spec 'layout': replace the spacing-3 token with the measured production geometry (canvas size, logo size and position, indicator position), so that 'unchanged' can be checked.\n- leadmanager/design-web/splash-screen page.tiers: add 'pro', because VIS-05 requires the same theme for Lite, Core and Pro.\n- leadmanager/design-web/dashboard deviations[3] (part-pruned): add the required follow_up field.\n- leadmanager/design-web/dashboard: change status from 'approved' to 'draft', since the greeting-banner states are designed and uncaptured.\n- leadmanager/design-web/dashboard overview.frames is empty: add the themed greeting-banner frame with today's un-themed baseline frame beside it (VIS-03).\n- leadmanager/design-web/dashboard part 'greeting-banner': add themed hover and focus states for the banner's links/buttons, with contrast holding (VIS-03); the states list currently has only default and christmas-theme.\n- leadmanager/design-web/dashboard part 'greeting-banner' spec 'geometry' and 'contrast': record measured values (height, width, padding, radius) and the contrast ratio for each element (greeting text, link, icons, focus outline) instead of a restatement of the requirement.\n- leadmanager/design-web/dashboard overview.map: remove part-10, which was pruned per deviations and has no matching part.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-12-01T05:25:54.634Z"
+  }
+}

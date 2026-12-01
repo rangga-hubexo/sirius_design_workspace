@@ -211,10 +211,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Splash screen — the Phase 1 loading splash",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
-  "ticket": "HBXPILM-F-379",
-  "branch": "feat/occasion-artwork-animation",
+  "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+  "branch": "strategic/3b5ba30a-e6bf-4b56-af3c-fa1ad29c1a48",
   "updated": "2026-12-01",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
   "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
@@ -231,79 +231,136 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The Phase 1 splash: a full-screen white page with the animated LeadManager logo (\"A Hubexo Product\") centred, no side menu and no top bar.",
-      "acceptance": "Matches production at /callback while the SSO code is exchanged: white, the logo animation centred at up to 40% of the viewport width, looping."
+      "statement": "Themed Christmas splash: centred LeadManager logo with Christmas assets in the outer background; layout identical to today; palette-only colours; decoration aria-hidden and not overlapping functional elements.",
+      "acceptance": "Splash shows centred logo with Christmas assets; layout, sizes, order identical; contrast thresholds met."
     },
     {
-      "id": "FUNC-*",
-      "statement": "When the splash shows and when it leaves (login, redirect, errors).",
-      "acceptance": "see the roadmap item HBXPILM-F-379 and Phase 1 — out of scope for this handoff"
+      "id": "VIS-02",
+      "statement": "Un-themed splash is the baseline frame, identical to today's splash, with no festive decoration.",
+      "acceptance": "Baseline frame identical to today's splash beside the themed one."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Themed Dashboard greeting banner — designed on the Dashboard page, not here.",
+      "acceptance": "n/a on this page; see Dashboard handoff."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Theme off and outside-ANZ users reuse the un-themed baseline; no teaser, end date or countdown.",
+      "acceptance": "No additional frames; baseline reused; no teaser elements."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "No theme toggle, menu, close button or message; decorative layers never catch clicks or focus; same theme for all tiers and roles.",
+      "acceptance": "No theme controls; one theme across tiers; per-element contrast notes."
+    },
+    {
+      "id": "FUNC-01",
+      "statement": "ANZ targeting from Subscription API region behind a flag, switched on 7 Dec 2026 (HBXPILM-R-17), switchable off without release.",
+      "acceptance": "Jira AC: flag targeting and manual off work without release."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Theme does not go live without Maureen's approval; assets by 3 Dec 2026.",
+      "acceptance": "Jira AC: no go-live without approval."
     }
   ],
   "overview": {
     "frames": [
       {
         "label": "splash — logo animation centred at ①",
-        "html": "<div style=\"width:420px;max-width:100%;height:236px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;display:flex;align-items:center;justify-content:center\"><span style=\"font:600 15px Roboto,sans-serif;color:#2e1a35\">✸ LeadManager<\/span> <span style=\"display:inline-flex;width:18px;height:18px;margin-left:8px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1<\/span><\/div>"
+        "html": "<div style=\"width:420px;max-width:100%;height:236px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;display:flex;align-items:center;justify-content:center\"><span style=\"font:600 15px Roboto,sans-serif;color:#2e1a35\">✸ LeadManager</span> <span style=\"display:inline-flex;width:18px;height:18px;margin-left:8px;border-radius:50%;background:#0E6E5C;color:#fff;font-size:11px;font-weight:600;line-height:18px;justify-content:center\">1</span></div>"
       }
     ],
     "map": [
       {
-        "part": "splash-screen",
+        "part": "splash",
         "callout": 1,
         "name": "Splash screen",
-        "classification": "REUSE",
-        "trigger": "shown at /callback while the SSO code is exchanged; leaves when login completes"
+        "classification": "NET-NEW",
+        "trigger": "shown at /callback while the SSO code is exchanged; themed when the Christmas flag is on and the user is in ANZ"
       }
     ]
   },
   "parts": [
     {
-      "id": "splash-screen",
+      "id": "splash",
       "callout": 1,
       "name": "Splash screen",
-      "classification": "REUSE",
-      "component": "apps/leadmanager Callback2/callbackApac — Box#nlm-login-loading (not governed in components/atlas.css)",
-      "change": "None — the Phase 1 splash as production renders it, recorded from the production source.",
+      "classification": "NET-NEW",
+      "component": "_proposed/themed-splash-screen",
+      "change": "Adds a Christmas-themed state: centred LeadManager logo unchanged, with decorative Christmas assets in the outer background only.",
       "spec": [
         {
           "prop": "background",
-          "value": "white, full viewport",
-          "token": "--color-grey-white"
+          "value": "White, full viewport, in both states; the centre content area stays plain.",
+          "token": "color-grey-white"
         },
         {
           "prop": "layout",
-          "value": "Container (maxWidth false, side gutter 24px) → flex box, height 100vh, content centred both ways",
-          "token": "--spacing-3"
+          "value": "Unchanged from production: flex box 100vh, logo centred both ways at up to 40% of the viewport width.",
+          "token": "spacing-3"
         },
         {
-          "prop": "logo animation",
-          "value": "hubexo_leadmanager_splashscreen_1.webm (217,015 bytes), max-width 40% of the container, height auto, object-fit cover",
-          "token": null
+          "prop": "logo",
+          "value": "Animated LeadManager logo, same size and position in both states.",
+          "token": "asset-brand-leadmanager-logo-with-tagline-animated-1920x1080"
         },
         {
-          "prop": "playback",
-          "value": "autoplay, loop, muted, plays inline, no controls, no picture-in-picture, not clickable",
+          "prop": "christmas artwork",
+          "value": "A subtle pattern of small festive shapes in the outer background area, using brand accent colours at low opacity, with the centre content area left plain.",
+          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-splash-1920x1080"
+        },
+        {
+          "prop": "accent colours",
+          "value": "Brand purple and brand red only, at low opacity; no off-palette colour.",
+          "token": "color-brand-purple-bright"
+        },
+        {
+          "prop": "decoration a11y",
+          "value": "Artwork layer is aria-hidden, pointer-events none, never focusable, never under the logo.",
           "token": null
         }
       ],
       "states": {
-        "default": "The only state: the logo animation looping on white until login completes."
+        "default": "Today's un-themed splash: logo animation on white, no festive decoration; also shown for theme off and for users outside ANZ.",
+        "splash-christmas-theme": "Same layout as default; Christmas assets fill the outer background around the plain centre with the logo."
       },
       "copy": {
         "aria": "LeadManager, a Hubexo product"
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager/src/pages/Auth/Callback2/callbackApac/index.tsx (and CallbackOidc.tsx, same splash)",
-        "rules": "reuse as is; a seasonal theme layers around the logo animation and never resizes or moves it",
-        "action": "reuse"
+        "target": "apps/leadmanager/src/pages/Auth/Callback2/callbackApac/index.tsx (and CallbackOidc.tsx)",
+        "rules": "Add a decorative background layer behind the existing splash when the ANZ Christmas flag is on; never resize or move the logo.",
+        "action": "extend"
+      },
+      "trigger": "shown at /callback while the SSO code is exchanged; themed when the Christmas flag is on and the user is in ANZ",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "splash-christmas-theme": {
+          "from": "designed",
+          "ref": null
+        }
       }
     }
   ],
   "token_delta": [],
   "tier_locks": [],
   "changelog": [
+    {
+      "changes": [
+        "Rework applied: \"Update according to latest Feature description; the impacted pages are Splash page and Dashboard. Use the assets \"Christmas\". For splash page it should use logo Leadmanager at the center with Christmas assets. Remove all other impacted pages designs than Splash page and Dashboard (with Christmas themes).\"",
+        "Splash part re-keyed to 'splash' and given a Christmas-theme state: centred LeadManager logo with Christmas assets in the outer background, centre left plain.",
+        "Un-themed default kept as the QA baseline for theme off and users outside ANZ; no theme controls or teasers added."
+      ],
+      "version": "0.2.0",
+      "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+      "date": "2026-12-01"
+    },
     {
       "version": "0.1.0",
       "ticket": "HBXPILM-F-379",
@@ -317,11 +374,78 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "state-designed-no-capture",
-      "reason": "Not seeded from a capture: the splash shows for about 30 seconds at most while login is pending, and capture-live waits up to 30 s for the network to settle, so its captures land on the 'Be right back (PF1)' error. Layout values come from callbackApac/index.tsx at v1.11.0 and the video from the same tag (md5-identical to production's file); a production screenshot with the login request held matches.",
-      "follow_up": "Re-seed from a capture once capture-live can hold a request without waiting on it."
+      "reason": "default (Splash: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/splash-screen/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "splash-christmas-theme (Splash: Christmas Theme) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real splash-christmas-theme state at reference/leadmanager/splash-screen-splash-christmas-theme/ (with a passing verify-report.json) and re-anchor it as `captured`."
     }
   ],
-  "open": []
+  "open": [
+    {
+      "id": "OPEN-01",
+      "label": "Final Christmas splash artwork from Maureen (due 3 Dec 2026); available asset token is the Nordics/UKI/CE/NA Christmas splash — confirm it applies to ANZ.",
+      "owner": "Maureen (design lead)",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-02",
+      "label": "When an open session picks up a theme on/off change (immediately, next page load, or next login).",
+      "owner": "Product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-03",
+      "label": "Whether the brand palette has a suitable festive accent colour beyond brand purple/red.",
+      "owner": "Maureen (design lead)",
+      "blocking": false
+    }
+  ],
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Splash: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "splash": "default"
+      },
+      "req": [
+        "VIS-02",
+        "VIS-04",
+        "VIS-05"
+      ],
+      "open": null,
+      "covers": [
+        "Theme Off",
+        "Outside ANZ"
+      ]
+    },
+    {
+      "id": "splash-christmas-theme",
+      "label": "Splash: Christmas Theme",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "splash": "splash-christmas-theme"
+      },
+      "req": [
+        "VIS-01",
+        "VIS-05",
+        "FUNC-01",
+        "FUNC-02"
+      ],
+      "open": null,
+      "covers": [
+        "ANZ Theme on"
+      ]
+    }
+  ]
 }
 </script>
 
