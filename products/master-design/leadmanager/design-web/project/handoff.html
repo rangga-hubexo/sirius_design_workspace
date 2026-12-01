@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "approved",
-  "ticket": "925aa30a-faa6-4f59-9444-5ee3dc51fc7a",
-  "branch": "2026-11/AG-342",
-  "updated": "2026-11-30",
+  "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
+  "branch": "strategic/3b5ba30a-e6bf-4b56-af3c-fa1ad29c1a48",
+  "updated": "2026-12-01",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -228,60 +228,135 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "FE copies from the spec rows, never from the prototype's inline CSS."
   ],
   "readiness": {
-    "agent_ready": true,
-    "blocked_by": [],
-    "unfilled_slots": []
+    "agent_ready": false,
+    "blocked_by": [
+      "OPEN-1"
+    ],
+    "unfilled_slots": [
+      "project-search-empty state (existing empty state not captured)",
+      "news-area written-summary copy (OPEN-2)"
+    ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Project Member section only, on both pages, with a Low/Medium/High pill badge per member.",
-      "acceptance": "Every member shows a badge with the specified size and placement, and no add-company section appears."
+      "statement": "News area placement shown as Option A (full-width band below the page header) and Option B (right column): one container, heading top left, max 3 cards, no gap when absent. Responsive reflow is not applicable: the ticket does not ask for a mobile or tablet version.",
+      "acceptance": "Two placement options are designed with container, heading top-left and up to 3 cards; the page with the area absent has no gap."
     },
     {
       "id": "VIS-02",
-      "statement": "Mixed-labels state shows one Low, one Medium and one High row.",
-      "acceptance": "All three bands are visible and there is no extra variant."
+      "statement": "Populated Pipeline-matched area with 3, 2 and 1 cards; remaining cards keep their width, left-aligned, no placeholder; match-context line 'Related to a project in your pipeline' in caption style; no wording implying a full-article summary.",
+      "acceptance": "Frames for 3, 2 and 1 cards with left-aligned, unstretched cards; match-context line in secondary/caption style."
     },
     {
       "id": "VIS-03",
-      "statement": "Single company: no badge, no placeholder, column hidden.",
-      "acceptance": "Single-company state matches."
+      "statement": "Settings-matched variant: identical layout, match-context line 'Based on your sectors and regions'.",
+      "acceptance": "A separate frame shows the same card layout with only the match-context line changed."
     },
     {
       "id": "VIS-04",
-      "statement": "Data unavailable: no badges and no error UI.",
-      "acceptance": "Data-unavailable state shows no error UI."
+      "statement": "Flash card order: headline + meta line, match-context line, body (1 or 2 paragraphs), article link, call to action, footer row with 'Source: GDELT' left and thumbs right; equal heights, bottom-aligned footers.",
+      "acceptance": "All six parts in order, both body variants, equal heights, bottom-aligned footers, 'Source: GDELT' exactly as written."
     },
     {
       "id": "VIS-05",
-      "statement": "Feature off: the section is unchanged from today.",
-      "acceptance": "Feature-off state is the current section."
+      "statement": "Article link 'Read original article' in the standard text-link style with the external-link icon after the label; default, hover, focus and visited states; new-tab behaviour is an open question.",
+      "acceptance": "Link style, icon and four states shown; new-tab behaviour left open."
     },
     {
       "id": "VIS-06",
-      "statement": "Same badge for Member, Manager and Admin.",
-      "acceptance": "No role variants exist."
+      "statement": "'Source: GDELT' citation left in the footer row, caption size, link style, always visible, minimum contrast, no tooltip.",
+      "acceptance": "Citation left in footer, caption, link-styled, visible, contrast met."
     },
     {
       "id": "VIS-07",
-      "statement": "Label only; the number of shared projects is never shown.",
-      "acceptance": "No count or count-revealing visual."
+      "statement": "Call to action 'Find matching planned projects' as a secondary button, most prominent interactive element, between body and footer; default, hover, focus, pressed.",
+      "acceptance": "CTA positioned between body and footer with four states."
     },
     {
       "id": "VIS-08",
-      "statement": "Narrow-width behaviour: not applicable, because the ticket does not ask for a mobile or tablet version.",
-      "acceptance": "n/a"
+      "statement": "Project search landing from a flash: existing page with full-width information banner above results naming the headline, existing filter chips for sector, region, planned status.",
+      "acceptance": "Banner and chips shown on the existing page; dismiss/clear/reload behaviour left open."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Pre-filtered search with no results shows the existing empty state with banner and chips visible; no new copy.",
+      "acceptance": "Existing empty state with banner and chips visible; no new empty-state copy."
+    },
+    {
+      "id": "VIS-10",
+      "statement": "Thumbs up/down icon buttons right-aligned in the card footer; outlined neutral default, filled primary when selected, hover, focus, pressed; accessible names 'Mark as useful' / 'Mark as not useful'; no acknowledgement message.",
+      "acceptance": "Footer-right pair with all states, accessible names set, no acknowledgement designed."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Changing or removing a rating: frames for the proposed behaviour (switch to opposite thumb, same thumb clears), labelled as a proposal.",
+      "acceptance": "Proposal frames produced and labelled; open questions listed."
+    },
+    {
+      "id": "VIS-12",
+      "statement": "Hidden state when nothing matches: no container, heading, summary section, message or reserved space; no generic news.",
+      "acceptance": "A starting-page frame exists with no trace of the news area."
+    },
+    {
+      "id": "VIS-13",
+      "statement": "News feed or text service unavailable: area hidden, no error or retry UI; identical to the hidden state.",
+      "acceptance": "No separate frame or error UI; hidden-state page reused."
+    },
+    {
+      "id": "VIS-14",
+      "statement": "Flash failing the source check is left out; remaining verified flashes shown; none left means hidden.",
+      "acceptance": "A frame with 2 verified flashes exists; zero verified flashes hides the area."
+    },
+    {
+      "id": "VIS-15",
+      "statement": "Users outside the flagged group or tiers see the current starting page unchanged, with no teaser or placeholder.",
+      "acceptance": "Current starting page reused unchanged."
+    },
+    {
+      "id": "VIS-16",
+      "statement": "Loading state is not stated in any source; no final skeleton is designed.",
+      "acceptance": "No skeleton designed; loading approach listed as an open question."
+    },
+    {
+      "id": "VIS-17",
+      "statement": "Keyboard reading order headline, article link, call to action, citation, thumbs up, thumbs down with the DS visible focus ring; thumbs expose pressed state with fill as well as colour; contrast from existing tokens.",
+      "acceptance": "Focus order matches with visible ring; selected thumb distinguished by fill and colour."
+    },
+    {
+      "id": "VIS-18",
+      "statement": "Placement options and the Pipeline-matched, settings-matched, rated and project search landing frames are packaged as a clickable concept for 5–8 Lite and Core users; the link goes into the Epic.",
+      "acceptance": "A clickable concept contains those frames."
+    },
+    {
+      "id": "VIS-19",
+      "statement": "Rework: a written-summary section of the latest relevant pipeline news sits directly above the 'News for your pipeline' heading in both placement options and is part of the news area, so hidden states show no trace of it.",
+      "acceptance": "Frames show a written-summary section placed directly above the 'News for your pipeline' heading."
     },
     {
       "id": "FUNC-01",
-      "statement": "Scoring bands: 0–1 Low, 2–5 Medium, 6+ High, over the last 72 months, excluding cancelled projects.",
-      "acceptance": "Jira ACs: 0/1→Low, 2→Medium, 5→Medium, 6→High."
+      "statement": "Each flash is written by the LLM only from GDELT data (headline, link, date, source, places, topics) and the user's own data; full article text is never downloaded or sent; user is a Lite or Core user in the flagged Australian group with Pipeline projects (now or last three years).",
+      "acceptance": "Jira ACs: flash content generated only from GDELT metadata and user data; no full article text downloaded or sent to the LLM."
     },
     {
       "id": "FUNC-02",
-      "statement": "Visible to Member, Manager and Admin on Lite and Core behind a feature flag.",
-      "acceptance": "Jira ACs: the flag gates visibility; data unavailable never blocks the user."
+      "statement": "The citation link target is gdeltproject.org.",
+      "acceptance": "Citation link on every flash points to gdeltproject.org."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "A click-through from the call to action to the project search is recorded in PostHog with the flash ID.",
+      "acceptance": "Jira ACs: PostHog event with flash ID on CTA click-through."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "Each thumbs up or down is recorded in PostHog with the flash ID, for that flash only.",
+      "acceptance": "Jira ACs: PostHog event with flash ID per rating, scoped to that flash."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "No more than three flashes per session, each from news no more than seven days old (suggestions, Decision Point 1); each shown flash recorded in PostHog with flash ID, split by tier, region and role.",
+      "acceptance": "Jira ACs: session cap and age limit applied as configured values; PostHog 'shown' event with flash ID split by tier, region and role."
     }
   ],
   "overview": {
@@ -363,6 +438,20 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Project Member section with familiarity badge",
         "classification": "NET-NEW",
         "trigger": "visible when the Project Member section loads on Project Detail or Company Detail"
+      },
+      {
+        "part": "news-area",
+        "callout": 12,
+        "name": "News area: tailored news flashes",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load for a flagged Lite or Core user when at least one verified flash matches their Pipeline or profile/saved-search settings; otherwise absent."
+      },
+      {
+        "part": "project-search",
+        "callout": 13,
+        "name": "Project search: pre-filtered landing from a flash",
+        "classification": "REUSE",
+        "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card."
       }
     ]
   },
@@ -637,21 +726,263 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "extend"
       },
       "trigger": "visible when the Project Member section loads on Project Detail or Company Detail",
+      "states_source": {}
+    },
+    {
+      "id": "news-area",
+      "callout": 12,
+      "name": "News area: tailored news flashes",
+      "classification": "NET-NEW",
+      "component": "_proposed/news-flash-area",
+      "change": "Adds one self-contained news container to the starting page: a short narrative introduction that tells the story of the latest relevant pipeline news, then the heading 'News for your pipeline', then up to 3 flash cards. Shown as Option A (full-width band below the page header) and Option B (right-hand column). Per the rework, the introduction is now a flowing, multi-sentence story rather than a bare statement of facts. It still sits directly above the heading in both options and disappears with the area when hidden.",
+      "spec": [
+        {
+          "prop": "container surface",
+          "value": "Same card surface as the page's content parts: white background, base radius, card shadow, inner padding; heading inside the container.",
+          "token": "shadow-card"
+        },
+        {
+          "prop": "container background",
+          "value": "white",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "container radius",
+          "value": "base radius",
+          "token": "radius-base"
+        },
+        {
+          "prop": "container padding",
+          "value": "standard inner padding",
+          "token": "spacing-3"
+        },
+        {
+          "prop": "order inside container",
+          "value": "1 narrative introduction, 2 heading 'News for your pipeline' (top left), 3 flash cards",
+          "token": null
+        },
+        {
+          "prop": "narrative introduction",
+          "value": "Body text of 3 sentences in the second person that tells a small story: opens with what the recent headlines are about (places, topics), says why that matters to the user's pipeline, and ends by inviting them to the cards below. Sits directly above the heading.",
+          "token": "font-size-body2"
+        },
+        {
+          "prop": "introduction colour and spacing",
+          "value": "Primary dark text; standard gap below it before the heading.",
+          "token": "color-grey-black"
+        },
+        {
+          "prop": "introduction data rule",
+          "value": "Written only from GDELT metadata (headline, source, date, places, topics) and the user's own data; never claims to summarise the full articles.",
+          "token": null
+        },
+        {
+          "prop": "heading",
+          "value": "Subtitle style, bold, left-aligned, dark text",
+          "token": "font-size-subtitle2"
+        },
+        {
+          "prop": "Option A placement",
+          "value": "Full-width band directly below the page header, above the existing starting-page content; existing content only moves down.",
+          "token": null
+        },
+        {
+          "prop": "Option A cards",
+          "value": "Equal-width row, up to 3 cards, standard gutter between cards; cards in the row share height.",
+          "token": "spacing-3"
+        },
+        {
+          "prop": "Option B placement",
+          "value": "Column to the right of the existing main content; main content keeps its place and starts at the same top edge.",
+          "token": null
+        },
+        {
+          "prop": "Option B cards",
+          "value": "Stacked vertically with the standard vertical spacing.",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "fewer cards",
+          "value": "1 or 2 cards keep the width of a card in the 3-card row, left-aligned; no stretched or placeholder card.",
+          "token": null
+        },
+        {
+          "prop": "max cards",
+          "value": "3 (to be confirmed); layout takes a different count without change.",
+          "token": null
+        },
+        {
+          "prop": "card surface",
+          "value": "Card inside the container: white, base radius, thin border, inner padding; flex column so the footer sits at the bottom.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "card order",
+          "value": "1 headline (card-title) + one caption meta line (source name, date); 2 match-context line (caption, secondary colour); 3 body, 1 or 2 paragraphs; 4 article link; 5 call to action; 6 footer row.",
+          "token": "font-size-body2"
+        },
+        {
+          "prop": "meta and match-context text",
+          "value": "Caption size, secondary text colour.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "match-context colour",
+          "value": "secondary text",
+          "token": "color-grey-text"
+        },
+        {
+          "prop": "article link",
+          "value": "Standard text link with open-in-new icon after the label; default, hover, focus (visible ring) and visited are live pseudo states.",
+          "token": "color-semantic-blue"
+        },
+        {
+          "prop": "call to action",
+          "value": "Secondary outlined button, the most prominent interactive element on the card, between body and footer; default, hover, focus, pressed.",
+          "token": "color-semantic-blue"
+        },
+        {
+          "prop": "footer row",
+          "value": "Pinned to the card bottom; 'Source: GDELT' left, thumbs pair right, so footers line up across cards.",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "citation",
+          "value": "'Source: GDELT' as a caption-size link to gdeltproject.org, always visible, no tooltip, text colour from DS tokens at minimum contrast or darker.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "thumbs",
+          "value": "Two small icon buttons side by side with the standard gap; outlined neutral by default; selected = filled in the primary/selected colour (fill as well as colour); hover, focus, pressed states; aria-pressed exposed.",
+          "token": "color-semantic-blue"
+        },
+        {
+          "prop": "rating proposal",
+          "value": "PROPOSAL, labelled as such: selecting the opposite thumb moves the filled state; selecting the same thumb again clears it; the card stays visible; no acknowledgement message.",
+          "token": null
+        },
+        {
+          "prop": "focus order",
+          "value": "headline, article link, call to action, citation, thumbs up, thumbs down, with the DS visible focus ring.",
+          "token": null
+        }
+      ],
+      "states": {
+        "default": "Option A band: narrative introduction, heading 'News for your pipeline', 3 equal cards matched to the Pipeline ('Related to a project in your pipeline'), mixed one- and two-paragraph bodies. The settings-matched variant changes only the match-context line to 'Based on your sectors and regions' and the introduction's story to refer to those sectors and regions.",
+        "news-area-right-column": "Option B: same container, narrative introduction above the heading, cards stacked vertically in a column right of the main content (placement proposal).",
+        "news-area-fewer-cards": "Two cards (also the one-card case and the flash-failed-source-check case), same card width, left-aligned, no placeholder card; the introduction stays and speaks only of the flashes shown.",
+        "news-area-hidden": "No container, introduction, heading, message or reserved space; the starting page looks as it does today. Also covers service unavailable (no error or retry), users outside the flagged group or tiers, and no verified flash left."
+      },
+      "copy": {
+        "intro_text_pipeline": "Sample wording, not approved: \"Headlines from the past seven days keep pointing to Western Sydney and the health sector, which is exactly where several of your pipeline projects sit. A rail corridor and a hospital redevelopment are both in the news, and each could mean new planned work close to what you already follow. Here are the flashes we wrote for you from those headlines, so you can see what is moving and where to look next.\"",
+        "intro_text_settings": "Sample wording, not approved: \"Your pipeline is still empty, so we looked at the sectors and regions you follow. Headlines from the past seven days mention several of them, and each one may hint at planned projects worth a closer look. Here are the flashes we wrote for you from those headlines.\"",
+        "heading": "News for your pipeline",
+        "match_context_pipeline": "Related to a project in your pipeline",
+        "match_context_settings": "Based on your sectors and regions",
+        "article_link": "Read original article",
+        "cta": "Find matching planned projects",
+        "citation": "Source: GDELT",
+        "thumb_up_name": "Mark as useful",
+        "thumb_down_name": "Mark as not useful",
+        "session_limit": "Up to 3 flashes per session"
+      },
+      "relationships": {
+        "opens": [
+          "project-search"
+        ]
+      },
+      "fe_mapping": {
+        "target": "new news-area container with flash-card component, rendered on the starting page",
+        "rules": "Render only for flagged Lite/Core users in the Australian group with at least one verified flash; shown cap and news age (3 / 7 days) are configured values; introduction text is generated from GDELT metadata and user data only; PostHog events: flash shown (flash ID, tier, region, role), CTA click-through (flash ID), rating (flash ID).",
+        "action": "create"
+      },
+      "trigger": "Visible on page load for a flagged Lite or Core user when at least one verified flash matches their Pipeline or profile/saved-search settings; otherwise absent.",
       "states_source": {
         "default": {
           "from": "designed",
           "ref": null
         },
-        "project-member-single-company": {
+        "news-area-right-column": {
           "from": "designed",
           "ref": null
         },
-        "project-member-data-unavailable": {
+        "news-area-fewer-cards": {
           "from": "designed",
           "ref": null
         },
-        "project-member-feature-off": {
+        "news-area-hidden": {
           "from": "designed",
+          "ref": null
+        },
+        "news-area-thumbs-selected": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-rating-changed": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "project-search",
+      "callout": 13,
+      "name": "Project search: pre-filtered landing from a flash",
+      "classification": "REUSE",
+      "component": "MuiAlert-standardInfo",
+      "change": "Existing project search page (existing filter panel and filter chips, no new page) gains an informational banner above the results list, full width of the results column, naming the news headline. Applied filters (sector, region, planned status) show as the existing filter chips. Banner dismiss, clear-filters and reload behaviour are open questions, so none is designed.",
+      "spec": [
+        {
+          "prop": "banner",
+          "value": "Design-system information alert, full width of the results column, above the results list.",
+          "token": "color-semantic-blue-light"
+        },
+        {
+          "prop": "banner text",
+          "value": "'Showing planned projects related to: [headline], not yet in your pipeline' with the flash headline in place of [headline].",
+          "token": "font-size-body2"
+        },
+        {
+          "prop": "filter chips",
+          "value": "Existing filter chips for sector, region and planned status, editable as today.",
+          "token": null
+        },
+        {
+          "prop": "empty results",
+          "value": "Existing project search empty state with banner and chips still visible; no new wording.",
+          "token": null
+        },
+        {
+          "prop": "accessibility",
+          "value": "Banner and chips reachable by keyboard in reading order with the DS focus ring; text contrast from existing tokens.",
+          "token": null
+        }
+      ],
+      "states": {
+        "project-search-pre-filtered": "Banner above the results naming the headline, filter chips for sector, region and planned status, results list of planned projects not in the pipeline.",
+        "project-search-empty": "missing: OPEN-1"
+      },
+      "copy": {
+        "banner": "Showing planned projects related to: [headline], not yet in your pipeline"
+      },
+      "relationships": {
+        "opened_by": [
+          "news-area"
+        ]
+      },
+      "fe_mapping": {
+        "target": "existing project search page results column, filter panel and filter chips",
+        "rules": "Banner shown only when the search was opened from a flash CTA; filters come from the flash; results exclude projects already in the user's pipeline.",
+        "action": "modify"
+      },
+      "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card.",
+      "states_source": {
+        "project-search-pre-filtered": {
+          "from": "designed",
+          "ref": null
+        },
+        "project-search-empty": {
+          "from": "missing",
           "ref": null
         }
       }
@@ -732,6 +1063,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
+        "Applied rework: \"The text at the top should be more verbose and telling a story, not just stating the facts from below.\" The introduction above 'News for your pipeline' is now a three-sentence narrative in the second person: what the recent headlines are about, why that matters to the user's pipeline, and an invitation to the cards. A settings-matched version of the story is also given.",
+        "The introduction is still written only from GDELT metadata and the user's own data and does not imply a full-article summary. It remains part of the news area, so every hidden state shows no trace of it.",
+        "Sample introduction wording is not approved and stays under OPEN-2."
+      ],
+      "version": "1.1.1",
+      "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
+      "date": "2026-12-01"
+    },
+    {
+      "changes": [
         "Applied rework: \"We don't need the \"Add Company to Project\" section in both Project Detail and Company Detail page. So, create \"Project Member\" section only in both pages.\"",
         "Added a Low/Medium/High familiarity pill badge to the Project Member section, with the states mixed labels, single company, data unavailable and feature off."
       ],
@@ -757,54 +1098,119 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     },
     {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-4, part-6, part-7, part-8, part-9.",
+      "follow_up": "Re-run the seed capture if part-4, part-6, part-7, part-8 or part-9 are needed, or confirm they can stay dropped."
+    },
+    {
       "rule": "state-designed-no-capture",
-      "reason": "default (Project Member: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Project: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/project/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "project-member-single-company (Project Member: Single Company) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real project-member-single-company state at reference/leadmanager/project-project-member-single-company/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-area-right-column (News Area: Right Column) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-right-column state at reference/leadmanager/project-news-area-right-column/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "project-member-data-unavailable (Project Member: Data Unavailable) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real project-member-data-unavailable state at reference/leadmanager/project-project-member-data-unavailable/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-area-fewer-cards (News Area: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-fewer-cards state at reference/leadmanager/project-news-area-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "project-member-feature-off (Project Member: Feature Off) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real project-member-feature-off state at reference/leadmanager/project-project-member-feature-off/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "project-search-pre-filtered (Project Search: Pre-filtered) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real project-search-pre-filtered state at reference/leadmanager/project-project-search-pre-filtered/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-4, part-6, part-7, part-8, part-9.",
-      "follow_up": "Re-run the seed capture if part-4, part-6, part-7, part-8 or part-9 are needed, or confirm they can stay dropped."
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-hidden (News Area: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-hidden state at reference/leadmanager/project-news-area-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Header copy 'Familiarity' is example wording and not approved.",
+      "label": "Pre-filtered search with no results: sources do not cover this case; existing empty state is not captured and no new wording may be added until approved.",
+      "owner": "product",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Written-summary section above 'News for your pipeline': wording, length and whether it may be written only from GDELT metadata and user data without implying a full-article summary.",
       "owner": "product",
       "blocking": false
     },
     {
-      "id": "OPEN-2",
-      "label": "Single company: hide the column (proposed) or leave it empty?",
-      "owner": "design",
-      "blocking": false
-    },
-    {
       "id": "OPEN-3",
-      "label": "Confirm the data-unavailable rule applies to the member list.",
+      "label": "Project search banner: can it be dismissed, does clearing filters remove it, and what happens on reload?",
       "owner": "product",
       "blocking": false
     },
     {
       "id": "OPEN-4",
+      "label": "Rating: can it be switched or removed, does a rated flash stay visible, does the rating persist on reload? Frames are labelled as a proposal.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "Header copy 'Familiarity' is example wording and not approved.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-6",
+      "label": "Single company: hide the column (proposed) or leave it empty?",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-7",
+      "label": "Confirm the data-unavailable rule applies to the member list.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-8",
       "label": "Final badge colours to be confirmed by the design system.",
       "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-9",
+      "label": "Does 'Read original article' open in a new tab or the same tab?",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-10",
+      "label": "Loading approach for the news area: a skeleton could appear and then vanish when the area is hidden; none designed.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-11",
+      "label": "Flash failing the source check is flagged as a conflict: designed as left out, remaining verified flashes shown, area hidden if none remain. Please confirm.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-12",
+      "label": "Decision Point 1: number of flashes per session (3) and maximum news age (7 days) are to be confirmed; placement Option A or B is undecided pending the concept test.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-13",
+      "label": "The adopted icon list has 'thumbdown' but no thumbs-up icon; confirm the design system's thumbs-up icon.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-14",
+      "label": "Should any acknowledgement message appear after rating, with what wording and for how long? None is designed.",
+      "owner": "product",
       "blocking": false
     }
   ],
@@ -818,68 +1224,125 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "prototype_states": [
     {
       "id": "default",
-      "label": "Project Member: Default",
+      "label": "Project: Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "project-member": "default"
+        "news-area": "default"
       },
       "req": [
         "VIS-01",
         "VIS-02",
+        "VIS-03",
+        "VIS-04",
+        "VIS-05",
+        "VIS-06",
         "VIS-07",
-        "VIS-06"
+        "FUNC-01",
+        "FUNC-02",
+        "FUNC-03",
+        "FUNC-04",
+        "FUNC-05",
+        "FUNC-10"
       ],
       "open": null,
       "covers": [
-        "Mixed Labels",
-        "All Roles"
+        "Pipeline Matched",
+        "Settings Matched",
+        "Card Layout",
+        "Article Link",
+        "GDELT Citation",
+        "Call To Action",
+        "Flash Limit"
       ]
     },
     {
-      "id": "project-member-single-company",
-      "label": "Project Member: Single Company",
-      "category": "data-variant",
+      "id": "news-area-right-column",
+      "label": "News Area: Right Column",
+      "category": "selection",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "project-member": "project-member-single-company"
+        "news-area": "news-area-right-column"
       },
       "req": [
-        "VIS-03"
+        "VIS-01"
       ],
       "open": null
     },
     {
-      "id": "project-member-data-unavailable",
-      "label": "Project Member: Data Unavailable",
+      "id": "news-area-fewer-cards",
+      "label": "News Area: Fewer Cards",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "project-member": "project-member-data-unavailable"
+        "news-area": "news-area-fewer-cards"
       },
       "req": [
-        "VIS-04",
-        "FUNC-02"
+        "VIS-02",
+        "VIS-14"
+      ],
+      "open": null,
+      "covers": [
+        "One Card",
+        "Source Check Failed"
+      ]
+    },
+    {
+      "id": "project-search-pre-filtered",
+      "label": "Project Search: Pre-filtered",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "project-search": "project-search-pre-filtered"
+      },
+      "req": [
+        "VIS-08",
+        "FUNC-06",
+        "VIS-17"
       ],
       "open": null
     },
     {
-      "id": "project-member-feature-off",
-      "label": "Project Member: Feature Off",
+      "id": "project-search-empty",
+      "label": "Project Search: Empty",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "project-search": "project-search-empty"
+      },
+      "req": [
+        "VIS-09"
+      ],
+      "open": "OPEN-1"
+    },
+    {
+      "id": "news-area-hidden",
+      "label": "News Area: Hidden",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "project-member": "project-member-feature-off"
+        "news-area": "news-area-hidden"
       },
       "req": [
-        "VIS-05",
-        "FUNC-02"
+        "VIS-12",
+        "VIS-13",
+        "VIS-14",
+        "VIS-15",
+        "FUNC-09"
       ],
-      "open": null
+      "open": null,
+      "covers": [
+        "Nothing Matches",
+        "Service Unavailable",
+        "Outside Flagged Group",
+        "No Verified Flash"
+      ]
     }
   ]
 }
