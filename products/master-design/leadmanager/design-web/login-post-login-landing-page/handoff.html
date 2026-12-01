@@ -211,7 +211,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Post-login landing page – win congratulations message",
-  "version": "0.3.0",
+  "version": "0.1.1",
   "status": "approved",
   "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
   "contract_split": "The island is the build contract; index.html is a visual and interaction reference only.",
@@ -249,13 +249,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "FUNC-01",
-      "statement": "Flashes are written by the LLM only from GDELT metadata and the user's own data; no full article text is downloaded or sent.",
-      "acceptance": "Jira AC: content generated only from GDELT metadata and user data."
+      "statement": "Flashes are written by the LLM only from GDELT metadata and the user's own data; no full article text is downloaded or sent; up to three flashes of one or two paragraphs matched to Pipeline projects.",
+      "acceptance": "Jira AC: Pipeline matching (now or last three years), up to three flashes, LLM input limited to GDELT metadata and user data."
     },
     {
       "id": "VIS-03",
       "statement": "Settings-matched frame: same layout, only the match line changes to 'Based on your sectors and regions'.",
       "acceptance": "Separate frame with only the match line changed."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "With an empty Pipeline and saved sector/region settings, flashes are matched to those settings only.",
+      "acceptance": "Jira AC: settings-only matching."
     },
     {
       "id": "VIS-04",
@@ -268,13 +273,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "Link style and states shown; new-tab left as open question."
     },
     {
+      "id": "FUNC-03",
+      "statement": "Selecting the original article link opens the original news article; new tab vs same tab is open.",
+      "acceptance": "Jira AC: link opens the original article."
+    },
+    {
       "id": "VIS-06",
       "statement": "Visible 'Source: GDELT' citation, left in the footer, caption size, link-styled, no tooltip, minimum contrast.",
       "acceptance": "Citation left in footer, always visible, meets contrast."
     },
     {
-      "id": "FUNC-02",
-      "statement": "Citation link target is gdeltproject.org.",
+      "id": "FUNC-04",
+      "statement": "Citation link target is gdeltproject.org and opens the GDELT project website.",
       "acceptance": "Citation link on every flash points to gdeltproject.org."
     },
     {
@@ -283,14 +293,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "CTA positioned between body and footer with the four states."
     },
     {
-      "id": "FUNC-03",
-      "statement": "CTA click-through is recorded in PostHog with the flash ID.",
-      "acceptance": "PostHog event with flash ID on CTA click-through."
+      "id": "FUNC-05",
+      "statement": "CTA opens the project search pre-filtered to matching planned projects not in the pipeline; click-through recorded in PostHog with the flash ID.",
+      "acceptance": "Jira AC: pre-filtered search opens; PostHog event with flash ID."
     },
     {
       "id": "VIS-08",
       "statement": "Project search landing: existing page and chips, full-width info banner above results naming the headline; dismiss, clear and reload behaviour open.",
       "acceptance": "Banner above results plus sector, region and planned-status chips; behaviours left as open questions."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "On arrival, results show only planned projects that match the news and are not in the pipeline, with the flash filter visibly applied.",
+      "acceptance": "Jira AC: results restricted; flash filter visible."
     },
     {
       "id": "VIS-09",
@@ -303,14 +318,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "Default, selected, hover, focus, pressed shown; accessible names set; no acknowledgement designed."
     },
     {
-      "id": "FUNC-04",
-      "statement": "Each rating is recorded in PostHog with the flash ID, for that flash only.",
-      "acceptance": "PostHog event with flash ID per rating."
+      "id": "FUNC-07",
+      "statement": "Each rating shows a selected state and is recorded in PostHog with the flash ID, for that flash only.",
+      "acceptance": "Jira AC: selected state; PostHog event with flash ID per rating."
     },
     {
       "id": "VIS-11",
       "statement": "Changing or removing a rating: frames for the proposed switch and remove behaviour, labelled as a proposal.",
       "acceptance": "Proposal frames produced and labelled; open questions listed."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "Outcome of selecting the opposite or same thumb again is to be confirmed by the Spec Refiner.",
+      "acceptance": "Behaviour not verified here."
     },
     {
       "id": "VIS-12",
@@ -333,7 +353,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "acceptance": "Current starting page reused; no teaser, upsell or placeholder."
     },
     {
-      "id": "FUNC-05",
+      "id": "FUNC-09",
+      "statement": "The news area is shown only to flagged Lite and Core users in the Australian group.",
+      "acceptance": "Jira AC: other users, tiers and regions get no news area."
+    },
+    {
+      "id": "FUNC-10",
       "statement": "Up to 3 flashes per session and news no older than 7 days (to be confirmed); PostHog 'shown' event with flash ID split by tier, region and role.",
       "acceptance": "Session cap and age limit are configured values; shown event recorded."
     },
@@ -354,8 +379,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "id": "VIS-19",
-      "statement": "Rework: a written summary of the latest relevant pipeline news sits directly above the 'News for your pipeline' heading in both placement options and disappears with the hidden states.",
-      "acceptance": "Frames show a written-summary section directly above the heading."
+      "statement": "Rework: the text directly above the 'News for your pipeline' heading is a narrative introduction that tells the story of the latest relevant pipeline news (what changed, why it matters, what to do next) in three to four sentences, in both placement options, and disappears with the hidden states.",
+      "acceptance": "Frames show a storytelling intro, not a list of facts, directly above the heading; hidden state shows none."
     }
   ],
   "overview": {
@@ -456,7 +481,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "News area (tailored news flashes)",
       "classification": "NET-NEW",
       "component": "_proposed/news-flash-area",
-      "change": "New self-contained news container on the starting page: written summary of the latest relevant pipeline news, then the 'News for your pipeline' heading, then up to 3 flash cards, in placement Option A (band below the header) or Option B (right column).",
+      "change": "News container on the starting page: a short narrative introduction that tells the story of the latest pipeline news, then the 'News for your pipeline' heading, then up to 3 flash cards, in placement Option A (band below the header) or Option B (right column).",
       "spec": [
         {
           "prop": "container",
@@ -469,13 +494,23 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "token": "radius-base"
         },
         {
-          "prop": "summary section (VIS-19)",
-          "value": "Written summary of the latest relevant pipeline news in body text, directly above the heading and the cards, inside the container.",
+          "prop": "narrative intro (VIS-19, rework)",
+          "value": "Directly above the heading and the cards, inside the container: a storytelling paragraph of three to four sentences in the second person that walks the reader from what changed in the news this week to why it matters for their pipeline and on to the cards below; not a list of facts.",
           "token": "font-size-body2"
         },
         {
+          "prop": "narrative intro content limits",
+          "value": "Draws only on GDELT metadata (headline, date, source, places, topics) and the user's own data; wording never implies the full article was read or summarised.",
+          "token": null
+        },
+        {
+          "prop": "narrative intro variants",
+          "value": "One wording when matched to the Pipeline and one when matched only to sectors and regions; the story always agrees with the match line on the cards and with the card count.",
+          "token": null
+        },
+        {
           "prop": "heading",
-          "value": "'News for your pipeline' at the top left, below the summary section, in the section-heading style.",
+          "value": "'News for your pipeline' at the top left, below the narrative intro, in the section-heading style.",
           "token": "font-size-subtitle1"
         },
         {
@@ -550,15 +585,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "default": "Option A: summary, 'News for your pipeline' heading, then three Pipeline-matched cards in an equal-width row (mixed one- and two-paragraph bodies), match line 'Related to a project in your pipeline'.",
-        "news-area-right-column": "Option B: same container as a right-hand column beside the main content, summary above the heading, cards stacked vertically.",
-        "news-area-settings-match": "Same layout as default; only the match line changes to 'Based on your sectors and regions'.",
-        "news-area-hidden": "No container, summary, heading, message or gap; the starting page appears as it does today (also covers service unavailable, no verified flash, unflagged users).",
-        "news-area-fewer-cards": "Two verified flashes, left-aligned at normal card width, no placeholder; summary and heading stay above."
+        "default": "Option A: narrative intro, 'News for your pipeline' heading, then three Pipeline-matched cards in an equal-width row (mixed one- and two-paragraph bodies), match line 'Related to a project in your pipeline'.",
+        "news-area-right-column": "Option B: same container as a right-hand column beside the main content, narrative intro above the heading, cards stacked vertically.",
+        "news-area-settings-match": "Same layout as default; the match line changes to 'Based on your sectors and regions' and the narrative intro tells the sectors-and-regions version of the story.",
+        "news-area-hidden": "No container, intro, heading, message or gap; the starting page appears as it does today (also covers service unavailable, no verified flash, unflagged users).",
+        "news-area-fewer-cards": "Two verified flashes, left-aligned at normal card width, no placeholder; narrative intro and heading stay above and the story speaks of the stories shown."
       },
       "copy": {
         "heading": "News for your pipeline",
-        "summary": "Written summary of the latest relevant pipeline news; wording pending OPEN-4.",
+        "summary": "Example, not approved: \"Over the past week the news around your pipeline has picked up. Headlines from the last seven days mention new activity in places where you already have projects, and the stories below are the ones that touch them most directly. Each one tells you why it was chosen, links to the original article, and points you to planned projects you have not added to your pipeline yet.\"",
+        "summary_settings": "Example, not approved: \"You have not added projects to your pipeline yet, so we looked at the sectors and regions you follow. Headlines from the past seven days mention activity in those areas, and the stories below are the ones that fit best. Each links to the original article and to planned projects you could add to your pipeline.\"",
         "match_pipeline": "Related to a project in your pipeline",
         "match_settings": "Based on your sectors and regions",
         "article_link": "Read original article",
@@ -576,7 +612,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "fe_mapping": {
         "target": "_proposed/news-flash-area (new starting-page component)",
-        "rules": "Render only for flagged Lite/Core users with at least one verified flash; render nothing otherwise. Session cap and age limit are configured values. PostHog: 'shown' with flash ID split by tier, region, role; CTA click-through and thumbs rating with flash ID.",
+        "rules": "Render only for flagged Lite/Core users with at least one verified flash; render nothing otherwise. Narrative intro is generated from GDELT metadata and user data only and rendered above the heading. Session cap and age limit are configured values. PostHog: 'shown' with flash ID split by tier, region, role; CTA click-through and thumbs rating with flash ID.",
         "action": "create"
       },
       "trigger": "Visible on page load for a flagged Lite or Core user with at least one verified, matching flash; otherwise not rendered at all.",
@@ -601,15 +637,15 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
           "from": "designed",
           "ref": null
         },
-        "news-area-thumb-selected": {
+        "news-area-thumbs-up-selected": {
           "from": "designed",
           "ref": null
         },
-        "news-area-rating-switched": {
+        "news-area-thumbs-down-selected": {
           "from": "designed",
           "ref": null
         },
-        "news-area-rating-removed": {
+        "news-area-rating-changed": {
           "from": "designed",
           "ref": null
         }
@@ -889,13 +925,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied Rework comment \"Above the \"News for your pipeline\" include a section which is a written summary of the latest relevant news for the pipeline.\": the news-area part now holds a written-summary section directly above the 'News for your pipeline' heading in both Option A and Option B (VIS-19); the hidden states show no trace of it.",
-        "Added the news-area part: container, heading, up to 3 flash cards (six-part anatomy, article link, CTA, 'Source: GDELT' citation, thumbs feedback) in Option A band and Option B column, settings-matched, fewer-cards and hidden states.",
-        "Added the project-search part: existing page with an info banner above results and the applied filter chips; the empty state is missing until captured (OPEN-11).",
-        "Requirements replaced by this ticket's VIS-01..19 and FUNC-01..05 (ids previously used by the Festive theme ticket); open ids OPEN-4..10 reused for this ticket's questions, OPEN-11..14 added.",
-        "Existing parts dashboard, christmas-banner, sidebar and login-splash are not touched by this ticket."
+        "Applied Rework comment \"The text at the top should be more verbose and telling a story, not just stating the facts from below.\": the intro text above the 'News for your pipeline' heading is now a three-to-four sentence narrative that walks from what changed in the news this week to why it matters and on to the cards, instead of a plain statement of facts.",
+        "Added a second narrative wording for the settings-matched frame so the story agrees with the 'Based on your sectors and regions' match line; the hidden state still shows no trace of the intro.",
+        "Narrative stays within GDELT metadata and the user's own data and never implies the full article was read (FUNC-01).",
+        "Requirement ids realigned to this ticket's VIS-01..18 and FUNC-01..10; VIS-19 (narrative intro) kept and reworded."
       ],
-      "version": "0.3.0",
+      "version": "0.1.1",
       "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
       "date": "2026-12-01"
     },
@@ -981,7 +1016,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: dashboard, christmas-banner, login-splash.",
+      "reason": "No single live [data-part] root for: dashboard, christmas-banner, sidebar, login-splash.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
@@ -1069,6 +1104,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "label": "The adopted icon list has thumbdown but no thumbs-up icon; confirm the design system's thumbs-up icon (VIS-10).",
       "owner": "design-capture",
       "blocking": false
+    },
+    {
+      "id": "OPEN-15",
+      "label": "Not-wired interaction: news-area-rating-changed (toggle-group → selected) — no reachable selector in the prototype yet",
+      "owner": "design owner",
+      "blocking": false
     }
   ],
   "branch": "strategic/3b5ba30a-e6bf-4b56-af3c-fa1ad29c1a48",
@@ -1092,14 +1133,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "VIS-06",
         "VIS-07",
         "VIS-10",
-        "VIS-19",
-        "FUNC-02",
-        "FUNC-05"
+        "FUNC-01",
+        "FUNC-03",
+        "FUNC-04",
+        "FUNC-05",
+        "FUNC-07",
+        "FUNC-10"
       ],
       "open": null,
       "covers": [
         "Pipeline Match",
-        "Written Summary",
         "Three Cards",
         "Card Layout",
         "One Paragraph",
@@ -1107,7 +1150,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "Article Link",
         "GDELT Citation",
         "Call To Action",
-        "Thumbs Default"
+        "Thumbs Default",
+        "Flash Limit"
       ]
     },
     {
@@ -1120,8 +1164,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "news-area": "news-area-right-column"
       },
       "req": [
-        "VIS-01",
-        "VIS-19"
+        "VIS-01"
       ],
       "open": null,
       "covers": [
@@ -1140,7 +1183,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-03",
-        "VIS-19"
+        "FUNC-02"
       ],
       "open": null,
       "covers": [
@@ -1158,7 +1201,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-08",
-        "VIS-18"
+        "FUNC-06"
       ],
       "open": null,
       "covers": [
@@ -1176,8 +1219,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "project-search": "project-search-empty"
       },
       "req": [
-        "VIS-09",
-        "VIS-18"
+        "VIS-09"
       ],
       "open": "OPEN-11",
       "covers": [
@@ -1199,8 +1241,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "VIS-13",
         "VIS-14",
         "VIS-15",
-        "VIS-01",
-        "VIS-19"
+        "FUNC-09"
       ],
       "open": null,
       "covers": [
@@ -1222,8 +1263,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-02",
-        "VIS-14",
-        "VIS-19"
+        "VIS-14"
       ],
       "open": null,
       "covers": [
