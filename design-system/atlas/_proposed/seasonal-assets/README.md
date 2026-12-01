@@ -21,6 +21,10 @@ The regions are the ones that occasion is scheduled for — Christmas: Nordics, 
 | Greeting card particles | `asset-occasion-artwork-<occasion part>-greeting-particles-300x80` | falls on a loop |
 | Sidebar badge | `asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17` · `…lunar-new-year-for-apac-sidebar-active-item-badge-20x21` · `…thanksgiving-for-na-sidebar-active-item-badge-22x17` | appears once on load |
 | Logo | `asset-brand-leadmanager-logo-40x40` (the Phase 1 LeadManager logo, not seasonal) | still |
+| Logo with tagline | `asset-brand-leadmanager-logo-with-tagline-200x45` (star + LeadManager + "A Hubexo Product", same artwork as `_shared/media/logo-lead-manager-hubexo-text.svg`) | still |
+| Logo with tagline, animated | `asset-brand-leadmanager-logo-with-tagline-animated-200x45` (the same logo with the production splash intro built in) | the star spins in, LeadManager writes in letter by letter, the tagline fades in; 3 s loop, still after 1.5 s |
+
+The animated logo is redrawn from the real logo paths, timed frame by frame against the production splash video (`hubexo_leadmanager_splashscreen_1.webm`, 3.03 s loop). It is not the video itself: an image token cannot carry a video, and a frame-true animated WebP of it weighs 440–630 KB, which every atlas page would carry inside its token block. The video stays in the `splash-screen` master, which the front-end ships.
 
 **Motion is inside the artwork.** A page that shows a token gets its animation with it; the page needs no `@keyframes` of its own, and `prefers-reduced-motion` stops it. The splash loops gently around an empty, still centre for the Phase 1 logo; the handoff's full 5-second splash sequence (`splash/source/*.jsx`) remains a front-end job.
 
