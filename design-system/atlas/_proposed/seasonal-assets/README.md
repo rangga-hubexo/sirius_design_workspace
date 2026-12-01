@@ -26,6 +26,16 @@ The regions are the ones that occasion is scheduled for — Christmas: Nordics, 
 
 The animated logo is redrawn from the real logo paths, timed frame by frame against the production splash video (`hubexo_leadmanager_splashscreen_1.webm`, 3.03 s loop). It is not the video itself: an image token cannot carry a video, and a frame-true animated WebP of it weighs 440–630 KB, which every atlas page would carry inside its token block. The video stays in the `splash-screen` master, which the front-end ships.
 
+**Logo files for the front-end and for decks** (not tokens — the agent reads none of them). Transparent background; the wordmark is dark ink, so use them on a light surface.
+
+| File | Size | Use |
+| --- | --- | --- |
+| `leadmanager-logo-with-tagline-200x45.png` · `-400x90.png` · `-800x180.png` | 4 · 9 · 19 KB | still logo at 1×, 2×, 4× |
+| `leadmanager-logo-with-tagline-animated-400x90.webp` | 224 KB | animated logo up to 200 px wide (2×) |
+| `leadmanager-logo-with-tagline-animated-800x180.webp` | 466 KB | animated logo up to 400 px wide (2×), e.g. the splash |
+
+The PNGs are rendered from `leadmanager-logo-with-tagline-200x45.svg`, the WebPs frame by frame (30 fps, 3 s loop) from `leadmanager-logo-with-tagline-animated-200x45.svg`. Change the SVG, then render them again; never edit a PNG or WebP by hand.
+
 **Motion is inside the artwork.** A page that shows a token gets its animation with it; the page needs no `@keyframes` of its own, and `prefers-reduced-motion` stops it. The splash loops gently around an empty, still centre for the Phase 1 logo; the handoff's full 5-second splash sequence (`splash/source/*.jsx`) remains a front-end job.
 
 ## Using one
