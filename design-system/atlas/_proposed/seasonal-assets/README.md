@@ -14,12 +14,15 @@ The prefix repeats the ticket's own words ("the occasion artwork comes from Maur
 
 The regions are the ones that occasion is scheduled for — Christmas: Nordics, UKI, CE, NA · Lunar New Year: APAC · Thanksgiving: NA. A region with no occasion shows the default look. NA has two occasions back to back.
 
+**A name without `-for-<regions>` is not tied to a region.** `christmas-dashboard-snowfall-tile-720x720` is used by HBXPILM-F-380 (Christmas, Phase 1, shown to LeadManager ANZ by a flag) and can serve any Christmas region; the flag, not the token name, decides who sees it. It is a tile, not a frame: it repeats at 720 × 720 px so the flakes keep their size on any screen. Each flake is drawn twice, one tile height apart, inside a group that falls exactly one tile height per loop, so the loop and the tile seams are invisible; flakes keep clear of the left and right edges so none is cut at a side seam.
+
 | Surface | Token (occasion part: `christmas-for-nordics-uki-ce-na`, `lunar-new-year-for-apac`, `thanksgiving-for-na`) | Motion |
 | --- | --- | --- |
 | Splash | `asset-occasion-artwork-<occasion part>-splash-1920x1080` — the centre is left empty for the LeadManager logo | loops: lanterns and ornaments sway, the plum branch stirs, snow, petals and leaves fall |
 | Greeting card icon | `asset-occasion-artwork-<occasion part>-greeting-icon-48x48` | appears once on load; the lantern then sways |
 | Greeting card particles | `asset-occasion-artwork-<occasion part>-greeting-particles-300x80` | falls on a loop |
 | Sidebar badge | `asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17` · `…lunar-new-year-for-apac-sidebar-active-item-badge-20x21` · `…thanksgiving-for-na-sidebar-active-item-badge-22x17` | appears once on load |
+| Dashboard snowfall (Christmas, any region) | `asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720` — a seamless tile of round flakes and six-armed snowflakes in the Christmas artwork's cyan and grey, for the Christmas look of Dashboard and Dashboard Lite (HBXPILM-F-380). Show it on one `aria-hidden`, `pointer-events: none` layer over the dashboard content area only: `background: var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat` | loops: flakes fall 720 px in 8–14 s, sway sideways, snowflakes turn; seamless across tiles |
 | Logo | `asset-brand-leadmanager-logo-40x40` (the Phase 1 LeadManager logo, not seasonal) | still |
 | Logo with tagline | `asset-brand-leadmanager-logo-with-tagline-200x45` (star + LeadManager + "A Hubexo Product", same artwork as `_shared/media/logo-lead-manager-hubexo-text.svg`) | still |
 | Logo with tagline, animated | `asset-brand-leadmanager-logo-with-tagline-animated-1920x1080` (the Splash screen's logo animation, framed exactly like the splash video: 16:9 canvas, logo 79 % of the width, same place) | the star spins in, LeadManager writes in letter by letter, the tagline fades in; 3 s loop, still after 1.5 s |
