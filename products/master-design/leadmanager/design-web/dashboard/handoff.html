@@ -235,38 +235,58 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Themed Christmas splash with centred LeadManager logo and Christmas assets.",
-      "acceptance": "n/a on Dashboard: designed in the Splash page prototype."
+      "statement": "Themed Christmas splash for ANZ users with the theme on, same layout as today.",
+      "acceptance": "n/a on Dashboard: the splash is a separate screen designed in the splash prototype."
     },
     {
       "id": "VIS-02",
-      "statement": "Un-themed splash baseline frame.",
-      "acceptance": "n/a on Dashboard: belongs to the Splash page prototype."
+      "statement": "Un-themed splash baseline reference frame.",
+      "acceptance": "n/a on Dashboard: belongs to the splash prototype."
     },
     {
       "id": "VIS-03",
-      "statement": "Themed greeting banner using Christmas assets with unchanged geometry and copy.",
-      "acceptance": "Banner themed with unchanged geometry and copy; baseline alongside; hover/focus themed; contrast met."
+      "statement": "Themed greeting banner on the Dashboard, between the project search bar and the latest project updates, with unchanged geometry and wording.",
+      "acceptance": "Themed banner sits between the search bar and latest project updates with the same size, padding, radius, text and button positions; un-themed banner alongside as the default state; WCAG 2.1 AA contrast met; wording unchanged."
     },
     {
       "id": "VIS-04",
-      "statement": "Theme-off and outside-ANZ reuse the un-themed baseline; no teaser.",
-      "acceptance": "No additional frames; default state reused; no teaser elements."
+      "statement": "Themed sidebar with the same items, order, icons, widths and click areas.",
+      "acceptance": "Themed sidebar keeps geometry; deep brand background, festive selected-item accent, bottom motif only where no items sit; contrast ratios met; selection not shown by red or green alone."
     },
     {
       "id": "VIS-05",
-      "statement": "No theme controls; appearance-only; one theme across tiers and roles.",
-      "acceptance": "No theme controls; decorative layers non-interactive; per-element contrast notes."
+      "statement": "The themed sidebar looks the same on every page.",
+      "acceptance": "The same themed sidebar appears on the Dashboard; divider unchanged; the second page is shown by that page's own prototype; collapsed form open (OPEN-1)."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "One theme for every tier and role.",
+      "acceptance": "A single theme design; no tier- or role-specific variation."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "No theme choice or opt-out control anywhere.",
+      "acceptance": "No toggle, menu item, close button, settings entry or message about the theme in any frame."
     },
     {
       "id": "FUNC-01",
-      "statement": "ANZ targeting via Subscription API region behind a flag, manual off without release.",
-      "acceptance": "Jira AC: flag targeting and manual off work without release."
+      "statement": "Users outside ANZ never see the theme; region comes from the Subscription API entitlement at login.",
+      "acceptance": "Jira AC: with the theme on and region not ANZ, banner and sidebar are identical to today's; the default state is reused."
     },
     {
       "id": "FUNC-02",
-      "statement": "No go-live without Maureen's approval.",
-      "acceptance": "Jira AC: no go-live without approval."
+      "statement": "Appearance-only change.",
+      "acceptance": "Jira AC: no behaviour, data, click area, tab order or wording differs; decorative layers are inert and not focusable."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Product switches the theme off without a code release.",
+      "acceptance": "Jira AC: switching the flag off restores today's look; no end date, countdown or fade-out designed."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "No go-live without the design lead's approval.",
+      "acceptance": "Jira AC: the theme does not go live on 7 December 2026 without Maureen's approval."
     }
   ],
   "overview": {
@@ -348,6 +368,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Greeting banner",
         "classification": "EXTENSION",
         "trigger": "visible on Dashboard page load; Christmas variant shown when the theme flag is on and the user's subscription region is ANZ"
+      },
+      {
+        "part": "sidebar",
+        "callout": 12,
+        "name": "Sidebar",
+        "classification": "EXTENSION",
+        "trigger": "Visible on every LeadManager page; themed when the theme flag is on and the user's subscription region is ANZ."
       }
     ]
   },
@@ -747,49 +774,124 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "name": "Greeting banner",
       "classification": "EXTENSION",
       "component": "atlas/MuiPaper-root",
-      "change": "Adds a Christmas-themed appearance state to the existing greeting banner; geometry, copy and controls unchanged.",
+      "change": "Christmas-themed appearance state of the Dashboard greeting banner, placed between the project search bar and the latest project updates (rework); size, padding, radius, wording and controls unchanged.",
       "spec": [
         {
+          "prop": "placement",
+          "value": "Own full-width row between the project search bar and the latest project updates; existing rows only move down.",
+          "token": null
+        },
+        {
           "prop": "geometry",
-          "value": "Placement, height, width, padding, corner radius, text size and position carried forward unchanged from the base banner.",
+          "value": "Height, width, padding, corner radius, text size, text position and icon/button positions identical to the un-themed banner.",
           "token": null
         },
         {
           "prop": "themed background",
-          "value": "Soft brand-coloured festive gradient across the banner background.",
+          "value": "Soft brand-coloured festive gradient across the banner, hubexo purple to bright purple.",
           "token": "color-brand-hubexo-purple"
         },
         {
+          "prop": "themed text and icons",
+          "value": "Greeting, link text and meaningful icons use white to hold 4.5:1 text and 3:1 non-text contrast at every overlap point.",
+          "token": "color-grey-white"
+        },
+        {
           "prop": "decoration",
-          "value": "Christmas greeting particles artwork in the right-hand empty area inside existing bounds, aria-hidden and pointer-events none.",
+          "value": "Christmas greeting particles in the right-hand empty area inside existing banner bounds; aria-hidden, pointer-events none, not focusable, never behind text.",
           "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-greeting-particles-300x80"
         },
         {
-          "prop": "contrast",
-          "value": "Greeting, link text and icons hold WCAG 2.1 AA (4.5:1 text, 3:1 non-text) at every overlap point, including hover and focus.",
+          "prop": "hover / focus",
+          "value": "Links and buttons keep today's hover and focus behaviour, restyled with themed colours; contrast still holds.",
           "token": null
         }
       ],
       "states": {
-        "default": "Today's un-themed banner; also used for theme off and users outside ANZ, no teaser.",
-        "greeting-banner-christmas-theme": "Festive gradient background and right-side decorative illustration; wording, geometry, hover and focus behaviour unchanged."
+        "default": "Today's un-themed banner; also used for theme off and users outside ANZ; no message, badge or teaser.",
+        "greeting-banner-christmas-theme": "Festive gradient background and right-side decorative illustration; wording, geometry and click areas unchanged."
       },
       "copy": {
         "greeting": "unchanged — today's greeting wording"
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager — existing Dashboard greeting banner component",
-        "rules": "Apply themed styles only when the festive flag is on and region is ANZ; decorative layer aria-hidden, non-focusable, pointer-events none.",
-        "action": "extend"
+        "target": "existing Dashboard greeting banner component in apps/leadmanager",
+        "rules": "Apply themed styles only when the festive flag is on and the subscription region is ANZ; decorative layer aria-hidden, non-focusable, pointer-events none.",
+        "action": null
       },
-      "trigger": "visible on Dashboard page load; Christmas variant shown when the theme flag is on and the user's subscription region is ANZ",
+      "trigger": "Visible on Dashboard page load; the Christmas variant shows when the theme flag is on and the user's subscription region is ANZ.",
       "states_source": {
         "default": {
           "from": "designed",
           "ref": null
         },
         "greeting-banner-christmas-theme": {
+          "from": "designed",
+          "ref": null
+        }
+      }
+    },
+    {
+      "id": "sidebar",
+      "callout": 12,
+      "name": "Sidebar",
+      "classification": "EXTENSION",
+      "component": "atlas/MuiDrawer-paper",
+      "change": "Christmas-themed appearance state of the existing sidebar; width, items, order, icons, labels, spacing and divider unchanged.",
+      "spec": [
+        {
+          "prop": "geometry",
+          "value": "Width, item height, item spacing, icon size, label size, dividers and click areas carried forward unchanged.",
+          "token": "layout-sidebar-w"
+        },
+        {
+          "prop": "themed background",
+          "value": "Deep brand colour behind all items; divider with the page stays where it is today.",
+          "token": "color-brand-hubexo-purple"
+        },
+        {
+          "prop": "item labels and icons",
+          "value": "White on the themed background in default, hover, selected and focus states (4.5:1 labels, 3:1 icons).",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "hover item",
+          "value": "Themed hover tint over the item row; labels keep 4.5:1.",
+          "token": "color-overlay-nav-item-hover"
+        },
+        {
+          "prop": "selected item",
+          "value": "Festive accent badge plus a visible indicator, so selection never relies on red or green alone.",
+          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17"
+        },
+        {
+          "prop": "keyboard focus",
+          "value": "2px outline in white, at least 3:1 against the adjacent colour; tab order unchanged.",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "decoration",
+          "value": "Small festive motif in the empty area below the last item; aria-hidden, pointer-events none, not focusable.",
+          "token": null
+        }
+      ],
+      "states": {
+        "sidebar-christmas-theme": "Deep brand background, festive selected-item accent and bottom motif; same items in the same order on Lite, Core and Pro.",
+        "sidebar-collapsed": "missing: OPEN-1"
+      },
+      "copy": {
+        "labels": "unchanged — today's sidebar item labels"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "existing sidebar navigation component in apps/leadmanager",
+        "rules": "Apply themed styles only when the festive flag is on and the region is ANZ; same theme for every tier and role; no theme control anywhere.",
+        "action": "extend"
+      },
+      "trigger": "Visible on every LeadManager page; themed when the theme flag is on and the user's subscription region is ANZ.",
+      "states_source": {
+        "sidebar-christmas-theme": {
           "from": "designed",
           "ref": null
         }
@@ -828,9 +930,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied rework: \"Update according to latest Feature description; the impacted pages are Splash page and Dashboard. Use the assets \"Christmas\". For splash page it should use logo Leadmanager at the center with Christmas assets. Remove all other impacted pages designs than Splash page and Dashboard (with Christmas themes).\"",
-        "Added greeting-banner part with Christmas-themed state using Christmas assets; default un-themed baseline covers theme off and outside-ANZ users.",
-        "Splash (VIS-01/VIS-02) recorded as n/a here — designed on the Splash page prototype; no sidebar redesign."
+        "Applied rework: \"Add the Christmas banner to the dashboard between the project search bar and the latest project updates.\"",
+        "Greeting banner part now places the themed banner in its own row between the project search bar and the latest project updates; geometry, wording and controls unchanged.",
+        "Added the sidebar part with its Christmas theme state (deep brand background, festive selected-item accent, bottom motif); geometry and items unchanged, same theme for every tier.",
+        "Splash (VIS-01/VIS-02) is recorded as not designed here; it belongs to the splash prototype.",
+        "Fixed deviations: removed generated state-designed-no-capture entries and added the missing follow_up to part-pruned."
       ],
       "version": "1.1.0",
       "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
@@ -854,6 +958,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     },
     {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-10.",
+      "follow_up": "No action needed unless part-10 gains visible content; re-add it with a data-part root then."
+    },
+    {
       "rule": "state-designed-no-capture",
       "reason": "default (Greeting Banner: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
@@ -864,10 +973,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "follow_up": "Capture the real greeting-banner-christmas-theme state at reference/leadmanager/dashboard-greeting-banner-christmas-theme/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-10."
-    },
-    {
       "rule": "part-untagged",
       "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
@@ -876,13 +981,25 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Final Christmas banner artwork and approval from Maureen (design lead) by 3 Dec 2026.",
-      "owner": "design",
+      "label": "Does the LeadManager sidebar collapse to a rail or become an overlay drawer at smaller widths today? The themed collapsed/drawer form is only needed if it exists.",
+      "owner": "design-capture",
       "blocking": false
     },
     {
       "id": "OPEN-2",
       "label": "When an open session picks up a theme switch (immediately, next page load, or login) is undecided.",
+      "owner": "product",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Final Christmas banner and sidebar artwork and approval from Maureen (design lead) by 3 Dec 2026.",
+      "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Does the Dashboard render a greeting banner today? The ticket says the banner page is to be confirmed, so the fe_mapping action is left null.",
       "owner": "product",
       "blocking": false
     }
@@ -905,9 +1022,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "greeting-banner": "default"
       },
       "req": [
+        "VIS-02",
         "VIS-03",
         "VIS-04",
-        "VIS-05"
+        "VIS-05",
+        "FUNC-01",
+        "FUNC-03"
       ],
       "open": null,
       "covers": [
@@ -922,17 +1042,21 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "origin": "designed",
       "ref": null,
       "parts": {
-        "greeting-banner": "greeting-banner-christmas-theme"
+        "greeting-banner": "greeting-banner-christmas-theme",
+        "sidebar": "sidebar-christmas-theme"
       },
       "req": [
         "VIS-03",
+        "VIS-04",
         "VIS-05",
+        "VIS-06",
         "FUNC-01",
         "FUNC-02"
       ],
       "open": null,
       "covers": [
-        "ANZ Theme on"
+        "ANZ Theme on",
+        "Same Theme All Tiers"
       ]
     }
   ]
