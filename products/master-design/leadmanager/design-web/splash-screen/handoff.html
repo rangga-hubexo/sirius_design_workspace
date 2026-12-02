@@ -211,10 +211,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Splash screen — the Phase 1 loading splash",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "branch": "strategic/3b5ba30a-e6bf-4b56-af3c-fa1ad29c1a48",
+  "branch": "strategic/74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
   "updated": "2026-12-01",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
   "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
@@ -231,38 +231,38 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Themed Christmas splash: centred LeadManager logo with Christmas assets in the outer background; layout identical to today; palette-only colours; decoration aria-hidden and not overlapping functional elements.",
-      "acceptance": "Splash shows centred logo with Christmas assets; layout, sizes, order identical; contrast thresholds met."
+      "statement": "Keep today's splash; in Christmas (ANZ) put the full-bleed Christmas splash artwork behind the centred logo as an aria-hidden background-image; nothing else changes.",
+      "acceptance": "Default matches today; Christmas (ANZ) shows full-bleed artwork behind the logo with nothing moved or added."
     },
     {
       "id": "VIS-02",
-      "statement": "Un-themed splash is the baseline frame, identical to today's splash, with no festive decoration.",
-      "acceptance": "Baseline frame identical to today's splash beside the themed one."
+      "statement": "Snowfall layer applies to Dashboard Lite and Dashboard (Core) only.",
+      "acceptance": "n/a on this page."
     },
     {
       "id": "VIS-03",
-      "statement": "Themed Dashboard greeting banner — designed on the Dashboard page, not here.",
-      "acceptance": "n/a on this page; see Dashboard handoff."
+      "statement": "Greeting icon applies to Dashboard Lite only.",
+      "acceptance": "n/a on this page."
     },
     {
       "id": "VIS-04",
-      "statement": "Theme off and outside-ANZ users reuse the un-themed baseline; no teaser, end date or countdown.",
-      "acceptance": "No additional frames; baseline reused; no teaser elements."
+      "statement": "Core dashboard default layout rule applies to Dashboard (Core) only.",
+      "acceptance": "n/a on this page."
     },
     {
       "id": "VIS-05",
-      "statement": "No theme toggle, menu, close button or message; decorative layers never catch clicks or focus; same theme for all tiers and roles.",
-      "acceptance": "No theme controls; one theme across tiers; per-element contrast notes."
+      "statement": "Exactly two chips, \"Default\" and \"Christmas (ANZ)\"; no theme switch, message, countdown, end date or sidebar theme.",
+      "acceptance": "Two chips; Christmas (ANZ) renders all changes; no theme controls."
     },
     {
       "id": "FUNC-01",
-      "statement": "ANZ targeting from Subscription API region behind a flag, switched on 7 Dec 2026 (HBXPILM-R-17), switchable off without release.",
-      "acceptance": "Jira AC: flag targeting and manual off work without release."
+      "statement": "Theme shown only to LeadManager ANZ users by Subscription API region; others see Default; same for all tiers and roles.",
+      "acceptance": "Jira AC: region targeting."
     },
     {
       "id": "FUNC-02",
-      "statement": "Theme does not go live without Maureen's approval; assets by 3 Dec 2026.",
-      "acceptance": "Jira AC: no go-live without approval."
+      "statement": "Appearance-only, behind a manual flag, no auto end; go-live 7 Dec 2026 (HBXPILM-R-17) only with Maureen's approval.",
+      "acceptance": "Jira AC: flag and approval gate."
     }
   ],
   "overview": {
@@ -274,32 +274,27 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ],
     "map": [
       {
-        "part": "splash",
+        "part": "splash-screen",
         "callout": 1,
         "name": "Splash screen",
         "classification": "NET-NEW",
-        "trigger": "shown at /callback while the SSO code is exchanged; themed when the Christmas flag is on and the user is in ANZ"
+        "trigger": "Shown at /callback while the SSO code is exchanged; themed when the Christmas flag is on and the user is in ANZ."
       }
     ]
   },
   "parts": [
     {
-      "id": "splash",
+      "id": "splash-screen",
       "callout": 1,
       "name": "Splash screen",
       "classification": "NET-NEW",
       "component": "_proposed/themed-splash-screen",
-      "change": "Adds a Christmas-themed state: centred LeadManager logo unchanged, with decorative Christmas assets in the outer background only.",
+      "change": "Adds a Christmas (ANZ) state: full-bleed Christmas splash artwork behind today's unchanged centred logo.",
       "spec": [
         {
-          "prop": "background",
-          "value": "White, full viewport, in both states; the centre content area stays plain.",
-          "token": "color-grey-white"
-        },
-        {
           "prop": "layout",
-          "value": "Unchanged from production: flex box 100vh, logo centred both ways at up to 40% of the viewport width.",
-          "token": "spacing-3"
+          "value": "Same as production: 100vh flex box, logo centred both ways, same canvas, logo and loading indicator position.",
+          "token": null
         },
         {
           "prop": "logo",
@@ -308,23 +303,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "christmas artwork",
-          "value": "A subtle pattern of small festive shapes in the outer background area, using brand accent colours at low opacity, with the centre content area left plain.",
+          "value": "Christmas (ANZ) only: aria-hidden layer behind the logo filling the whole splash, background-image var(--token), cover; never an <img src>.",
           "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-splash-1920x1080"
         },
         {
-          "prop": "accent colours",
-          "value": "Brand purple and brand red only, at low opacity; no off-palette colour.",
-          "token": "color-brand-purple-bright"
-        },
-        {
           "prop": "decoration a11y",
-          "value": "Artwork layer is aria-hidden, pointer-events none, never focusable, never under the logo.",
+          "value": "Artwork layer is aria-hidden, pointer-events none, never focusable; logo and indicator keep 3:1 at the busiest point.",
           "token": null
         }
       ],
       "states": {
-        "default": "Today's un-themed splash: logo animation on white, no festive decoration; also shown for theme off and for users outside ANZ.",
-        "splash-christmas-theme": "Same layout as default; Christmas assets fill the outer background around the plain centre with the logo."
+        "default": "Today's splash: centred logo, no artwork; also shown outside ANZ and when the theme is off.",
+        "splash-screen-christmas-anz": "Same as default plus the full-bleed Christmas artwork behind the logo; no text, badge or toggle."
       },
       "copy": {
         "aria": "LeadManager, a Hubexo product"
@@ -332,16 +322,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "relationships": {},
       "fe_mapping": {
         "target": "apps/leadmanager/src/pages/Auth/Callback2/callbackApac/index.tsx (and CallbackOidc.tsx)",
-        "rules": "Add a decorative background layer behind the existing splash when the ANZ Christmas flag is on; never resize or move the logo.",
+        "rules": "Add a decorative full-bleed background layer behind the existing splash when the ANZ Christmas flag is on; never move or resize the logo.",
         "action": "extend"
       },
-      "trigger": "shown at /callback while the SSO code is exchanged; themed when the Christmas flag is on and the user is in ANZ",
+      "trigger": "Shown at /callback while the SSO code is exchanged; themed when the Christmas flag is on and the user is in ANZ.",
       "states_source": {
         "default": {
           "from": "designed",
           "ref": null
         },
-        "splash-christmas-theme": {
+        "splash-screen-christmas-anz": {
           "from": "designed",
           "ref": null
         }
@@ -353,11 +343,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Rework applied: \"Update according to latest Feature description; the impacted pages are Splash page and Dashboard. Use the assets \"Christmas\". For splash page it should use logo Leadmanager at the center with Christmas assets. Remove all other impacted pages designs than Splash page and Dashboard (with Christmas themes).\"",
-        "Splash part re-keyed to 'splash' and given a Christmas-theme state: centred LeadManager logo with Christmas assets in the outer background, centre left plain.",
-        "Un-themed default kept as the QA baseline for theme off and users outside ANZ; no theme controls or teasers added."
+        "Applied rework: \"Keep today's splash exactly as it is. The LeadManager logo stays centred... Christmas state: put the Christmas splash artwork behind the logo, filling the whole splash, using asset-occasion-artwork-christmas-for-nordics-uki-ce-na-splash-1920x1080. This same Christmas artwork is used for ANZ. Nothing else changes: no new text, no badge, no toggle.\"",
+        "Renamed part to splash-screen with exactly two states: Default and Christmas (ANZ); artwork now full-bleed behind the logo instead of an outer-background pattern."
       ],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
       "date": "2026-12-01"
     },
@@ -374,19 +363,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "state-designed-no-capture",
-      "reason": "default (Splash: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Splash Screen: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/splash-screen/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "splash-christmas-theme (Splash: Christmas Theme) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real splash-christmas-theme state at reference/leadmanager/splash-screen-splash-christmas-theme/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "splash-screen-christmas-anz (Splash Screen: Christmas (ANZ)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real splash-screen-christmas-anz state at reference/leadmanager/splash-screen-splash-screen-christmas-anz/ (with a passing verify-report.json) and re-anchor it as `captured`."
     }
   ],
   "open": [
     {
       "id": "OPEN-01",
-      "label": "Final Christmas splash artwork from Maureen (due 3 Dec 2026); available asset token is the Nordics/UKI/CE/NA Christmas splash — confirm it applies to ANZ.",
+      "label": "Final approval of the Christmas splash artwork by Maureen (design lead) before go-live.",
       "owner": "Maureen (design lead)",
       "blocking": false
     },
@@ -395,44 +384,38 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "label": "When an open session picks up a theme on/off change (immediately, next page load, or next login).",
       "owner": "Product",
       "blocking": false
-    },
-    {
-      "id": "OPEN-03",
-      "label": "Whether the brand palette has a suitable festive accent colour beyond brand purple/red.",
-      "owner": "Maureen (design lead)",
-      "blocking": false
     }
   ],
   "state_contract": "1",
   "prototype_states": [
     {
       "id": "default",
-      "label": "Splash: Default",
+      "label": "Splash Screen: Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "splash": "default"
+        "splash-screen": "default"
       },
       "req": [
-        "VIS-02",
-        "VIS-04",
-        "VIS-05"
+        "VIS-01",
+        "VIS-05",
+        "FUNC-01"
       ],
       "open": null,
       "covers": [
-        "Theme Off",
-        "Outside ANZ"
+        "Outside ANZ",
+        "Theme Off"
       ]
     },
     {
-      "id": "splash-christmas-theme",
-      "label": "Splash: Christmas Theme",
+      "id": "splash-screen-christmas-anz",
+      "label": "Splash Screen: Christmas (ANZ)",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "splash": "splash-christmas-theme"
+        "splash-screen": "splash-screen-christmas-anz"
       },
       "req": [
         "VIS-01",
@@ -440,10 +423,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "FUNC-01",
         "FUNC-02"
       ],
-      "open": null,
-      "covers": [
-        "ANZ Theme on"
-      ]
+      "open": null
     }
   ]
 }
