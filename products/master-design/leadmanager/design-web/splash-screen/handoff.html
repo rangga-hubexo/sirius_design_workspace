@@ -211,11 +211,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Splash screen — the Phase 1 loading splash",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "draft",
   "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "branch": "strategic/74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "updated": "2026-12-01",
+  "branch": "2026-12/NLM-1371-ITERATION-3",
+  "updated": "2026-12-02",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy, and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the Jira ticket's acceptance criteria. An agent must read both.",
   "resolve_from_ds": "Everything not listed under parts resolves from the design system. This file specifies only what the design system and the current page do not already know.",
   "translation_rules": [
@@ -231,37 +231,47 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Keep today's splash; in Christmas (ANZ) put the full-bleed Christmas splash artwork behind the centred logo as an aria-hidden background-image; nothing else changes.",
-      "acceptance": "Default matches today; Christmas (ANZ) shows full-bleed artwork behind the logo with nothing moved or added."
+      "statement": "Christmas (ANZ): keep today's splash with the centred logo; fill the whole splash behind it with the Christmas splash artwork on an aria-hidden background-image layer; nothing else changes.",
+      "acceptance": "Christmas chip shows full-bleed artwork behind the centred logo; layout identical to Default."
     },
     {
       "id": "VIS-02",
-      "statement": "Snowfall layer applies to Dashboard Lite and Dashboard (Core) only.",
-      "acceptance": "n/a on this page."
+      "statement": "Default: today's splash unchanged, no festive decoration; same for theme off and outside ANZ incl. Asia.",
+      "acceptance": "Default chip renders today's splash with no Christmas artwork."
     },
     {
       "id": "VIS-03",
-      "statement": "Greeting icon applies to Dashboard Lite only.",
+      "statement": "Dashboard Lite snowfall layer — not on this page.",
       "acceptance": "n/a on this page."
     },
     {
       "id": "VIS-04",
-      "statement": "Core dashboard default layout rule applies to Dashboard (Core) only.",
+      "statement": "Dashboard Lite greeting icon — not on this page.",
       "acceptance": "n/a on this page."
     },
     {
       "id": "VIS-05",
-      "statement": "Exactly two chips, \"Default\" and \"Christmas (ANZ)\"; no theme switch, message, countdown, end date or sidebar theme.",
-      "acceptance": "Two chips; Christmas (ANZ) renders all changes; no theme controls."
+      "statement": "Core Dashboard snowfall layer — not on this page.",
+      "acceptance": "n/a on this page."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Core Dashboard Default match — not on this page.",
+      "acceptance": "n/a on this page."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Exactly two chips, \"Default\" and \"Christmas (ANZ)\"; no sidebar theme, theme switch, message, countdown or end date; asset tokens only as background-image on aria-hidden elements.",
+      "acceptance": "Two chips; no sidebar theming or theme controls."
     },
     {
       "id": "FUNC-01",
-      "statement": "Theme shown only to LeadManager ANZ users by Subscription API region; others see Default; same for all tiers and roles.",
+      "statement": "Theme shown only to LeadManager ANZ users by Subscription API region; Asia and others see Default; same for all tiers and roles.",
       "acceptance": "Jira AC: region targeting."
     },
     {
       "id": "FUNC-02",
-      "statement": "Appearance-only, behind a manual flag, no auto end; go-live 7 Dec 2026 (HBXPILM-R-17) only with Maureen's approval.",
+      "statement": "Appearance only, behind a manual flag; internal check 6 Dec, go-live 7 Dec 2026 (HBXPILM-R-17) only with design lead approval; planned off 5 Jan 2027.",
       "acceptance": "Jira AC: flag and approval gate."
     }
   ],
@@ -343,12 +353,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied rework: \"Keep today's splash exactly as it is. The LeadManager logo stays centred... Christmas state: put the Christmas splash artwork behind the logo, filling the whole splash, using asset-occasion-artwork-christmas-for-nordics-uki-ce-na-splash-1920x1080. This same Christmas artwork is used for ANZ. Nothing else changes: no new text, no badge, no toggle.\"",
-        "Renamed part to splash-screen with exactly two states: Default and Christmas (ANZ); artwork now full-bleed behind the logo instead of an outer-background pattern."
+        "Rework applied: \"/rework Rebuild against the current Feature description (HBXPILM-F-380, Phase 1 Christmas theme, LeadManager ANZ only).\" — Splash: \"Keep today's splash exactly as it is... Christmas state: put the Christmas splash artwork behind the logo, filling the whole splash... Nothing else changes: no new text, no badge, no toggle.\"",
+        "Requirements re-numbered to the current Feature: VIS-01 Christmas splash artwork, VIS-02 Default splash, VIS-03..VIS-06 dashboard-only (n/a here), VIS-07 exactly two chips with no sidebar theme or theme controls.",
+        "Splash part unchanged: Default and Christmas (ANZ) states kept; no sidebar theme built."
       ],
-      "version": "0.3.0",
+      "version": "0.3.1",
       "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "version": "0.1.0",
@@ -398,14 +409,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "splash-screen": "default"
       },
       "req": [
-        "VIS-01",
-        "VIS-05",
-        "FUNC-01"
+        "VIS-02",
+        "VIS-07"
       ],
       "open": null,
       "covers": [
-        "Outside ANZ",
-        "Theme Off"
+        "Theme Off",
+        "Outside ANZ"
       ]
     },
     {
@@ -419,9 +429,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       },
       "req": [
         "VIS-01",
-        "VIS-05",
-        "FUNC-01",
-        "FUNC-02"
+        "VIS-07"
       ],
       "open": null
     }

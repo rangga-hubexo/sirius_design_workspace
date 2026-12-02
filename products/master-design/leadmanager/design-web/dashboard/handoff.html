@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "approved",
   "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "branch": "strategic/74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "updated": "2026-12-01",
+  "branch": "2026-12/NLM-1371-ITERATION-3",
+  "updated": "2026-12-02",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -234,33 +234,43 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   },
   "requirements": [
     {
-      "id": "VIS-02",
-      "statement": "Christmas (ANZ) adds one aria-hidden, pointer-events:none snowfall tile layer over the main content area only, below overlays, hidden under reduced motion.",
-      "acceptance": "Christmas (ANZ) chip shows the snow tile over main content only; sidebar, top bar and overlays uncovered; clicks pass through; layout identical to Default."
-    },
-    {
-      "id": "VIS-04",
-      "statement": "Core has no greeting banner; Default matches the production capture with tabs, search bar and Latest Project Updates directly below.",
-      "acceptance": "Default matches the production capture with no banner, band or gap; Christmas (ANZ) differs only by the snowfall."
-    },
-    {
-      "id": "VIS-05",
-      "statement": "Exactly two chips: Default and Christmas (ANZ); no theme controls, messages or sidebar theming.",
-      "acceptance": "Page shows exactly the two chips and Christmas (ANZ) renders all changes."
-    },
-    {
       "id": "VIS-01",
       "statement": "Splash artwork — not applicable to this page (Splash screen page).",
       "acceptance": "n/a on this page."
     },
     {
-      "id": "VIS-03",
-      "statement": "Greeting icon — not applicable (Dashboard Lite only).",
+      "id": "VIS-02",
+      "statement": "Splash default — not applicable to this page (Splash screen page).",
       "acceptance": "n/a on this page."
     },
     {
+      "id": "VIS-03",
+      "statement": "Dashboard Lite snowfall — not applicable here; the same rules apply via VIS-05.",
+      "acceptance": "n/a on this page."
+    },
+    {
+      "id": "VIS-04",
+      "statement": "Greeting icon — not applicable; Core has no greeting banner.",
+      "acceptance": "n/a on this page."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "Christmas (ANZ) adds only one snowfall layer inside <main> using var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat; aria-hidden, pointer-events:none, below overlays, hidden under reduced motion; no banner or new row.",
+      "acceptance": "Christmas chip differs from Default only by the snow layer in <main>."
+    },
+    {
+      "id": "VIS-06",
+      "statement": "Default matches production capture dashboard-core-anz: top bar, Projects/Companies tabs, search bar, Latest Project Updates directly below with no gap.",
+      "acceptance": "Default chip matches production capture with no gap or extra rows."
+    },
+    {
+      "id": "VIS-07",
+      "statement": "Exactly two chips, Default and Christmas (ANZ); no sidebar theme, theme switch, opt-out, message, countdown or end date; asset tokens only as background-image on aria-hidden elements.",
+      "acceptance": "Exactly two chips; no sidebar theming; no theme controls or messages."
+    },
+    {
       "id": "FUNC-01",
-      "statement": "Theme shown only to LeadManager ANZ users by subscription region; same for all tiers and roles.",
+      "statement": "Theme shown only to LeadManager ANZ users by subscription region; Asia sees Default; same for all tiers and roles.",
       "acceptance": "Per Jira acceptance criteria."
     },
     {
@@ -336,18 +346,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "trigger": "17 instance(s) on the page; interaction not captured"
       },
       {
+        "part": "snowfall",
+        "callout": 11,
+        "name": "Snowfall layer (dashboard content area)",
+        "classification": "NET-NEW",
+        "trigger": "Present on page load; the snowfall shows only in the Christmas (ANZ) state."
+      },
+      {
         "part": "part-10",
         "callout": 10,
         "name": "Muilistitemavatar root",
         "classification": "REUSE",
         "trigger": "17 instance(s) on the page; interaction not captured"
-      },
-      {
-        "part": "dashboard",
-        "callout": 11,
-        "name": "Dashboard content area (snowfall layer)",
-        "classification": "NET-NEW",
-        "trigger": "Visible on page load; the snowfall shows only in the Christmas (ANZ) state."
       }
     ]
   },
@@ -742,21 +752,21 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "states_source": {}
     },
     {
-      "id": "dashboard",
+      "id": "snowfall",
       "callout": 11,
-      "name": "Dashboard content area (snowfall layer)",
+      "name": "Snowfall layer (dashboard content area)",
       "classification": "NET-NEW",
       "component": "_proposed/occasion-snowfall-layer",
       "change": "Christmas (ANZ) adds one decorative snowfall layer over the dashboard content area inside <main>; Default is unchanged production.",
       "spec": [
         {
           "prop": "background",
-          "value": "var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat",
+          "value": "var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat; the asset carries the snow and its animation, the page adds none.",
           "token": "asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720"
         },
         {
           "prop": "extent",
-          "value": "Absolutely positioned over the content area inside <main> only; never over the sidebar or top bar.",
+          "value": "Absolutely positioned over the content area inside <main> only; never over the left sidebar or top bar.",
           "token": null
         },
         {
@@ -771,7 +781,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         },
         {
           "prop": "motion",
-          "value": "Hidden under @media (prefers-reduced-motion: reduce); the page adds no animation CSS of its own.",
+          "value": "Hidden under @media (prefers-reduced-motion: reduce).",
           "token": null
         },
         {
@@ -781,26 +791,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         }
       ],
       "states": {
-        "default": "Today's Core dashboard: top bar, Projects/Companies tabs, search bar, Latest Project Updates directly below; no banner, band or sidebar theme.",
-        "dashboard-christmas-anz": "Same as Default plus the snowfall layer over the main content area."
+        "snowfall-christmas-anz": "Snow tile layer visible over the main content area; everything else identical to Default.",
+        "viewport": "n/a: the ticket does not ask for a mobile or tablet version, so only the desktop version is built"
       },
-      "copy": {
-        "tabs": "Projects | Companies",
-        "section": "Latest Project Updates"
-      },
+      "copy": {},
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager main layout content area (dashboard page)",
-        "rules": "Render the layer only when the festive flag is on and the subscription region is AU/NZ.",
+        "target": "apps/leadmanager main layout content area (Core dashboard page)",
+        "rules": "Render exactly one layer only when the festive flag is on and the subscription region is AU/NZ.",
         "action": "create"
       },
-      "trigger": "Visible on page load; the snowfall shows only in the Christmas (ANZ) state.",
+      "trigger": "Present on page load; the snowfall shows only in the Christmas (ANZ) state.",
       "states_source": {
-        "default": {
-          "from": "designed",
-          "ref": null
-        },
-        "dashboard-christmas-anz": {
+        "snowfall-christmas-anz": {
           "from": "designed",
           "ref": null
         }
@@ -839,13 +842,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied rework: \"Dashboard (Core): Core has no greeting banner in production. Do not add a banner, a strip or any new row. The only Christmas change on this page is the snowfall above.\"",
-        "Added the snowfall layer part (Christmas (ANZ) state) covering only the content area inside <main>, aria-hidden, pointer-events none, hidden under reduced motion.",
-        "Default kept identical to production capture reference/leadmanager/dashboard-core-anz; no banner, band or sidebar theme."
+        "Applied rework: \"/rework Rebuild against the current Feature description (HBXPILM-F-380, Phase 1 Christmas theme, LeadManager ANZ only)… Core has no greeting banner in production. Do not add a banner, a strip or any new row. The only Christmas change on this page is the snowfall above.\"",
+        "Replaced the 'dashboard' part with a single 'snowfall' part (one aria-hidden, pointer-events:none layer inside <main>, hidden for reduced motion).",
+        "Default matches production capture dashboard-core-anz: no banner, band, project-search state or sidebar theme.",
+        "Renumbered requirements to VIS-05/VIS-06/VIS-07 for this page; VIS-01–04 recorded as not applicable."
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "version": "1.0.0",
@@ -861,22 +865,23 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "No raw hex / every governed colour resolves to a atlas token",
-      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
-      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+      "reason": "2839 literals remain outside :root in Tailwind utility rules and inline SVG fills of the production capture.",
+      "follow_up": "Decide separately on rewriting utilities without breaking the 1:1 capture."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-10.",
+      "follow_up": "Re-seed part-10 if a future capture gives it a visible element."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "default (Dashboard: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Snowfall: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "dashboard-christmas-anz (Dashboard: Christmas (ANZ)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real dashboard-christmas-anz state at reference/leadmanager/dashboard-dashboard-christmas-anz/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-10."
+      "reason": "snowfall-christmas-anz (Snowfall: Christmas (ANZ)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real snowfall-christmas-anz state at reference/leadmanager/dashboard-snowfall-christmas-anz/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "part-untagged",
@@ -902,16 +907,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "prototype_states": [
     {
       "id": "default",
-      "label": "Dashboard: Default",
+      "label": "Snowfall: Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
-      "parts": {
-        "dashboard": "default"
-      },
+      "parts": {},
       "req": [
-        "VIS-04",
-        "VIS-05",
+        "VIS-06",
+        "VIS-07",
         "FUNC-01"
       ],
       "open": null,
@@ -921,18 +924,17 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       ]
     },
     {
-      "id": "dashboard-christmas-anz",
-      "label": "Dashboard: Christmas (ANZ)",
+      "id": "snowfall-christmas-anz",
+      "label": "Snowfall: Christmas (ANZ)",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "dashboard": "dashboard-christmas-anz"
+        "snowfall": "snowfall-christmas-anz"
       },
       "req": [
-        "VIS-02",
-        "VIS-04",
         "VIS-05",
+        "VIS-07",
         "FUNC-01",
         "FUNC-02"
       ],
