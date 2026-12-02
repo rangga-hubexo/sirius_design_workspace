@@ -235,48 +235,58 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Splash artwork — not applicable to this page (Splash screen page).",
-      "acceptance": "n/a on this page."
+      "statement": "Themed splash — not applicable to this page; the Login / loading splash page is removed by the rework.",
+      "acceptance": "n/a: the splash is removed by the reviewer."
     },
     {
       "id": "VIS-02",
-      "statement": "Splash default — not applicable to this page (Splash screen page).",
-      "acceptance": "n/a on this page."
+      "statement": "Un-themed splash reference frame — not applicable; the splash is removed by the rework.",
+      "acceptance": "n/a: the splash is removed by the reviewer."
     },
     {
       "id": "VIS-03",
-      "statement": "Dashboard Lite snowfall — not applicable here; the same rules apply via VIS-05.",
-      "acceptance": "n/a on this page."
+      "statement": "Theme off or user outside ANZ: sidebar and page look exactly as today, reusing the Default frame; no message, badge or teaser.",
+      "acceptance": "Default chip is the un-themed baseline; no new frame and no theme hint."
     },
     {
       "id": "VIS-04",
-      "statement": "Greeting icon — not applicable; Core has no greeting banner.",
-      "acceptance": "n/a on this page."
+      "statement": "Themed greeting banner — Core has no greeting banner in production, so none is added here (see OPEN-5).",
+      "acceptance": "No banner, strip or row added; confirmation of the banner page is pending."
     },
     {
       "id": "VIS-05",
-      "statement": "Christmas (ANZ) adds only one snowfall layer inside <main> using var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat; aria-hidden, pointer-events:none, below overlays, hidden under reduced motion; no banner or new row.",
-      "acceptance": "Christmas chip differs from Default only by the snow layer in <main>."
+      "statement": "Themed sidebar for an ANZ user: same items, order, icons, labels, widths and click areas; only background, accent colours and decoration inside existing bounds change; selected item distinguishable without red/green alone; labels at least 4.5:1, icons, selected indicator and focus outline at least 3:1.",
+      "acceptance": "Christmas (ANZ) chip differs from Default only by colour and decoration; per-element contrast to be noted at handover."
     },
     {
       "id": "VIS-06",
-      "statement": "Default matches production capture dashboard-core-anz: top bar, Projects/Companies tabs, search bar, Latest Project Updates directly below with no gap.",
-      "acceptance": "Default chip matches production capture with no gap or extra rows."
+      "statement": "Same themed sidebar on every page, divider unchanged; this prototype shows the Dashboard only (second page pending, OPEN-1; collapsed form pending, OPEN-3).",
+      "acceptance": "Divider position unchanged; second page frame pending the answer to OPEN-1."
     },
     {
       "id": "VIS-07",
-      "statement": "Exactly two chips, Default and Christmas (ANZ); no sidebar theme, theme switch, opt-out, message, countdown or end date; asset tokens only as background-image on aria-hidden elements.",
-      "acceptance": "Exactly two chips; no sidebar theming; no theme controls or messages."
+      "statement": "One theme for every tier and role; only the flag and ANZ region decide. Per-tier sidebar item sets pending (OPEN-2).",
+      "acceptance": "A single themed treatment; no tier- or role-specific variation."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "No toggle, menu item, close button, settings entry or message about the theme anywhere.",
+      "acceptance": "No frame contains any theme control or message."
     },
     {
       "id": "FUNC-01",
-      "statement": "Theme shown only to LeadManager ANZ users by subscription region; Asia sees Default; same for all tiers and roles.",
-      "acceptance": "Per Jira acceptance criteria."
+      "statement": "Appearance-only: click areas, tab and focus order, wording and page load flow unchanged; decorative layers are aria-hidden, pointer-events none and not focusable.",
+      "acceptance": "Per Jira acceptance criteria; themed frame differs from baseline only in colour or decoration."
     },
     {
       "id": "FUNC-02",
-      "statement": "Appearance-only, behind a manually switched flag, go-live 7 Dec 2026 (HBXPILM-R-17) after design lead approval.",
-      "acceptance": "Per Jira acceptance criteria."
+      "statement": "Behind a flag Product switches off manually without a code release; off look equals the Default frame; no end date, countdown or fade-out; go-live 7 Dec 2026 (HBXPILM-R-17).",
+      "acceptance": "Per Jira acceptance criteria; no extra screen designed."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Design lead (Maureen) must approve before go-live; handover carries themed and un-themed frames with per-element contrast notes.",
+      "acceptance": "Per Jira acceptance criteria; theme does not go live without approval."
     }
   ],
   "overview": {
@@ -348,7 +358,7 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       {
         "part": "snowfall",
         "callout": 11,
-        "name": "Snowfall layer (dashboard content area)",
+        "name": "Festive theme layer (snowfall and themed sidebar)",
         "classification": "NET-NEW",
         "trigger": "Present on page load; the snowfall shows only in the Christmas (ANZ) state."
       },
@@ -754,54 +764,79 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     {
       "id": "snowfall",
       "callout": 11,
-      "name": "Snowfall layer (dashboard content area)",
+      "name": "Festive theme layer (snowfall and themed sidebar)",
       "classification": "NET-NEW",
-      "component": "_proposed/occasion-snowfall-layer",
-      "change": "Christmas (ANZ) adds one decorative snowfall layer over the dashboard content area inside <main>; Default is unchanged production.",
+      "component": "_proposed/festive-theme-layer",
+      "change": "Christmas (ANZ) adds one decorative snowfall layer in the content area and re-skins the existing left sidebar (colour and decoration only); Default is unchanged production.",
       "spec": [
         {
-          "prop": "background",
-          "value": "var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat; the asset carries the snow and its animation, the page adds none.",
+          "prop": "snowfall background",
+          "value": "var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat; the asset carries the snow, the page adds no animation.",
           "token": "asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720"
         },
         {
-          "prop": "extent",
-          "value": "Absolutely positioned over the content area inside <main> only; never over the left sidebar or top bar.",
+          "prop": "snowfall extent",
+          "value": "Absolutely positioned over the content area inside <main> only; never over the sidebar or top bar.",
           "token": null
         },
         {
-          "prop": "stacking",
-          "value": "Sits below dialogs, menus, popovers and the Updates popup.",
+          "prop": "snowfall stacking",
+          "value": "Below dialogs, menus, popovers and the Updates popup.",
+          "token": null
+        },
+        {
+          "prop": "snowfall motion",
+          "value": "Hidden under prefers-reduced-motion: reduce.",
+          "token": null
+        },
+        {
+          "prop": "sidebar background",
+          "value": "Deep brand purple, proposed by the ticket (not yet approved); width, item height, spacing, icon size, label size, dividers and order unchanged.",
+          "token": "color-brand-hubexo-purple"
+        },
+        {
+          "prop": "sidebar item label and icon",
+          "value": "White on the themed background in default, hover, selected and keyboard-focus states; labels target at least 4.5:1, icons at least 3:1.",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "sidebar selected item",
+          "value": "Brand accent fill plus the Christmas active-item badge as a decorative aria-hidden background image at the item's far end; the selected item is told apart by shape and fill, not by red or green alone.",
+          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-sidebar-active-item-badge-14x17"
+        },
+        {
+          "prop": "sidebar hover and focus",
+          "value": "Hover uses the existing nav-item hover overlay; keyboard focus keeps today's outline geometry in a colour at least 3:1 against the themed background.",
+          "token": "color-overlay-nav-item-hover"
+        },
+        {
+          "prop": "divider",
+          "value": "The edge between sidebar and page stays exactly where it is today.",
           "token": null
         },
         {
           "prop": "interaction",
-          "value": "aria-hidden, pointer-events: none; takes no focus and blocks no click.",
-          "token": null
-        },
-        {
-          "prop": "motion",
-          "value": "Hidden under @media (prefers-reduced-motion: reduce).",
+          "value": "All decorative layers are aria-hidden, pointer-events: none and take no focus; click areas and tab order unchanged.",
           "token": null
         },
         {
           "prop": "layout",
-          "value": "Changes no element's size or position; tabs, search bar and Latest Project Updates stay as in production with no gap.",
+          "value": "No element changes size or position; no banner, strip or row is added; no theme toggle, message or opt-out anywhere.",
           "token": null
         }
       ],
       "states": {
-        "snowfall-christmas-anz": "Snow tile layer visible over the main content area; everything else identical to Default.",
-        "viewport": "n/a: the ticket does not ask for a mobile or tablet version, so only the desktop version is built"
+        "default": "Un-themed sidebar and content exactly as production; also the look when the theme is off or the user is outside ANZ, with no hint of a theme.",
+        "snowfall-christmas-anz": "Snow layer over the content area and the themed sidebar (deep brand background, accent selected item with badge); layout, wording and positions identical to Default."
       },
       "copy": {},
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager main layout content area (Core dashboard page)",
-        "rules": "Render exactly one layer only when the festive flag is on and the subscription region is AU/NZ.",
+        "target": "apps/leadmanager main layout (content area and left sidebar, Core dashboard page)",
+        "rules": "Render the snow layer and apply the sidebar theme only when the festive flag is on and the subscription region is AU/NZ; otherwise render production unchanged.",
         "action": "create"
       },
-      "trigger": "Present on page load; the snowfall shows only in the Christmas (ANZ) state.",
+      "trigger": "Present on page load; shown only in the Christmas (ANZ) state.",
       "states_source": {
         "snowfall-christmas-anz": {
           "from": "designed",
@@ -842,10 +877,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied rework: \"/rework Rebuild against the current Feature description (HBXPILM-F-380, Phase 1 Christmas theme, LeadManager ANZ only)… Core has no greeting banner in production. Do not add a banner, a strip or any new row. The only Christmas change on this page is the snowfall above.\"",
-        "Replaced the 'dashboard' part with a single 'snowfall' part (one aria-hidden, pointer-events:none layer inside <main>, hidden for reduced motion).",
-        "Default matches production capture dashboard-core-anz: no banner, band, project-search state or sidebar theme.",
-        "Renumbered requirements to VIS-05/VIS-06/VIS-07 for this page; VIS-01–04 recorded as not applicable."
+        "Applied rework: \"Remove pages \\\"Login Loading Splash\\\"\" — no splash frame, splash part or splash state is on this page; VIS-01 and VIS-02 are recorded as not applicable and the splash share of VIS-03 and VIS-07 goes with it.",
+        "Extended the 'snowfall' part to also carry the themed left sidebar (deep brand background, accent selected item with decorative badge, hover and focus kept legible), beside the un-themed Default baseline.",
+        "Default state is the shared baseline for theme off and for users outside ANZ; no theme control, message or end date is designed.",
+        "Core has no greeting banner in production, so none is added; the banner question is recorded as OPEN-5.",
+        "Requirements renumbered to the ticket's VIS-01..08 and FUNC-01..03; open questions for second page, tier item sets and collapsed sidebar recorded."
       ],
       "version": "1.2.0",
       "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
@@ -892,8 +928,32 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Design lead (Maureen) approval required before go-live on 7 Dec 2026.",
+      "label": "Which second LeadManager page (dense table vs lighter page) should show the themed sidebar? This prototype page is the Dashboard only.",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "Does the sidebar show a different set of items on Lite, Core and Pro today, so each tier's item set needs its own themed frame?",
+      "owner": "design-capture",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-3",
+      "label": "Does the sidebar collapse or become a drawer today, so a themed collapsed form must be designed?",
+      "owner": "design-capture",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-4",
+      "label": "Design lead (Maureen) approval and final assets required before go-live on 7 Dec 2026; per-element contrast values to be measured and noted at handover.",
       "owner": "design",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-5",
+      "label": "Core has no greeting banner in production; confirm which page shows the greeting banner before a themed banner is designed.",
+      "owner": "ticket author",
       "blocking": false
     }
   ],
@@ -913,9 +973,12 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "ref": null,
       "parts": {},
       "req": [
-        "VIS-06",
+        "VIS-03",
+        "VIS-04",
+        "VIS-05",
         "VIS-07",
-        "FUNC-01"
+        "FUNC-01",
+        "FUNC-02"
       ],
       "open": null,
       "covers": [
@@ -933,14 +996,19 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "snowfall": "snowfall-christmas-anz"
       },
       "req": [
+        "VIS-04",
         "VIS-05",
+        "VIS-06",
         "VIS-07",
+        "VIS-08",
         "FUNC-01",
-        "FUNC-02"
+        "FUNC-02",
+        "FUNC-03"
       ],
       "open": null,
       "covers": [
-        "Snowfall"
+        "Themed Banner",
+        "Themed Sidebar"
       ]
     }
   ]
