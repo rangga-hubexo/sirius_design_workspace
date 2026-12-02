@@ -29,7 +29,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 const FORCE = process.argv.includes('--force');
-const vars = (css) => new Map([...css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+// A value may hold a quoted string with ';' inside it — every image token is url("data:image/webp;base64,…")
+// — so quoted runs are matched whole; a bare [^;]+ compared only `url("data:image/webp` and never saw
+// an image token change.
+const vars = (css) => new Map([...css.matchAll(/(--[\w-]+)\s*:\s*((?:"[^"]*"|'[^']*'|[^;"'])+);/g)].map((m) => [m[1], m[2].trim()]));
 const dirs = (d) => (existsSync(d) ? readdirSync(d).filter((n) => statSync(path.join(d, n)).isDirectory()) : []);
 
 let stale = 0, written = 0, unsafe = 0, current = 0;
