@@ -215,10 +215,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.2.0",
+  "version": "1.0.1",
   "status": "approved",
-  "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "branch": "2026-12/NLM-1371-ITERATION-3",
+  "ticket": "NLM-1371",
+  "branch": "strategic/74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
   "updated": "2026-12-02",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
@@ -235,48 +235,143 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Splash Christmas artwork — not applicable to this page (Splash screen page).",
-      "acceptance": "n/a on Dashboard Lite."
+      "statement": "The news area on Core Dashboard and Project page shows heading 'News for your projects', the grey subline 'Recent news matched to projects in your pipeline.', and up to three equal cards that wrap. Hidden when nothing matches.",
+      "acceptance": "Covered on the Core Dashboard and Project page worksheets; on this page the same area is shown identically (see VIS-02)."
     },
     {
       "id": "VIS-02",
-      "statement": "Splash Default state — not applicable to this page (Splash screen page).",
-      "acceptance": "n/a on Dashboard Lite."
+      "statement": "On Dashboard Lite the news section is identical to the Dashboard (core) one, below the saved searches; greeting banner, saved searches and 'Time to Follow Up?' unchanged; removed elements absent.",
+      "acceptance": "Dashboard Lite shows the section below the saved searches with heading, grey subline and three equal cards that wrap, and none of the removed elements."
     },
     {
       "id": "VIS-03",
-      "statement": "Exactly one aria-hidden, pointer-events:none snowfall layer inside <main> using the 720x720 snow tile, below overlays, hidden under reduced motion, no layout shift.",
-      "acceptance": "One snow layer inside <main> only, non-interactive, beneath overlays, hidden for reduced motion, no layout shift."
+      "statement": "The Core Dashboard news area uses the same card as Lite.",
+      "acceptance": "Built on the Core Dashboard page; this page shares the same card design."
     },
     {
       "id": "VIS-04",
-      "statement": "One 48x48 Christmas greeting icon left of \"Good Morning, <name>!\", vertically centred, 8px gap, absolutely positioned; wording unchanged.",
-      "acceptance": "Christmas chip shows snowfall AND greeting icon together; no layout shift."
+      "statement": "Flash card: white, thin light-grey border, Project Pipeline radius, no shadow; 96 px full-width construction-photo strip, publisher · date, two-line headline link, two-line summary, bold red 'View N matching projects' link with chevron, divider and footer 'Source: GDELT' with rating control. Thumbs-up is the thumbdown glyph with scaleY(-1); thumbs-down unchanged.",
+      "acceptance": "Every card has the six parts in order with the stated styling and none of the removed elements."
     },
     {
       "id": "VIS-05",
-      "statement": "Core Dashboard snowfall — not applicable to this page (Dashboard (Core) page).",
-      "acceptance": "n/a on Dashboard Lite."
+      "statement": "Headline link and matching-projects link show hover (underline, link-hover colour) and focus-ring states; the GDELT citation links to gdeltproject.org.",
+      "acceptance": "Hover and focus shown for the headline and matching-projects links."
     },
     {
       "id": "VIS-06",
-      "statement": "Core Dashboard Default — not applicable to this page (Dashboard (Core) page).",
-      "acceptance": "n/a on Dashboard Lite."
+      "statement": "Rating control: 'Was this news useful?' with two small square outlined buttons; after a vote 'Thanks for your feedback' and the chosen button turns light red with a red filled icon; one selected at a time.",
+      "acceptance": "None-selected, up-selected and down-selected states, with the flipped thumbs-up icon, hover and focus."
     },
     {
       "id": "VIS-07",
-      "statement": "Exactly two chips, \"Default\" and \"Christmas (ANZ)\"; no sidebar theme, theme controls or messages; asset tokens only as background-image on aria-hidden elements.",
-      "acceptance": "Exactly two chips; no sidebar theming; no theme controls or messages."
+      "statement": "Fewer than 3 flashes: no placeholders; 1 or 2 cards keep one-third width and align left.",
+      "acceptance": "1-, 2- and 3-card variants shown."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Loading never delays the page; the skeleton look is a labelled proposal.",
+      "acceptance": "Loading variant shown and labelled as a proposal."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Hidden state: the whole area takes no space and the content below closes up.",
+      "acceptance": "Hidden state shown as the existing page without the area."
+    },
+    {
+      "id": "VIS-10",
+      "statement": "The 'View N matching projects' link opens Project Search Results in the same tab with filters applied.",
+      "acceptance": "Journey belongs to the Project Search Results page; on this page the link only navigates."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Filter panel variants for leaving out pipeline projects.",
+      "acceptance": "Not applicable to Dashboard Lite; lives on Project Search Results."
+    },
+    {
+      "id": "VIS-12",
+      "statement": "Pre-filtered search with no results reuses the existing no-results state.",
+      "acceptance": "Not applicable to Dashboard Lite; lives on Project Search Results."
+    },
+    {
+      "id": "VIS-13",
+      "statement": "Responsive behaviour of the news area and card.",
+      "acceptance": "Not applicable: the ticket does not ask for a mobile or tablet version, so only the desktop version is built."
+    },
+    {
+      "id": "VIS-14",
+      "statement": "Accessibility: tab order headline, matching-projects link, GDELT link, thumbs up, thumbs down; labelled region via aria-labelledby; aria-pressed on thumbs; selection not by colour alone.",
+      "acceptance": "Tab order and non-colour selection cues in place."
+    },
+    {
+      "id": "VIS-15",
+      "statement": "Concept prototype covers the REWORK placement, 1/2/3 cards, rating states, hidden state and 'Source: GDELT' unchanged, with no 'EXAMPLE, not approved' labels.",
+      "acceptance": "The concept covers every listed item for this page."
     },
     {
       "id": "FUNC-01",
-      "statement": "Theme shown only to LeadManager ANZ users via subscription region; Asia sees Default; same for all tiers and roles.",
-      "acceptance": "Jira acceptance criteria of HBXPILM-F-380."
+      "statement": "At most 3 flashes per session; the area loads on its own from GET /v2/dashboard/news-flashes in ProjectDashboardLite and never delays the page.",
+      "acceptance": "Jira acceptance criteria."
     },
     {
       "id": "FUNC-02",
-      "statement": "Behind a flag, go-live 7 Dec 2026 (HBXPILM-R-17) after design lead approval, switched off manually; appearance only.",
-      "acceptance": "Jira acceptance criteria of HBXPILM-F-380."
+      "statement": "The Core Dashboard widget is the same component as on Lite; other widgets never wait for it.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-03",
+      "statement": "Each flash carries text, articleUrl, gdeltUrl, searchFilter, myRating, articleTitle, articleSource, articleDate, plus optional own image, summary and matching-project count.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-04",
+      "statement": "Article and GDELT links open in a new tab (target=_blank, rel=noopener noreferrer); the article link equals the GDELT article link.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-05",
+      "statement": "Rating saved with PUT /v2/dashboard/news-flashes/{flashId}/rating; aria-pressed exposes the selection.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "A new click replaces the old rating; an earlier rating shows as selected from myRating.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "Unavailable GDELT or writing service: no retry, area hidden, error logged, no message shown.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "Source check: failing flashes are never shown; partial pass uses the fewer-than-3 state; none passing hides the area.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-09",
+      "statement": "Users outside the flagged group (news-flashes-starting-page flag) see no news area.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-10",
+      "statement": "The same flashes show for one PostHog session (sessionId sent) and earlier thumbs stay selected; no animation or 'new' badge.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-11",
+      "statement": "Filters go through Redux (setSearchProjectParameters, setSearchMode, navigate); news_flash_search_clicked is recorded.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-12",
+      "statement": "Open conflict on how excluding pipeline projects is implemented.",
+      "acceptance": "Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-13",
+      "statement": "No design work for GDELT matching, LLM writing, source check, retries, rating storage, PostHog events or feature flag.",
+      "acceptance": "Jira acceptance criteria."
     }
   ],
   "overview": {
@@ -353,18 +448,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "trigger": "32 instance(s) on the page; interaction not captured"
       },
       {
-        "part": "snowfall-layer",
+        "part": "news-for-your-projects",
         "callout": 11,
-        "name": "Christmas snowfall layer",
+        "name": "News for Your Projects — news cards",
         "classification": "NET-NEW",
-        "trigger": "Shown when the Christmas (ANZ) state is active (flag on, ANZ subscription region)."
-      },
-      {
-        "part": "greeting-banner",
-        "callout": 12,
-        "name": "Greeting banner (Christmas icon)",
-        "classification": "EXTENSION",
-        "trigger": "Visible on page load; the icon appears only in the Christmas (ANZ) state."
+        "trigger": "Visible on page load, below the saved searches, when at least one news flash matches."
       }
     ]
   },
@@ -822,114 +910,163 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "states_source": {}
     },
     {
-      "id": "snowfall-layer",
+      "id": "news-for-your-projects",
       "callout": 11,
-      "name": "Christmas snowfall layer",
+      "name": "News for Your Projects — news cards",
       "classification": "NET-NEW",
-      "component": "_proposed/occasion-snowfall-layer",
-      "change": "Adds exactly one decorative snow layer over the dashboard content area inside <main>, shown only in the Christmas (ANZ) state.",
+      "component": "_proposed/news-flash-card",
+      "change": "Rework applied: \"Buat layout ini tanpa menggunakan card. Hanya flash news yg menggunakan card.\" — the news section itself (heading, subline and card grid) now sits directly on the page with no card container: no background, border, shadow, radius or padding. Only the individual flash news cards keep the card surface. Heading, 8 px title-to-subline gap, 16 px subline-to-cards gap, 96 px image strip and Dashboard headline font are unchanged. It stays below the saved searches.",
       "spec": [
         {
-          "prop": "background",
-          "value": "var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat; the asset carries its own flakes and animation, so the page adds none.",
-          "token": "asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720"
-        },
-        {
-          "prop": "position",
-          "value": "Absolutely inset over the <main> content area only, never over the left sidebar or top bar.",
+          "prop": "placement",
+          "value": "Section below the saved searches; greeting banner, saved searches and 'Time to Follow Up?' unchanged.",
           "token": null
         },
         {
-          "prop": "stacking",
-          "value": "Above page content, below dialogs, menus, popovers and the Updates popup.",
+          "prop": "section container",
+          "value": "No card around the section: no background, border, shadow, radius or padding; heading, subline and grid sit directly on the page. Only the flash news cards are cards.",
           "token": null
         },
         {
-          "prop": "interaction",
-          "value": "aria-hidden=\"true\" and pointer-events: none; never takes focus or blocks a click.",
-          "token": null
+          "prop": "heading",
+          "value": "'News for Your Projects', 18 px, Proxima Nova Bold; labelled region via aria-labelledby on the heading.",
+          "token": "font-size-subtitle1"
         },
         {
-          "prop": "reduced-motion",
-          "value": "display: none under @media (prefers-reduced-motion: reduce).",
-          "token": null
+          "prop": "heading font",
+          "value": "Proxima Nova Bold, bold weight.",
+          "token": "font-family-proxima-bold"
         },
         {
-          "prop": "layout",
-          "value": "Out of flow; never changes any element's size or position.",
-          "token": null
-        }
-      ],
-      "states": {
-        "default": "Not rendered.",
-        "christmas-anz": "Snow tile layer visible over the <main> content area, shown together with the greeting icon."
-      },
-      "copy": {},
-      "relationships": {},
-      "fe_mapping": {
-        "target": "Dashboard layout <main> container (decorative overlay child)",
-        "rules": "Render only when the Christmas flag is on and the subscription region is AU or NZ.",
-        "action": "create"
-      },
-      "trigger": "Shown in the Christmas (ANZ) state (flag on, ANZ subscription region).",
-      "states_source": {
-        "default": {
-          "from": "designed",
-          "ref": null
-        },
-        "christmas-anz": {
-          "from": "designed",
-          "ref": null
-        }
-      }
-    },
-    {
-      "id": "greeting-banner",
-      "callout": 12,
-      "name": "Greeting banner (Christmas icon)",
-      "classification": "EXTENSION",
-      "component": "atlas/MuiTypography-h5",
-      "change": "Adds one 48x48 decorative Christmas icon, absolutely positioned left of the existing \"Good Morning, <name>!\" line, in the Christmas (ANZ) state.",
-      "spec": [
-        {
-          "prop": "icon",
-          "value": "48x48 aria-hidden element with background-image: var(--asset-occasion-artwork-christmas-for-nordics-uki-ce-na-greeting-icon-48x48).",
-          "token": "asset-occasion-artwork-christmas-for-nordics-uki-ce-na-greeting-icon-48x48"
-        },
-        {
-          "prop": "position",
-          "value": "Absolute in the empty space left of the greeting line, vertically centred on it, 8px gap before the text, never overlapping text.",
+          "prop": "title-to-subline gap",
+          "value": "8 px between the title and the subline (reviewer rework).",
           "token": "spacing-1"
         },
         {
-          "prop": "layout",
-          "value": "Greeting wording, hero photo, search bar and everything below stay as today.",
+          "prop": "subline",
+          "value": "'Recent news matched to projects in your pipeline.' in smaller grey text; no intro paragraph.",
+          "token": "font-size-body1"
+        },
+        {
+          "prop": "subline-to-cards gap",
+          "value": "16 px between the subline and the cards.",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "card grid",
+          "value": "Up to 3 equal columns with a small gap. 1 or 2 cards keep one-third width, align left, no placeholders.",
+          "token": "spacing-2"
+        },
+        {
+          "prop": "flash card surface",
+          "value": "White background, thin light-grey border, Project Pipeline card corner radius, no shadow (applies to the flash cards only).",
+          "token": "color-grey-white"
+        },
+        {
+          "prop": "flash card border",
+          "value": "1px solid light grey.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "flash card radius",
+          "value": "Same corner radius as the Project Pipeline cards.",
+          "token": "radius-base"
+        },
+        {
+          "prop": "image strip",
+          "value": "Full card width, 96 px tall, no padding; construction photo centred, cover, no repeat, on every card.",
+          "token": "asset-photo-construction-news-card-image-default-880x200"
+        },
+        {
+          "prop": "image strip fallback",
+          "value": "Light grey background stays visible when the photo is not available.",
+          "token": "color-grey-regular"
+        },
+        {
+          "prop": "publisher · date",
+          "value": "One small grey line, e.g. 'abc.net.au · 1 Dec 2026'.",
+          "token": "color-grey-main"
+        },
+        {
+          "prop": "headline",
+          "value": "Same font and weight as Dashboard, max two lines with ellipsis; the headline is the link to the article (new tab, rel noopener noreferrer).",
+          "token": "font-family-proxima-semibold"
+        },
+        {
+          "prop": "headline weight",
+          "value": "Medium (semibold) weight as on Dashboard.",
+          "token": "font-weight-semibold"
+        },
+        {
+          "prop": "summary",
+          "value": "Small grey text, max two lines with ellipsis.",
+          "token": "font-size-body1"
+        },
+        {
+          "prop": "matching-projects link",
+          "value": "Bold red text link 'View N matching projects' with a small right chevron (arrow-right icon); hover underline, focus ring.",
+          "token": "color-red-bci"
+        },
+        {
+          "prop": "footer",
+          "value": "Thin divider, then 'Source: GDELT' (link to gdeltproject.org, new tab) left; 'Was this news useful?' and two small square outlined icon buttons right.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "thumbs-up icon",
+          "value": "tnlm-font thumbdown glyph flipped vertically with transform scaleY(-1); not rotated, no own icon.",
+          "token": null
+        },
+        {
+          "prop": "thumbs-down icon",
+          "value": "tnlm-font thumbdown glyph, unflipped, unchanged.",
+          "token": null
+        },
+        {
+          "prop": "selected rating",
+          "value": "Text becomes 'Thanks for your feedback'; chosen button gets light red background, red filled icon, aria-pressed=true; only one selected at a time.",
+          "token": "color-red-light"
+        },
+        {
+          "prop": "tab order",
+          "value": "Headline link, matching-projects link, GDELT link, thumbs up, thumbs down; cards in reading order.",
+          "token": null
+        },
+        {
+          "prop": "removed",
+          "value": "'EXAMPLE, not approved' texts, thumbnail beside the headline, 'Read the original article', 'See planned projects not yet in your pipeline', 'Related to a project in your pipeline'.",
           "token": null
         }
       ],
       "states": {
-        "default": "Today's greeting with no icon.",
-        "christmas-anz": "Greeting icon shows left of the greeting, together with the snowfall layer."
+        "default": "Three cards with the three example articles, none rated; section itself has no card container; hover and focus on links and thumbs live from CSS.",
+        "news-for-your-projects-fewer-cards": "One card (first example article) at one-third width, left-aligned, no placeholder cards, section without card container; two cards use the same layout.",
+        "news-for-your-projects-loading": "PROPOSAL: skeleton cards at card size while the area loads, section without card container; the rest of the page is already usable.",
+        "news-for-your-projects-hidden": "The area is absent (no heading, subline or placeholder) and the content below closes up; also used for source unavailable, user outside flag group and all flashes failing the source check."
       },
       "copy": {
-        "greeting": "Good Morning, <name>!"
+        "heading": "News for Your Projects",
+        "subline": "Recent news matched to projects in your pipeline.",
+        "card_1_meta": "abc.net.au · 1 Dec 2026",
+        "card_1_headline": "NSW Government commits $1.2B to Western Sydney health infrastructure",
+        "card_1_link": "View 14 matching projects",
+        "card_2_meta": "brisbanetimes.com.au · 29 Nov 2026",
+        "card_2_headline": "Brisbane 2032 venue program moves to procurement phase",
+        "card_2_link": "View 9 matching projects",
+        "card_3_meta": "theage.com.au · 27 Nov 2026",
+        "card_3_headline": "Victoria fast-tracks approvals for build-to-rent housing",
+        "card_3_link": "View 22 matching projects",
+        "source": "Source: GDELT",
+        "vote_prompt": "Was this news useful?",
+        "vote_done": "Thanks for your feedback",
+        "thumb_up_label": "Useful",
+        "thumb_down_label": "Not useful"
       },
       "relationships": {},
       "fe_mapping": {
-        "target": "Dashboard Lite greeting banner component",
-        "rules": "Same ANZ + flag condition as the snowfall layer.",
-        "action": "extend"
-      },
-      "trigger": "Visible on page load; the icon appears only in the Christmas (ANZ) state.",
-      "states_source": {
-        "default": {
-          "from": "designed",
-          "ref": null
-        },
-        "christmas-anz": {
-          "from": "designed",
-          "ref": null
-        }
+        "target": "News flash card component in ProjectDashboardLite (frontendweb_react_tnlm), shared with the Core Dashboard",
+        "rules": "Fetch GET /v2/dashboard/news-flashes independently; max 3 flashes; rate via PUT /v2/dashboard/news-flashes/{flashId}/rating; hide the area when the list is empty or the call fails; article and GDELT links open in a new tab. Render the section without a card/Paper wrapper; only each flash is a card.",
+        "action": "create"
       }
     }
   ],
@@ -953,13 +1090,21 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied rework: \"/rework Rebuild against the current Feature description (HBXPILM-F-380, Phase 1 Christmas theme, LeadManager ANZ only). … keep exactly ONE snowfall layer and ONE greeting icon, never a second copy. Do not build a sidebar theme on any page.\"",
-        "Renamed the greeting part id from dashboard-lite to greeting-banner to match the state worksheet.",
-        "Christmas (ANZ) chip shows the single snowfall layer and the single 48x48 greeting icon together; Default shows today's page.",
-        "Renumbered requirements to the current Feature (VIS-03, VIS-04, VIS-07 apply here; VIS-01/02/05/06 belong to the Splash and Core pages)."
+        "Applied rework: \"Refine the news section on the Dashboard Lite page so it is identical to the news section on the Dashboard page (core). Keep everything else on Dashboard Lite as it is, including the greeting banner, the saved searches and 'Time to Follow Up?'. Keep the news section in the same place on Dashboard Lite, below the saved searches.\"",
+        "Replaced the 'News for your pipeline' block completely with the Dashboard version: heading 'News for your projects', grey subline 'Recent news matched to projects in your pipeline.', three equal cards that wrap, 96 px full-width construction-photo strip, publisher · date, two-line headline link, two-line summary, bold red 'View N matching projects' link with chevron, divider and GDELT/rating footer.",
+        "Used the same three example articles as on Dashboard.",
+        "Removed the 'EXAMPLE, not approved' texts, the thumbnail beside the headline, 'Read the original article' and 'See planned projects not yet in your pipeline'.",
+        "Thumbs-up icon is now the thumbdown glyph flipped vertically (scaleY(-1)), not rotated 180 degrees; the thumbs-down icon is unchanged.",
+        "Added fewer-cards, loading (proposal) and hidden states for the news area.",
+        "Applied Rework \"ikuti format ini untuk title: News for Your Projects\": heading now reads \"News for Your Projects\" (title case) in the default, fewer-cards and loading states and in the island copy.",
+        "Applied the REWORK \"refine the news section on Dashboard Lite so it matches the Dashboard (core) news section exactly\": title 18 px Proxima Nova Bold, 4 px (spacing-05) and 16 px (spacing-2) gaps, 96 px full-width grey image strip with the construction photo token (centred, cover, no repeat), and the Dashboard headline font and weight, applied inline to the default and state copies.",
+        "Applied the rework \"Jarak antara judul dan subjudul adalah 16 px\": the gap between the news title and subline is now 16 px (spacing-2) in the default, fewer-cards and loading versions.",
+        "Applied the rework \"Jarak antara judul dan subjudul adalah 16 px\": the title-to-subline gap is fixed at exactly 16 px (spacing-2) in the default, fewer-cards and loading states.",
+        "Applied the rework \"Jarak antara judul 'News for Your Projects' dan subjudul 'Recent news matched to projects in your pipeline' adalah 8 px\": the title-to-subline gap is now 8 px (spacing-1) in the default, fewer-cards and loading states.",
+        "Applied REWORK \"Buat layout ini tanpa menggunakan card. Hanya flash news yg menggunakan card.\": the news section wrapper (default, fewer-cards and loading copies) now has no background, border, shadow, radius or padding, so only the flash news cards are cards."
       ],
-      "version": "1.2.0",
-      "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+      "version": "1.0.1",
+      "ticket": "NLM-1371",
       "date": "2026-12-02"
     },
     {
@@ -976,18 +1121,28 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "deviations": [
     {
       "rule": "No raw hex / every governed colour resolves to a atlas token",
-      "reason": "Partially satisfied: 4169 literals remain outside :root in inherited Tailwind utility rules and inline SVG fills.",
-      "follow_up": "Decide separately whether to rewrite utilities, since doing so would break the 1:1 production capture."
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 4169 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "default (Dashboard Lite: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/dashboard-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "snowfall-layer-christmas-anz (Dashboard Lite: Christmas (ANZ)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real snowfall-layer-christmas-anz state at reference/leadmanager/dashboard-lite-snowfall-layer-christmas-anz/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-for-your-projects-fewer-cards (News: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-for-your-projects-fewer-cards state at reference/leadmanager/dashboard-lite-news-for-your-projects-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-for-your-projects-loading (News: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-for-your-projects-loading state at reference/leadmanager/dashboard-lite-news-for-your-projects-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-for-your-projects-hidden (News: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-for-your-projects-hidden state at reference/leadmanager/dashboard-lite-news-for-your-projects-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "part-untagged",
@@ -998,8 +1153,14 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Design lead (Maureen) approval required before go-live on 7 Dec 2026.",
-      "owner": "design",
+      "label": "Does the thumb turn selected straight away or only once the rating is saved, and what does the user see if saving fails?",
+      "owner": "ticket author",
+      "blocking": false
+    },
+    {
+      "id": "OPEN-2",
+      "label": "What happens when the user selects the thumb that is already selected: does it stay selected or is the rating cleared?",
+      "owner": "ticket author",
       "blocking": false
     }
   ],
@@ -1013,46 +1174,102 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "prototype_states": [
     {
       "id": "default",
-      "label": "Dashboard Lite: Default",
+      "label": "Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "snowfall-layer": "default",
-        "greeting-banner": "default"
+        "news-for-your-projects": "default"
       },
       "req": [
-        "VIS-07",
+        "VIS-01",
+        "VIS-02",
+        "VIS-03",
+        "VIS-04",
+        "VIS-15",
         "FUNC-01"
       ],
       "open": null,
       "covers": [
-        "Outside ANZ",
-        "Theme Off"
+        "Three Cards",
+        "Below Saved Searches",
+        "Card Layout"
       ]
     },
     {
-      "id": "snowfall-layer-christmas-anz",
-      "label": "Dashboard Lite: Christmas (ANZ)",
+      "id": "news-for-your-projects-fewer-cards",
+      "label": "News: Fewer Cards",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "snowfall-layer": "christmas-anz",
-        "greeting-banner": "christmas-anz"
+        "news-for-your-projects": "news-for-your-projects-fewer-cards"
       },
       "req": [
-        "VIS-03",
-        "VIS-04",
         "VIS-07",
-        "FUNC-01",
-        "FUNC-02"
+        "FUNC-08",
+        "FUNC-01"
       ],
       "open": null,
       "covers": [
-        "Snowfall",
-        "Greeting Icon"
+        "One Card",
+        "Two Cards",
+        "Failed Check"
       ]
+    },
+    {
+      "id": "news-for-your-projects-loading",
+      "label": "News: Loading",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-for-your-projects": "news-for-your-projects-loading"
+      },
+      "req": [
+        "VIS-08",
+        "FUNC-01",
+        "FUNC-02"
+      ],
+      "open": null
+    },
+    {
+      "id": "news-for-your-projects-hidden",
+      "label": "News: Hidden",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-for-your-projects": "news-for-your-projects-hidden"
+      },
+      "req": [
+        "VIS-09",
+        "FUNC-07",
+        "FUNC-08",
+        "FUNC-09"
+      ],
+      "open": null,
+      "covers": [
+        "No Match",
+        "Source Unavailable",
+        "Not in Flag Group",
+        "All Failed Check"
+      ]
+    },
+    {
+      "id": "dashboard-lite-christmas-anz",
+      "label": "Christmas (ANZ)",
+      "category": "data-variant",
+      "origin": "captured",
+      "ref": "reference/leadmanager/dashboard-lite-anz/",
+      "parts": {
+        "snowfall-layer": "dashboard-lite-christmas-anz",
+        "dashboard-lite": "dashboard-lite-christmas-anz"
+      },
+      "req": [
+        "VIS-02"
+      ],
+      "open": null
     }
   ]
 }

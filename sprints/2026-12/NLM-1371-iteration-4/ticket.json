@@ -57,16 +57,16 @@
       "manifest_migrated_to_3_1": false
     },
     {
-      "id": "leadmanager/design-web/dashboard",
-      "path": "leadmanager/design-web/dashboard",
+      "id": "leadmanager/design-web/dashboard-lite",
+      "path": "leadmanager/design-web/dashboard-lite",
       "design_system": "",
       "tiers": [
-        "core"
+        "lite"
       ],
       "version_before": "1.2.0",
       "master_version": "1.2.0",
       "version_after": "1.2.0",
-      "hdw_version": "2.14.0-RC",
+      "hdw_version": "2.11.0-RC",
       "bump": "patch",
       "status_after": "in-review",
       "base": {
@@ -105,7 +105,7 @@
     "uncovered": []
   },
   "classifications": {
-    "REUSE": 15,
+    "REUSE": 16,
     "EXTENSION": 1,
     "NET-NEW": 4,
     "MOVED": 0,
@@ -117,7 +117,7 @@
       "_proposed/news-flash-area",
       "_proposed/familiarity-pill-badge",
       "_proposed/news-flash-area",
-      "_proposed/news-flash-widget"
+      "_proposed/news-flash-card"
     ]
   },
   "open": [
@@ -285,50 +285,14 @@
     },
     {
       "id": "OPEN-1",
-      "label": "The \"View N matching projects\" journey into Project Search Results with applied filters is not wired in this prototype; it is designed on the Project Search Results pages.",
-      "owner": "design",
+      "label": "Does the thumb turn selected straight away or only once the rating is saved, and what does the user see if saving fails?",
+      "owner": "ticket author",
       "blocking": false
     },
     {
       "id": "OPEN-2",
-      "label": "Does a thumb turn selected immediately or only after save, and what does the card show when saving fails?",
-      "owner": "product",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-3",
-      "label": "What happens when the user selects the thumb that is already selected (stay selected or clear)?",
-      "owner": "product",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-4",
-      "label": "Exclude-pipeline filter conflict: new \"Leave out projects already in my pipeline\" checkbox or the existing Other filter pre-set; search condition or only location, category and stage?",
-      "owner": "product",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-5",
-      "label": "Should a flash whose pre-filtered search returns no projects be hidden from the news area?",
-      "owner": "product",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-6",
-      "label": "Loading look is undecided: skeleton (shown as a proposal) or nothing until flashes arrive.",
-      "owner": "product",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-7",
-      "label": "Thumbs-up uses the DS asset icon-thumbup-24x24, but the adopted icon list has no thumbup glyph; confirm the DS provides a filled thumbs-up for the selected state.",
-      "owner": "design",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-8",
-      "label": "The ticket gives no summary text for the cards; confirm summary wording (max two lines).",
-      "owner": "product",
+      "label": "What happens when the user selects the thumb that is already selected: does it stay selected or is the rating cleared?",
+      "owner": "ticket author",
       "blocking": false
     }
   ],
@@ -405,47 +369,32 @@
     },
     {
       "rule": "No raw hex / every governed colour resolves to a atlas token",
-      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
+      "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 4169 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
-    },
-    {
-      "rule": "part-pruned",
-      "reason": "Dropped generated parts with no text and no element: part-10.",
-      "follow_up": "None needed unless part-10 is reintroduced on the page."
-    },
-    {
-      "rule": "Ticket rule: card shows no headline, publisher or date; EXAMPLE, not approved labels",
-      "reason": "The reviewer's rework instruction wins: cards now show publisher · date and a linked headline, and the rework copy replaces the earlier example labels.",
-      "follow_up": "Product confirms the rework wording as final so the ticket text can be updated."
-    },
-    {
-      "rule": "Token coverage for headline medium weight",
-      "reason": "The DS has no medium (500) font-weight token, so the headline weight is proposed in token_delta.",
-      "follow_up": "Design system owners add a medium font-weight token or approve semibold for the headline."
     },
     {
       "rule": "state-designed-no-capture",
       "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "follow_up": "Capture the real default state at reference/leadmanager/dashboard-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "news-for-you-fewer-cards (Few Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-for-you-fewer-cards state at reference/leadmanager/dashboard-news-for-you-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-for-your-projects-fewer-cards (News: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-for-your-projects-fewer-cards state at reference/leadmanager/dashboard-lite-news-for-your-projects-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "news-for-you-loading (Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-for-you-loading state at reference/leadmanager/dashboard-news-for-you-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-for-your-projects-loading (News: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-for-your-projects-loading state at reference/leadmanager/dashboard-lite-news-for-your-projects-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "news-for-you-hidden (Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-for-you-hidden state at reference/leadmanager/dashboard-news-for-you-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-for-your-projects-hidden (News: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-for-your-projects-hidden state at reference/leadmanager/dashboard-lite-news-for-your-projects-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
+      "reason": "No single live [data-part] root for: part-2, part-3, part-4, part-5, part-6, part-7, part-8.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
@@ -453,6 +402,6 @@
     "handoff_validator": "skipped",
     "registry_check": "skipped",
     "accessibility": "skipped",
-    "checked_at": "2026-12-02T11:22:59.725Z"
+    "checked_at": "2026-12-02T11:24:12.664Z"
   }
 }
