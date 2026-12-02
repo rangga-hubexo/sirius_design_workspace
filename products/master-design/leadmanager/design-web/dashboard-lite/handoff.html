@@ -215,10 +215,10 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "status": "approved",
-  "ticket": "NLM-1371",
-  "branch": "2026-12/NLM-1371-ITERATION-4",
+  "ticket": "NLM-1339",
+  "branch": "2026-12/NLM-1339-ITERATION-2",
   "updated": "2026-12-02",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
@@ -235,143 +235,33 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "The news area on Core Dashboard and Project page shows heading 'News for your projects', the grey subline 'Recent news matched to projects in your pipeline.', and up to three equal cards that wrap. Hidden when nothing matches.",
-      "acceptance": "Covered on the Core Dashboard and Project page worksheets; on this page the same area is shown identically (see VIS-02)."
+      "statement": "Win congratulations modal dialog with a backdrop, built from the verbatim CSS and markup and identical on Lite and Core.",
+      "acceptance": "The dialog renders as specified and the rest of the page is unchanged from the master."
     },
     {
       "id": "VIS-02",
-      "statement": "On Dashboard Lite the news section is identical to the Dashboard (core) one, below the saved searches; greeting banner, saved searches and 'Time to Follow Up?' unchanged; removed elements absent.",
-      "acceptance": "Dashboard Lite shows the section below the saved searches with heading, grey subline and three equal cards that wrap, and none of the removed elements."
+      "statement": "Dialog copy: heading, summary for each state and three rows newest first.",
+      "acceptance": "The copy matches exactly in each state."
     },
     {
       "id": "VIS-03",
-      "statement": "The Core Dashboard news area uses the same card as Lite.",
-      "acceptance": "Built on the Core Dashboard page; this page shares the same card design."
+      "statement": "States: default, several-wins and hidden.",
+      "acceptance": "Three state chips render as described."
     },
     {
       "id": "VIS-04",
-      "statement": "Flash card: white, thin light-grey border, Project Pipeline radius, no shadow; 96 px full-width construction-photo strip, publisher · date, two-line headline link, two-line summary, bold red 'View N matching projects' link with chevron, divider and footer 'Source: GDELT' with rating control. Thumbs-up is the thumbdown glyph with scaleY(-1); thumbs-down unchanged.",
-      "acceptance": "Every card has the six parts in order with the stated styling and none of the removed elements."
-    },
-    {
-      "id": "VIS-05",
-      "statement": "Headline link and matching-projects link show hover (underline, link-hover colour) and focus-ring states; the GDELT citation links to gdeltproject.org.",
-      "acceptance": "Hover and focus shown for the headline and matching-projects links."
-    },
-    {
-      "id": "VIS-06",
-      "statement": "Rating control: 'Was this news useful?' with two small square outlined buttons; after a vote 'Thanks for your feedback' and the chosen button turns light red with a red filled icon; one selected at a time.",
-      "acceptance": "None-selected, up-selected and down-selected states, with the flipped thumbs-up icon, hover and focus."
-    },
-    {
-      "id": "VIS-07",
-      "statement": "Fewer than 3 flashes: no placeholders; 1 or 2 cards keep one-third width and align left.",
-      "acceptance": "1-, 2- and 3-card variants shown."
-    },
-    {
-      "id": "VIS-08",
-      "statement": "Loading never delays the page; the skeleton look is a labelled proposal.",
-      "acceptance": "Loading variant shown and labelled as a proposal."
-    },
-    {
-      "id": "VIS-09",
-      "statement": "Hidden state: the whole area takes no space and the content below closes up.",
-      "acceptance": "Hidden state shown as the existing page without the area."
-    },
-    {
-      "id": "VIS-10",
-      "statement": "The 'View N matching projects' link opens Project Search Results in the same tab with filters applied.",
-      "acceptance": "Journey belongs to the Project Search Results page; on this page the link only navigates."
-    },
-    {
-      "id": "VIS-11",
-      "statement": "Filter panel variants for leaving out pipeline projects.",
-      "acceptance": "Not applicable to Dashboard Lite; lives on Project Search Results."
-    },
-    {
-      "id": "VIS-12",
-      "statement": "Pre-filtered search with no results reuses the existing no-results state.",
-      "acceptance": "Not applicable to Dashboard Lite; lives on Project Search Results."
-    },
-    {
-      "id": "VIS-13",
-      "statement": "Responsive behaviour of the news area and card.",
-      "acceptance": "Not applicable: the ticket does not ask for a mobile or tablet version, so only the desktop version is built."
-    },
-    {
-      "id": "VIS-14",
-      "statement": "Accessibility: tab order headline, matching-projects link, GDELT link, thumbs up, thumbs down; labelled region via aria-labelledby; aria-pressed on thumbs; selection not by colour alone.",
-      "acceptance": "Tab order and non-colour selection cues in place."
-    },
-    {
-      "id": "VIS-15",
-      "statement": "Concept prototype covers the REWORK placement, 1/2/3 cards, rating states, hidden state and 'Source: GDELT' unchanged, with no 'EXAMPLE, not approved' labels.",
-      "acceptance": "The concept covers every listed item for this page."
+      "statement": "The X, Esc and a backdrop click close the dialog; Tab stays inside it; a row opens its project in the same tab.",
+      "acceptance": "The close paths and the focus trap work in the prototype."
     },
     {
       "id": "FUNC-01",
-      "statement": "At most 3 flashes per session; the area loads on its own from GET /v2/dashboard/news-flashes in ProjectDashboardLite and never delays the page.",
-      "acceptance": "Jira acceptance criteria."
+      "statement": "Handoff parts, analytics events, Lottie playback, deviations and open items.",
+      "acceptance": "The handoff lists them as stated."
     },
     {
       "id": "FUNC-02",
-      "statement": "The Core Dashboard widget is the same component as on Lite; other widgets never wait for it.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-03",
-      "statement": "Each flash carries text, articleUrl, gdeltUrl, searchFilter, myRating, articleTitle, articleSource, articleDate, plus optional own image, summary and matching-project count.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-04",
-      "statement": "Article and GDELT links open in a new tab (target=_blank, rel=noopener noreferrer); the article link equals the GDELT article link.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-05",
-      "statement": "Rating saved with PUT /v2/dashboard/news-flashes/{flashId}/rating; aria-pressed exposes the selection.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-06",
-      "statement": "A new click replaces the old rating; an earlier rating shows as selected from myRating.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-07",
-      "statement": "Unavailable GDELT or writing service: no retry, area hidden, error logged, no message shown.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-08",
-      "statement": "Source check: failing flashes are never shown; partial pass uses the fewer-than-3 state; none passing hides the area.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-09",
-      "statement": "Users outside the flagged group (news-flashes-starting-page flag) see no news area.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-10",
-      "statement": "The same flashes show for one PostHog session (sessionId sent) and earlier thumbs stay selected; no animation or 'new' badge.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-11",
-      "statement": "Filters go through Redux (setSearchProjectParameters, setSearchMode, navigate); news_flash_search_clicked is recorded.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-12",
-      "statement": "Open conflict on how excluding pipeline projects is implemented.",
-      "acceptance": "Jira acceptance criteria."
-    },
-    {
-      "id": "FUNC-13",
-      "statement": "No design work for GDELT matching, LLM writing, source check, retries, rating storage, PostHog events or feature flag.",
-      "acceptance": "Jira acceptance criteria."
+      "statement": "Shown once per win per user; nothing renders when there are no pending wins, the flag is off or loading fails; flag WINCONGRAT; link /main/project/:projectId.",
+      "acceptance": "Covered in the Jira AC."
     }
   ],
   "overview": {
@@ -453,6 +343,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "News for Your Projects — news cards",
         "classification": "NET-NEW",
         "trigger": "Visible on page load, below the saved searches, when at least one news flash matches."
+      },
+      {
+        "part": "win-congratulations",
+        "callout": 12,
+        "name": "Win congratulations modal dialog",
+        "classification": "EXTENSION",
+        "trigger": "Opens at page load when the user has one or more pending wins and the WINCONGRAT flag is on."
       }
     ]
   },
@@ -1067,6 +964,121 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "target": "News flash card component in ProjectDashboardLite (frontendweb_react_tnlm), shared with the Core Dashboard",
         "rules": "Fetch GET /v2/dashboard/news-flashes independently; max 3 flashes; rate via PUT /v2/dashboard/news-flashes/{flashId}/rating; hide the area when the list is empty or the call fails; article and GDELT links open in a new tab. Render the section without a card/Paper wrapper; only each flash is a card.",
         "action": "create"
+      },
+      "states_source": {}
+    },
+    {
+      "id": "win-congratulations",
+      "callout": 12,
+      "name": "Win congratulations modal dialog",
+      "classification": "EXTENSION",
+      "component": "atlas/MuiDialog-root",
+      "change": "New modal dialog with a backdrop, placed just before </body> outside <main>. It has a close X, a party popper, a heading, a summary, project rows and a confetti layer, styled by the verbatim <style data-win-congrats> block.",
+      "spec": [
+        {
+          "prop": "root",
+          "value": ".wc-root is fixed, inset 0, z-index 1300, base font.",
+          "token": "font-family-base"
+        },
+        {
+          "prop": "backdrop",
+          "value": "Overlay colour, fades in over 225ms and out over 195ms with cubic-bezier(0.4,0,0.2,1).",
+          "token": "color-overlay-global"
+        },
+        {
+          "prop": "paper",
+          "value": "Max-width 512px, white, base radius, outer margin spacing-4, no actions bar.",
+          "token": "radius-base"
+        },
+        {
+          "prop": "title / close",
+          "value": "Title holds only the small icon button (tnlm-font close), padding 20px 22px, aligned right, grey-text colour, full radius.",
+          "token": "color-grey-text"
+        },
+        {
+          "prop": "content",
+          "value": "Padding spacing-3, centred text.",
+          "token": "spacing-3"
+        },
+        {
+          "prop": "party popper",
+          "value": "120×120 block using the party-popper asset, centred, spacing-2 below.",
+          "token": "asset-animation-party-popper-120x120"
+        },
+        {
+          "prop": "confetti",
+          "value": "Absolute, top -140px, 880×704, z-index 10, last child of the paper; hidden when reduced motion is on.",
+          "token": "asset-animation-confetti-burst-470x376"
+        },
+        {
+          "prop": "heading",
+          "value": "subtitle1 size, bold, grey-black colour.",
+          "token": "font-size-subtitle1"
+        },
+        {
+          "prop": "summary",
+          "value": "Caption size, 20px line-height, max-width 400px, grey-text colour.",
+          "token": "font-size-caption"
+        },
+        {
+          "prop": "row",
+          "value": "1px grey-border, base radius, padding spacing-2, gap spacing-15. Hover uses ghost-white; focus-visible shows a 2px semantic-bci-blue outline with a 2px offset.",
+          "token": "color-grey-border"
+        },
+        {
+          "prop": "row content",
+          "value": "Trophy icon 20px in red-bci; name in caption bold; meta in body1 grey-text; 'View Project' in body2 bold red-bci with an arrow-right icon.",
+          "token": "color-red-bci"
+        },
+        {
+          "prop": "list",
+          "value": "Column with a spacing-1 gap, rows newest first.",
+          "token": "spacing-1"
+        }
+      ],
+      "states": {
+        "default": "Dialog open at load with one row (425302017) and the singular summary.",
+        "win-congratulations-several-wins": "Three rows, newest first, with the summary 'You have been awarded 3 tenders. Open a project to see the details.'",
+        "win-congratulations-hidden": "No dialog and no backdrop; the page looks exactly as in the master and as it does after closing."
+      },
+      "copy": {
+        "heading": "Congratulations, Lite!",
+        "summary_default": "You have been awarded a tender. Open the project to see the details.",
+        "summary_several": "You have been awarded 3 tenders. Open a project to see the details.",
+        "close_label": "Close",
+        "row_link": "View Project",
+        "row_1": "ROAD - stabilisation / Cartwright St, WODONGA, VIC 3690 · 0.25m AUD",
+        "row_2": "KINDERGARTEN for SCHOOL / Warburton Hwy, SEVILLE, VIC 3139 · 25.00m AUD",
+        "row_3": "PHYSICS BUILDING for SCHOOL / Wonga Rd, WARRANWOOD, VIC 3134 · 1.90m AUD"
+      },
+      "relationships": {},
+      "fe_mapping": {
+        "target": "Win congratulations dialog in ProjectDashboardLite (frontendweb_react_tnlm), built on the MUI Dialog",
+        "rules": "Parts: backdrop, dialog paper, close button, party popper, confetti layer, heading, summary, project row. The X, Esc and a backdrop click close the dialog: add .wc-closing, hide after 195ms and return focus to the page; Tab stays inside the dialog while it is open. Each row opens /main/project/:projectId in the same tab. Fire win_congrats_shown on open (one per data-project-id), win_congrats_link_clicked on a row and win_congrats_dismissed on any close; each event carries tier, role, flag group and project id. Play anim-party-popper-500x500.lottie and anim-confetti-burst-940x752.lottie once, at the moment the dialog opens; the confetti uses playSegments([0, 141]). Show once per win per user. Render nothing when there are no pending wins, the WINCONGRAT flag is off or loading fails.",
+        "action": "create"
+      },
+      "trigger": "Opens at page load when the user has one or more pending wins and the WINCONGRAT flag is on.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "win-congratulations-several-wins": {
+          "from": "designed",
+          "ref": null
+        },
+        "win-congratulations-hidden": {
+          "from": "designed",
+          "ref": null
+        },
+        "win-congratulations-close": {
+          "from": "designed",
+          "ref": null
+        },
+        "win-congratulations-row-link": {
+          "from": "designed",
+          "ref": null
+        }
       }
     }
   ],
@@ -1088,6 +1100,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     }
   ],
   "changelog": [
+    {
+      "changes": [
+        "Applied rework: \"Two pages: Dashboard Lite and Dashboard (the Core dashboard). Show the SAME win congratulations modal pop-up dialog on both pages... Do NOT build a snackbar, toast, inline alert, banner or floating panel.\"",
+        "Added the win congratulations modal dialog with a backdrop, using the rework CSS verbatim and the given markup, heading 'Congratulations, Lite!'.",
+        "Added the default, several-wins and hidden states; everything outside the dialog is unchanged from the master."
+      ],
+      "version": "1.3.0",
+      "ticket": "NLM-1339",
+      "date": "2026-12-02"
+    },
     {
       "changes": [
         "Applied rework: \"Refine the news section on the Dashboard Lite page so it is identical to the news section on the Dashboard page (core). Keep everything else on Dashboard Lite as it is, including the greeting banner, the saved searches and 'Time to Follow Up?'. Keep the news section in the same place on Dashboard Lite, below the saved searches.\"",
@@ -1121,47 +1143,57 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "deviations": [
     {
+      "rule": "Brief: non-modal message without a backdrop",
+      "reason": "The design owner chose a modal dialog with a backdrop (granted 2026-12-02).",
+      "follow_up": "Update the ticket brief to reflect the modal decision."
+    },
+    {
+      "rule": "Brief: each message is dismissed on its own",
+      "reason": "One dismiss closes the whole dialog.",
+      "follow_up": "Confirm with the product owner and update the ACs."
+    },
+    {
+      "rule": "Every colour resolves to an atlas token",
+      "reason": "The colours inside the Lottie animations are not atlas tokens.",
+      "follow_up": "Recolour the animations to atlas palette values or accept them as asset exceptions."
+    },
+    {
       "rule": "No raw hex / every governed colour resolves to a atlas token",
       "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 4169 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "default (Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Win Congratulations: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/dashboard-lite/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "news-for-your-projects-fewer-cards (News: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-for-your-projects-fewer-cards state at reference/leadmanager/dashboard-lite-news-for-your-projects-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "win-congratulations-several-wins (Win Congratulations: Several Wins) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real win-congratulations-several-wins state at reference/leadmanager/dashboard-lite-win-congratulations-several-wins/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "news-for-your-projects-loading (News: Loading) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-for-your-projects-loading state at reference/leadmanager/dashboard-lite-news-for-your-projects-loading/ (with a passing verify-report.json) and re-anchor it as `captured`."
-    },
-    {
-      "rule": "state-designed-no-capture",
-      "reason": "news-for-your-projects-hidden (News: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real news-for-your-projects-hidden state at reference/leadmanager/dashboard-lite-news-for-your-projects-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "win-congratulations-hidden (Win Congratulations: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real win-congratulations-hidden state at reference/leadmanager/dashboard-lite-win-congratulations-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "part-untagged",
-      "reason": "No single live [data-part] root for: part-2, part-3, part-4, part-5, part-6, part-7, part-8.",
+      "reason": "No single live [data-part] root for: part-3, part-4, part-5, part-6, part-7, part-8.",
       "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "Does the thumb turn selected straight away or only once the rating is saved, and what does the user see if saving fails?",
-      "owner": "ticket author",
+      "label": "Approve the dialog copy.",
+      "owner": "design owner",
       "blocking": false
     },
     {
       "id": "OPEN-2",
-      "label": "What happens when the user selects the thumb that is already selected: does it stay selected or is the rating cleared?",
-      "owner": "ticket author",
+      "label": "Confirm the dialog's order relative to the Upgrade Your Plan overlay on Dashboard Lite.",
+      "owner": "product owner",
       "blocking": false
     }
   ],
@@ -1175,86 +1207,55 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "prototype_states": [
     {
       "id": "default",
-      "label": "Default",
+      "label": "Win Congratulations: Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "news-for-your-projects": "default"
+        "win-congratulations": "default"
       },
       "req": [
         "VIS-01",
         "VIS-02",
         "VIS-03",
-        "VIS-04",
-        "VIS-15",
         "FUNC-01"
-      ],
-      "open": null,
-      "covers": [
-        "Three Cards",
-        "Below Saved Searches",
-        "Card Layout"
-      ]
-    },
-    {
-      "id": "news-for-your-projects-fewer-cards",
-      "label": "News: Fewer Cards",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-for-your-projects": "news-for-your-projects-fewer-cards"
-      },
-      "req": [
-        "VIS-07",
-        "FUNC-08",
-        "FUNC-01"
-      ],
-      "open": null,
-      "covers": [
-        "One Card",
-        "Two Cards",
-        "Failed Check"
-      ]
-    },
-    {
-      "id": "news-for-your-projects-loading",
-      "label": "News: Loading",
-      "category": "data-variant",
-      "origin": "designed",
-      "ref": null,
-      "parts": {
-        "news-for-your-projects": "news-for-your-projects-loading"
-      },
-      "req": [
-        "VIS-08",
-        "FUNC-01",
-        "FUNC-02"
       ],
       "open": null
     },
     {
-      "id": "news-for-your-projects-hidden",
-      "label": "News: Hidden",
+      "id": "win-congratulations-several-wins",
+      "label": "Win Congratulations: Several Wins",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "news-for-your-projects": "news-for-your-projects-hidden"
+        "win-congratulations": "win-congratulations-several-wins"
       },
       "req": [
-        "VIS-09",
-        "FUNC-07",
-        "FUNC-08",
-        "FUNC-09"
+        "VIS-02",
+        "VIS-03"
+      ],
+      "open": null
+    },
+    {
+      "id": "win-congratulations-hidden",
+      "label": "Win Congratulations: Hidden",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "win-congratulations": "win-congratulations-hidden"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-02"
       ],
       "open": null,
       "covers": [
-        "No Match",
-        "Source Unavailable",
-        "Not in Flag Group",
-        "All Failed Check"
+        "No Pending Wins",
+        "Flag Off",
+        "Load Failure",
+        "After Closing"
       ]
     }
   ]
