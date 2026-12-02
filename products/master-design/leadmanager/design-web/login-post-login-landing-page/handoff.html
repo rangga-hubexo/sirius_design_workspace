@@ -211,9 +211,9 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     ]
   },
   "title": "Post-login landing page – win congratulations message",
-  "version": "0.2.0",
+  "version": "0.1.1",
   "status": "approved",
-  "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+  "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
   "contract_split": "The island is the build contract; index.html is a visual and interaction reference only.",
   "resolve_from_ds": "Everything not written here (Alert padding, colours, icon size, focus ring, link states) resolves from the atlas MuiAlert, MuiLink and MuiIconButton defaults.",
   "translation_rules": [
@@ -223,97 +223,158 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "readiness": {
     "agent_ready": false,
     "blocked_by": [
-      "OPEN-1",
-      "OPEN-2",
       "OPEN-11"
     ],
     "unfilled_slots": [
-      "captured un-themed splash baseline",
-      "captured un-themed greeting banner baseline with hover and focus",
       "captured project search empty state",
-      "measured contrast ratios on final artwork"
+      "approved summary and example flash copy"
     ]
   },
   "requirements": [
     {
       "id": "VIS-01",
-      "statement": "Themed splash for ANZ users with the Christmas theme on: today's layout exactly, only appearance changes; artwork only in empty background with existing padding clear; Hubexo palette only; WCAG 2.1 AA contrast; decorative artwork marked decorative. Ticket proposal: a subtle pattern of small festive shapes in the outer background area, brand accent colours at low opacity, centre left plain.",
-      "acceptance": "Themed splash keeps today's layout with only appearance changes; artwork in empty background only; palette Hubexo only; contrast targets 4.5:1 text, 3:1 large text and non-text noted; decorative artwork marked decorative."
+      "statement": "News area placement: Option A full-width band below the header (up to 3 equal-width cards, standard gutter) and Option B right column (stacked cards); one container, heading top left; no gap when absent. Desktop only.",
+      "acceptance": "Two placement options designed with container, heading top-left and up to 3 cards; page with the area absent has no gap."
     },
     {
       "id": "VIS-02",
-      "statement": "With the theme off the splash looks exactly as today; the un-themed splash is a captured pixel-match reference frame beside the themed one, with no festive element.",
-      "acceptance": "Reference frame sits side by side with the themed splash, is a capture of the live splash, and shows no festive element."
-    },
-    {
-      "id": "VIS-03",
-      "statement": "For a user outside ANZ while the theme is on, the splash and greeting banner look exactly as today and reuse the un-themed baseline frames; no message, badge or teaser.",
-      "acceptance": "Non-ANZ state reuses the un-themed baseline frames and shows nothing about a theme."
+      "statement": "Populated Pipeline-matched area with 3, 2 and 1 cards, left-aligned, unstretched, optional match line 'Related to a project in your pipeline'; no wording implying a full-article summary.",
+      "acceptance": "Frames for 3, 2 and 1 cards, no placeholder card, match line in caption style."
     },
     {
       "id": "FUNC-01",
-      "statement": "ANZ (Australia and New Zealand) comes from the region on the user's subscription, taken from the Subscription API entitlement at login; users outside ANZ never see the theme.",
-      "acceptance": "Region from the Subscription API entitlement at login decides ANZ; non-ANZ users see the un-themed interface."
+      "statement": "Flashes are written by the LLM only from GDELT metadata and the user's own data; no full article text is downloaded or sent; up to three flashes of one or two paragraphs matched to Pipeline projects.",
+      "acceptance": "Jira AC: Pipeline matching (now or last three years), up to three flashes, LLM input limited to GDELT metadata and user data."
     },
     {
-      "id": "VIS-04",
-      "statement": "Themed greeting banner for ANZ users with the theme on, as a state of the page it sits on: same placement, size, padding, radius, text, wording and button positions; only background and accent colours change; artwork inside existing bounds. Ticket proposal: a soft brand-coloured festive gradient with a small decorative illustration in the right-hand empty area. Un-themed banner shown beside it; hover and focus themed too.",
-      "acceptance": "Themed banner beside an un-themed reference; same geometry and wording; artwork within bounds; hover and focus themed versions; contrast targets noted for every state."
-    },
-    {
-      "id": "VIS-05",
-      "statement": "Themed sidebar states on every LeadManager page.",
-      "acceptance": "Not applicable on this page: the rework removed the sidebar from this page's impacted area."
-    },
-    {
-      "id": "VIS-06",
-      "statement": "Themed sidebar consistent across pages and in narrow forms.",
-      "acceptance": "Not applicable on this page: the rework removed the sidebar, and the ticket does not ask for a mobile or tablet version."
-    },
-    {
-      "id": "VIS-07",
-      "statement": "One theme for Lite, Core and Pro in any role; tier and role never change the look; no paid add-on.",
-      "acceptance": "One theme used for all tiers; no tier or role variation in appearance."
+      "id": "VIS-03",
+      "statement": "Settings-matched frame: same layout, only the match line changes to 'Based on your sectors and regions'.",
+      "acceptance": "Separate frame with only the match line changed."
     },
     {
       "id": "FUNC-02",
-      "statement": "Only the theme being on and the user being in ANZ decide whether the theme appears; no paid add-on, no tier or role difference.",
-      "acceptance": "Theme visibility depends only on the switch being on and the user being in ANZ."
+      "statement": "With an empty Pipeline and saved sector/region settings, flashes are matched to those settings only.",
+      "acceptance": "Jira AC: settings-only matching."
     },
     {
-      "id": "VIS-08",
-      "statement": "No toggle, menu item, close button, settings entry or message about the theme anywhere; no control to choose, switch off or opt out.",
-      "acceptance": "No theme control or message appears in any frame."
+      "id": "VIS-04",
+      "statement": "Flash card anatomy in order: headline and meta line, match line, body (1 or 2 paragraphs), article link, CTA, footer with 'Source: GDELT' left and thumbs right; equal heights, bottom-aligned footers.",
+      "acceptance": "All six parts in order, both body variants, equal heights, 'Source: GDELT' exactly."
     },
     {
-      "id": "VIS-09",
-      "statement": "The theme is appearance-only: click areas, tab and focus order, wording, steps and load flow unchanged; decorative layers never take clicks or focus.",
-      "acceptance": "Each themed frame differs from its un-themed baseline only in colour or decoration; decorative layers are non-interactive."
+      "id": "VIS-05",
+      "statement": "'Read original article' uses the standard text link with external-link icon; default, hover, focus, visited shown; new-tab behaviour open.",
+      "acceptance": "Link style and states shown; new-tab left as open question."
     },
     {
       "id": "FUNC-03",
-      "statement": "With the theme on, every behaviour, piece of data and workflow is the same as with it off.",
-      "acceptance": "No behaviour, data or workflow differs between theme on and off."
+      "statement": "Selecting the original article link opens the original news article; new tab vs same tab is open.",
+      "acceptance": "Jira AC: link opens the original article."
     },
     {
-      "id": "VIS-10",
-      "statement": "The theme-off look is the same un-themed baseline frames; no extra screen; no end date, countdown or automatic fade-out in Phase 1.",
-      "acceptance": "No additional off-state screen; no end date, countdown or fade-out in any frame."
+      "id": "VIS-06",
+      "statement": "Visible 'Source: GDELT' citation, left in the footer, caption size, link-styled, no tooltip, minimum contrast.",
+      "acceptance": "Citation left in footer, always visible, meets contrast."
     },
     {
       "id": "FUNC-04",
-      "statement": "The theme sits behind a flag, checked internally first, then switched on for all ANZ users at once on 7 December 2026 (release HBXPILM-R-17); Product can switch it off without a code release. When an open session picks up the change is undecided.",
-      "acceptance": "Flag-controlled on/off without a code release; rollout to all ANZ users on 7 December 2026 (HBXPILM-R-17)."
+      "statement": "Citation link target is gdeltproject.org and opens the GDELT project website.",
+      "acceptance": "Citation link on every flash points to gdeltproject.org."
     },
     {
-      "id": "VIS-11",
-      "statement": "Handover has themed and un-themed frames for the surfaces on this page (splash, greeting banner) in each state, with per-element contrast notes, so approval can be given in one review; Maureen provides final designs and assets by 3 December 2026.",
-      "acceptance": "Handoff contains themed and un-themed frames for splash and banner with per-element contrast notes; sidebar is out of this page per rework."
+      "id": "VIS-07",
+      "statement": "'Find matching planned projects' CTA is the most prominent interactive element, between body and footer; default, hover, focus, pressed.",
+      "acceptance": "CTA positioned between body and footer with the four states."
     },
     {
       "id": "FUNC-05",
-      "statement": "The theme does not go live on 7 December 2026 unless the design lead (Maureen) has approved it.",
-      "acceptance": "Without design lead approval the theme does not go live on 7 December 2026."
+      "statement": "CTA opens the project search pre-filtered to matching planned projects not in the pipeline; click-through recorded in PostHog with the flash ID.",
+      "acceptance": "Jira AC: pre-filtered search opens; PostHog event with flash ID."
+    },
+    {
+      "id": "VIS-08",
+      "statement": "Project search landing: existing page and chips, full-width info banner above results naming the headline; dismiss, clear and reload behaviour open.",
+      "acceptance": "Banner above results plus sector, region and planned-status chips; behaviours left as open questions."
+    },
+    {
+      "id": "FUNC-06",
+      "statement": "On arrival, results show only planned projects that match the news and are not in the pipeline, with the flash filter visibly applied.",
+      "acceptance": "Jira AC: results restricted; flash filter visible."
+    },
+    {
+      "id": "VIS-09",
+      "statement": "Pre-filtered search with no results shows the existing empty state with banner and chips still visible; no new wording.",
+      "acceptance": "Existing empty state with banner and chips visible; no new copy."
+    },
+    {
+      "id": "VIS-10",
+      "statement": "Thumbs up/down icon buttons right-aligned in the footer: default outlined neutral, selected filled in primary colour, hover, focus, pressed; names 'Mark as useful' and 'Mark as not useful'; no acknowledgement message.",
+      "acceptance": "Default, selected, hover, focus, pressed shown; accessible names set; no acknowledgement designed."
+    },
+    {
+      "id": "FUNC-07",
+      "statement": "Each rating shows a selected state and is recorded in PostHog with the flash ID, for that flash only.",
+      "acceptance": "Jira AC: selected state; PostHog event with flash ID per rating."
+    },
+    {
+      "id": "VIS-11",
+      "statement": "Changing or removing a rating: frames for the proposed switch and remove behaviour, labelled as a proposal.",
+      "acceptance": "Proposal frames produced and labelled; open questions listed."
+    },
+    {
+      "id": "FUNC-08",
+      "statement": "Outcome of selecting the opposite or same thumb again is to be confirmed by the Spec Refiner.",
+      "acceptance": "Behaviour not verified here."
+    },
+    {
+      "id": "VIS-12",
+      "statement": "Hidden state when nothing matches: no container, heading, message or reserved space.",
+      "acceptance": "Starting-page frame with no trace of the news area."
+    },
+    {
+      "id": "VIS-13",
+      "statement": "Service unavailable: area hidden, no error or retry UI; identical to the hidden state.",
+      "acceptance": "No separate frame; reuses the hidden state."
+    },
+    {
+      "id": "VIS-14",
+      "statement": "A flash failing the source check is left out; a frame with 2 verified flashes; none left means hidden.",
+      "acceptance": "2-card frame exists; zero verified flashes hides the area."
+    },
+    {
+      "id": "VIS-15",
+      "statement": "Users outside the flagged group or tiers see the current starting page unchanged.",
+      "acceptance": "Current starting page reused; no teaser, upsell or placeholder."
+    },
+    {
+      "id": "FUNC-09",
+      "statement": "The news area is shown only to flagged Lite and Core users in the Australian group.",
+      "acceptance": "Jira AC: other users, tiers and regions get no news area."
+    },
+    {
+      "id": "FUNC-10",
+      "statement": "Up to 3 flashes per session and news no older than 7 days (to be confirmed); PostHog 'shown' event with flash ID split by tier, region and role.",
+      "acceptance": "Session cap and age limit are configured values; shown event recorded."
+    },
+    {
+      "id": "VIS-16",
+      "statement": "Loading state is undecided; no skeleton is designed as final.",
+      "acceptance": "No final skeleton; loading approach listed as open question."
+    },
+    {
+      "id": "VIS-17",
+      "statement": "Accessibility at the current LeadManager level: keyboard order headline, article link, call to action, citation, thumbs up, thumbs down with visible focus ring; selected thumb shown by fill as well as colour.",
+      "acceptance": "Focus order as stated; selected thumb distinguished by fill and colour; contrast uses existing tokens."
+    },
+    {
+      "id": "VIS-18",
+      "statement": "Package placement options and the Pipeline-matched, settings-matched, rated and project search landing frames as a clickable concept for 5-8 users.",
+      "acceptance": "Concept contains the listed frames."
+    },
+    {
+      "id": "VIS-19",
+      "statement": "Rework: the text directly above the 'News for your pipeline' heading is a narrative introduction that tells the story of the latest relevant pipeline news (what changed, why it matters, what to do next) in three to four sentences, in both placement options, and disappears with the hidden states.",
+      "acceptance": "Frames show a storytelling intro, not a list of facts, directly above the heading; hidden state shows none."
     }
   ],
   "overview": {
@@ -331,20 +392,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Project search (pre-filtered from a flash)",
         "classification": "EXTENSION",
         "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card."
-      },
-      {
-        "part": "login-splash",
-        "callout": 3,
-        "name": "Login / loading splash (themed)",
-        "classification": "NET-NEW",
-        "trigger": "Appears when an ANZ user opens LeadManager with the Christmas theme on and the login or loading splash shows."
-      },
-      {
-        "part": "greeting-banner",
-        "callout": 4,
-        "name": "Greeting banner (themed)",
-        "classification": "NET-NEW",
-        "trigger": "Visible on the landing page when the Christmas theme is on and the user is in ANZ."
       }
     ]
   },
@@ -490,7 +537,40 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "create"
       },
       "trigger": "Visible on page load for a flagged Lite or Core user with at least one verified, matching flash; otherwise not rendered at all.",
-      "states_source": {}
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-right-column": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-settings-match": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-hidden": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-fewer-cards": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-thumbs-up-selected": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-thumbs-down-selected": {
+          "from": "designed",
+          "ref": null
+        },
+        "news-area-rating-changed": {
+          "from": "designed",
+          "ref": null
+        }
+      }
     },
     {
       "id": "project-search",
@@ -549,142 +629,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "action": "modify"
       },
       "trigger": "Opens when the user selects 'Find matching planned projects' on a flash card.",
-      "states_source": {}
-    },
-    {
-      "id": "login-splash",
-      "callout": 3,
-      "name": "Login / loading splash (themed)",
-      "classification": "NET-NEW",
-      "component": "_proposed/login-splash-christmas-theme",
-      "change": "Themed state of today's login/loading splash for ANZ users with the Christmas theme on; layout is today's splash exactly and only appearance changes. Today's un-themed splash sits beside it as the reference frame.",
-      "spec": [
-        {
-          "prop": "layout",
-          "value": "Today's canvas size, logo position, loading indicator position and any sign-in fields and buttons unchanged; theme is applied on top of the fixed layout.",
-          "token": null
-        },
-        {
-          "prop": "background pattern",
-          "value": "Subtle pattern of small festive shapes in the outer background area, brand accent colours at low opacity, centre content area left plain (ticket proposal, not yet approved).",
-          "token": "color-brand-purple-bright"
-        },
-        {
-          "prop": "accent colour",
-          "value": "Brand accent for the festive shapes only; no off-palette colour.",
-          "token": "color-red-bci"
-        },
-        {
-          "prop": "clear zone",
-          "value": "Artwork never sits behind or overlaps the logo, loading indicator, text or inputs; the existing padding around every functional element stays clear.",
-          "token": null
-        },
-        {
-          "prop": "decorative layer",
-          "value": "Marked decorative (aria-hidden), takes no clicks and no keyboard focus.",
-          "token": null
-        },
-        {
-          "prop": "contrast targets",
-          "value": "Text 4.5:1 (large text 3:1); loading indicator, meaningful logo, input borders and focus outlines 3:1, checked at the busiest point of the artwork; measured ratios recorded once final artwork is supplied.",
-          "token": null
-        },
-        {
-          "prop": "un-themed reference",
-          "value": "Side-by-side frame is a capture of today's live splash, not redrawn, with no festive element; it is also the look for theme off, non-ANZ users and Product switching the theme off.",
-          "token": null
-        },
-        {
-          "prop": "scope",
-          "value": "One theme for Lite, Core and Pro in any role; no control, message, badge, teaser, end date, countdown or fade-out.",
-          "token": null
-        }
-      ],
-      "states": {
-        "default": "Themed splash beside the un-themed reference frame: same layout, with the festive shape pattern only in the outer background; the same un-themed frame stands for theme off, non-ANZ users and theme switched off by Product."
-      },
-      "copy": {
-        "wording": "Unchanged from today's splash; no new text, no theme message."
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "existing LeadManager login / loading splash component",
-        "rules": "Apply the themed appearance only when the theme flag is on and the subscription region (Subscription API entitlement at login) is Australia or New Zealand; tier and role never matter. Decorative layer is aria-hidden and non-interactive. Flag off or non-ANZ renders today's splash.",
-        "action": "extend"
-      },
-      "trigger": "Appears when an ANZ user opens LeadManager with the Christmas theme on and the login or loading splash shows.",
       "states_source": {
-        "default": {
+        "project-search-pre-filtered": {
           "from": "designed",
           "ref": null
-        }
-      }
-    },
-    {
-      "id": "greeting-banner",
-      "callout": 4,
-      "name": "Greeting banner (themed)",
-      "classification": "NET-NEW",
-      "component": "_proposed/greeting-banner-christmas-theme",
-      "change": "Themed state of the existing greeting banner on the landing page for ANZ users with the theme on; geometry, wording, links and buttons stay as today. Today's un-themed banner sits beside it as the reference frame.",
-      "spec": [
-        {
-          "prop": "geometry",
-          "value": "Placement, position, height, width, padding, corner radius, text size, text position and icon/button positions exactly as today.",
-          "token": null
         },
-        {
-          "prop": "background",
-          "value": "Soft brand-coloured festive gradient across the banner (ticket proposal, not yet approved).",
-          "token": "color-brand-hubexo-purple"
-        },
-        {
-          "prop": "gradient end colour",
-          "value": "Second brand colour of the gradient.",
-          "token": "color-brand-purple-bright"
-        },
-        {
-          "prop": "text colour",
-          "value": "Greeting text, links and buttons in white on the themed background.",
-          "token": "color-grey-white"
-        },
-        {
-          "prop": "decorative illustration",
-          "value": "Small decorative illustration in the right-hand empty area, inside the existing banner bounds; never makes the banner taller or pushes content down; aria-hidden, no clicks, no focus.",
-          "token": null
-        },
-        {
-          "prop": "hover and focus",
-          "value": "Banner links and buttons keep today's hover and focus behaviour, in a themed version with contrast holding in each.",
-          "token": null
-        },
-        {
-          "prop": "contrast targets",
-          "value": "Greeting text, link/button text and meaningful icons 4.5:1 (3:1 for large text or icons) at every point where they overlap the gradient; measured ratios recorded once final artwork is supplied.",
-          "token": null
-        },
-        {
-          "prop": "un-themed reference",
-          "value": "Today's banner unchanged beside the themed one; used for theme off and non-ANZ users, with no message, badge or teaser.",
-          "token": null
-        }
-      ],
-      "states": {
-        "greeting-banner-themed": "Themed banner with gradient and a small illustration in the right-hand empty area, beside today's un-themed banner; same wording, size and button positions; hover and focus themed and live."
-      },
-      "copy": {
-        "greeting": "Today's greeting wording, unchanged; no festive wording designed (open question)."
-      },
-      "relationships": {},
-      "fe_mapping": {
-        "target": "existing LeadManager greeting banner component on the landing page",
-        "rules": "Apply the themed background and decorative layer only when the theme flag is on and the subscription region is Australia or New Zealand; no change to content, layout or behaviour. Flag off or non-ANZ renders today's banner.",
-        "action": "extend"
-      },
-      "trigger": "Visible on the landing page when the Christmas theme is on and the user is in ANZ.",
-      "states_source": {
-        "greeting-banner-themed": {
-          "from": "designed",
+        "project-search-empty": {
+          "from": "missing",
           "ref": null
         }
       }
@@ -695,19 +646,6 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   "changelog": [
     {
       "changes": [
-        "Applied Rework comment \"Remove Every Leadmanager Page Sidebar impacted page\": no sidebar part, frame or state is on this page; VIS-05 and VIS-06 are recorded as not applicable here and the sidebar surface is left out of the handoff.",
-        "Added the themed login/loading splash part (VIS-01) with today's un-themed splash as a side-by-side reference frame (VIS-02); the same un-themed frame stands for theme off, non-ANZ users and Product switching the theme off (VIS-03, VIS-10).",
-        "Added the themed greeting banner part (VIS-04) with today's banner as the reference frame, geometry and wording unchanged, hover and focus themed.",
-        "Theme is one look for Lite, Core and Pro in any role, with no theme control, message, end date, countdown or fade-out (VIS-07, VIS-08, VIS-10); appearance-only (VIS-09).",
-        "Both surfaces use the ticket's own proposals, not yet approved. Contrast targets are noted per element; measured ratios come once Maureen supplies the final artwork.",
-        "Requirement ids realigned to this ticket's VIS-01..11 and FUNC-01..05; open questions added for the baseline captures, festive palette, festive wording, flag pick-up timing and design lead approval."
-      ],
-      "version": "0.2.0",
-      "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-      "date": "2026-12-02"
-    },
-    {
-      "changes": [
         "Applied Rework comment \"The text at the top should be more verbose and telling a story, not just stating the facts from below.\": the intro text above the 'News for your pipeline' heading is now a three-to-four sentence narrative that walks from what changed in the news this week to why it matters and on to the cards, instead of a plain statement of facts.",
         "Added a second narrative wording for the settings-matched frame so the story agrees with the 'Based on your sectors and regions' match line; the hidden state still shows no trace of the intro.",
         "Narrative stays within GDELT metadata and the user's own data and never implies the full article was read (FUNC-01).",
@@ -715,6 +653,18 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       ],
       "version": "0.1.1",
       "ticket": "2a128f64-cbbd-463c-b26e-de86039434c5",
+      "date": "2026-12-01"
+    },
+    {
+      "changes": [
+        "Applied Rework comment \"Add the Christmas banner to the dashboard between the project search bar and the latest project updates\": the themed Christmas banner is the christmas-banner part, placed on the Dashboard in its own row between the search bar and latest project updates, as a state of the Dashboard.",
+        "Added the themed login splash, themed sidebar and Dashboard parts for the Festive theme (VIS-01 to VIS-06), appearance-only (FUNC-02), with no theme control anywhere (VIS-07).",
+        "Removed the congratulations-message part: this ticket's worksheet no longer lists it and its requirement and open ids were replaced; see the open question to confirm where it belongs.",
+        "Un-themed baselines (splash, Dashboard banner and sidebar), the dense table page and the collapsed sidebar are marked missing until captured; the un-themed non-ANZ and theme-off cases reuse them.",
+        "Contrast targets (4.5:1 text, 3:1 non-text) are noted per element; measured ratios are to be recorded once final artwork is supplied."
+      ],
+      "version": "0.2.0",
+      "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
       "date": "2026-12-01"
     },
     {
@@ -737,58 +687,36 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "default (Greeting Banner: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "reason": "default (Login Post Login Landing Page: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
       "follow_up": "Capture the real default state at reference/leadmanager/login-post-login-landing-page/ (with a passing verify-report.json) and re-anchor it as `captured`."
     },
     {
       "rule": "state-designed-no-capture",
-      "reason": "greeting-banner-themed (Greeting Banner: Themed) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
-      "follow_up": "Capture the real greeting-banner-themed state at reference/leadmanager/login-post-login-landing-page-greeting-banner-themed/ (with a passing verify-report.json) and re-anchor it as `captured`."
+      "reason": "news-area-right-column (News Area: Right Column) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-right-column state at reference/leadmanager/login-post-login-landing-page-news-area-right-column/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-settings-match (News Area: Settings Match) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-settings-match state at reference/leadmanager/login-post-login-landing-page-news-area-settings-match/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "project-search-pre-filtered (Project Search: Pre-Filtered) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real project-search-pre-filtered state at reference/leadmanager/login-post-login-landing-page-project-search-pre-filtered/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-hidden (News Area: Hidden) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-hidden state at reference/leadmanager/login-post-login-landing-page-news-area-hidden/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "news-area-fewer-cards (News Area: Fewer Cards) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real news-area-fewer-cards state at reference/leadmanager/login-post-login-landing-page-news-area-fewer-cards/ (with a passing verify-report.json) and re-anchor it as `captured`."
     }
   ],
   "open": [
-    {
-      "id": "OPEN-1",
-      "label": "Capture today's live splash (read-only) as the un-themed reference frame, so it is a pixel match and not redrawn (VIS-02, VIS-03, VIS-10).",
-      "owner": "design-capture",
-      "blocking": true
-    },
-    {
-      "id": "OPEN-2",
-      "label": "Capture today's live greeting banner, including its current link and button hover and focus states, as the un-themed baseline (VIS-04, VIS-03).",
-      "owner": "design-capture",
-      "blocking": true
-    },
-    {
-      "id": "OPEN-17",
-      "label": "Does the Hubexo palette hold a suitable festive colour, or does Maureen (design lead) supply one; and are the existing Christmas artwork assets the ones for ANZ (VIS-01)?",
-      "owner": "Maureen (design lead)",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-18",
-      "label": "Is festive greeting wording allowed in the banner? Until decided the wording stays as today (VIS-04).",
-      "owner": "ticket author",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-19",
-      "label": "When does an open session pick up the flag change: straight away, next page load or next login (FUNC-04)?",
-      "owner": "ticket author",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-20",
-      "label": "Which page shows the greeting banner? It is shown here on the landing page; please confirm (VIS-04).",
-      "owner": "PM",
-      "blocking": false
-    },
-    {
-      "id": "OPEN-21",
-      "label": "Design lead approval and final splash and banner artwork from Maureen by 3 December 2026; measured contrast ratios to be recorded then (VIS-11, FUNC-05).",
-      "owner": "Maureen (design lead)",
-      "blocking": false
-    },
     {
       "id": "OPEN-4",
       "label": "What does the written summary above 'News for your pipeline' say, how long is it, and may it use only GDELT metadata and the user's own data (VIS-19, FUNC-01)?",
@@ -868,58 +796,164 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "blocking": false
     }
   ],
-  "branch": "strategic/74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
-  "updated": "2026-12-02",
+  "branch": "strategic/3b5ba30a-e6bf-4b56-af3c-fa1ad29c1a48",
+  "updated": "2026-12-01",
   "state_contract": "1",
   "prototype_states": [
     {
       "id": "default",
-      "label": "Greeting Banner: Default",
+      "label": "Login Post Login Landing Page: Default",
       "category": "default",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "login-splash": "default"
+        "news-area": "default"
       },
       "req": [
         "VIS-01",
         "VIS-02",
-        "VIS-03",
+        "VIS-04",
+        "VIS-05",
+        "VIS-06",
         "VIS-07",
         "VIS-10",
         "FUNC-01",
-        "FUNC-02",
-        "FUNC-04"
+        "FUNC-03",
+        "FUNC-04",
+        "FUNC-05",
+        "FUNC-07",
+        "FUNC-10"
       ],
       "open": null,
       "covers": [
-        "Un-Themed Reference",
-        "Theme Off",
-        "Non-ANZ User",
-        "Every Tier And Role",
-        "Product Switch Off"
+        "Pipeline Match",
+        "Three Cards",
+        "Card Layout",
+        "One Paragraph",
+        "Two Paragraphs",
+        "Article Link",
+        "GDELT Citation",
+        "Call To Action",
+        "Thumbs Default",
+        "Flash Limit"
       ]
     },
     {
-      "id": "greeting-banner-themed",
-      "label": "Greeting Banner: Themed",
+      "id": "news-area-right-column",
+      "label": "News Area: Right Column",
       "category": "data-variant",
       "origin": "designed",
       "ref": null,
       "parts": {
-        "greeting-banner": "greeting-banner-themed"
+        "news-area": "news-area-right-column"
       },
       "req": [
-        "VIS-04",
-        "VIS-03",
-        "VIS-07",
-        "FUNC-01"
+        "VIS-01"
       ],
       "open": null,
       "covers": [
-        "Un-Themed Reference",
-        "Theme Off",
-        "Non-ANZ User"
+        "Option B",
+        "Stacked Cards"
+      ]
+    },
+    {
+      "id": "news-area-settings-match",
+      "label": "News Area: Settings Match",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-area": "news-area-settings-match"
+      },
+      "req": [
+        "VIS-03",
+        "FUNC-02"
+      ],
+      "open": null,
+      "covers": [
+        "Sectors and Regions Match"
+      ]
+    },
+    {
+      "id": "project-search-pre-filtered",
+      "label": "Project Search: Pre-Filtered",
+      "category": "trigger",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "project-search": "project-search-pre-filtered"
+      },
+      "req": [
+        "VIS-08",
+        "FUNC-06"
+      ],
+      "open": null,
+      "covers": [
+        "Banner Above Results",
+        "Applied Filter Chips"
+      ]
+    },
+    {
+      "id": "project-search-empty",
+      "label": "Project Search: Empty",
+      "category": "data-variant",
+      "origin": "missing",
+      "ref": null,
+      "parts": {
+        "project-search": "project-search-empty"
+      },
+      "req": [
+        "VIS-09"
+      ],
+      "open": "OPEN-11",
+      "covers": [
+        "Banner Still Visible",
+        "Chips Still Visible"
+      ]
+    },
+    {
+      "id": "news-area-hidden",
+      "label": "News Area: Hidden",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-area": "news-area-hidden"
+      },
+      "req": [
+        "VIS-12",
+        "VIS-13",
+        "VIS-14",
+        "VIS-15",
+        "FUNC-09"
+      ],
+      "open": null,
+      "covers": [
+        "Nothing Matches",
+        "Service Unavailable",
+        "No Verified Flashes",
+        "Outside Flagged Group",
+        "Outside Tiers"
+      ]
+    },
+    {
+      "id": "news-area-fewer-cards",
+      "label": "News Area: Fewer Cards",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "news-area": "news-area-fewer-cards"
+      },
+      "req": [
+        "VIS-02",
+        "VIS-14"
+      ],
+      "open": null,
+      "covers": [
+        "Two Cards",
+        "One Card",
+        "Two Verified Flashes"
       ]
     }
   ]

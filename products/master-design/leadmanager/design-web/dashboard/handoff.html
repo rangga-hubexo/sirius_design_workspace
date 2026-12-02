@@ -215,11 +215,11 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "title": "LeadManager | A Hubexo Product"
   },
   "title": "LeadManager | A Hubexo Product",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "approved",
-  "ticket": null,
-  "branch": "fix/ds-component-layer-instances",
-  "updated": "2026-11-17",
+  "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+  "branch": "strategic/74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+  "updated": "2026-12-01",
   "contract_split": "This handoff is design-only: placement, appearance, visual states, copy and the trigger graph. Business logic — what actions do server-side, permissions, failure semantics — lives in the ticket's acceptance criteria. An agent must read both. This page is a SEED: it documents production as captured, so every part is REUSE and no design change has been made.",
   "resolve_from_ds": "Everything not listed under parts resolves from design-system/atlas. This file specifies only what the DS and the page's own capture do not already know.",
   "translation_rules": [
@@ -234,19 +234,39 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   },
   "requirements": [
     {
-      "id": "VIS-01",
-      "statement": "The master renders 1:1 with the verified production capture.",
-      "acceptance": "Offline render of index.html matches reference/leadmanager/dashboard-core-anz/ — measured 0.082% pixel delta at seed time (verify-report.json, passed)."
+      "id": "VIS-02",
+      "statement": "Christmas (ANZ) adds one aria-hidden, pointer-events:none snowfall tile layer over the main content area only, below overlays, hidden under reduced motion.",
+      "acceptance": "Christmas (ANZ) chip shows the snow tile over main content only; sidebar, top bar and overlays uncovered; clicks pass through; layout identical to Default."
     },
     {
-      "id": "VIS-02",
-      "statement": "Every governed colour resolves to a atlas token rather than a literal.",
-      "acceptance": "PARTIALLY MET. tokenise-master.mjs has run: the master's :root now resolves from design-system/atlas/build/tokens.css, verified at 0% pixel change. 2839 colour literals remain OUTSIDE :root (Tailwind utility rules and inline SVG fills) — that is Rule B, deliberately out of that script's scope, which is why meta.tokenized stays false."
+      "id": "VIS-04",
+      "statement": "Core has no greeting banner; Default matches the production capture with tabs, search bar and Latest Project Updates directly below.",
+      "acceptance": "Default matches the production capture with no banner, band or gap; Christmas (ANZ) differs only by the snowfall."
+    },
+    {
+      "id": "VIS-05",
+      "statement": "Exactly two chips: Default and Christmas (ANZ); no theme controls, messages or sidebar theming.",
+      "acceptance": "Page shows exactly the two chips and Christmas (ANZ) renders all changes."
+    },
+    {
+      "id": "VIS-01",
+      "statement": "Splash artwork — not applicable to this page (Splash screen page).",
+      "acceptance": "n/a on this page."
+    },
+    {
+      "id": "VIS-03",
+      "statement": "Greeting icon — not applicable (Dashboard Lite only).",
+      "acceptance": "n/a on this page."
     },
     {
       "id": "FUNC-01",
-      "statement": "The page behaves as production does.",
-      "acceptance": "Owned by the ticket's acceptance criteria, not verifiable in this handoff. Listed only."
+      "statement": "Theme shown only to LeadManager ANZ users by subscription region; same for all tiers and roles.",
+      "acceptance": "Per Jira acceptance criteria."
+    },
+    {
+      "id": "FUNC-02",
+      "statement": "Appearance-only, behind a manually switched flag, go-live 7 Dec 2026 (HBXPILM-R-17) after design lead approval.",
+      "acceptance": "Per Jira acceptance criteria."
     }
   ],
   "overview": {
@@ -321,6 +341,13 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
         "name": "Muilistitemavatar root",
         "classification": "REUSE",
         "trigger": "17 instance(s) on the page; interaction not captured"
+      },
+      {
+        "part": "dashboard",
+        "callout": 11,
+        "name": "Dashboard content area (snowfall layer)",
+        "classification": "NET-NEW",
+        "trigger": "Visible on page load; the snowfall shows only in the Christmas (ANZ) state."
       }
     ]
   },
@@ -361,7 +388,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-caption\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-2",
@@ -399,7 +427,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-noWrap\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-3",
@@ -437,7 +466,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-body1\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-4",
@@ -485,7 +515,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiAvatar-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-5",
@@ -533,7 +564,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiAvatar-colorDefault\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-6",
@@ -571,7 +603,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiTypography-subtitle2\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-7",
@@ -615,7 +648,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-root\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-8",
@@ -659,7 +693,8 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-gutters\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
       "id": "part-9",
@@ -703,42 +738,72 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "fe_mapping": {
         "target": "apps/leadmanager — the component behind data-slot=\"MuiListItem-padding\"",
         "note": "repo hubexo/frontendweb_react_tnlm @ master"
-      }
+      },
+      "states_source": {}
     },
     {
-      "id": "part-10",
-      "callout": 10,
-      "name": "Muilistitemavatar root",
-      "classification": "REUSE",
-      "component": "atlas/MuiListItemAvatar-root",
-      "change": "None — seeded from production. 17 instance(s) of data-slot=\"MuiListItemAvatar-root\" on this page; the governed role is in components/atlas.css.",
+      "id": "dashboard",
+      "callout": 11,
+      "name": "Dashboard content area (snowfall layer)",
+      "classification": "NET-NEW",
+      "component": "_proposed/occasion-snowfall-layer",
+      "change": "Christmas (ANZ) adds one decorative snowfall layer over the dashboard content area inside <main>; Default is unchanged production.",
       "spec": [
         {
-          "prop": "size",
-          "value": "56 × 32px",
-          "token": null,
-          "note": "measured on the first visible instance"
+          "prop": "background",
+          "value": "var(--asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720) 0 0 / 720px 720px repeat",
+          "token": "asset-occasion-artwork-christmas-dashboard-snowfall-tile-720x720"
         },
         {
-          "prop": "color",
-          "value": "rgb(69, 69, 80)",
-          "token": "--color-grey-black"
+          "prop": "extent",
+          "value": "Absolutely positioned over the content area inside <main> only; never over the sidebar or top bar.",
+          "token": null
         },
         {
-          "prop": "type",
-          "value": "14px / 400",
-          "token": "--font-size-caption",
-          "note": "the weight has no token"
+          "prop": "stacking",
+          "value": "Sits below dialogs, menus, popovers and the Updates popup.",
+          "token": null
+        },
+        {
+          "prop": "interaction",
+          "value": "aria-hidden, pointer-events: none; takes no focus and blocks no click.",
+          "token": null
+        },
+        {
+          "prop": "motion",
+          "value": "Hidden under @media (prefers-reduced-motion: reduce); the page adds no animation CSS of its own.",
+          "token": null
+        },
+        {
+          "prop": "layout",
+          "value": "Changes no element's size or position; tabs, search bar and Latest Project Updates stay as in production with no gap.",
+          "token": null
         }
       ],
       "states": {
-        "captured": "base plus the states in reference/leadmanager/dashboard-core-anz/states.json"
+        "default": "Today's Core dashboard: top bar, Projects/Companies tabs, search bar, Latest Project Updates directly below; no banner, band or sidebar theme.",
+        "dashboard-christmas-anz": "Same as Default plus the snowfall layer over the main content area."
       },
-      "copy": {},
+      "copy": {
+        "tabs": "Projects | Companies",
+        "section": "Latest Project Updates"
+      },
       "relationships": {},
       "fe_mapping": {
-        "target": "apps/leadmanager — the component behind data-slot=\"MuiListItemAvatar-root\"",
-        "note": "repo hubexo/frontendweb_react_tnlm @ master"
+        "target": "apps/leadmanager main layout content area (dashboard page)",
+        "rules": "Render the layer only when the festive flag is on and the subscription region is AU/NZ.",
+        "action": "create"
+      },
+      "trigger": "Visible on page load; the snowfall shows only in the Christmas (ANZ) state.",
+      "states_source": {
+        "default": {
+          "from": "designed",
+          "ref": null
+        },
+        "dashboard-christmas-anz": {
+          "from": "designed",
+          "ref": null
+        }
       }
     }
   ],
@@ -773,6 +838,16 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
   ],
   "changelog": [
     {
+      "changes": [
+        "Applied rework: \"Dashboard (Core): Core has no greeting banner in production. Do not add a banner, a strip or any new row. The only Christmas change on this page is the snowfall above.\"",
+        "Added the snowfall layer part (Christmas (ANZ) state) covering only the content area inside <main>, aria-hidden, pointer-events none, hidden under reduced motion.",
+        "Default kept identical to production capture reference/leadmanager/dashboard-core-anz; no banner, band or sidebar theme."
+      ],
+      "version": "1.1.0",
+      "ticket": "74e11fa1-ae29-46ee-bee1-69902e5f4c6d",
+      "date": "2026-12-01"
+    },
+    {
       "version": "1.0.0",
       "ticket": null,
       "date": "2026-11-17",
@@ -788,12 +863,31 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
       "rule": "No raw hex / every governed colour resolves to a atlas token",
       "reason": "Partially satisfied. The :root layer was aliased onto design-system/atlas by tokenise-master.mjs at 0% pixel change, but 2839 literals remain outside :root in Tailwind utility rules and inline SVG fills.",
       "follow_up": "Rule B — rewriting utilities — would destroy the 1:1 capture and is a separate decision; it is why meta.tokenized stays false on every tokenised master in this repo."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Dashboard: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/dashboard/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "dashboard-christmas-anz (Dashboard: Christmas (ANZ)) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real dashboard-christmas-anz state at reference/leadmanager/dashboard-dashboard-christmas-anz/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "part-pruned",
+      "reason": "Dropped generated parts with no text and no element: part-10."
+    },
+    {
+      "rule": "part-untagged",
+      "reason": "No single live [data-part] root for: part-7, part-8, part-9.",
+      "follow_up": "A refine that targets these parts is composed in full until they are tagged."
     }
   ],
   "open": [
     {
       "id": "OPEN-1",
-      "label": "None open at seed time.",
+      "label": "Design lead (Maureen) approval required before go-live on 7 Dec 2026.",
       "owner": "design",
       "blocking": false
     }
@@ -803,7 +897,51 @@ view source and read the <code>#design-manifest</code> JSON island.</div></noscr
     "at": "2026-11-16T18:08:57Z",
     "content_sha256": "c4c99ed228302610f93f688145ad3b9a1b0ad370152fa2b821260560c994eb06",
     "_note": "Seal over this island minus this block, canonical JSON (sorted keys, tight separators). Matching hash = untouched generator output, safe to regenerate. Mismatch = edited since; it holds work no generator can reproduce."
-  }
+  },
+  "state_contract": "1",
+  "prototype_states": [
+    {
+      "id": "default",
+      "label": "Dashboard: Default",
+      "category": "default",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "dashboard": "default"
+      },
+      "req": [
+        "VIS-04",
+        "VIS-05",
+        "FUNC-01"
+      ],
+      "open": null,
+      "covers": [
+        "Outside ANZ",
+        "Theme Off"
+      ]
+    },
+    {
+      "id": "dashboard-christmas-anz",
+      "label": "Dashboard: Christmas (ANZ)",
+      "category": "data-variant",
+      "origin": "designed",
+      "ref": null,
+      "parts": {
+        "dashboard": "dashboard-christmas-anz"
+      },
+      "req": [
+        "VIS-02",
+        "VIS-04",
+        "VIS-05",
+        "FUNC-01",
+        "FUNC-02"
+      ],
+      "open": null,
+      "covers": [
+        "Snowfall"
+      ]
+    }
+  ]
 }
 </script>
 
