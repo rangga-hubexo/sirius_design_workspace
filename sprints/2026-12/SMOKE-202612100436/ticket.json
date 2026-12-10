@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "ticket": "SMOKE-202612100436",
+  "sprint": "2026-12",
+  "branch": "2026-12/SMOKE-202612100436",
+  "jira": {
+    "url": "",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/smoke-202612100436-leadmanager-tier-1-smoke-test-a-simple-sm",
+      "path": "leadmanager/design-web/smoke-202612100436-leadmanager-tier-1-smoke-test-a-simple-sm",
+      "design_system": "atlas",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "hdw_version": "1.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03"
+    ],
+    "total": 3,
+    "covered": 3,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 2,
+    "EXTENSION": 0,
+    "NET-NEW": 0,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": []
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "What is the exact text of the short paragraph below \"All systems normal\"? The ticket gives none; the prototype shows a placeholder.",
+      "owner": "ticket author",
+      "blocking": true
+    },
+    {
+      "id": "OPEN-2",
+      "label": "The base template carries a \"Congratulations, Lite!\" dialog from another page (data-part win-congratulations), open on load with old data-req tags. Should it be removed from this page's base?",
+      "owner": "design-creation maintainers",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/smoke-202612100436-leadmanager-tier-1-smoke-test-a-simple-sm: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — This page fails review because of one problem in the prototype. Everything else in the island holds up.\n\nWhat passes:\n- `npm run check` exited 0, with 0 errors across 105 pages and 67/67 handoff-validator rules passing. The 15 notes and 6 UNSAFE token-sync entries are about other pages and don't affect this one.\n- The mechanical checks found nothing: no raw hex, no unresolvable `var()` names, no coverage gaps, no truncation.\n- All three requirements are covered by real parts. VIS-01 is covered by `page-header` (Typography h5, copy \"Smoke status\"). VIS-02 is covered by `status-card` (Paper with h6 \"All systems normal\" and a body2 paragraph). VIS-03 is covered by the `status-card-empty` state (copy \"Nothing to report yet\"). Each one is also listed in `prototype_states[].req`.\n- Both parts are honestly marked REUSE. They configure the governed Typography and Paper components with atlas tokens rather than redefining them.\n- The loading and error states are explicitly marked n/a, with a reason given.\n- Readiness is consistent. OPEN-1 is blocking, and `agent_ready` is false with `blocked_by: [OPEN-1]` and an unfilled slot, so there's no contradiction.\n- The placeholder paragraph copy is acceptable for now. It is labelled as a placeholder, tracked as a deviation (B8) and blocked by OPEN-1, so it is recorded honestly rather than passed off as real copy.\n\nWhat fails: OPEN-2 says the prototype's base template still contains a \"Congratulations, Lite!\" dialog (`data-part=\"win-congratulations\"`) from another page. It is open on load and carries old `data-req` tags. That dialog is not in the island's parts or overview map. That means the prototype and the island disagree. The open dialog also covers up the Default state, which conflicts with VIS-02's \"exactly one card is visible\". The stale `data-req` tags also make it look as if requirements are covered by a part that doesn't belong to this page. This is a defect the composer can fix directly, so it shouldn't be left as a non-blocking question.\n\nAccessibility was not checked: the orchestrator recorded it as SKIPPED.\nfresh-eyes problems (2):\n- Remove the foreign `win-congratulations` (\"Congratulations, Lite!\") dialog and its stale `data-req` tags from this page's prototype `index.html`. It is not a part in the island, it opens on load over the Default state, which contradicts VIS-02 (\"exactly one card is visible\"), and its tags falsely suggest requirement coverage. After removing it, resolve or close OPEN-2 instead of leaving it as a non-blocking open item.\n- In the `status-card` spec, add a token for every value in the title (MuiTypography-h6, 18px / 600 / #454550) and paragraph (MuiTypography-body2, 13px / 400 / #6a6a73) rows. Either split each into separate font-size, font-weight and color rows, or list all the tokens. Right now only the font-size token is named, so the weight and colour hex values have no token."
+    },
+    {
+      "rule": "Copy is never invented (B8)",
+      "reason": "The ticket asks for a short paragraph under the card title but gives no text, so a placeholder sentence is shown.",
+      "follow_up": "The ticket author supplies the paragraph copy and it replaces the placeholder (OPEN-1)."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Status Card: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/smoke-202612100436-leadmanager-tier-1-smoke-test-a-simple-sm/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "status-card-empty (Status Card: Empty) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real status-card-empty state at reference/leadmanager/smoke-202612100436-leadmanager-tier-1-smoke-test-a-simple-sm-status-card-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — This page fails review because of one problem in the prototype. Everything else in the island holds up.\n\nWhat passes:\n- `npm run check` exited 0, with 0 errors across 105 pages and 67/67 handoff-validator rules passing. The 15 notes and 6 UNSAFE token-sync entries are about other pages and don't affect this one.\n- The mechanical checks found nothing: no raw hex, no unresolvable `var()` names, no coverage gaps, no truncation.\n- All three requirements are covered by real parts. VIS-01 is covered by `page-header` (Typography h5, copy \"Smoke status\"). VIS-02 is covered by `status-card` (Paper with h6 \"All systems normal\" and a body2 paragraph). VIS-03 is covered by the `status-card-empty` state (copy \"Nothing to report yet\"). Each one is also listed in `prototype_states[].req`.\n- Both parts are honestly marked REUSE. They configure the governed Typography and Paper components with atlas tokens rather than redefining them.\n- The loading and error states are explicitly marked n/a, with a reason given.\n- Readiness is consistent. OPEN-1 is blocking, and `agent_ready` is false with `blocked_by: [OPEN-1]` and an unfilled slot, so there's no contradiction.\n- The placeholder paragraph copy is acceptable for now. It is labelled as a placeholder, tracked as a deviation (B8) and blocked by OPEN-1, so it is recorded honestly rather than passed off as real copy.\n\nWhat fails: OPEN-2 says the prototype's base template still contains a \"Congratulations, Lite!\" dialog (`data-part=\"win-congratulations\"`) from another page. It is open on load and carries old `data-req` tags. That dialog is not in the island's parts or overview map. That means the prototype and the island disagree. The open dialog also covers up the Default state, which conflicts with VIS-02's \"exactly one card is visible\". The stale `data-req` tags also make it look as if requirements are covered by a part that doesn't belong to this page. This is a defect the composer can fix directly, so it shouldn't be left as a non-blocking question.\n\nAccessibility was not checked: the orchestrator recorded it as SKIPPED.\nfresh-eyes problems (2):\n- Remove the foreign `win-congratulations` (\"Congratulations, Lite!\") dialog and its stale `data-req` tags from this page's prototype `index.html`. It is not a part in the island, it opens on load over the Default state, which contradicts VIS-02 (\"exactly one card is visible\"), and its tags falsely suggest requirement coverage. After removing it, resolve or close OPEN-2 instead of leaving it as a non-blocking open item.\n- In the `status-card` spec, add a token for every value in the title (MuiTypography-h6, 18px / 600 / #454550) and paragraph (MuiTypography-body2, 13px / 400 / #6a6a73) rows. Either split each into separate font-size, font-weight and color rows, or list all the tokens. Right now only the font-size token is named, so the weight and colour hex values have no token.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-12-10T04:40:41.089Z"
+  }
+}
