@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "ticket": "SMOKE-202612100303",
+  "sprint": "2026-12",
+  "branch": "2026-12/SMOKE-202612100303",
+  "jira": {
+    "url": "",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "https://github.com/rangga-hubexo/sirius_design_workspace/pull/1",
+    "number": 1,
+    "opened_at": "2026-12-10T03:10:25.882Z",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/smoke-202612100303-leadmanager-tier-1-smoke-test-a-simple-sm",
+      "path": "leadmanager/design-web/smoke-202612100303-leadmanager-tier-1-smoke-test-a-simple-sm",
+      "design_system": "atlas",
+      "tiers": [
+        "lite",
+        "core"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "hdw_version": "1.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03"
+    ],
+    "total": 3,
+    "covered": 3,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 0,
+    "EXTENSION": 0,
+    "NET-NEW": 2,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": [
+      "MuiTypography-h5",
+      "MuiPaper-root"
+    ]
+  },
+  "open": [
+    {
+      "id": "OPEN-01",
+      "label": "Copy for the status card's short paragraph below \"All systems normal\" (the ticket does not give it).",
+      "owner": "Ticket author",
+      "blocking": false
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/smoke-202612100303-leadmanager-tier-1-smoke-test-a-simple-sm: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — I read the island cold and am failing it.\n\nWhat holds up:\n- `npm run check` exited 0. The UNSAFE token notes are about lattira-source pages, not this one.\n- The deterministic checks found nothing.\n- All three requirements are covered. VIS-01 is covered by page-header (\"Smoke status\"). VIS-02 is covered by the status-card default state (title \"All systems normal\" plus a paragraph). VIS-03 is covered by status-card-empty (\"Nothing to report yet\").\n- The prototype_states map each state to the right requirements.\n- The readiness block is honest. agent_ready is false, status-card.copy.body is listed as unfilled, and OPEN-01 is non-blocking, so there's no blocking-open-while-ready contradiction. No FUNC-* ids are involved.\n- Accessibility was skipped by the orchestrator and is not claimed here.\n\nWhy it fails: the translation rules call the preview frames \"the visual acceptance reference\", but the only overview frame doesn't match the part specs it illustrates.\n- Header: 20px in the frame, 24px in the spec.\n- Card padding: 16px vs 24px.\n- Card title: 16px vs 18px.\n- Title-to-paragraph gap: 6px vs 8px.\n- The frame doesn't show the 560px max width.\nA builder checking against this frame would be checking against the wrong values.\n\nSmaller problems:\n- The status-card title spec cites token font-size-subtitle1 (18px), but fe_mapping says Typography h6.\n- page-header declares a `default` state but its states_source is empty, so the state has no stated origin.\n- The frame shows the placeholder text \"[paragraph copy pending]\" where the paragraph goes. The pending copy is honestly tracked in OPEN-01, but no draft copy is proposed.\nfresh-eyes problems (5):\n- Overview frame 'Smoke status — header ① and status card ②' contradicts the page-header spec: it renders the title at 20px, but page-header.spec.type says 24px bold (font-size-xx-large). Make the frame match the spec.\n- Overview frame contradicts the status-card spec: it uses 16px card padding, a 16px title and a 6px title-to-paragraph gap, but status-card.spec says 24px padding, an 18px title and 8px below the title. Update the frame to match the spec values, and add the 560px max width.\n- status-card spec gives the title as font-size-subtitle1 (18px), but fe_mapping.target says Typography h6. Pick one, either by changing the token or the variant, so the implementer isn't given two conflicting instructions.\n- page-header declares states.default but its states_source is {}. Add states_source.default ({\"from\":\"designed\",\"ref\":null}) so every declared state has a stated origin, like status-card.\n- The overview frame shows the placeholder string '[paragraph copy pending]' and status-card.copy.body is \"\". Either propose draft paragraph copy (for example in the requirement's proposed[] or a clearly marked proposed copy value) or show the pending slot as an annotation rather than as rendered copy, and keep OPEN-01 pointing to it."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Status Card: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/smoke-202612100303-leadmanager-tier-1-smoke-test-a-simple-sm/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "status-card-empty (Status Card: Empty) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real status-card-empty state at reference/leadmanager/smoke-202612100303-leadmanager-tier-1-smoke-test-a-simple-sm-status-card-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — I read the island cold and am failing it.\n\nWhat holds up:\n- `npm run check` exited 0. The UNSAFE token notes are about lattira-source pages, not this one.\n- The deterministic checks found nothing.\n- All three requirements are covered. VIS-01 is covered by page-header (\"Smoke status\"). VIS-02 is covered by the status-card default state (title \"All systems normal\" plus a paragraph). VIS-03 is covered by status-card-empty (\"Nothing to report yet\").\n- The prototype_states map each state to the right requirements.\n- The readiness block is honest. agent_ready is false, status-card.copy.body is listed as unfilled, and OPEN-01 is non-blocking, so there's no blocking-open-while-ready contradiction. No FUNC-* ids are involved.\n- Accessibility was skipped by the orchestrator and is not claimed here.\n\nWhy it fails: the translation rules call the preview frames \"the visual acceptance reference\", but the only overview frame doesn't match the part specs it illustrates.\n- Header: 20px in the frame, 24px in the spec.\n- Card padding: 16px vs 24px.\n- Card title: 16px vs 18px.\n- Title-to-paragraph gap: 6px vs 8px.\n- The frame doesn't show the 560px max width.\nA builder checking against this frame would be checking against the wrong values.\n\nSmaller problems:\n- The status-card title spec cites token font-size-subtitle1 (18px), but fe_mapping says Typography h6.\n- page-header declares a `default` state but its states_source is empty, so the state has no stated origin.\n- The frame shows the placeholder text \"[paragraph copy pending]\" where the paragraph goes. The pending copy is honestly tracked in OPEN-01, but no draft copy is proposed.\nfresh-eyes problems (5):\n- Overview frame 'Smoke status — header ① and status card ②' contradicts the page-header spec: it renders the title at 20px, but page-header.spec.type says 24px bold (font-size-xx-large). Make the frame match the spec.\n- Overview frame contradicts the status-card spec: it uses 16px card padding, a 16px title and a 6px title-to-paragraph gap, but status-card.spec says 24px padding, an 18px title and 8px below the title. Update the frame to match the spec values, and add the 560px max width.\n- status-card spec gives the title as font-size-subtitle1 (18px), but fe_mapping.target says Typography h6. Pick one, either by changing the token or the variant, so the implementer isn't given two conflicting instructions.\n- page-header declares states.default but its states_source is {}. Add states_source.default ({\"from\":\"designed\",\"ref\":null}) so every declared state has a stated origin, like status-card.\n- The overview frame shows the placeholder string '[paragraph copy pending]' and status-card.copy.body is \"\". Either propose draft paragraph copy (for example in the requirement's proposed[] or a clearly marked proposed copy value) or show the pending slot as an annotation rather than as rendered copy, and keep OPEN-01 pointing to it.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-12-10T03:10:17.337Z"
+  }
+}
