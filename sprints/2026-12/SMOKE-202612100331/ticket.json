@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "ticket": "SMOKE-202612100331",
+  "sprint": "2026-12",
+  "branch": "2026-12/SMOKE-202612100331",
+  "jira": {
+    "url": "",
+    "spec_version": "",
+    "feedback_resolved": []
+  },
+  "pr": {
+    "url": "",
+    "number": null,
+    "opened_at": "",
+    "merged_at": null
+  },
+  "pages": [
+    {
+      "id": "leadmanager/design-web/smoke-202612100331-leadmanager-tier-1-smoke-test-a-simple-sm",
+      "path": "leadmanager/design-web/smoke-202612100331-leadmanager-tier-1-smoke-test-a-simple-sm",
+      "design_system": "atlas",
+      "tiers": [
+        "core",
+        "lite"
+      ],
+      "version_before": "0.0.0",
+      "version_after": "0.1.0",
+      "hdw_version": "1.0.0-RC",
+      "bump": "minor",
+      "status_after": "in-review",
+      "base": {
+        "from": "template",
+        "path": "templates/page",
+        "ref": "templates/page"
+      },
+      "manifest_migrated_to_3_1": false
+    }
+  ],
+  "requirements": {
+    "ids": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-03"
+    ],
+    "total": 3,
+    "covered": 3,
+    "uncovered": []
+  },
+  "classifications": {
+    "REUSE": 2,
+    "EXTENSION": 0,
+    "NET-NEW": 0,
+    "MOVED": 0,
+    "REMOVED": 0
+  },
+  "proposed": {
+    "icons": [],
+    "components": []
+  },
+  "open": [
+    {
+      "id": "OPEN-1",
+      "label": "The ticket asks for 'a short paragraph' below 'All systems normal' but gives no wording. The prototype shows a design-chosen sentence; the ticket author must supply the final copy.",
+      "owner": "ticket author",
+      "blocking": true
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "accessibility-wcag-2.1-aa",
+      "reason": "validation.accessibility: \"skipped\" — the WCAG 2.1 AA headless-browser runner does not exist yet, so accessibility was NOT verified. A skip is never reported as a pass."
+    },
+    {
+      "rule": "state-bar-verify-unavailable",
+      "reason": "leadmanager/design-web/smoke-202612100331-leadmanager-tier-1-smoke-test-a-simple-sm: the `playwright` package is not installed in this deployment — state-bar click-through verification was NOT run (see state-bar-verify.util.ts)"
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway. npm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check exited 0 with no deterministic findings, and VIS-01, VIS-02 and VIS-03 are each met by a real part and a prototype state. Readiness is consistent: OPEN-1 is blocking and agent_ready is false. The page uses only the atlas design system. It fails on one point: the status-card paragraph copy has a design note (\"(placeholder chosen by design; see OPEN-1)\") inside the copy string. That note would be rendered literally, and it contradicts readiness.unfilled_slots, which lists that slot as unfilled. Minor, not blocking: status-card names MuiTypography-h6 as its component, though the part is really the reused card surface. Accessibility was not checked (SKIPPED by the orchestrator).\nfresh-eyes problems (1):\n- In part `status-card`, copy.paragraph contains the note \"(placeholder chosen by design; see OPEN-1)\", which would be rendered literally. Remove the parenthetical so the copy value is only the proposed sentence (\"Everything on this page is working as expected.\"), and say in OPEN-1's label that this sentence is a design-chosen placeholder pending the ticket author's final wording."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "default (Status Card: Default) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real default state at reference/leadmanager/smoke-202612100331-leadmanager-tier-1-smoke-test-a-simple-sm/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "state-designed-no-capture",
+      "reason": "status-card-empty (Status Card: Empty) has no capture or preset — designed from the ticket's own content, per rulebook B4.",
+      "follow_up": "Capture the real status-card-empty state at reference/leadmanager/smoke-202612100331-leadmanager-tier-1-smoke-test-a-simple-sm-status-card-empty/ (with a passing verify-report.json) and re-anchor it as `captured`."
+    },
+    {
+      "rule": "validate-design-exhausted",
+      "reason": "Validation did not pass after 1 round(s) — delivered anyway rather than blocking on it; the PR reviewer is the final gate. Last round's findings:\nnpm run check: pass\ndeterministic checks: pass\naccessibility: skipped (runner unavailable — recorded in deviations[])\nfresh-eyes review: FAIL — The check exited 0 with no deterministic findings, and VIS-01, VIS-02 and VIS-03 are each met by a real part and a prototype state. Readiness is consistent: OPEN-1 is blocking and agent_ready is false. The page uses only the atlas design system. It fails on one point: the status-card paragraph copy has a design note (\"(placeholder chosen by design; see OPEN-1)\") inside the copy string. That note would be rendered literally, and it contradicts readiness.unfilled_slots, which lists that slot as unfilled. Minor, not blocking: status-card names MuiTypography-h6 as its component, though the part is really the reused card surface. Accessibility was not checked (SKIPPED by the orchestrator).\nfresh-eyes problems (1):\n- In part `status-card`, copy.paragraph contains the note \"(placeholder chosen by design; see OPEN-1)\", which would be rendered literally. Remove the parenthetical so the copy value is only the proposed sentence (\"Everything on this page is working as expected.\"), and say in OPEN-1's label that this sentence is a design-chosen placeholder pending the ticket author's final wording.",
+      "follow_up": "A human reviewer must confirm the findings above are acceptable, or reply Rework with instructions to address them."
+    }
+  ],
+  "validation": {
+    "handoff_validator": "failed",
+    "registry_check": "failed",
+    "accessibility": "skipped",
+    "checked_at": "2026-12-10T03:38:01.887Z"
+  }
+}
